@@ -46,6 +46,11 @@
 			<email>juarammor2@alum.us.es</email>
 			<url>http://www.isa.us.es</url>
 		</developer>
+		<developer>
+			<name>angelmanuelferrer</name>
+			<email>angferalv@alum.us.es</email>
+			<url>https://github.com/angelmanuelferrer</url>
+		</developer>
 	</developers>
 
 	<dependencies>
