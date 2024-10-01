@@ -37,14 +37,26 @@
 
 	<developers>
 		<developer>
-			<name>JAParejo</name>
+			<id>JAP</id>
+			<name>J. A. Parejo</name>
 			<email>japarejo@gmail.com</email>
-			<url>http://www.isa.us.es</url>
+			<url>https://departamento.us.es/lsi/</url>
+			<roles>
+				<role>developer</role>
+				<role>coordinator</role>
+			</roles>
 		</developer>
 		<developer>
+			<id>YVT0703</id>
 			<name>Juanramire</name>
 			<email>juarammor2@alum.us.es</email>
-			<url>http://www.isa.us.es</url>
+			<url>https://github.com/Juanramire</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://github.com/account</picUrl>
+			</properties>
 		</developer>
 	</developers>
 
