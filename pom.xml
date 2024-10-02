@@ -48,14 +48,14 @@
 		</developer>
 		<developer>
 			<id>YVT0703</id>
-			<name>Juanramire</name>
+			<name>Juan Ramirez</name>
 			<email>juarammor2@alum.us.es</email>
 			<url>https://github.com/Juanramire</url>
 			<roles>
 				<role>developer</role>
 			</roles>
 			<properties>
-				<picUrl>https://github.com/account</picUrl>
+				<picUrl>https://avatars.githubusercontent.com/u/114420758?v=4</picUrl>
 			</properties>
 		</developer>
 	</developers>
