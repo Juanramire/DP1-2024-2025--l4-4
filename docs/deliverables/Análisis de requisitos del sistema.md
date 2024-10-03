@@ -175,13 +175,14 @@ Como jugador quiero que el sistema me permita cambiar mi estado a "listo para ju
 
 
 
-
 ### H15-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
 
 *- Mockup de la interfaz de usuario H15*
 
+
 ![image](https://github.com/user-attachments/assets/052a675d-a32e-46a0-9b2b-75d6b5d3148c)
+
 
 
 ### H16-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
@@ -193,6 +194,12 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 ![image](https://github.com/user-attachments/assets/ff496aa2-dcad-4e16-8313-1800e8be138f)
 
 
+### H16-(ISSUE#46): Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
+Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
+
+
+### H17-(ISSUE#47): Eliminar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/47])
+Como administrador quiero que el sistema me permita eliminar logros cuando ya no se puedan alcanzar o sean logros limitados.
 
 ## Diagrama conceptual del sistema
 ![DIAGRAMA UML UPSTREAM](https://github.com/user-attachments/assets/c61ac7d0-78a0-424a-a27d-6f7890cea205)
