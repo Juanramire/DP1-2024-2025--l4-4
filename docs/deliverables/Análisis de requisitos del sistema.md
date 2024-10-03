@@ -202,6 +202,11 @@ Para jugadores:
 ### H17-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
 Como administrador quiero que el sistema me permita crear/modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
 
+*- Mockup de la interfaz de usuario H17*
+
+![image](https://github.com/user-attachments/assets/68627dec-5ebd-4fb6-87d9-8fa99599236c)
+
+
 
 ## Diagrama conceptual del sistema
 ![DIAGRAMA UML UPSTREAM](https://github.com/user-attachments/assets/c61ac7d0-78a0-424a-a27d-6f7890cea205)
