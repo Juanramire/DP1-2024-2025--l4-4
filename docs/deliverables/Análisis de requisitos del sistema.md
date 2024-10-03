@@ -60,9 +60,11 @@ _Os recomentamos usar la siguiente plantilla de contenidos que usa un formato ta
 
 ### H1-(ISSUE#21): Crear una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/21]) 
 Como jugador quiero que el sistema me permita crear una nueva cuenta para poder guardar mi progreso y que me puedan identificar mediante un nombre.
+![image](https://github.com/user-attachments/assets/d32f96c1-9fd1-4caf-aba4-e4dfde1c67a1)
+
 
 ### H2-(ISSUE#24): Eliminar una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/24]) 
-Como jugador o administrador quiero que el sistema me permita eliminar mi cuenta para poder borrar de la base de datos todos mis datos.  
+Como jugador o administrador quiero que el sistema me permita eliminar mi cuenta para poder borrar is datos de la bsae de datos.  
 
 ### H3-(ISSUE#25): Editar una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/25]) 
 Como jugador o administrador quiero que el sistema me permita editar la cuenta para poder cambiar mi nombre o credenciales.  
@@ -74,24 +76,25 @@ Como jugador o administrador quiero que el sistema me permita iniciar sesión co
 Como jugador o administrador quiero que el sistema me permita cerrar mi sesión para poder iniciar sesión con otras cuentas.  
 
 ### H6-(ISSUE#28): Crear partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/28]) 
-Como jugador quiero que el sistema me permita crear una partida para invitar a mis amigos.  
+Como jugador quiero que el sistema me permita crear una partida para jugar.  
 
 ### H7-(ISSUE#29): Unirse a una partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/29]) 
-Como jugador quiero que el sistema me permita unirme a una partida para poder unirme a partidas que no haya creado yo. 
+Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado. 
 
 ### H8-(ISSUE#30): Invitar amigos a mi partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/30])
-Como jugador quiero que el sistema me deje invitar a los amigos que desee a mi partida para poder jugar con ellos.  
+Como jugador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
 
 ### H9-(ISSUE#31): Abandonar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/31]) 
 Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones no tener que esperar hasta que el resto de los jugadores acaben la partida. 
 
 ### H10-(ISSUE#32): Mover ficha ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/32]) 
 Como jugador quiero que el sistema me permita mover una ficha durante una partida para seguir el transcurso del juego. Podemos mover ficha de dos formas distintas: 
-Moverse de una loseta a otra sin obstáculos entre medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. 
-Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta (no se puede cambiar de dirección durante el salto). 
+
+- Moverse de una loseta a otra sin obstáculos entre medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. 
+- Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta (no se puede cambiar de dirección durante el salto). 
 
 ### H11-(ISSUE#33): Lista de amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/33]) 
-Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (apartado de mensajería). 
+Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (por ejemplo, un apartado de mensajería). 
 
 ### H12-(ISSUE#34): Añadir amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/34]) 
 Como jugador quiero que el sistema me permita añadir personas a mi lista de amigos para luego poder invitarlos en partidas o unirme a ellos. 
@@ -100,7 +103,7 @@ Como jugador quiero que el sistema me permita añadir personas a mi lista de ami
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos. 
 
 ### H14-(ISSUE#): Listo para jugar ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/36]) 
-Como jugador quiero que el sistema me permita cambiar mi estado a listo para jugar. Una vez todos los jugadores tengan este mismo estado comenzará la regla de negocio R1 (Iniciar partida). 
+Como jugador quiero que el sistema me permita cambiar mi estado a "listo para jugar". Una vez todos los jugadores tengan este mismo estado comenzará la regla de negocio R1 (Iniciar partida). 
 
 
 ## Diagrama conceptual del sistema
