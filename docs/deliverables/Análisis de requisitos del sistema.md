@@ -235,38 +235,38 @@ En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre su
 
 Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
 
-  Agua: Es una loseta sin normas especiales. 
+  - Agua: Es una loseta sin normas especiales. 
 
-  Mar: Son las losetas de inicio de la partida, donde ponemos las fichas de salmón inicialmente. 
+  - Mar: Son las losetas de inicio de la partida, donde ponemos las fichas de salmón inicialmente. 
 
-  Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.  
+  - Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.  
 
-  Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua. 
+  - Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
+    
+  - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
 
-  Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
+  - Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas, en cambio, si tienes 2 fichas de salmón en losetas de garza diferentes perderás 2 salmones en vez de 1. 
 
-  Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas, en cambio, si tienes 2 fichas de salmón en losetas de garza diferentes perderás 2 salmones en vez de 1. 
+  - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
 
-  Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
+  - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos. 
 
-  Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos. 
-
-  Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta. 
+  - Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta. 
 
 ### R11- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
-  Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
+  - Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
 
-  Fichas de Color: Cada jugador tendrá una ficha de color diferente correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
+  - Fichas de Color: Cada jugador tendrá una ficha de color diferente correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
 
-  Fichas de Roca: Puedes poner las fichas de roca sobre las losetas de roca para recordar su efecto. 
+  - Fichas de Roca: Puedes poner las fichas de roca sobre las losetas de roca para recordar su efecto. 
 
-  Fichas de Remolino: Sirven para tapar las rocas al jugar con la variante remolino, estas fichas nos permiten jugar con losetas de roca en partidas de 2 
+  - Fichas de Remolino: Sirven para tapar las rocas al jugar con la variante remolino, estas fichas nos permiten jugar con losetas de roca en partidas de 2 
   jugadores. 
 
-  Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
+  - Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
 
 ### R12- Movimiento de fichas en turnos ajenos 
 
