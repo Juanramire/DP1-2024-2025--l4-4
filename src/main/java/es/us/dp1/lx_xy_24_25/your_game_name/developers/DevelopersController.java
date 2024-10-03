@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.Person;
 
 @RestController
-@RequestMapping ("/api/v1/developers")
+@RequestMapping("/api/v1/developers")
 public class DevelopersController {
     List<Developer> developers;
 
