@@ -95,9 +95,16 @@
 			</properties>
 		</developer>
 		<developer>
-			<name>angelmanuelferrer</name>
+			<id>FBG8620</id>
+			<name>Angel Manuel Ferrer</name>
 			<email>angferalv@alum.us.es</email>
 			<url>https://github.com/angelmanuelferrer</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/114417183?v=4</picUrl>
+			</properties>
 		</developer>
 	</developers>
 
