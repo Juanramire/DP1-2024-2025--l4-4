@@ -94,6 +94,11 @@
 				<picUrl>https://avatars.githubusercontent.com/u/115667653?v=4</picUrl>
 			</properties>
 		</developer>
+		<developer>
+			<name>angelmanuelferrer</name>
+			<email>angferalv@alum.us.es</email>
+			<url>https://github.com/angelmanuelferrer</url>
+		</developer>
 	</developers>
 
 	<dependencies>
