@@ -60,17 +60,36 @@ _Os recomentamos usar la siguiente plantilla de contenidos que usa un formato ta
 
 ### H1-(ISSUE#21): Crear una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/21]) 
 Como jugador quiero que el sistema me permita crear una nueva cuenta para poder guardar mi progreso y que me puedan identificar mediante un nombre.
-![image](https://github.com/user-attachments/assets/d32f96c1-9fd1-4caf-aba4-e4dfde1c67a1)
+
+Mockup de la interfaz de usuario H1
+![image](https://github.com/user-attachments/assets/2170da61-d563-4238-8593-f15d9917638e)
+
 
 
 ### H2-(ISSUE#24): Eliminar una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/24]) 
 Como jugador o administrador quiero que el sistema me permita eliminar mi cuenta para poder borrar is datos de la bsae de datos.  
 
+Mockup de la interfaz de usuario H2
+![image](https://github.com/user-attachments/assets/414b4ef3-705a-440c-89bd-30a8dbb2af5b)
+
+
+
 ### H3-(ISSUE#25): Editar una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/25]) 
 Como jugador o administrador quiero que el sistema me permita editar la cuenta para poder cambiar mi nombre o credenciales.  
 
+
+Mockup de la  interfaz de usuario H3
+![image](https://github.com/user-attachments/assets/069eb5d9-7bb6-47cc-a71b-6faa144db7cb)
+
+
+
 ### H4-(ISSUE#26): Inicio de sesión ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/26]) 
 Como jugador o administrador quiero que el sistema me permita iniciar sesión con mis credenciales asociadas a una cuenta para poder jugar una partida. 
+
+Mockup de la interfaz de usuario H4
+![image](https://github.com/user-attachments/assets/7004b767-ef9f-466f-aba2-1f4c65881d9b)
+
+
 
 ### H5-(ISSUE#27): Cerrar sesión ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/27]) 
 Como jugador o administrador quiero que el sistema me permita cerrar mi sesión para poder iniciar sesión con otras cuentas.  
@@ -81,11 +100,26 @@ Como jugador quiero que el sistema me permita crear una partida para jugar.
 ### H7-(ISSUE#29): Unirse a una partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/29]) 
 Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado. 
 
+Mockup de las interfaces de usuario H6 y H7
+![image](https://github.com/user-attachments/assets/1b3a8f0b-3b1e-414e-ba8f-db0b3ffa4d68)
+
+
+
 ### H8-(ISSUE#30): Invitar amigos a mi partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/30])
 Como jugador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
 
+Mockup de la interfaz de usuario H8
+![image](https://github.com/user-attachments/assets/72a0eb9f-5450-495c-8768-f472a9915089)
+
+
+
 ### H9-(ISSUE#31): Abandonar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/31]) 
 Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones no tener que esperar hasta que el resto de los jugadores acaben la partida. 
+
+Mockup de la interfaz de usuario H9
+![image](https://github.com/user-attachments/assets/a5226fc1-0962-4b25-8a40-e45ee282fbb4)
+
+
 
 ### H10-(ISSUE#32): Mover ficha ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/32]) 
 Como jugador quiero que el sistema me permita mover una ficha durante una partida para seguir el transcurso del juego. Podemos mover ficha de dos formas distintas: 
@@ -94,16 +128,42 @@ Como jugador quiero que el sistema me permita mover una ficha durante una partid
 - Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta (no se puede cambiar de dirección durante el salto). 
 
 ### H11-(ISSUE#33): Lista de amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/33]) 
-Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (por ejemplo, un apartado de mensajería). 
+Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (por ejemplo, un apartado de mensajería).
+
+Mockup de la interfaz de usuario H11 y H13
+![image](https://github.com/user-attachments/assets/562dff28-269a-47c1-ab5b-b6510f976579)
+
+
 
 ### H12-(ISSUE#34): Añadir amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/34]) 
 Como jugador quiero que el sistema me permita añadir personas a mi lista de amigos para luego poder invitarlos en partidas o unirme a ellos. 
 
+Mockup de la interfaz de usuario H12
+![image](https://github.com/user-attachments/assets/a60a1826-92f3-47f2-b6b2-02649f70a3f7)
+
+
+
 ### H13-(ISSUE#35): Eliminar amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/35]) 
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos. 
 
-### H14-(ISSUE#): Listo para jugar ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/36]) 
+### H14-(ISSUE#36): Listo para jugar ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/36]) 
 Como jugador quiero que el sistema me permita cambiar mi estado a "listo para jugar". Una vez todos los jugadores tengan este mismo estado comenzará la regla de negocio R1 (Iniciar partida). 
+
+Mockup de la interfaz de usuario H14
+![image](https://github.com/user-attachments/assets/07662276-e098-448e-862b-1300094cb93c)
+
+
+
+
+###H14-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
+Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
+
+
+###H15-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
+
+Mockup de la interfaz de usuario H15
+![image](https://github.com/user-attachments/assets/ff496aa2-dcad-4e16-8313-1800e8be138f)
+
 
 
 ## Diagrama conceptual del sistema
