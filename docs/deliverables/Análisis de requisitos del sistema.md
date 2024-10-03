@@ -43,7 +43,7 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 Jugador: Usuario del juego con capacidad de crear partidas, crear y eliminar su cuenta, iniciar y cerrar sesión, editar su perfil, añadir, invitar y eliminar amigos. Además de jugar el propio juego. 
 
-Administrador:  Usuario encargado de supervisar y controlar el funcionamiento de la aplicación, asegurando su eficiencia y seguridad. Este usuario tiene privilegios respecto a los jugadores, pudiendo hacer lo mismo que ellos sin tener que ser el propio jugador para modificar sus datos. 
+Administrador:  Usuario encargado de supervisar y controlar el funcionamiento de la aplicación, asegurando su eficiencia y seguridad. Este usuario tiene privilegios respecto a los jugadores, pudiendo hacer lo mismo que ellos sin tener que ser el propio jugador para modificar sus datos y todo lo referido al funcionamento del juego y el sitio web. 
 
 
 ## Historias de Usuario
@@ -176,14 +176,18 @@ Como jugador quiero que el sistema me permita cambiar mi estado a "listo para ju
 
 
 
-### H14-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
+### H15-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
 
-
-### H15-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
-
-
 *- Mockup de la interfaz de usuario H15*
+
+![image](https://github.com/user-attachments/assets/052a675d-a32e-46a0-9b2b-75d6b5d3148c)
+
+
+### H16-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
+
+
+*- Mockup de la interfaz de usuario H16*
 
 
 ![image](https://github.com/user-attachments/assets/ff496aa2-dcad-4e16-8313-1800e8be138f)
