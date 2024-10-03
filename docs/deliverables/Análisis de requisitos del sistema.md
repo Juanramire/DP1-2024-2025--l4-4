@@ -108,7 +108,7 @@ Como jugador quiero que el sistema me permita crear una partida para jugar.
 ### H7-(ISSUE#29): Unirse a una partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/29]) 
 Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado. 
 
-Mockup de las interfaces de usuario H6 y H7
+* * Mockup de las interfaces de usuario H6 y H7
 
 
 ![image](https://github.com/user-attachments/assets/1b3a8f0b-3b1e-414e-ba8f-db0b3ffa4d68)
@@ -175,13 +175,13 @@ Mockup de la interfaz de usuario H14
 
 
 
-###H14-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
+### H14-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
 
 
-###H15-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
+### H15-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
 
-Mockup de la interfaz de usuario H15
+- Mockup de la interfaz de usuario H15
 
 
 ![image](https://github.com/user-attachments/assets/ff496aa2-dcad-4e16-8313-1800e8be138f)
