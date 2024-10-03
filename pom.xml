@@ -58,6 +58,42 @@
 				<picUrl>https://avatars.githubusercontent.com/u/114420758?v=4</picUrl>
 			</properties>
 		</developer>
+		<developer>
+			<id>GDT3477</id>
+			<name>Jesus Villalba</name>
+			<email>jesvilfer@alum.us.es</email>
+			<url>https://github.com/jesvii</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/114919089?v=4</picUrl>
+			</properties>
+		</developer>
+		<developer>
+			<id>MHN4567</id>
+			<name>Alvaro Baladron</name>
+			<email>alvbalcab@alum.us.es</email>
+			<url>https://github.com/alvbalcab</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/115667366?v=4</picUrl>
+			</properties>
+		</developer>
+		<developer>
+			<id>CHY1762</id>
+			<name>Mario Rivas</name>
+			<email>marrivbec1@alumn.us.es</email>
+			<url>https://github.com/marrivbec</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/115667653?v=4</picUrl>
+			</properties>
+		</developer>
 	</developers>
 
 	<dependencies>
