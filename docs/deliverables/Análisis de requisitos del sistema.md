@@ -110,7 +110,82 @@ Como jugador quiero que el sistema me permita cambiar mi estado a listo para jug
 
 ## Reglas de Negocio
 ### R-< X > < Nombre Regla de negocio >
-_< Descripción de la restricción a imponer >_
+### R1- Inicio de partida
+
+Cuando todos los jugadores estén preparados para jugar el sistema iniciará la partida. 
+
+### R2- Fin de partida 
+
+Cuando todos los salmones estén en la zona de desove la partida acabará automáticamente y cada jugador recibirá sus puntos. 
+
+### R3- Puntuación 
+
+Al acabar la partida el sistema calculará los puntos de manera que por cada salmón que tenga en la zona de desove obtendrá un punto, y por cada ficha de salmón que tenga 1 punto por cada huevo que haya en la casilla de desove en la que se encuentra. 
+
+### R4- Edad mínima jugador 
+
+Una persona menor de 8 años no podrá registrarse para jugar. 
+
+### R5- Número de jugadores 
+
+De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas. 
+
+### R6- Reparto de ficha inicial 
+
+Una vez montado el tablero de juego se le otorga la ficha inicial al jugador que le correspondería poner la siguiente loseta en el tablero. 
+
+### R8- Colocar loseta en lugar incorrecto 
+
+Las losetas siempre se deberán colocar completando primero la columna correspondiente (teniendo en cuenta que jugamos en horizontal). 
+
+### R9- No gastar más puntos de movimientos de los disponibles 
+
+En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre sus salmones, una vez agotados comenzará el turno del siguiente jugador. 
+
+### R10- Losetas 
+
+Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
+
+  Agua: Es una loseta sin normas especiales. 
+
+  Mar: Son las losetas de inicio de la partida, donde ponemos las fichas de salmón inicialmente. 
+
+  Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.  
+
+  Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua. 
+
+  Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
+
+  Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas, en cambio, si tienes 2 fichas de salmón en losetas de garza diferentes perderás 2 salmones en vez de 1. 
+
+  Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
+
+  Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos. 
+
+  Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta. 
+
+### R11- Fichas 
+
+Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
+
+  Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
+
+  Fichas de Color: Cada jugador tendrá una ficha de color diferente correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
+
+  Fichas de Roca: Puedes poner las fichas de roca sobre las losetas de roca para recordar su efecto. 
+
+  Fichas de Remolino: Sirven para tapar las rocas al jugar con la variante remolino, estas fichas nos permiten jugar con losetas de roca en partidas de 2 
+  jugadores. 
+
+  Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
+
+### R12- Movimiento de fichas en turnos ajenos 
+
+Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento en posesión para moverla. 
+
+### R13- Movimiento de fichas ajenas 
+
+Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
 _Ej:_ 
 ### R1 – Diagnósticos imposibles
