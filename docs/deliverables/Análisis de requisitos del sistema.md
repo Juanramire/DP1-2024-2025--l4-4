@@ -187,19 +187,20 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 
 ### H16-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
 
+Para administradores:
+*- Mockup de la interfaz de usuario H16.1*
 
-*- Mockup de la interfaz de usuario H16*
+![image](https://github.com/user-attachments/assets/d520d430-f70d-40e9-b809-5bbc41c77780)
+
+Para jugadores:
+*- Mockup de la interfaz de usuario H16.2*
+
+![image](https://github.com/user-attachments/assets/bdca6900-f8ee-427e-969b-97fc0aaf1d1e)
 
 
-![image](https://github.com/user-attachments/assets/ff496aa2-dcad-4e16-8313-1800e8be138f)
+### H17-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
+Como administrador quiero que el sistema me permita crear/modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
 
-
-### H16-(ISSUE#46): Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
-Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
-
-
-### H17-(ISSUE#47): Eliminar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/47])
-Como administrador quiero que el sistema me permita eliminar logros cuando ya no se puedan alcanzar o sean logros limitados.
 
 ## Diagrama conceptual del sistema
 ![DIAGRAMA UML UPSTREAM](https://github.com/user-attachments/assets/c61ac7d0-78a0-424a-a27d-6f7890cea205)
