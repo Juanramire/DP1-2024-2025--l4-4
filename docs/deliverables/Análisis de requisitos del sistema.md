@@ -198,7 +198,8 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 
 
 ## Diagrama conceptual del sistema
-![DIAGRAMA UML UPSTREAM](https://github.com/user-attachments/assets/0b32b23e-4569-4829-ae97-0beb2ba59e28)
+![DIAGRAMA UML UPSTREAM](https://github.com/user-attachments/assets/c61ac7d0-78a0-424a-a27d-6f7890cea205)
+
 
        
 
@@ -281,12 +282,6 @@ Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salm
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
-_Ej:_ 
-### R1 – Diagnósticos imposibles
-El diagnóstico debe estar asociado a una enfermedad que es compatible con el tipo de mascota de su visita relacionada. Por ejemplo, no podemos establecer como enfermedad diagnosticada una otitis cuando la visita está asociada a una mascota que es un pez, porque éstos no tienen orejas ni oídos (y por tanto no será uno de los tipos de mascota asociados a la enfermedad otitis en el vademecum).
 
-…
-
-_Muchas de las reglas del juego se transformarán en nuestro caso en reglas de negocio, por ejemplo, “la carta X solo podrá jugarse en la ronda Y si en la ronda anterior se jugó la carta Z”, o “en caso de que un jugador quede eliminado el turno cambia de sentido”_
 
 
