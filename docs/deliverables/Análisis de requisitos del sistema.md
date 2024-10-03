@@ -186,6 +186,7 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 
 
 ### H16-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
+Como jugador quiero poder ver los logros disponibles. Y como administrador (desarrollador) quiero poder verlos, crearlos, editarlos o eliminarlos.
 
 Para administradores:
 *- Mockup de la interfaz de usuario H16.1*
