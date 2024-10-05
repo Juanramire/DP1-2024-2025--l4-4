@@ -235,7 +235,7 @@ Una persona menor de 8 años no podrá registrarse para jugar.
 
 ### R5- Número de jugadores 
 
-De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas. 
+De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas (uso de la variante remolino en las losetas de roca). 
 
 ### R6- Reparto de ficha inicial 
 
@@ -269,8 +269,8 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos. 
 
-  - Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta. 
-
+  - Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta (esta loseta pertenece a una expansión con el fin de aumentar el nivel de dificultad de la partida).
+    
 ### R11- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
@@ -286,13 +286,16 @@ Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del jueg
 
   - Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
 
-### R12- Movimiento de fichas en turnos ajenos 
+### R12- Movimiento de fichas de salmón en turnos ajenos 
 
 Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento en posesión para moverla. 
 
-### R13- Movimiento de fichas ajenas 
+### R13- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
+
+
+
 
 
 
