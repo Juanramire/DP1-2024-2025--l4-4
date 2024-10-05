@@ -157,7 +157,8 @@ Como jugador quiero que el sistema me permita añadir personas a mi lista de ami
 *- Mockup de la interfaz de usuario H12*
 
 
-![image](https://github.com/user-attachments/assets/a60a1826-92f3-47f2-b6b2-02649f70a3f7)
+![image](https://github.com/user-attachments/assets/59e80870-3273-4e42-b3de-3e83aa75e14d)
+
 
 
 
