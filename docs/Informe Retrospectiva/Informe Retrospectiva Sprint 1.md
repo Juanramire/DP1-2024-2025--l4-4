@@ -3,7 +3,9 @@
 ## Introducción: 
 
 Fecha: 6 de octubre, 2024.
+
 Equipo: L4-4, (Juan Ramírez, Jesús Villalba, Mario Rivas, Ángel Ferrer, Álvaro Baladrón).
+
 El objetivo del informe de retrospectiva se basará en una reflexión sobre el primer sprint.
 Este sprint tiene como finalidad crear una primera versión del documento de requisitos del sistema, dividido en: una descripción a grandes rasgos de la aplicación web que se implementará, un diagrama conceptual que expresa los conceptos y requisitos de información del sistema, y un 10% de las historias de usuario elicitadas, así como reglas de negocio y primeras versiones de los mockups relacionados con la interfaz del jugador principalmente.
 Se lograron entregar las funcionalidades principales, además de las historias de usuario y reglas de negocio. No surgieron problemas a la hora de completar el trabajo.
