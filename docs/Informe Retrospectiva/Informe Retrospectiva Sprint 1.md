@@ -1,4 +1,4 @@
-# Informe de retrospectiva
+# Informe de retrospectiva Sprint 1
 
 ## Introducción: 
 
