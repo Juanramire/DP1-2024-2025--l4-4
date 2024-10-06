@@ -196,12 +196,12 @@ Como jugador quiero poder ver los logros disponibles. Y como administrador (desa
 Para administradores:
 *- Mockup de la interfaz de usuario H16.1*
 
-![image](https://github.com/user-attachments/assets/d520d430-f70d-40e9-b809-5bbc41c77780)
+![image](https://github.com/user-attachments/assets/2a6e3d36-8bf7-4905-b31a-82615a2ac93a)
 
 Para jugadores:
 *- Mockup de la interfaz de usuario H16.2*
 
-![image](https://github.com/user-attachments/assets/bdca6900-f8ee-427e-969b-97fc0aaf1d1e)
+![image](https://github.com/user-attachments/assets/2448d61e-e97c-4d81-beae-37b83e221e78)
 
 
 ### H17-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
@@ -209,7 +209,7 @@ Como administrador quiero que el sistema me permita crear/modificar logros con l
 
 *- Mockup de la interfaz de usuario H17*
 
-![image](https://github.com/user-attachments/assets/68627dec-5ebd-4fb6-87d9-8fa99599236c)
+![image](https://github.com/user-attachments/assets/733b3119-db88-47f0-9cbd-cbbe51a32c6c)
 
 
 
