@@ -98,6 +98,11 @@ Como jugador o administrador quiero que el sistema me permita iniciar sesión co
 ### H5-(ISSUE#27): Cerrar sesión ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/27]) 
 Como jugador o administrador quiero que el sistema me permita cerrar mi sesión para poder iniciar sesión con otras cuentas.  
 
+
+![image](https://github.com/user-attachments/assets/9252f1c7-4fc4-4fb1-9253-17e58a9ecbc3)
+
+
+
 ### H6-(ISSUE#28): Crear partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/28]) 
 Como jugador quiero que el sistema me permita crear una partida para jugar.  
 
