@@ -299,8 +299,6 @@ Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salm
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
-## Informe de retrospectiva del Sprint
-
 ## Valoración individual del trabajo del resto del equipo
 
 
