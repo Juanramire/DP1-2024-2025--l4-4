@@ -5,10 +5,19 @@ import { Link } from "react-router-dom";
 import deleteFromList from "./../util/deleteFromList";
 import { useState } from "react";
 import getErrorModal from "./../util/getErrorModal";
-
+import jwt_decode from "jwt-decode";
 
 const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
 const jwt = tokenService.getLocalAccessToken();
+let role = []
+if (jwt) {
+  role = getRolesFromJWT(jwt); /*Cuidado que .authorities devuelve un array*/
+}
+
+function getRolesFromJWT(jwt) {
+  return jwt_decode(jwt).authorities;
+}
+
 
 /*const achievements = [
   {
@@ -58,15 +67,22 @@ export default function AchievementList() {
         <td className="text-center">{a.threshold}</td>
         <td className="text-center">{a.metric}</td>
         <td className="text-center">
-          <Button outline color="warning" >
-            <Link
-              to={`/achievements/`+a.id} className="btn sm"
-              style={{ textDecoration: "none" }}>Edit</Link>
-          </Button>  
-          <Button outline color="danger"
-            onClick={() => deleteFromList(`/api/v1/achievements/${a.id}`, a.id, [achievements, setAchievements], [alerts, setAlerts], setMessage, setVisible)}>
-              Delete
-          </Button>
+
+          {/*Mostrar los botones de editar y eliminar solo si el usuario es ADMIN*/}
+          {role[0] === "ADMIN" && (
+            <>
+              <Button outline color="warning" >
+                <Link
+                  to={`/achievements/`+a.id} className="btn sm"
+                  style={{ textDecoration: "none" }}>Edit</Link>
+              </Button>  
+              <Button outline color="danger"
+                onClick={() => deleteFromList(`/api/v1/achievements/${a.id}`, a.id, [achievements, setAchievements], [alerts, setAlerts], setMessage, setVisible)}>
+                  Delete
+              </Button>
+            </>
+          )}
+
         </td>
       </tr>
     );
@@ -87,16 +103,26 @@ export default function AchievementList() {
                 <th className="text-center">Image</th>
                 <th className="text-center">Threshold</th>
                 <th className="text-center">Metric</th>
-                <th className="text-center">Actions</th>
+
+                {/*Mostrar Actions solo si el usuario es ADMIN*/}
+                {role[0] === "ADMIN" && (
+                  <th className="text-center">Actions</th>
+                )}
+                
               </tr>
             </thead>
             <tbody>{achievementList}</tbody>
           </Table>
-          <Button outline color="success" >
-            <Link
-              to={`/achievements/new`} className="btn sm"
-              style={{ textDecoration: "none" }}>Create achievement</Link>
-          </Button>
+
+          {/*Mostrar el botón de crear solo si el usuario es ADMIN*/}      
+          {role[0] === "ADMIN" && (
+            <Button outline color="success" >
+              <Link
+                to={`/achievements/new`} className="btn sm"
+                style={{ textDecoration: "none" }}>Create achievement</Link>
+            </Button>
+          )}
+          
         </div>
       </div>
     </div>
