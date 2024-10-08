@@ -64,7 +64,9 @@ function App() {
         <>
         <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementListPlayer
           /></PrivateRoute>} />
-        <Route path="/developers" element={<DeveloperList />} />     
+        <Route path="/developers" element={<DeveloperList />} />
+        
+           
         </>)
     }    
   })
@@ -72,7 +74,7 @@ function App() {
     publicRoutes = (
       <>        
         <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login />} /> 
       </>
     )
   } else {
