@@ -2,7 +2,7 @@
   padding: 1.3em 3em;
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 2.5px;
+  letter-spacing: 3px;
   font-weight: 500;
   color: #000;
   background-color: #fff;
@@ -12,6 +12,13 @@
   transition: all 0.3s ease 0s;
   cursor: pointer;
   outline: none;
+}
+
+/*Creo las propiedades del botón de la pantalla de inicio para que pueda poner uno al lado del otro*/
+
+.auth-button-intro {
+  display: flex;
+  gap: 50px; /* Espacio entre botones */
 }
 
 .auth-button:hover {
