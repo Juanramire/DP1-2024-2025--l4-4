@@ -41,6 +41,9 @@ function AppNavbar() {
                     <NavItem>
                         <NavLink style={{ color: "white" }} tag={Link} to="/statistics">Statistics</NavLink>
                     </NavItem>
+                    <NavItem>
+                        <NavLink style={{ color: "white" }} tag={Link} to="/matches">Match</NavLink>
+                    </NavItem>
                 </>
             )
         }  
