@@ -3,7 +3,7 @@
 	xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>es.us.dp1</groupId>
-	<artifactId>lx-xy-2425-game-name</artifactId>
+	<artifactId>L4-04-2425-game-name</artifactId>
 	<version>0.1.0.BUILD-SNAPSHOT</version>
 
 	<parent>
@@ -11,7 +11,7 @@
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.3.3</version>
 	</parent>
-	<name>DP1 Game Template</name>
+	<name>L4-04</name>
 
 	<properties>
 
@@ -37,9 +37,74 @@
 
 	<developers>
 		<developer>
-			<name>JAParejo</name>
+			<id>JAP</id>
+			<name>J. A. Parejo</name>
 			<email>japarejo@gmail.com</email>
-			<url>http://www.isa.us.es</url>
+			<url>https://departamento.us.es/lsi/</url>
+			<roles>
+				<role>developer</role>
+				<role>coordinator</role>
+			</roles>
+		</developer>
+		<developer>
+			<id>YVT0703</id>
+			<name>Juan Ramirez</name>
+			<email>juarammor2@alum.us.es</email>
+			<url>https://github.com/Juanramire</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/114420758?v=4</picUrl>
+			</properties>
+		</developer>
+		<developer>
+			<id>GDT3477</id>
+			<name>Jesus Villalba</name>
+			<email>jesvilfer@alum.us.es</email>
+			<url>https://github.com/jesvii</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/114919089?v=4</picUrl>
+			</properties>
+		</developer>
+		<developer>
+			<id>MHN4567</id>
+			<name>Alvaro Baladron</name>
+			<email>alvbalcab@alum.us.es</email>
+			<url>https://github.com/alvbalcab</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/115667366?v=4</picUrl>
+			</properties>
+		</developer>
+		<developer>
+			<id>CHY1762</id>
+			<name>Mario Rivas</name>
+			<email>marrivbec1@alumn.us.es</email>
+			<url>https://github.com/marrivbec</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/115667653?v=4</picUrl>
+			</properties>
+		</developer>
+		<developer>
+			<id>FBG8620</id>
+			<name>Angel Manuel Ferrer</name>
+			<email>angferalv@alum.us.es</email>
+			<url>https://github.com/angelmanuelferrer</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+			<properties>
+				<picUrl>https://avatars.githubusercontent.com/u/114417183?v=4</picUrl>
+			</properties>
 		</developer>
 	</developers>
 
