@@ -16,6 +16,8 @@ import SwaggerDocs from "./public/swagger";
 import DeveloperList from "./developers";
 import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
+import StatisticsList from "./statistics";
+
 
 
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -55,7 +57,8 @@ function App() {
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList
           /></PrivateRoute>} />
           <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit
-          /></PrivateRoute>} />        
+          /></PrivateRoute>} /> 
+                 
         </>)
     }
     if (role === "PLAYER") {
@@ -64,6 +67,8 @@ function App() {
         <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList
           /></PrivateRoute>} />
         <Route path="/developers" element={<DeveloperList />} />
+        <Route path="/statistics" element={<StatisticsList />} />
+        
         
            
         </>)
