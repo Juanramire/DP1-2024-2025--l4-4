@@ -58,9 +58,7 @@ function App() {
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList
           /></PrivateRoute>} />
           <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit
-          /></PrivateRoute>} /> 
-          <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit
-            /></PrivateRoute>} />                 
+          /></PrivateRoute>} />             
         </>)
     }
     if (role === "PLAYER") {
@@ -85,6 +83,8 @@ function App() {
       <>
         {/* <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} /> */}
         <Route path="/matches" element={<PrivateRoute><MatchList /></PrivateRoute>} />
+        <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit
+            /></PrivateRoute>} />     
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/statistics" element={<StatisticsList />} />
