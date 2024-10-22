@@ -8,10 +8,10 @@ export default function StatisticsList() {
         return (
           <tr key={s.id}>
             <td className="text-center">{s.name}</td>
+            <td className="text-center">{s.matchesPlayed}</td>
+            <td className="text-center">{s.matchesWon}</td>
+            <td className="text-center">{s.matchesLost}</td>
             
-            <td className="text-center">
-              
-            </td>
             <td className="text-center">
               <img
                 src={s.properties.picUrl ? s.properties.picUrl : imgnotfound}
