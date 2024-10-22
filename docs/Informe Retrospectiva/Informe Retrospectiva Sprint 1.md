@@ -38,3 +38,9 @@ Para llevar a cabo este sprint se ha usado https://marvelapp.com/ para la creaci
 
 A pesar de la entrega de todas las tareas solicitadas, en futuros sprints se trabajará en mejorar la definición de todos los aspectos del documento, ya que en este primer sprint solamente se han llevado a cabo bocetos o ideas ciegas de lo que el usuario puede hacer/ necesita o las reglas de negocio que el sistema implantará.
 
+## Clockify:
+
+Visión general del tiempo invertido en el primer sprint por todos los integrantes del grupo:
+
+![Clockify1](https://github.com/user-attachments/assets/506ff5ff-4f53-4d5d-a15d-7739f14f9db8)
+

@@ -18,7 +18,7 @@ import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
 import MatchList from "./match/index";
 import MatchEdit from "./match/matchEdit";
-
+import StatisticsList from "./statistics";
 
 
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -60,7 +60,7 @@ function App() {
           <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit
           /></PrivateRoute>} /> 
           <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit
-            /></PrivateRoute>} />       
+            /></PrivateRoute>} />                 
         </>)
     }
     if (role === "PLAYER") {
@@ -69,6 +69,8 @@ function App() {
         <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList
           /></PrivateRoute>} />
         <Route path="/developers" element={<DeveloperList />} />
+        <Route path="/statistics" element={<StatisticsList />} />
+        
         
            
         </>)
