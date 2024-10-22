@@ -14,7 +14,6 @@ export default function MatchEdit() {
   const emptyMatch = {
     id: id === "new" ? null : id,
     name: "",
-    type: "",
   };
   
   const [message, setMessage] = useState(null);
