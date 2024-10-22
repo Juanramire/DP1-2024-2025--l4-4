@@ -1,12 +1,15 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.user;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
-
+import java.util.List;
+import es.us.dp1.lx_xy_24_25.your_game_name.Player.Player;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 
 import lombok.Getter;
@@ -40,5 +43,7 @@ public class User extends BaseEntity {
 		}
 		return cond;
 	}
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Player> players;
 
 }

@@ -16,4 +16,11 @@ public class Match extends NamedEntity{
     String code;
     LocalDateTime start;
     LocalDateTime finish;
+    @OneToMany
+    @JoinColumn(name = "match_id")
+    private List<Player> players;
+
+    public void addPlayer(Player player){
+        this.players.add(player);
+    }
 }
