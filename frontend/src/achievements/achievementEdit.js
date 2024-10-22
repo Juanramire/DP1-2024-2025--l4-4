@@ -21,7 +21,7 @@ export default function AchievementEdit() {
     actualDescription: ""
   };
   
-  const [message, setMessage] = useState(null);
+  const [message, setMessage] = useState('');
   const [visible, setVisible] = useState(false);
   const [achievement, setAchievement] = useFetchState(
     emptyAchievement,

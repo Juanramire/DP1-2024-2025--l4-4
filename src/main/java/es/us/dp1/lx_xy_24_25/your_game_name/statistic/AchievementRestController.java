@@ -22,7 +22,8 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
-
+@RestController
+@RequestMapping("/api/v1/achievements")
 @Tag(name = "Achievements", description = "The Achievements management API")
 @SecurityRequirement(name = "bearerAuth")
 public class AchievementRestController {

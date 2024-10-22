@@ -47,7 +47,7 @@ function getRolesFromJWT(jwt) {
 ];*/
 
 export default function AchievementList() {
-  const [message, setMessage] = useState(null);
+  const [message, setMessage] = useState('');
   const [visible, setVisible] = useState(false);
   const [alerts, setAlerts] = useState([]);
   const [achievements, setAchievements] = useFetchState([], `/api/v1/achievements`, jwt);
@@ -94,6 +94,7 @@ export default function AchievementList() {
     <div>
       <div className="admin-page-container">
         <h1 className="text-center">Achievements</h1>
+        {modal}
         <div>
           <Table aria-label="achievements" className="mt-4">
             <thead>
