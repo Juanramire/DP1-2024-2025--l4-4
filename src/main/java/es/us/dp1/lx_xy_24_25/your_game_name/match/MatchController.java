@@ -59,7 +59,7 @@ public class MatchController {
     @PostMapping()
     public ResponseEntity<Match> createGame(@Valid @RequestBody Match m){
         User currentUser = userService.findCurrentUser();
-        m.setUser(currentUser);
+        currentUser.addMatch(m);
         Match savedMatch = matchService.save(m);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -79,8 +79,12 @@ public class MatchController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteGame(@PathVariable("id")Integer id){
-        if(getMatchById(id)!=null)
+        User currentUser = userService.findCurrentUser();
+        if(getMatchById(id)!=null){
+            Match m = getMatchById(id);
+            currentUser.removeMatch(m);
             matchService.delete(id);
+        }
         return ResponseEntity.noContent().build();
     }
 
