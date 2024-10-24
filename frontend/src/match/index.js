@@ -70,6 +70,14 @@ export default function MatchList() {
                 >
                   Delete
                 </Button>
+
+                <Button
+                size="sm"
+                color = "warning"
+                >
+                  
+                  Join
+                </Button>
               </ButtonGroup>
               
             </td>
