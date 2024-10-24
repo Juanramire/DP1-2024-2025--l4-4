@@ -8,10 +8,12 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
+
+import java.util.ArrayList;
 import java.util.List;
 import es.us.dp1.lx_xy_24_25.your_game_name.Player.Player;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
-
+import es.us.dp1.lx_xy_24_25.your_game_name.match.Match;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -45,5 +47,8 @@ public class User extends BaseEntity {
 	}
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Player> players;
+
+	 @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Match> matches = new ArrayList<>();
 
 }
