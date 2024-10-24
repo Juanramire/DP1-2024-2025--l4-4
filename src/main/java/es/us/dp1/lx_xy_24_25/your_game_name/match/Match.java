@@ -29,6 +29,6 @@ public class Match extends NamedEntity{
         this.players.add(player);
     }
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "user_id")
     private User user;
 }
