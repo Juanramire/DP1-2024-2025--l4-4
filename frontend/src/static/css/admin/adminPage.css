@@ -27,6 +27,17 @@
   color: #cc0033 !important;
 }
 
+.edit {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  transition: transform 0.5s, color 0.3s;
+  transform: translateY(-15px) scale(0.7);
+  transform-origin: top left;
+  color: #23c483;
+  cursor: pointer;
+}
+
 .custom-input,
 .custom-textarea{
     width: 100% !important;
