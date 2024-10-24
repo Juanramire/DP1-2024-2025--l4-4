@@ -84,11 +84,11 @@ public class MatchController {
         return ResponseEntity.noContent().build();
     }
 
-    
-@PostMapping("/{gameId}/join/{playerId}")
-public ResponseEntity<Match> joinGame(@PathVariable int matchId, @PathVariable int playerId) {
-    Match match = matchService.joinMatch(matchId, playerId);
-    return ResponseEntity.ok(match);
-}
+    //Para unirse a un juego:
+    @PostMapping("/{gameId}/join/{playerId}")
+    public ResponseEntity<Match> joinGame(@PathVariable int matchId, @PathVariable int playerId) {
+        Match match = matchService.joinMatch(matchId, playerId);
+        return ResponseEntity.ok(match);
+    }
 
 }

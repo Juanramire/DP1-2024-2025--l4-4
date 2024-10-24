@@ -62,6 +62,7 @@ public class MatchService {
         .orElseThrow(() -> new RuntimeException("Jugador no encontrado"));
 
         match.addPlayer(player);
+        
         return matchRepository.save(match);
 
     }

@@ -18,9 +18,10 @@ import lombok.Setter;
 @Entity
 @EqualsAndHashCode(of = "id")
 public class Match extends NamedEntity{
-    String code;
-    LocalDateTime start;
-    LocalDateTime finish;
+    private String code;
+    private LocalDateTime start;
+    private LocalDateTime finish;
+
     @OneToMany
     @JoinColumn(name = "match_id")
     private List<Player> players;
@@ -28,6 +29,7 @@ public class Match extends NamedEntity{
     public void addPlayer(Player player){
         this.players.add(player);
     }
+    
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
