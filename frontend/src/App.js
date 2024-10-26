@@ -19,6 +19,7 @@ import AchievementEdit from "./achievements/achievementEdit";
 import MatchList from "./match/index";
 import MatchEdit from "./match/matchEdit";
 import StatisticsList from "./statistics";
+import JoinGame from './components/JoinGame'; // Importa el nuevo componente
 
 
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -84,7 +85,8 @@ function App() {
         {/* <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} /> */}
         <Route path="/matches" element={<PrivateRoute><MatchList /></PrivateRoute>} />
         <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit
-            /></PrivateRoute>} />     
+            /></PrivateRoute>} />   
+        <Route path="/matches/:gameId/join" component={JoinGame} />  
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/statistics" element={<StatisticsList />} />
