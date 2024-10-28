@@ -3,14 +3,12 @@ import tokenService from "../services/token.service";
 import useFetchState from "../util/useFetchState";
 import getErrorModal from "../util/getErrorModal";
 import { Button, ButtonGroup, Table } from "reactstrap";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
+import '../static/css/home/home.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
 export default function MatchList() {
-  const location = useLocation();
-
-
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const [matches, setMatches] = useFetchState(
@@ -26,11 +24,10 @@ export default function MatchList() {
       <tr key={match.id}>
         <td className="text-center">{match.name}</td>
         <td className="text-center">{match.code ? "private" : "public"}</td>
-        <td className="text-center">{match.start ? match.start : 'waiting'}</td>
-        <td className="text-center">{match.finish ? match.finish : 'playing'}</td>
+        <td className="text-center">{match.start ? match.start : "waiting"}</td>
+        <td className="text-center">{match.finish ? match.finish : "playing"}</td>
         <td className="text-center">
           <ButtonGroup>
-
             <>
               <Button
                 size="sm"
@@ -41,13 +38,14 @@ export default function MatchList() {
               >
                 Edit
               </Button>
-
               <Button
                 size="sm"
                 color="danger"
                 aria-label={"delete-" + match.name}
                 onClick={() => {
-                  let confirmMessage = window.confirm("Are you sure you want to delete it?");
+                  let confirmMessage = window.confirm(
+                    "Are you sure you want to delete it?"
+                  );
                   if (!confirmMessage) return;
                   fetch(`/api/v1/matches/${match.id}`, {
                     method: "DELETE",
@@ -71,16 +69,15 @@ export default function MatchList() {
               >
                 Delete
               </Button>
-
-              <Link to={{ pathname: "achievement" }}>
-                <Button size="sm" color="warning">
-                  Join
-                </Button>
-              </Link>
-
-
+              <Button
+                size="sm"
+                color="warning"
+                tag={Link}
+                to={`/matches/${match.id}/join`}
+              >
+                Join
+              </Button>
             </>
-
           </ButtonGroup>
         </td>
       </tr>
@@ -90,17 +87,15 @@ export default function MatchList() {
   const modal = getErrorModal(setVisible, visible, message);
 
   return (
-    <div>
-      <div className="admin-page-container">
+    <div className="matchList-page-container">
+      <div className="match-list-box"> {/* Contenedor para el recuadro */}
         <h1 className="text-center">Matches</h1>
         {modal}
-
         <div className="float-right">
-          <Button color="success" tag={Link} to="/matches/new">
+          <Button  color="success" tag={Link} to="/matches/new">
             Add Match
           </Button>
         </div>
-
         <div>
           <Table aria-label="matches" className="mt-4">
             <thead>

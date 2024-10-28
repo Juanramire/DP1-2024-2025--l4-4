@@ -18,9 +18,9 @@ import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
 import MatchList from "./match/index";
 import MatchEdit from "./match/matchEdit";
+import MatchJoin from "./match/matchJoin"; // Importa el componente
 import StatisticsList from "./statistics";
-import JoinGame from './components/JoinGame'; // Importa el nuevo componente
-
+import PlayerList from "./match/playerList";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -29,12 +29,12 @@ function ErrorFallback({ error, resetErrorBoundary }) {
       <pre>{error.message}</pre>
       <button onClick={resetErrorBoundary}>Try again</button>
     </div>
-  )
+  );
 }
 
 function App() {
   const jwt = tokenService.getLocalAccessToken();
-  let roles = []
+  let roles = [];
   if (jwt) {
     roles = getRolesFromJWT(jwt);
   }
@@ -46,7 +46,6 @@ function App() {
   let adminRoutes = <></>;
   let ownerRoutes = <></>;
   let userRoutes = <></>;
-  let vetRoutes = <></>;
   let publicRoutes = <></>;
 
   roles.forEach((role) => {
@@ -54,49 +53,48 @@ function App() {
       adminRoutes = (
         <>
           <Route path="/users" exact={true} element={<PrivateRoute><UserListAdmin /></PrivateRoute>} />
-          <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />  
+          <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
           <Route path="/developers" element={<DeveloperList />} />
-          <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList
-          /></PrivateRoute>} />
-          <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit
-          /></PrivateRoute>} />             
-        </>)
+          <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
+          <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit /></PrivateRoute>} />
+        </>
+      );
     }
     if (role === "PLAYER") {
       ownerRoutes = (
         <>
-        <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList
-          /></PrivateRoute>} />
-        <Route path="/developers" element={<DeveloperList />} />        
-           
-        </>)
-    }    
-  })
+          <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
+          <Route path="/developers" element={<DeveloperList />} />
+        </>
+      );
+    }
+  });
+
   if (!jwt) {
     publicRoutes = (
-      <>        
+      <>
         <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} /> 
+        <Route path="/login" element={<Login />} />
       </>
-    )
+    );
   } else {
     userRoutes = (
       <>
-        {/* <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} /> */}
         <Route path="/matches" element={<PrivateRoute><MatchList /></PrivateRoute>} />
-        <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit
-            /></PrivateRoute>} />   
-        <Route path="/matches/:gameId/join" component={JoinGame} />  
+        <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit /></PrivateRoute>} />
+        <Route path="/matches/:matchId/join" element={<PrivateRoute><MatchJoin /></PrivateRoute>} />
+        <Route path="/matches/:matchId/players" element={<PrivateRoute><PlayerList /></PrivateRoute>} />
+
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/statistics" element={<StatisticsList />} />
       </>
-    )
+    );
   }
 
   return (
     <div>
-      <ErrorBoundary FallbackComponent={ErrorFallback} >
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
         <AppNavbar />
         <Routes>
           <Route path="/" exact={true} element={<Home />} />
@@ -106,7 +104,6 @@ function App() {
           {userRoutes}
           {adminRoutes}
           {ownerRoutes}
-          {vetRoutes}
         </Routes>
       </ErrorBoundary>
     </div>
@@ -114,3 +111,6 @@ function App() {
 }
 
 export default App;
+
+
+
