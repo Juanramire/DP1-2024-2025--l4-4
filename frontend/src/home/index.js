@@ -13,7 +13,7 @@ export default function Home() {
                     </Link>
 
                    
-                    <Link to={{ pathname: "matches"}}>
+                    <Link to="matches">
                         <button className="auth-button">JOIN GAME</button>
                     </Link>
                 </div>
