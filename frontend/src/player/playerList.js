@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 import { Table, Card, CardBody } from "reactstrap";
-import getErrorModal from "./../util/getErrorModal";
+import getErrorModal from "../util/getErrorModal";
 
 const jwt = tokenService.getLocalAccessToken();
 

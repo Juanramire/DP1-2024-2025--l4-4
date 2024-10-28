@@ -16,11 +16,11 @@ import SwaggerDocs from "./public/swagger";
 import DeveloperList from "./developers";
 import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
-import MatchList from "./match/index";
+import MatchList from "./match/matchList";
 import MatchEdit from "./match/matchEdit";
 import MatchJoin from "./match/matchJoin"; // Importa el componente
 import StatisticsList from "./statistics";
-import PlayerList from "./match/playerList";
+import PlayerList from "./player/playerList";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -47,6 +47,7 @@ function App() {
   let ownerRoutes = <></>;
   let userRoutes = <></>;
   let publicRoutes = <></>;
+  let vetRoutes = <></>;
 
   roles.forEach((role) => {
     if (role === "ADMIN") {
@@ -104,6 +105,7 @@ function App() {
           {userRoutes}
           {adminRoutes}
           {ownerRoutes}
+          {vetRoutes}
         </Routes>
       </ErrorBoundary>
     </div>
