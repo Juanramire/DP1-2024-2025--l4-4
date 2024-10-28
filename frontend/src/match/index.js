@@ -4,97 +4,95 @@ import useFetchState from "../util/useFetchState";
 import getErrorModal from "../util/getErrorModal";
 import { Button, ButtonGroup, Table } from "reactstrap";
 import { Link } from "react-router-dom";
+import '../static/css/home/home.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
 export default function MatchList() {
-    const [message, setMessage] = useState(null);
-    const [visible, setVisible] = useState(false);
-    const [matches, setMatches] = useFetchState(
-      [],
-      `/api/v1/matches`,
-      jwt,
-      setMessage,
-      setVisible
-    );
+  const [message, setMessage] = useState(null);
+  const [visible, setVisible] = useState(false);
+  const [matches, setMatches] = useFetchState(
+    [],
+    `/api/v1/matches`,
+    jwt,
+    setMessage,
+    setVisible
+  );
 
-    const matchesList =
-    matches.map((match) => {
-        return (
-          <tr key={match.id}>
-            <td className="text-center">{match.name}</td>
-            <td className="text-center">{match.code?"private":"public"}</td>
-            <td className="text-center">{match.start?match.start:'waiting'}</td>
-            <td className="text-center">{match.finish?match.finish:'playing'}</td>
-            <td className="text-center">
-
-              <ButtonGroup>
-                <Button
-                  size="sm"
-                  color="primary"
-                  aria-label={"edit-" + match.name}
-                  tag={Link}
-                  to={"/matches/" + match.id}
-                >
-                  Edit
-                </Button>
-
-                <Button
-                  size="sm"
-                  color="danger"
-                  aria-label={"delete-" + match.name}
-                  onClick={() => {
-                    let confirmMessage = window.confirm("Are you sure you want to delete it?");
-
-                    if(!confirmMessage) return;
-
-                    fetch(`/api/v1/matches/${match.id}`, {
-                      method: "DELETE",
-                      headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `Bearer ${jwt}`,
-                      },
-                    })
-                      .then((res) => {
-                        if (res.status === 204) {
-                          setMessage("Deleted successfully");
-                          setVisible(true);
-                          setMatches(matches.filter((m) => m.id!==match.id));
-                        }
-                      })
-                      .catch((err) => {
-                        setMessage(err.message);
-                        setVisible(true);
-                      });
-                  }}
-                >
-                  Delete
-                </Button>
-
-                <Button
+  const matchesList = matches.map((match) => {
+    return (
+      <tr key={match.id}>
+        <td className="text-center">{match.name}</td>
+        <td className="text-center">{match.code ? "private" : "public"}</td>
+        <td className="text-center">{match.start ? match.start : "waiting"}</td>
+        <td className="text-center">{match.finish ? match.finish : "playing"}</td>
+        <td className="text-center">
+          <ButtonGroup>
+            <>
+              <Button
                 size="sm"
-                color = "warning"
-                >
-                  
-                  Join
-                </Button>
-              </ButtonGroup>
-              
-            </td>
-          </tr>
-        );
-      });
+                color="primary"
+                aria-label={"edit-" + match.name}
+                tag={Link}
+                to={"/matches/" + match.id}
+              >
+                Edit
+              </Button>
+              <Button
+                size="sm"
+                color="danger"
+                aria-label={"delete-" + match.name}
+                onClick={() => {
+                  let confirmMessage = window.confirm(
+                    "Are you sure you want to delete it?"
+                  );
+                  if (!confirmMessage) return;
+                  fetch(`/api/v1/matches/${match.id}`, {
+                    method: "DELETE",
+                    headers: {
+                      "Content-Type": "application/json",
+                      Authorization: `Bearer ${jwt}`,
+                    },
+                  })
+                    .then((res) => {
+                      if (res.status === 204) {
+                        setMessage("Deleted successfully");
+                        setVisible(true);
+                        setMatches(matches.filter((m) => m.id !== match.id));
+                      }
+                    })
+                    .catch((err) => {
+                      setMessage(err.message);
+                      setVisible(true);
+                    });
+                }}
+              >
+                Delete
+              </Button>
+              <Button
+                size="sm"
+                color="warning"
+                tag={Link}
+                to={`/matches/${match.id}/join`}
+              >
+                Join
+              </Button>
+            </>
+          </ButtonGroup>
+        </td>
+      </tr>
+    );
+  });
 
-      
   const modal = getErrorModal(setVisible, visible, message);
 
   return (
-    <div>
-      <div className="admin-page-container">
-        <h1 className="text-center">Matches</h1>        
+    <div className="matchList-page-container">
+      <div className="match-list-box"> {/* Contenedor para el recuadro */}
+        <h1 className="text-center">Matches</h1>
         {modal}
         <div className="float-right">
-          <Button color="success" tag={Link} to="/matches/new">
+          <Button  color="success" tag={Link} to="/matches/new">
             Add Match
           </Button>
         </div>
@@ -115,6 +113,4 @@ export default function MatchList() {
       </div>
     </div>
   );
-
-    
 }

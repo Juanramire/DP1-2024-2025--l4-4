@@ -6,15 +6,15 @@ import { Link } from "react-router-dom";
 export default function Home() {
     return (
         <div className="home-page-container">
-            <div className="hero-div">
+            <div className="hero-div" >
                 <div className="auth-button-intro">
-                    {/* Usamos el componente Link para la navegación */}
                     <Link to="matches/new">
-                    <button className="auth-button">CREATE GAME</button>
+                        <button className="auth-button">CREATE GAME</button>
                     </Link>
 
-                    <Link to="matches">
-                    <button className="auth-button">JOIN GAME</button>
+                   
+                    <Link to={{ pathname: "matches"}}>
+                        <button className="auth-button">JOIN GAME</button>
                     </Link>
                 </div>
             </div>
