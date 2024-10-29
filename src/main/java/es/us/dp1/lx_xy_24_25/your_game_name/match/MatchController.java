@@ -32,12 +32,13 @@ import jakarta.validation.Valid;
 @SecurityRequirement(name = "bearerAuth")
 public class MatchController {
 
-    MatchService matchService;
-    UserService userService;
+    private final UserService userService;
+    private final MatchService matchService;
 
     @Autowired
-    public MatchController(MatchService ms){
-        this.matchService = ms;
+    public MatchController(UserService userService, MatchService matchService) {
+        this.userService = userService;
+        this.matchService = matchService;
     }
 
     @GetMapping
