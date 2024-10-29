@@ -56,4 +56,17 @@ public class User extends BaseEntity {
 	@OneToMany
 	@JoinColumn(name = "achievement_id")
 	private List<Achievement> achievements;
+
+
+	  // Método para añadir una partida a la lista del User
+	  public void addMatch(Match match) {
+        matches.add(match);
+        match.setUser(this);  // Asegura que el Match también conozca al User
+    }
+
+	 // Método para eliminar una partida de la lista del User
+	 public void removeMatch(Match match) {
+        matches.remove(match);
+	 }
+
 }
