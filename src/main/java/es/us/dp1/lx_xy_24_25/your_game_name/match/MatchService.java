@@ -7,7 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.lx_xy_24_25.your_game_name.Player.Player;
 import es.us.dp1.lx_xy_24_25.your_game_name.Player.PlayerRepository;
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
 
 @Service
 public class MatchService {
@@ -16,8 +19,9 @@ public class MatchService {
     PlayerRepository playerRepository;
 
     @Autowired
-    public MatchService(MatchRepository mr){
-        this.matchRepository = mr;
+    public MatchService(MatchRepository matchRepository, PlayerRepository playerRepository) {
+        this.matchRepository = matchRepository;
+        this.playerRepository = playerRepository;
     }
     
 
@@ -54,13 +58,21 @@ public class MatchService {
         matchRepository.deleteById(id);
     }
 
-    @Transactional
-    public Match joinMatch(int matchId){
+    public void addPlayerToMatch(Integer matchId, User user) {
         Match match = matchRepository.findById(matchId)
-        .orElseThrow(() -> new RuntimeException("Juego no encontrado"));
-        return matchRepository.save(match);
+            .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
 
+        Player player = new Player();
+        player.setUser(user);
+        player.setMatch(match);
+        
+        playerRepository.save(player);
     }
 
-
+    @Transactional(readOnly = true)
+    public List<Player> findPlayersByMatchId(Integer matchId) {
+        Match match = matchRepository.findById(matchId)
+            .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
+        return match.getPlayers();
+    }
 }
