@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import es.us.dp1.lx_xy_24_25.your_game_name.Player.Player;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
+import es.us.dp1.lx_xy_24_25.your_game_name.statistic.Achievement;
 import es.us.dp1.lx_xy_24_25.your_game_name.match.Match;
 import lombok.Getter;
 import lombok.Setter;
@@ -45,12 +46,17 @@ public class User extends BaseEntity {
 		}
 		return cond;
 	}
+
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Player> players;
 
-	 @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Match> matches = new ArrayList<>();
 
+	@OneToMany
+	@JoinColumn(name = "achievement_id")
+	private List<Achievement> achievements;
+	
 	  // Método para añadir una partida a la lista del User
 	  public void addMatch(Match match) {
         matches.add(match);
@@ -61,5 +67,5 @@ public class User extends BaseEntity {
 	 public void removeMatch(Match match) {
         matches.remove(match);
 	 }
-
+	
 }

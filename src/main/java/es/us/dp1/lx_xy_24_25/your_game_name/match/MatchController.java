@@ -8,10 +8,6 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,8 +19,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-
-
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -88,11 +85,11 @@ public class MatchController {
         return ResponseEntity.noContent().build();
     }
 
-    
-@PostMapping("/{gameId}/join/{playerId}")
-public ResponseEntity<Match> joinGame(@PathVariable int matchId, @PathVariable int playerId) {
-    Match match = matchService.joinMatch(matchId, playerId);
-    return ResponseEntity.ok(match);
-}
+    //Para unirse a un juego:
+    @PostMapping("/{matchId}/join")
+    public ResponseEntity<Match> joinGame(@PathVariable int matchId) {
+        Match match = matchService.joinMatch(matchId);
+        return ResponseEntity.ok(match);
+    }
 
 }
