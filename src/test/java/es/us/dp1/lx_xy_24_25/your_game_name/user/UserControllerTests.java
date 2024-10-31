@@ -22,7 +22,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.http.MediaType;
-import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.AccessDeniedException;
 import org.springframework.security.config.annotation.web.WebSecurityConfigurer;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -32,12 +31,14 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import es.us.dp1.lx_xy_24_25.your_game_name.configuration.SecurityConfiguration;
-import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.AuthoritiesService;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.UserRestController;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
+import es.us.dp1.l4_04_24_25.your_game_name.configuration.SecurityConfiguration;
+import es.us.dp1.l4_04_24_25.your_game_name.exceptions.AccessDeniedException;
+import es.us.dp1.l4_04_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.your_game_name.user.Authorities;
+import es.us.dp1.l4_04_24_25.your_game_name.user.AuthoritiesService;
+import es.us.dp1.l4_04_24_25.your_game_name.user.User;
+import es.us.dp1.l4_04_24_25.your_game_name.user.UserRestController;
+import es.us.dp1.l4_04_24_25.your_game_name.user.UserService;
 
 /**
  * Test class for the {@link VetController}

@@ -9,11 +9,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.us.dp1.lx_xy_24_25.your_game_name.auth.AuthService;
-import es.us.dp1.lx_xy_24_25.your_game_name.auth.payload.request.SignupRequest;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.AuthoritiesService;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
+import es.us.dp1.l4_04_24_25.your_game_name.auth.AuthService;
+import es.us.dp1.l4_04_24_25.your_game_name.auth.payload.request.SignupRequest;
+import es.us.dp1.l4_04_24_25.your_game_name.user.AuthoritiesService;
+import es.us.dp1.l4_04_24_25.your_game_name.user.User;
+import es.us.dp1.l4_04_24_25.your_game_name.user.UserService;
 
 @SpringBootTest
 public class AuthServiceTests {

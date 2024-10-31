@@ -14,8 +14,9 @@ import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabas
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.AuthoritiesService;
+import es.us.dp1.l4_04_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.your_game_name.user.Authorities;
+import es.us.dp1.l4_04_24_25.your_game_name.user.AuthoritiesService;
 
 //@DataJpaTest(includeFilters = @ComponentScan.Filter(Service.class))
 @SpringBootTest

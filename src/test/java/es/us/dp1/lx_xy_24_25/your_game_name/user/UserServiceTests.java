@@ -16,10 +16,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.AuthoritiesService;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
-import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
+import es.us.dp1.l4_04_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.your_game_name.user.AuthoritiesService;
+import es.us.dp1.l4_04_24_25.your_game_name.user.User;
+import es.us.dp1.l4_04_24_25.your_game_name.user.UserService;
 
 //@DataJpaTest(includeFilters = @ComponentScan.Filter(Service.class))
 @SpringBootTest
