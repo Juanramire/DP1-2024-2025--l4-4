@@ -14,6 +14,8 @@ export default function MatchEdit() {
   const emptyMatch = {
     id: id === "new" ? null : id,
     name: "",
+    code: "",        // Added for consistency
+    numberOfPlayers: "" // New field for number of players
   };
   
   const [message, setMessage] = useState(null);
@@ -98,9 +100,24 @@ export default function MatchEdit() {
               value={match.code || ""}
               onChange={handleChange}
               className="custom-input"
-            >
-            </Input>
+            />
           </div>
+          
+          {/* New field for number of players */}
+          <div className="custom-form-input">
+            <Label for="numberOfPlayers" className="custom-form-input-label">Number of Players</Label>
+            <Input
+              type="number"
+              required
+              name="numberOfPlayers"
+              id="numberOfPlayers"
+              value={match.numberOfPlayers || ""}
+              onChange={handleChange}
+              className="custom-input"
+              min="1" // optional: ensures at least one player
+            />
+          </div>
+
           <div className="custom-button-row">
             <button className="auth-button">Save</button>
             <Link

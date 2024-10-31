@@ -15,43 +15,28 @@ import es.us.dp1.l4_04_24_25.your_game_name.user.User;
 @Service
 public class MatchService {
 
-    MatchRepository matchRepository;
-    PlayerRepository playerRepository;
+    private final MatchRepository matchRepository;
+    private final PlayerRepository playerRepository;
 
     @Autowired
     public MatchService(MatchRepository matchRepository, PlayerRepository playerRepository) {
         this.matchRepository = matchRepository;
         this.playerRepository = playerRepository;
     }
-    
 
-    @Transactional(readOnly=true)
-    public List<Match> getAllMatches(){
-    return matchRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<Match> getAllMatches() {
+        return matchRepository.findAll();
     }
 
-    @Transactional(readOnly=true)
+    @Transactional(readOnly = true)
     public Optional<Match> getMatchById(Integer id) {
         return matchRepository.findById(id);
     }
 
-    //No se esta usando
-    // @Transactional(readOnly=true)
-    // public List<Match> getMatchesByName(String name){
-    //     return matchRepository.findAll();
-    // }
-
-    
-    //No se esta usando
-    // @Transactional(readOnly=true)
-    // public List<Match> getRunningMatches(){
-    //     return matchRepository.findAll();
-    // }
-
     @Transactional
     public Match save(Match m) {
-        matchRepository.save(m);
-        return m;
+        return matchRepository.save(m);
     }
 
     @Transactional
@@ -63,6 +48,11 @@ public class MatchService {
     public void addPlayerToMatch(Integer matchId, User user) {
         Match match = matchRepository.findById(matchId)
             .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
+
+        // Verificar si el número de jugadores ya alcanzó el límite
+        if (match.getPlayers().size() >= match.getNumberOfPlayers()) {
+            throw new IllegalArgumentException("Cannot join the match. The maximum number of players has been reached.");
+        }
 
         Player player = new Player();
         player.setUser(user);

@@ -59,6 +59,7 @@ public class MatchController {
         User currentUser = userService.findCurrentUser();
         m.setUser(currentUser);
         
+        // Guardar el nuevo campo de número de jugadores
         Match savedMatch = matchService.save(m);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -71,6 +72,8 @@ public class MatchController {
     @PutMapping(value="/{id}")
     public ResponseEntity<Void> updateGame(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
         Match mToUpdate = getMatchById(id);
+        
+        // Asegurarse de copiar el número de jugadores en el objeto a actualizar
         BeanUtils.copyProperties(m, mToUpdate, "id");
         matchService.save(mToUpdate);
         return ResponseEntity.noContent().build();

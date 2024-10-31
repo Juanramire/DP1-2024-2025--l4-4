@@ -21,11 +21,14 @@ export default function MatchList() {
   const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
 
   const matchesList = matches.map((match) => {
+    const currentPlayersCount = match.players ? match.players.length : 0; // Asegúrate de que players no sea null
     return (
       <tr key={match.id}>
         <td className="text-center">{match.name}</td>
         <td className="text-center">{match.code ? "PRIVATE" : "PUBLIC"}</td>
         <td className="text-center">{match.start ? match.start : "WAITING"}</td>
+        <td className="text-center">{match.finish ? match.finish : "PLAYING"}</td>
+        <td className="text-center">{`${currentPlayersCount}/${match.numberOfPlayers}`}</td> {/* Nueva columna */}
         <td className="text-center">{match.finish ? match.finish : "---"}</td>
         <td className="text-center">
           <ButtonGroup>
@@ -110,6 +113,7 @@ export default function MatchList() {
                 <th width="15%" className="text-center">Tipo</th>
                 <th width="15%" className="text-center">Inicio</th>
                 <th width="15%" className="text-center">Fin</th>
+                <th width="15%" className="text-center">Jugadores</th> {/* Nueva cabecera */}
                 <th width="30%" className="text-center">Acciones</th>
               </tr>
             </thead>
