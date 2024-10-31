@@ -9,6 +9,7 @@ const jwt = tokenService.getLocalAccessToken();
 export default function JoinMatch() {
   const { matchId } = useParams(); // Obtener el matchId de la URL
   const [match, setMatch] = useState({ code: "", isPublic: false });
+  const [enteredCode, setEnteredCode] = useState("");
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
@@ -42,14 +43,18 @@ export default function JoinMatch() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-  
+    if (!match.isPublic && enteredCode !== match.code) {
+      setMessage("Invalid code! Please check and try again.");
+      setVisible(true);
+      return; // Salir de la función si el código no coincide
+    }
     fetch(`/api/v1/matches/${matchId}/join`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${jwt}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ code: match.isPublic ? null : match.code }), // En partidas públicas no se envía el código
+      body: JSON.stringify({ code: match.isPublic ? null : enteredCode }), // En partidas públicas no se envía el código
     })
       .then((response) => {
         if (response.ok) {
@@ -80,8 +85,8 @@ export default function JoinMatch() {
                   required={!!match.code}
                   name="code"
                   id="code"
-                  value={match.code || ""}
-                  onChange={(e) => setMatch({ ...match, code: e.target.value })}
+                  value={enteredCode} //Usarlo en vez de match.code
+                  onChange={(e) => setEnteredCode(e.target.value)} // Actualizar enteredCode en lugar de match.code
                   className="custom-input"
                 />
               </div>
