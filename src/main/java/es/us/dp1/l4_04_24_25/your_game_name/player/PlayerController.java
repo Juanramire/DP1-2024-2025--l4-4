@@ -2,6 +2,7 @@ package es.us.dp1.l4_04_24_25.your_game_name.player;
 
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +17,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Tag(name = "Players", description = "API for the management of Matches")
 @SecurityRequirement(name = "bearerAuth")
 public class PlayerController {
+    
+    
     private PlayerService playerService;
 
     public PlayerController(PlayerService playerService){
