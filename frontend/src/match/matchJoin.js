@@ -64,7 +64,7 @@ export default function JoinMatch() {
 
   return (
     <div className="auth-page-container">
-      <h2 className="text-center">Join Match {matchId}</h2>
+      <h2 className="text-center">{match.name}</h2>
       <div className="auth-form-container">
         {modal}
         <Form onSubmit={handleSubmit}>
