@@ -8,8 +8,6 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,8 +19,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-
-
+import es.us.dp1.lx_xy_24_25.your_game_name.Player.Player;
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -33,11 +33,12 @@ import jakarta.validation.Valid;
 @SecurityRequirement(name = "bearerAuth")
 public class MatchController {
 
-    MatchService matchService;
+    private final MatchService matchService;
+    private final UserService userService;
 
-    @Autowired
-    public MatchController(MatchService ms){
-        this.matchService = ms;
+    public MatchController(MatchService matchService, UserService userService) {
+        this.matchService = matchService;
+        this.userService = userService;
     }
 
     @GetMapping
@@ -55,6 +56,8 @@ public class MatchController {
 
     @PostMapping()
     public ResponseEntity<Match> createGame(@Valid @RequestBody Match m){
+        // User currentUser = userService.findCurrentUser();
+        // m.setUser(currentUser);
         Match savedMatch = matchService.save(m);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -74,8 +77,21 @@ public class MatchController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteGame(@PathVariable("id")Integer id){
-        if(getMatchById(id)!=null)
-            matchService.delete(id);
+        if(getMatchById(id)!=null) matchService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    //Para unirse a un juego:
+    @PostMapping("/{matchId}/join")
+    public ResponseEntity<String> joinMatch(@PathVariable Integer matchId) {
+        User currentUser = userService.findCurrentUser();
+        matchService.addPlayerToMatch(matchId, currentUser);
+        return ResponseEntity.ok("Player joined the match successfully.");
+    }
+
+    @GetMapping("/{matchId}/players")
+    public ResponseEntity<List<Player>> getPlayersByMatchId(@PathVariable Integer matchId) {
+        List<Player> players = matchService.findPlayersByMatchId(matchId);
+        return ResponseEntity.ok(players);
     }
 }
