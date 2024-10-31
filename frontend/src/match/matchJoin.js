@@ -7,7 +7,7 @@ import getErrorModal from "./../util/getErrorModal";
 const jwt = tokenService.getLocalAccessToken();
 
 export default function JoinMatch() {
-  const { matchId } = useParams(); // Obtener el matchId de la URL
+  const { matchId } = useParams();
   const [match, setMatch] = useState({ code: "", isPublic: false });
   const [enteredCode, setEnteredCode] = useState("");
   const [message, setMessage] = useState(null);
@@ -29,9 +29,8 @@ export default function JoinMatch() {
       })
       .then((data) => {
         setMatch(data);
-        if (!data.code) {
-          // Redirigir automáticamente si la partida es pública
-          navigate(`/matches/${matchId}/players`);
+        if (data.isPublic) {
+          setEnteredCode(null);
         }
       })
       .catch((error) => {
@@ -39,14 +38,14 @@ export default function JoinMatch() {
         setMessage("There was an error fetching match details.");
         setVisible(true);
       });
-  }, [matchId, navigate]);
+  }, [matchId]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!match.isPublic && enteredCode !== match.code) {
+    if (match.code && enteredCode !== match.code) {
       setMessage("Invalid code! Please check and try again.");
       setVisible(true);
-      return; // Salir de la función si el código no coincide
+      return;
     }
     fetch(`/api/v1/matches/${matchId}/join`, {
       method: "POST",
@@ -54,14 +53,13 @@ export default function JoinMatch() {
         Authorization: `Bearer ${jwt}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ code: match.isPublic ? null : enteredCode }), // En partidas públicas no se envía el código
+      body: JSON.stringify({ code: match.isPublic ? null : enteredCode }),
     })
       .then((response) => {
         if (response.ok) {
-          // Redirigir a la lista de jugadores después de unirse
           navigate(`/matches/${matchId}/players`);
         } else {
-          alert("Invalid code!"); // Mensaje de error si el código es incorrecto
+          alert("Invalid code!");
         }
       })
       .catch((error) => {
@@ -75,27 +73,27 @@ export default function JoinMatch() {
       <h2 className="text-center">{match.name}</h2>
       <div className="auth-form-container">
         {modal}
-        {!match.isPublic && ( // Solo mostrar el formulario si la partida no es pública
-          <Form onSubmit={handleSubmit}>
-            {match.code && (
-              <div className="custom-form-input">
-                <Label for="code" className="custom-form-input-label">Enter Match Code</Label>
-                <Input
-                  type="text"
-                  required={!!match.code}
-                  name="code"
-                  id="code"
-                  value={enteredCode} //Usarlo en vez de match.code
-                  onChange={(e) => setEnteredCode(e.target.value)} // Actualizar enteredCode en lugar de match.code
-                  className="custom-input"
-                />
-              </div>
-            )}
-            <div className="custom-button-row">
-              <button className="auth-button">Join</button>
+        <Form onSubmit={handleSubmit}>
+          {/* Mostrar el campo de código solo si la partida no es pública */}
+          {match.code && (
+            <div className="custom-form-input">
+              <Label for="code" className="custom-form-input-label">Enter Match Code</Label>
+              <Input
+                type="text"
+                required
+                name="code"
+                id="code"
+                value={enteredCode}
+                onChange={(e) => setEnteredCode(e.target.value)}
+                className="custom-input"
+              />
             </div>
-          </Form>
-        )}
+          )}
+          {/* El botón Join siempre está visible */}
+          <div className="custom-button-row">
+            <button className="auth-button">Join</button>
+          </div>
+        </Form>
       </div>
     </div>
   );

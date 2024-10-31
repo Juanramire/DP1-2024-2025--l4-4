@@ -65,7 +65,7 @@ export default function PlayerList() {
     <div className="matchList-page-container">
       {modal}
       <div className="match-list-box">
-        <h2 className="text-center"> {matchName}</h2> {/* Mostrar el nombre de la partida */}
+        <h2 className="text-center">{matchName}</h2> {/* Mostrar el nombre de la partida */}
         <Card>
           <CardBody>
             <Table aria-label="players" className="mt-4">
