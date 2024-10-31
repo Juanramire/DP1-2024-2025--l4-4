@@ -29,7 +29,6 @@ public class Player extends BaseEntity{
 
     @ManyToOne
     @JsonIgnore
-    @JoinColumn(name = "match_id")
     private Match match;
 }
 

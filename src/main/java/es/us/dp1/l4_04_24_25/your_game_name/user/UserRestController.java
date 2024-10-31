@@ -97,5 +97,4 @@ class UserRestController {
 		} else
 			throw new AccessDeniedException("You can't delete yourself!");
 	}
-
 }

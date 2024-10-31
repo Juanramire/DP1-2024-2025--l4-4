@@ -12,6 +12,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import es.us.dp1.l4_04_24_25.your_game_name.match.Match;
 import es.us.dp1.l4_04_24_25.your_game_name.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.your_game_name.player.Player;
@@ -49,9 +51,11 @@ public class User extends BaseEntity {
 	}
 
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonIgnore
     private List<Player> players;
 
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonIgnore
     private List<Match> matches = new ArrayList<>();
 
 	@OneToMany

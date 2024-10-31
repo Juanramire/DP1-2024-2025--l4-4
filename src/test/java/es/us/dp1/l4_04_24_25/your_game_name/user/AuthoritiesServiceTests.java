@@ -1,4 +1,4 @@
-package es.us.dp1.lx_xy_24_25.your_game_name.user;
+package es.us.dp1.l4_04_24_25.your_game_name.user;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;

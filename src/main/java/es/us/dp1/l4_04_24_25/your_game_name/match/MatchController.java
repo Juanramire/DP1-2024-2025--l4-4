@@ -88,7 +88,7 @@ public class MatchController {
         User currentUser = userService.findCurrentUser();
         matchService.addPlayerToMatch(matchId, currentUser);
         return ResponseEntity.ok("Player joined the match successfully.");
-    }
+    } 
 
     @GetMapping("/{matchId}/players")
     public ResponseEntity<List<Player>> getPlayersByMatchId(@PathVariable Integer matchId) {

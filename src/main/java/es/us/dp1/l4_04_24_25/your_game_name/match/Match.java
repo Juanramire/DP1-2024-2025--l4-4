@@ -28,7 +28,7 @@ public class Match extends NamedEntity{
 
     @OneToMany
     @JoinColumn(name = "match_id")
-    private List<Player> players;
+    private List<Player> players; 
 
     public void addPlayer(Player player){
         this.players.add(player);
