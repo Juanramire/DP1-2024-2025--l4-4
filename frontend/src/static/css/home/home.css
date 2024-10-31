@@ -65,5 +65,5 @@
     border-radius: 8px; /* Bordes redondeados */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra para el efecto de elevación */
     width: 80%; /* Ancho del recuadro */
-    max-width: 650px; /* Ancho máximo del recuadro */
+    max-width: 800px; /* Ancho máximo del recuadro */
 }
