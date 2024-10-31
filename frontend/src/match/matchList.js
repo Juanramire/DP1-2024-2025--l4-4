@@ -6,69 +6,75 @@ import { Button, ButtonGroup, Table } from "reactstrap";
 import { Link } from "react-router-dom";
 import '../static/css/home/home.css';
 
-const jwt = tokenService.getLocalAccessToken();
-
 export default function MatchList() {
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const [matches, setMatches] = useFetchState(
     [],
     `/api/v1/matches`,
-    jwt,
+    tokenService.getLocalAccessToken(),
     setMessage,
     setVisible
   );
+
+  const currentUser = tokenService.getUser();
+  const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
 
   const matchesList = matches.map((match) => {
     return (
       <tr key={match.id}>
         <td className="text-center">{match.name}</td>
-        <td className="text-center">{match.code ? "private" : "public"}</td>
-        <td className="text-center">{match.start ? match.start : "waiting"}</td>
-        <td className="text-center">{match.finish ? match.finish : "playing"}</td>
+        <td className="text-center">{match.code ? "PRIVATE" : "PUBLIC"}</td>
+        <td className="text-center">{match.start ? match.start : "WAITING"}</td>
+        <td className="text-center">{match.finish ? match.finish : "PLAYING"}</td>
         <td className="text-center">
           <ButtonGroup>
             <>
-              <Button
-                size="sm"
-                color="primary"
-                aria-label={"edit-" + match.name}
-                tag={Link}
-                to={"/matches/" + match.id}
-              >
-                Edit
-              </Button>
-              <Button
-                size="sm"
-                color="danger"
-                aria-label={"delete-" + match.name}
-                onClick={() => {
-                  let confirmMessage = window.confirm(
-                    "Are you sure you want to delete it?"
-                  );
-                  if (!confirmMessage) return;
-                  fetch(`/api/v1/matches/${match.id}`, {
-                    method: "DELETE",
-                    headers: {
-                      "Content-Type": "application/json",
-                      Authorization: `Bearer ${jwt}`,
-                    },
-                  })
-                    .then((res) => {
-                      if (res.status === 204) {
-                        setMessage("Deleted successfully");
-                        setVisible(true);
-                        setMatches(matches.filter((m) => m.id !== match.id));
-                      }
-                    })
-                    .catch((err) => {
-                      setMessage(err.message);
-                      setVisible(true);
-                    });
-                }}
-              >
-                Delete
-              </Button>
+              {/* Asegúrate de que match.user no sea null y tenga un id */}
+              {match.user && match.user.id === currentUserId && (
+                <>
+                  <Button
+                    size="sm"
+                    color="primary"
+                    aria-label={"editar-" + match.name}
+                    tag={Link}
+                    to={"/matches/" + match.id}
+                  >
+                    Edit
+                  </Button>
+                  <Button
+                    size="sm"
+                    color="danger"
+                    aria-label={"eliminar-" + match.name}
+                    onClick={() => {
+                      let confirmMessage = window.confirm(
+                        "¿Estás seguro de que deseas eliminarlo?"
+                      );
+                      if (!confirmMessage) return;
+                      fetch(`/api/v1/matches/${match.id}`, {
+                        method: "DELETE",
+                        headers: {
+                          "Content-Type": "application/json",
+                          Authorization: `Bearer ${tokenService.getLocalAccessToken()}`,
+                        },
+                      })
+                        .then((res) => {
+                          if (res.status === 204) {
+                            setMessage("Eliminado con éxito");
+                            setVisible(true);
+                            setMatches(matches.filter((m) => m.id !== match.id));
+                          }
+                        })
+                        .catch((err) => {
+                          setMessage(err.message);
+                          setVisible(true);
+                        });
+                    }}
+                  >
+                    Delete
+                  </Button>
+                </>
+              )}
               <Button
                 size="sm"
                 color="warning"
@@ -88,23 +94,23 @@ export default function MatchList() {
 
   return (
     <div className="matchList-page-container">
-      <div className="match-list-box"> {/* Contenedor para el recuadro */}
+      <div className="match-list-box">
         <h1 className="text-center">Matches</h1>
         {modal}
         <div className="float-right">
-          <Button  color="success" tag={Link} to="/matches/new">
-            Add Match
+          <Button color="success" tag={Link} to="/matches/new">
+            Add match
           </Button>
         </div>
         <div>
           <Table aria-label="matches" className="mt-4">
             <thead>
               <tr>
-                <th width="15%" className="text-center">Name</th>
-                <th width="15%" className="text-center">Type</th>
-                <th width="15%" className="text-center">Start</th>
-                <th width="15%" className="text-center">Finish</th>
-                <th width="30%" className="text-center">Actions</th>
+                <th width="15%" className="text-center">Nombre</th>
+                <th width="15%" className="text-center">Tipo</th>
+                <th width="15%" className="text-center">Inicio</th>
+                <th width="15%" className="text-center">Fin</th>
+                <th width="30%" className="text-center">Acciones</th>
               </tr>
             </thead>
             <tbody>{matchesList}</tbody>

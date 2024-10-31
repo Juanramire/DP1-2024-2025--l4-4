@@ -1,14 +1,5 @@
 package es.us.dp1.l4_04_24_25.your_game_name.user;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +9,14 @@ import es.us.dp1.l4_04_24_25.your_game_name.match.Match;
 import es.us.dp1.l4_04_24_25.your_game_name.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.your_game_name.player.Player;
 import es.us.dp1.l4_04_24_25.your_game_name.statistic.Achievement;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
