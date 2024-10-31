@@ -26,7 +26,7 @@ export default function MatchList() {
         <td className="text-center">{match.name}</td>
         <td className="text-center">{match.code ? "PRIVATE" : "PUBLIC"}</td>
         <td className="text-center">{match.start ? match.start : "WAITING"}</td>
-        <td className="text-center">{match.finish ? match.finish : "PLAYING"}</td>
+        <td className="text-center">{match.finish ? match.finish : "---"}</td>
         <td className="text-center">
           <ButtonGroup>
             <>
