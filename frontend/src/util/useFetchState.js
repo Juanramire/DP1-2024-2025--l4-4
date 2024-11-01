@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-
 /**
  * Custom React hook to fetch data from a given URL and manage the fetched data within state.
  * This hook supports JWT-based authentication, message handling, and conditional fetching.
@@ -22,40 +21,52 @@ import { useEffect, useState } from "react";
 
 export default function useFetchState(initial, url, jwt, setMessage, setVisible, id = null) {
     const [data, setData] = useState(initial);
+
     useEffect(() => {
-        if (url) {
-            if (!id || id !== "new") {
-                let ignore = false;
-                fetch(url, jwt?{
-                    headers: {
-                        "Authorization": `Bearer ${jwt}`,
-                    },
-                }:{})
-                    .then(response => response.json())
-                    .then(json => {
-                        if (!ignore) {
-                            if (json.message) {
-                                if(setMessage!==null){
-                                    setMessage(json.message);
-                                    setVisible(true);
-                                }else
-                                    window.alert(json.message);
+        // Set interval outside URL check to ensure it runs every 4 seconds
+        let intervalID = setInterval(() => {
+
+        if (url && (!id || id !== "new")) {
+            let ignore = false;
+            fetch(url, jwt ? {
+                headers: {
+                    "Authorization": `Bearer ${jwt}`,
+                },
+            } : {})
+                .then(response => response.json())
+                .then(json => {
+                    if (!ignore) {
+                        if (json.message) {
+                            if (setMessage !== null) {
+                                setMessage(json.message);
+                                setVisible(true);
+                            } else {
+                                window.alert(json.message);
                             }
-                            else {
-                                setData(json);
-                            }
+                        } else {
+                            setData(json);
                         }
-                    }).catch((message) => {
-                        console.log(message);
+                    }
+                })
+                .catch((message) => {
+                    console.log(message);
+                    if (setMessage) {
                         setMessage('Failed to fetch data');
                         setVisible(true);
-                    });
-                return () => {
-                    ignore = true;
-                };
-            }
+                    }
+                });
 
+            // Cleanup to cancel fetch updates and interval when URL or ID changes
+            return () => {
+                ignore = true;
+                clearInterval(intervalID);
+            };
         }
+    }, 4000);
+        // Cleanup on unmount to clear interval even if URL is null
+        return () => clearInterval(intervalID);
+
     }, [url, id, jwt, setMessage, setVisible]);
+
     return [data, setData];
 }
