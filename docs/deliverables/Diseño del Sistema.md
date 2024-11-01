@@ -43,7 +43,7 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 ### Diagrama de Dominio/Diseño
 
-![image](https://github.com/user-attachments/assets/51285ca9-3ea1-4fce-ade3-cd421b0c88f0)
+![image](https://github.com/user-attachments/assets/73b9aa8e-d908-4e30-ad0a-2f745d85a478)
 
 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
