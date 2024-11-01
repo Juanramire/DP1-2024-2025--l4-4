@@ -3,16 +3,23 @@ import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 import { Table, Card, CardBody } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
+import useFetchState from "../util/useFetchState";
 
 const jwt = tokenService.getLocalAccessToken();
 
 export default function PlayerList() {
   const { matchId } = useParams();
-  const [players, setPlayers] = useState([]);
   const [matchName, setMatchName] = useState(""); // Nuevo estado para el nombre de la partida
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
+  const [players, setPlayers] = useFetchState(
+    [],
+    `/api/v1/matches/${matchId}/players`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
 
   useEffect(() => {
     // Obtener el nombre de la partida

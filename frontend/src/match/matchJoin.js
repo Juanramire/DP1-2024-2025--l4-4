@@ -7,8 +7,8 @@ import getErrorModal from "./../util/getErrorModal";
 const jwt = tokenService.getLocalAccessToken();
 
 export default function JoinMatch() {
-  const { matchId } = useParams();
-  const [match, setMatch] = useState({ code: "", isPublic: false });
+  const { matchId } = useParams(); //Obtener el matchId de la URL
+  const [match, setMatch] = useState({ code: ""});
   const [enteredCode, setEnteredCode] = useState("");
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
@@ -29,7 +29,7 @@ export default function JoinMatch() {
       })
       .then((data) => {
         setMatch(data);
-        if (data.isPublic) {
+        if (!data.code) {
           setEnteredCode(null);
         }
       })
@@ -45,7 +45,7 @@ export default function JoinMatch() {
     if (match.code && enteredCode !== match.code) {
       setMessage("Invalid code! Please check and try again.");
       setVisible(true);
-      return;
+      return; // Salir de la función si el código no coincide
     }
     fetch(`/api/v1/matches/${matchId}/join`, {
       method: "POST",
@@ -53,13 +53,13 @@ export default function JoinMatch() {
         Authorization: `Bearer ${jwt}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ code: match.isPublic ? null : enteredCode }),
+      body: JSON.stringify({ code: !match.code ? null : enteredCode }), // En partidas públicas no se envía el código
     })
       .then((response) => {
         if (response.ok) {
           navigate(`/matches/${matchId}/players`);
         } else {
-          alert("Invalid code!");
+          alert("Invalid code!"); // Mensaje de error si el código es incorrecto
         }
       })
       .catch((error) => {

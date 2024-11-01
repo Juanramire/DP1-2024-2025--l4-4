@@ -1,5 +1,7 @@
 package es.us.dp1.l4_04_24_25.your_game_name.statistic;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import es.us.dp1.l4_04_24_25.your_game_name.model.NamedEntity;
 import es.us.dp1.l4_04_24_25.your_game_name.user.User;
 import jakarta.persistence.Entity;
@@ -33,6 +35,7 @@ public class Achievement extends NamedEntity {
 
     //¿ManyToOne en User?
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "user_id")
     private User user;
 }

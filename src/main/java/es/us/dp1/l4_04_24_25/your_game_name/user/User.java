@@ -68,8 +68,11 @@ public class User extends BaseEntity {
         match.setUser(this);  // Asegura que el Match también conozca al User
     }
 
-	 // Método para eliminar una partida de la lista del User
+	// Método para eliminar una partida de la lista del User
 	public void removeMatch(Match match) {
 		matches.remove(match);
 	}
+
+	//FALTA LISTA DE AMIGOS (List<User>)
+	//FALTA IMPLEMENTAR STATISTICS
 }
