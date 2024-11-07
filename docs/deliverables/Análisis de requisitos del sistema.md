@@ -214,10 +214,8 @@ Como administrador quiero que el sistema me permita crear/modificar logros con l
 
 
 ## Diagrama conceptual del sistema
-![DIAGRAMA UML UPSTREAM](https://github.com/user-attachments/assets/c61ac7d0-78a0-424a-a27d-6f7890cea205)
 
-
-       
+![image](https://github.com/user-attachments/assets/091a80c1-f94c-40ac-aa82-f2dbbb5686cb)
 
 ## Reglas de Negocio
 
