@@ -1,0 +1,101 @@
+package es.us.dp1.l4_04_24_25.Upstream.match;
+
+import java.net.URI;
+import java.util.List;
+import java.util.Optional;
+
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/v1/matches")
+@Tag(name = "Matches", description = "API for the management of Matches")
+@SecurityRequirement(name = "bearerAuth")
+public class MatchController {
+
+    private final MatchService matchService;
+    private final UserService userService;
+
+    public MatchController(MatchService matchService, UserService userService) {
+        this.matchService = matchService;
+        this.userService = userService;
+    }
+
+    @GetMapping
+    public List<Match> getAllMatches(@ParameterObject() @RequestParam(value="name",required = false) String name, @ParameterObject @RequestParam(value="status",required = false) MatchStatus status){
+        return matchService.getAllMatches();
+    }
+
+    @GetMapping("/{id}")
+    public Match getMatchById(@PathVariable("id")Integer id){
+        Optional<Match> m = matchService.getMatchById(id);
+        if(!m.isPresent())
+            throw new ResourceNotFoundException("Match", "id", id);
+        return m.get();
+    }
+
+    @PostMapping()
+    public ResponseEntity<Match> createGame(@Valid @RequestBody Match m){
+        User currentUser = userService.findCurrentUser();
+        m.setUser(currentUser);
+        
+        // Guardar el nuevo campo de número de jugadores
+        Match savedMatch = matchService.save(m);
+        URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(savedMatch.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(savedMatch);
+    }
+
+    @PutMapping(value="/{id}")
+    public ResponseEntity<Void> updateGame(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
+        Match mToUpdate = getMatchById(id);
+        
+        // Asegurarse de copiar el número de jugadores en el objeto a actualizar
+        BeanUtils.copyProperties(m, mToUpdate, "id");
+        matchService.save(mToUpdate);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteGame(@PathVariable("id")Integer id){
+        if(getMatchById(id)!=null) matchService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    //Para unirse a un juego:
+    @PostMapping("/{matchId}/join")
+    public ResponseEntity<String> joinMatch(@PathVariable Integer matchId) {
+        User currentUser = userService.findCurrentUser();
+        matchService.addPlayerToMatch(matchId, currentUser);
+        return ResponseEntity.ok("Player joined the match successfully.");
+    } 
+
+    @GetMapping("/{matchId}/players")
+    public ResponseEntity<List<Player>> getPlayersByMatchId(@PathVariable Integer matchId) {
+        List<Player> players = matchService.findPlayersByMatchId(matchId);
+        return ResponseEntity.ok(players);
+    }
+}
