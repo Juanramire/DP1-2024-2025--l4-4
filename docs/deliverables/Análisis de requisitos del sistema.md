@@ -215,7 +215,7 @@ Como administrador quiero que el sistema me permita crear/modificar logros con l
 
 ## Diagrama conceptual del sistema
 
-![image](https://github.com/user-attachments/assets/091a80c1-f94c-40ac-aa82-f2dbbb5686cb)
+![image](https://github.com/user-attachments/assets/8369749d-65f8-4c04-b044-20982eba281d)
 
 ## Reglas de Negocio
 
