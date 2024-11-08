@@ -6,6 +6,7 @@ import getErrorModal from "./../util/getErrorModal";
 import getIdFromUrl from "./../util/getIdFromUrl";
 import useFetchState from "./../util/useFetchState";
 import { useNavigate } from "react-router-dom";
+import { FaEye, FaEyeSlash } from "react-icons/fa"; // Iconos de ojo
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -29,6 +30,7 @@ export default function MatchEdit() {
     id
   );
   
+  const [showCode, setShowCode] = useState(false); // Estado para mostrar/ocultar el código
   const modal = getErrorModal(setVisible, visible, message);
   const navigate = useNavigate();
   
@@ -91,16 +93,35 @@ export default function MatchEdit() {
               className="custom-input"
             />
           </div>
+
+          {/* Code input with show/hide functionality */}
           <div className="custom-form-input">
-            <Label for="metric" className="edit">Code</Label>
-            <Input
-              type="text"
-              name="code"
-              id="code"
-              value={match.code || ""}
-              onChange={handleChange}
-              className="custom-input"
-            />
+            <Label for="code" className="custom-form-input-label">Code</Label>
+            <div style={{ position: "relative" }}>
+              <Input
+                type={showCode ? "text" : "password"} // Toggle visibility based on state
+                name="code"
+                id="code"
+                value={match.code || ""}
+                onChange={handleChange}
+                className="custom-input"
+              />
+              <button
+                type="button"
+                onClick={() => setShowCode(!showCode)} // Toggle the state on click
+                style={{
+                  position: "absolute",
+                  right: "10px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                }}
+              >
+                {showCode ? <FaEyeSlash /> : <FaEye />} {/* Toggle icons */}
+              </button>
+            </div>
           </div>
           
           {/* New field for number of players */}
