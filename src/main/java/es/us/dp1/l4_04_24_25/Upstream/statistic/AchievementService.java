@@ -12,7 +12,7 @@ import jakarta.validation.Valid;
 @Service
 public class AchievementService {
         
-    AchievementRepository repo;
+    private AchievementRepository repo;
 
     @Autowired
     public AchievementService(AchievementRepository repo){

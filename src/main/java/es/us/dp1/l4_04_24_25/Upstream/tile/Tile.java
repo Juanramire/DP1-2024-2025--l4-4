@@ -12,8 +12,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-public class Tile extends BaseEntity{
-
+public class Tile extends BaseEntity {
+/*
     @NotNull
     TileType type;
     @NotNull
@@ -21,9 +21,9 @@ public class Tile extends BaseEntity{
     Integer capacity;
     @NotNull
     Integer location;
-/* 
-    Thread thread; */
-/* No esta implementado
+
+    // Thread thread;
+    // No esta implementado
     @OneToMany(mappedBy = "tile", cascade = CascadeType.ALL, orphanRemoval = true)
     List<Salmon> salmon = new ArrayList<>(); */
 
