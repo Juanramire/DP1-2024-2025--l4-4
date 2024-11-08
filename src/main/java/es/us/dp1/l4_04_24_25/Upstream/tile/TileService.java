@@ -38,24 +38,32 @@ public class TileService {
         tileRepository.deleteById(id);
     }
 
-    /* @Transactional
+   /*  @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId){
-        Salmon s = salmonRepository.getSalmonById(salmonId);
-        Tile t = tileRepository.getTileById(tileId);
-        List<Tile> tiles = tileRepository.findAll();
-        Optional<Tile> tileWithSalmon = tiles.stream()
-                                     .filter(x -> x.getSalmon() != null && x.getSalmon().getId() == salmonId)
-                                     .findFirst();
-        if(tileWithSalmon.isPresent()){
-            List<Salmon> ls = tileWithSalmon.get().getSalmon(); 
-            ls.removeIf(x -> x.getId() == salmonId); 
-            tileWithSalmon.get().setSalmon(ls);
-            save(tileWithSalmon.get());
+        Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);
+        Optional<Tile> to = tileRepository.getTileById(tileId);
+        if (so.isEmpty() || to.isEmpty()) {
+            throw new IllegalArgumentException("Salmón o loseta no encontrados");
         }
-        List<Salmon> sal = t.getSalmon();
-        sal.add(s);
-        t.setSalmon(sal);
-        save(t);
+        if(to.get().getCapacity() > to.get().getSalmon().size()){
+            Tile t = to.get();
+            Salmon s = so.get();
+            List<Tile> tiles = tileRepository.findAll();
+            Optional<Tile> tileWithSalmon = tileRepository.findTileBySalmonId(salmonId);
+            if(tileWithSalmon.isPresent()){
+                Tile tWS = tileWithSalmon.get();
+                List<Salmon> ls = tWS.getSalmon(); 
+                ls.removeIf(x -> x.getId().equals(salmonId)); 
+                tWS.setSalmon(ls);
+                save(tWS);
+            }
+            List<Salmon> sal = t.getSalmon();
+            sal.add(s); 
+            t.setSalmon(sal);
+            save(t);
+        }else{
+            throw new IllegalArgumentException("La loseta no tienen ");
+        }
     }  */
     
 }

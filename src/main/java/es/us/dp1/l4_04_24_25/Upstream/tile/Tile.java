@@ -24,6 +24,7 @@ public class Tile extends BaseEntity{
 /* 
     Thread thread; */
 /* No esta implementado
-    List<Salmon> salmon; */
+    @OneToMany(mappedBy = "tile", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Salmon> salmon = new ArrayList<>(); */
 
 }
