@@ -57,7 +57,6 @@ public class MatchService {
         Player player = new Player();
         player.setUser(user);
         player.setMatch(match);
-        
         playerRepository.save(player);
     }
 
