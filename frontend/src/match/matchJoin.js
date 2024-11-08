@@ -3,15 +3,17 @@ import { useParams, useNavigate } from "react-router-dom";
 import tokenService from "../services/token.service";
 import { Form, Input, Label } from "reactstrap";
 import getErrorModal from "./../util/getErrorModal";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const jwt = tokenService.getLocalAccessToken();
 
 export default function JoinMatch() {
-  const { matchId } = useParams(); //Obtener el matchId de la URL
-  const [match, setMatch] = useState({ code: ""});
+  const { matchId } = useParams();
+  const [match, setMatch] = useState({ code: "" });
   const [enteredCode, setEnteredCode] = useState("");
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
   const navigate = useNavigate();
 
@@ -29,9 +31,6 @@ export default function JoinMatch() {
       })
       .then((data) => {
         setMatch(data);
-        if (!data.code) {
-          setEnteredCode(null);
-        }
       })
       .catch((error) => {
         console.error("Error fetching match details:", error);
@@ -45,7 +44,7 @@ export default function JoinMatch() {
     if (match.code && enteredCode !== match.code) {
       setMessage("Invalid code! Please check and try again.");
       setVisible(true);
-      return; // Salir de la función si el código no coincide
+      return;
     }
     fetch(`/api/v1/matches/${matchId}/join`, {
       method: "POST",
@@ -53,43 +52,60 @@ export default function JoinMatch() {
         Authorization: `Bearer ${jwt}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ code: !match.code ? null : enteredCode }), // En partidas públicas no se envía el código
+      body: JSON.stringify({ code: match.code ? enteredCode : null }),
     })
       .then((response) => {
         if (response.ok) {
           navigate(`/matches/${matchId}/players`);
         } else {
-          alert("Invalid code!"); // Mensaje de error si el código es incorrecto
+          setMessage("Invalid code! Please check and try again.");
+          setVisible(true);
         }
       })
       .catch((error) => {
         console.error("Error joining match:", error);
-        alert("There was an error joining the match.");
+        setMessage("There was an error joining the match.");
+        setVisible(true);
       });
   };
 
   return (
     <div className="auth-page-container">
-      <h2 className="text-center">{match.name}</h2>
+      <h2 className="text-center">{match.name || "Join Match"}</h2>
       <div className="auth-form-container">
         {modal}
         <Form onSubmit={handleSubmit}>
-          {/* Mostrar el campo de código solo si la partida no es pública */}
           {match.code && (
             <div className="custom-form-input">
               <Label for="code" className="custom-form-input-label">Enter Match Code</Label>
-              <Input
-                type="text"
-                required
-                name="code"
-                id="code"
-                value={enteredCode}
-                onChange={(e) => setEnteredCode(e.target.value)}
-                className="custom-input"
-              />
+              <div style={{ position: "relative" }}>
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  name="code"
+                  id="code"
+                  value={enteredCode}
+                  onChange={(e) => setEnteredCode(e.target.value)}
+                  className="custom-input"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{
+                    position: "absolute",
+                    right: "10px",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  {showPassword ? <FaEyeSlash /> : <FaEye />}
+                </button>
+              </div>
             </div>
           )}
-          {/* El botón Join siempre está visible */}
           <div className="custom-button-row">
             <button className="auth-button">Join</button>
           </div>
