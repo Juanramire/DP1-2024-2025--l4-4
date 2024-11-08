@@ -17,6 +17,7 @@ import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 
 @RestController
 public class TileController {
+    /*
     private final TileService tileService;
 
     @Autowired
@@ -51,7 +52,4 @@ public class TileController {
     ) {
         tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
     } */
-
-    
-    
 }

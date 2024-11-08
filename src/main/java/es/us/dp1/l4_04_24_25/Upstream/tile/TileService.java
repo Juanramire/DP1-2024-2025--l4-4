@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class TileService {
-
+    /*
     private final TileRepository tileRepository;
 
     @Autowired
