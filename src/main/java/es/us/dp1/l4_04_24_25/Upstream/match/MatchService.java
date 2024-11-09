@@ -34,6 +34,11 @@ public class MatchService {
         return matchRepository.findById(id);
     }
 
+    @Transactional(readOnly = true)
+    public Match getMatchByName(String name) {
+        return matchRepository.findByName(name);
+    }
+
     @Transactional
     public Match save(Match m) {
         return matchRepository.save(m);

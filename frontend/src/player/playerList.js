@@ -71,7 +71,7 @@ export default function PlayerList() {
     event.preventDefault();
     
     // Crear el board en la base de datos y obtener el `boardId`
-    fetch(`/api/v1/board`, {
+    fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${jwt}`,
@@ -85,7 +85,7 @@ export default function PlayerList() {
         return response.json();
       })
       .then((data) => {
-        const boardId = data.boardId; // Suponiendo que el `boardId` es devuelto por el backend
+        const boardId = data.id;
         navigate(`/board/${boardId}`);
       })
       .catch((error) => {
