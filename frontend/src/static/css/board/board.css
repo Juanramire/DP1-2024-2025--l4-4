@@ -1,0 +1,45 @@
+.board-page-container {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../../images/back_pattern.jpg');
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.board-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0; /* Sin espacio entre filas */
+}
+
+.board-row {
+    display: flex;
+    margin-top: calc(70px * var(--offset, 0)); /* Ajusta el desplazamiento vertical en lugar de horizontal */
+}
+
+.board-cell {
+    width: 140px; /* Ajuste del tamaño */
+    height: 150px; /* Mantener la relación de aspecto */
+    background-color: #b0c4de;
+    border: 2px solid black; /* Borde negro */
+    clip-path: polygon(
+        50% 0%, 
+        100% 25%, 100% 75%, 
+        50% 100%, 
+        0% 75%, 0% 25%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #333;
+    margin: 0; /* Sin margen entre hexágonos */
+}
