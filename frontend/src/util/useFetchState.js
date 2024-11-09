@@ -62,7 +62,7 @@ export default function useFetchState(initial, url, jwt, setMessage, setVisible,
                 clearInterval(intervalID);
             };
         }
-    }, 1000);
+    }, 4000);
         // Cleanup on unmount to clear interval even if URL is null
         return () => clearInterval(intervalID);
 

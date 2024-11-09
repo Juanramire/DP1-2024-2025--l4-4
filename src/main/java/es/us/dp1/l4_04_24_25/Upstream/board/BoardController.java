@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.player.Player;
-import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
+import es.us.dp1.l4_04_24_25.Upstream.match.Match;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -30,11 +30,11 @@ import jakarta.validation.Valid;
 public class BoardController {
 
     private final BoardService boardService;
-    private final PlayerService playerService;
+    private final MatchService matchService;
 
-    public BoardController(BoardService boardService, PlayerService playerService){
+    public BoardController(BoardService boardService, MatchService matchService){
         this.boardService = boardService;
-        this.playerService = playerService;
+        this.matchService = matchService;
     }
 
     @GetMapping
@@ -50,13 +50,17 @@ public class BoardController {
         return b.get();
     }
 
-    //TERMINAR
-    @PostMapping()
-    public ResponseEntity<Board> createBoard(@Valid @RequestBody Board b){
+    //Le pasa Id del match
+    @PostMapping("/{id}")
+    public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
 
+        Match currenMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
+
+        Board board = new Board();
+        board.setMatch(currenMatch);
         
         // Guardar el nuevo campo de número de jugadores
-        Board savedBoard = boardService.save(b);
+        Board savedBoard = boardService.save(board);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -80,4 +84,5 @@ public class BoardController {
         if(getBoardById(id)!=null) boardService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
 }
