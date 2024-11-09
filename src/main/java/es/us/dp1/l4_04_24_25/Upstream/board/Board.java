@@ -31,4 +31,5 @@ public class Board extends BaseEntity {
     @JoinColumn(name = "board_id")
     private List<Tile> tile;
 
+    //¿UN BOARD ESTÁ EN UN MATCH?
 }

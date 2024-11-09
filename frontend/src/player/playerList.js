@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import tokenService from "../services/token.service";
-import { Table, Card, CardBody } from "reactstrap";
+import { Table, Card, CardBody, Button } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import useFetchState from "../util/useFetchState";
 
@@ -9,7 +9,8 @@ const jwt = tokenService.getLocalAccessToken();
 
 export default function PlayerList() {
   const { matchId } = useParams();
-  const [matchName, setMatchName] = useState(""); // Nuevo estado para el nombre de la partida
+  const navigate = useNavigate();
+  const [matchName, setMatchName] = useState("");
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
@@ -35,7 +36,7 @@ export default function PlayerList() {
         return response.json();
       })
       .then((data) => {
-        setMatchName(data.name); // Guardar el nombre de la partida
+        setMatchName(data.name);
       })
       .catch((error) => {
         console.error("Error fetching match details:", error);
@@ -56,7 +57,7 @@ export default function PlayerList() {
         return response.json();
       })
       .then((data) => {
-        console.log("Data received from API:", data); // Verificar datos
+        console.log("Data received from API:", data);
         setPlayers(data);
       })
       .catch((error) => {
@@ -66,13 +67,39 @@ export default function PlayerList() {
       });
   }, [matchId]);
 
-  console.log("Players in state:", players); // Verificar el estado de `players`
+  const handlePlay = (event) => {
+    event.preventDefault();
+    
+    // Crear el board en la base de datos y obtener el `boardId`
+    fetch(`/api/v1/board`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to create board");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        const boardId = data.boardId; // Suponiendo que el `boardId` es devuelto por el backend
+        navigate(`/board/${boardId}`);
+      })
+      .catch((error) => {
+        console.error("Error creating board:", error);
+        setMessage("There was an error creating the board.");
+        setVisible(true);
+      });
+  };
 
   return (
     <div className="matchList-page-container">
       {modal}
       <div className="match-list-box">
-        <h2 className="text-center">{matchName}</h2> {/* Mostrar el nombre de la partida */}
+        <h2 className="text-center">{matchName}</h2>
         <Card>
           <CardBody>
             <Table aria-label="players" className="mt-4">
@@ -80,7 +107,7 @@ export default function PlayerList() {
                 {players.map((player) => (
                   <tr key={player.id}>
                     <td className="text-center">
-                      {player.user ? player.user.username : "No Username"} {/* Mostrar el nombre del usuario */}
+                      {player.user ? player.user.username : "No Username"}
                     </td>
                   </tr>
                 ))}
@@ -88,6 +115,11 @@ export default function PlayerList() {
             </Table>
           </CardBody>
         </Card>
+        <div className="text-center mt-3">
+          <Button color="primary" onClick={handlePlay}>
+            Play
+          </Button>
+        </div>
       </div>
     </div>
   );

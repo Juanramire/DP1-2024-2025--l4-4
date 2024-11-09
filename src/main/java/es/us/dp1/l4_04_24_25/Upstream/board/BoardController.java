@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -37,7 +38,7 @@ public class BoardController {
     }
 
     @GetMapping
-    public List<Board> getAllMatches(){
+    public List<Board> getAllBoards(){
         return boardService.getAllBoards();
     }
 
@@ -51,8 +52,9 @@ public class BoardController {
 
     //TERMINAR
     @PostMapping()
-    public ResponseEntity<Board> createGame(@Valid @RequestBody Board b){
+    public ResponseEntity<Board> createBoard(@Valid @RequestBody Board b){
 
+        
         // Guardar el nuevo campo de número de jugadores
         Board savedBoard = boardService.save(b);
         URI location = ServletUriComponentsBuilder
