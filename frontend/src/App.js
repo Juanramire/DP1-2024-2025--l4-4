@@ -21,6 +21,8 @@ import MatchEdit from "./match/matchEdit";
 import MatchJoin from "./match/matchJoin"; // Importa el componente
 import StatisticsList from "./statistics";
 import PlayerList from "./player/playerList";
+import BoardList from "./board/boardList";
+
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -85,6 +87,7 @@ function App() {
         <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit /></PrivateRoute>} />
         <Route path="/matches/:matchId/join" element={<PrivateRoute><MatchJoin /></PrivateRoute>} />
         <Route path="/matches/:matchId/players" element={<PrivateRoute><PlayerList /></PrivateRoute>} />
+        <Route path="/board/:boardId" element={<PrivateRoute><BoardList /></PrivateRoute>} />
 
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />

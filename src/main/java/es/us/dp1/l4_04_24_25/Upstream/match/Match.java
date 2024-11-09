@@ -24,7 +24,7 @@ public class Match extends NamedEntity {
     private LocalDateTime start;
     private LocalDateTime finish;
 
-    private Integer numberOfPlayers; // Nuevo campo para el número de jugadores
+    private Integer numberOfPlayers;
 
     @OneToMany
     @JoinColumn(name = "match_id")
