@@ -17,19 +17,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0; /* Sin espacio entre filas */
+    gap: 10px; /* Sin espacio entre filas */
 }
 
 .board-row {
     display: flex;
-    margin-top: calc(70px * var(--offset, 0)); /* Ajusta el desplazamiento vertical en lugar de horizontal */
+    gap: 10px;
+    
 }
 
 .board-cell {
-    width: 140px; /* Ajuste del tamaño */
-    height: 150px; /* Mantener la relación de aspecto */
-    background-color: #b0c4de;
-    border: 2px solid black; /* Borde negro */
+    width: 140px;
+    height: 150px;
+    background-color: darkcyan;
+    border: 2px;
     clip-path: polygon(
         50% 0%, 
         100% 25%, 100% 75%, 
@@ -41,5 +42,11 @@
     justify-content: center;
     font-size: 18px;
     color: #333;
-    margin: 0; /* Sin margen entre hexágonos */
+    margin: 0;
+    margin-bottom: 10px; /* Espacio entre filas */
 }
+
+.board-cell:hover {
+    background-color: lightblue; /* Color de fondo al pasar el puntero (por ejemplo, azul claro) */
+}
+

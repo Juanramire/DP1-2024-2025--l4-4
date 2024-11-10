@@ -63,8 +63,6 @@ public class MatchTest {
 
     }
 
-
-
     @Test
     public void playerSizeMax (){
         Match match = mock(Match.class);

@@ -1,5 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import jakarta.persistence.Entity;
@@ -14,20 +16,24 @@ import lombok.Setter;
 @Entity
 @EqualsAndHashCode(of = "id")
 public class Salmon extends BaseEntity {
+    
     private boolean pair;
+
+    private int x;
+
+    private int y;
+
+    public Salmon(int x , int y){
+        this.x = x;
+        this.y = y;
+    }
 
     @Enumerated(EnumType.STRING)
     private SalmonState state;
 
-    public void swim(Tile s){
 
-    }
-    public void jump(Tile j){
-        
-    }
-    /* public void eaten(Tile e){
-        
-    }*/
+    /* @JsonIgnore
+    private Tile tile; */
 } 
 
 

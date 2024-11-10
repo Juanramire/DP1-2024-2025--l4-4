@@ -3,7 +3,10 @@ package es.us.dp1.l4_04_24_25.Upstream.tile;
 import java.util.List;
 
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Getter;
@@ -13,18 +16,27 @@ import lombok.Setter;
 @Setter
 @Entity
 public class Tile extends BaseEntity {
-/*
+
     @NotNull
     TileType type;
     @NotNull
     @PositiveOrZero
     Integer capacity;
-    @NotNull
-    Integer location;
 
-    // Thread thread;
-    // No esta implementado
-    @OneToMany(mappedBy = "tile", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<Salmon> salmon = new ArrayList<>(); */
+    private int x;
 
+    private int y;
+
+    public Tile(int x , int y){
+        this.x = x;
+        this.y = y;
+    }
+
+    @OneToMany
+    @JoinColumn(name = "salmon_id")
+    private List<Salmon> salmons;
+
+    public void addSalmon(Salmon salmon){
+        this.salmons.add(salmon);
+    }
 }

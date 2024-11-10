@@ -20,8 +20,6 @@ export default function BoardList() {
       Array(5).fill(null),
       Array(6).fill(null),
       Array(5).fill(null),
-    
-    
     ];
     setBoard(initialBoard);
 
@@ -46,6 +44,11 @@ export default function BoardList() {
       });
   }, [boardId]);
 
+  const handleCellClick = (rowIndex, colIndex) => {
+    console.log(`Cell clicked: Row ${rowIndex}, Column ${colIndex}`);
+    // Actualiza el estado o realiza otras acciones necesarias al hacer clic en una celda
+  };
+
   return (
     <div className="board-page-container">
       {modal}
@@ -60,19 +63,16 @@ export default function BoardList() {
                 style={{ "--offset": rowIndex % 2 }}
               >
                 {row.map((cell, colIndex) => (
-                  <div
+                  <button
                     key={colIndex}
                     className={`board-cell ${playerPosition[0] === rowIndex &&
                         playerPosition[1] === colIndex
                         ? "player"
                         : ""
                       }`}
+                    onClick={() => handleCellClick(rowIndex, colIndex)}
                   >
-                    {playerPosition[0] === rowIndex &&
-                      playerPosition[1] === colIndex
-                      ? "P"
-                      : ""}
-                  </div>
+                  </button>
                 ))}
               </div>
             ))}
