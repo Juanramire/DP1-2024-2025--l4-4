@@ -522,12 +522,12 @@ En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a o
     }
 ```
 #### Estado del código refactorizado
-### TileRepository
+##### TileRepository
 ```
 @Query("SELECT t FROM Tile t JOIN t.salmons s WHERE s.id = :id")
     Optional<Tile> findTileBySalmonId(@Param("id") int id) throws DataAccessException;
 ```
-### TileService
+##### TileService
 ```
  @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId){
