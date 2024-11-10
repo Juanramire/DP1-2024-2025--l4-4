@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.Tile;
+package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
