@@ -53,6 +53,9 @@ export default function BoardList() {
     <div className="board-page-container">
       {modal}
 
+      
+      <div className="circle"></div>
+
       <Card>
         <CardBody>
           <div className="board-grid">
