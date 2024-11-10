@@ -107,7 +107,7 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 Como jugador quiero que el sistema me permita crear una partida para jugar.  
 
 ### H7-(ISSUE#29): Unirse a una partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/29]) 
-Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado. 
+Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado o sepa el código de unión. 
 
 
 *- Mockup de las interfaces de usuario H6 y H7*
