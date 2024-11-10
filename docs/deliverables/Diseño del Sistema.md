@@ -96,18 +96,28 @@ Describir porqué era interesante aplicar el patrón.
 ## Decisiones de diseño
 _En esta sección describiremos las decisiones de diseño que se han tomado a lo largo del desarrollo de la aplicación que vayan más allá de la mera aplicación de patrones de diseño o arquitectónicos._
 
-### Decisión X
+### Decisión 1: Implementación de la visibilidad de la contraseña mediante el icono de ojo
 #### Descripción del problema:*
 
-Describir el problema de diseño que se detectó, o el porqué era necesario plantearse las posibilidades de diseño disponibles para implementar la funcionalidad asociada a esta decisión de diseño.
+Uno de los requerimientos de usabilidad identificados durante el desarrollo de la aplicación era facilitar al usuario la posibilidad de ver su contraseña mientras la ingresa al crear o editar un partido. Esto permitiría reducir los errores al introducir la contraseña y mejorar la experiencia del usuario. Sin embargo, implementar esta función implicaba tomar decisiones de diseño respecto a la interfaz y la seguridad de los usuarios.
 
 #### Alternativas de solución evaluadas:
-Especificar las distintas alternativas que se evaluaron antes de seleccionar el diseño concreto implementado finalmente en el sistema. Si se considera oportuno se pude incluir las ventajas e inconvenientes de cada alternativa
+### Alternativa 2.a: No mostrar ninguna opción de visibilidad de contraseña, dejando la entrada oculta por defecto.
+
+Ventajas: Se mantiene la entrada de la contraseña completamente privada y evita posibles exposiciones de la misma en situaciones públicas.
+Inconvenientes: Podría generar frustración en los usuarios debido a errores al escribir la contraseña sin poder visualizarla.
+### Alternativa 2.b: Implementar un icono de “ojo” para permitir al usuario alternar entre ver y ocultar la contraseña.
+
+Ventajas: Mejora la experiencia del usuario al permitirle verificar visualmente la contraseña si lo desea. Esto ayuda a reducir errores de tecleo y posibles fricciones en el proceso de inicio de sesión.
+Inconvenientes: Existe un pequeño riesgo de que otros puedan ver la contraseña si el usuario elige mostrarla en un entorno inseguro.
+### Alternativa 2.c: Activar la visibilidad de la contraseña de manera automática durante un periodo breve después de que el usuario la escribe, desactivándose automáticamente luego de unos segundos.
+
+Ventajas: Proporciona un equilibrio entre facilidad de uso y seguridad, al mostrar la contraseña solo brevemente.
+Inconvenientes: Puede confundir a los usuarios si no comprenden cuándo o por qué la contraseña se oculta automáticamente. Además, requiere implementar una lógica de temporización adicional, lo que añade complejidad.
 
 #### Justificación de la solución adoptada
 
-Describir porqué se escogió la solución adoptada. Si se considera oportuno puede hacerse en función de qué  ventajas/inconvenientes de cada una de las soluciones consideramos más importantes.
-Os recordamos que la decisión sobre cómo implementar las distintas reglas de negocio, cómo informar de los errores en el frontend, y qué datos devolver u obtener a través de las APIs y cómo personalizar su representación en caso de que sea necesario son decisiones de diseño relevantes.
+Finalmente, se optó por la alternativa 2.b (icono de “ojo” que permite alternar la visibilidad de la contraseña) debido l control total por parte del usuario sobre cuándo mostrar u ocultar su contraseña. Esta solución fue la preferida dado que reduce la frustración del usuario sin introducir complejidad innecesaria y proporciona una experiencia intuitiva y fácilmente adaptable. Además, este enfoque minimiza el riesgo de exposición de la contraseña al no mostrarla automáticamente, sino solo bajo solicitud explícita del usuario, maximizando así tanto la seguridad como la facilidad de uso.
 
 _Ejemplos de uso de la plantilla con otras decisiones de diseño:_
 
