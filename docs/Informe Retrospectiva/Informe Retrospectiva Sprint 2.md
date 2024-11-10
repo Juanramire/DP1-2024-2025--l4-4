@@ -6,7 +6,7 @@ Fecha: 6 de octubre, 2024.
 
 Equipo: L4-4, (Juan Ramírez, Jesús Villalba, Mario Rivas, Ángel Ferrer, Álvaro Baladrón).
 
-El objetivo principal de este Sprint 2 fue completar un 40% de las historias de usuario acordadas, avanzar en la documentación de diseño, y establecer la base para las pruebas y la calidad del código. Esto incluyó la elaboración de la primera versión de los diagramas de capas, la especificación del plan de pruebas y matrices de trazabilidad, así como la implementación de pruebas unitarias y refactorización de código según fue necesario.
+El objetivo principal de este Sprint 2 fue: Ampliar el el documento de requisitos del sistema hasta completar un 40% de las historias de usuario elicitadas, avanzar en la documentación de diseño. Del documento de diseño del sistema, establecer una primera versión de los diagramas de dominio y de capas, además de documentar las decisiones de diseño tomadas así como la rafactorización de código antiguo. Respecto al plan de pruebas, realizar las matrices de trazabilidad para las pruebas implementadas. Por último, en el repositorio asociado al proyecto, implementar las pruebas unitarias relacionadas con los servicios en backend y el 40% de las historias de usuario.
 
 ## Participantes:
 
@@ -42,3 +42,7 @@ Para llevar a cabo este sprint se ha usado https://plantUML.com para llevar a ca
 ## Reflexión final:
 
 En general, el Sprint 2 fue exitoso y se alcanzaron los objetivos establecidos. La combinación de desarrollo, diseño y pruebas sentó una base sólida para las siguientes fases del proyecto. La implementación de buenas prácticas como la refactorización y las pruebas unitarias ha contribuido significativamente a la calidad y la sostenibilidad del código. Con las acciones de mejora identificadas, el equipo está en una posición favorable para continuar el desarrollo con éxito en el Sprint 3.
+
+## Clockify:
+
+
