@@ -272,6 +272,7 @@ export default function AchievementList() {
     </div>
   );
 }
+
 ```
 import { Table } from "reactstrap";
 import tokenService from "../services/token.service";
@@ -280,32 +281,32 @@ import { useState } from "react";
 import getErrorModal from "./../util/getErrorModal";
 const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
 const jwt = tokenService.getLocalAccessToken();
-/*const achievements = [
-  {
-    id: 1,
-    name: "Experiencia básica",
-    description: "Si juegas 10 partidas o más",
-    badgeImage: "https://cdn-icons-png.flaticon.com/512/5243/5243423.png",
-    threshold: "10",
-    metric: "GAMES_PLAYED"
-  },
-  {
-    id: 2,
-    name: "Explorador",
-    description: "Si juegas 25 partidas o más",
-    badgeImage: "https://cdn-icons-png.flaticon.com/512/603/603855.png",
-    threshold: "25",
-    metric: "GAMES_PLAYED"
-  },
-  {
-    id: 3,
-    name: "Experto",
-    description: "Si ganas 20 partidas o más",
-    badgeImage: "https://cdn-icons-png.flaticon.com/512/4737/4737471.png",
-    threshold: "20",
-    metric: "VICTORIES"
-  }
-];*/
+const achievements = [
+    {
+      id: 1,
+      name: "Experiencia básica",
+      description: "Si juegas 10 partidas o más",
+      badgeImage: "https://cdn-icons-png.flaticon.com/512/5243/5243423.png",
+      threshold: "10",
+      metric: "GAMES_PLAYED"
+    },
+    {
+      id: 2,
+      name: "Explorador",
+      description: "Si juegas 25 partidas o más",
+      badgeImage: "https://cdn-icons-png.flaticon.com/512/603/603855.png",
+      threshold: "25",
+      metric: "GAMES_PLAYED"
+    },
+    {
+      id: 3,
+      name: "Experto",
+      description: "Si ganas 20 partidas o más",
+      badgeImage: "https://cdn-icons-png.flaticon.com/512/4737/4737471.png",
+      threshold: "20",
+      metric: "VICTORIES"
+    }
+  ];
 export default function AchievementListPlayer() {
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
