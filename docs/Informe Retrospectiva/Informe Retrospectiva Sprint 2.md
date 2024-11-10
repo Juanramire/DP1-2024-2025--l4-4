@@ -10,11 +10,11 @@ El objetivo principal de este Sprint 2 fue completar un 40% de las historias de 
 
 ## Participantes:
 
-En este primer sprint, han participado en el proyecto todos los miembros del grupo L4-4, con una media de trabajo similar.
+En este segundo sprint, hemos seguido participado en el proyecto todos los miembros del grupo L4-4, con una media de trabajo similar.
 
 ## Aspectos negativos:
 
-Trabajar telemáticamente, debido a la imposibilidad de reunirnos presencialmente, hizo que todo este proceso sea menos fluido. Por otra parte, cabe destacar una falta de organización, cada integrante ha realizado en orden distinto los apartados del proyecto en sus horas libres, aunque siempre pidiendo opinión al resto de participantes de su trabajo realizado en el proyecto.
+Hemos tenido varios problemas a la hora de la implementación ya que hay muchas cosas que no sabíamos hacer debido a nuestro desconocimiento. La creación de pruebas unitarias fue más laboriosa de lo previsto debido a que es la primera vez que llevamos a cabo la implementación de estos tests. Algunas decisiones de diseño requerían evaluar múltiples alternativas y todos los miembros del grupo tuvimos que llegar a un consenso y las decisiones se documentaron adecuadamente.
 
 ## Lecciones aprendidas: 
 
