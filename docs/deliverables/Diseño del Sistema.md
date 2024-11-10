@@ -272,6 +272,7 @@ export default function AchievementList() {
     </div>
   );
 }
+```
 
 ```
 import { Table } from "reactstrap";
