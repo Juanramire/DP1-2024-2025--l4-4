@@ -22,7 +22,7 @@ import es.us.dp1.l4_04_24_25.Upstream.user.User;
 
 
 @ExtendWith(MockitoExtension.class)
-public class MatchTest {
+public class MatchServiceTest {
 
     //Lo que necesita el matchService
     @Mock

@@ -27,7 +27,7 @@ import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 
 @ExtendWith(MockitoExtension.class)
-public class TileTest {
+public class TileServiceTest {
 
     @Mock
     private TileRepository tileRepository;
