@@ -14,10 +14,7 @@ En este segundo sprint, hemos seguido participando en el proyecto todos los miem
 
 ## Aspectos positivos:
 
-Cumplimiento de Objetivos: Se alcanzó la meta del 40% de historias de usuario completadas, manteniendo un ritmo de trabajo adecuado y cumpliendo con los plazos establecidos.
-Documentación del Diseño: La creación y documentación de las decisiones de diseño y el diagrama de capas facilitaron la alineación del equipo y la definición de una arquitectura sólida.
-Calidad del Código: La refactorización y las pruebas unitarias implementadas han asegurado que el código se mantenga limpio, funcional y fácil de modificar en el futuro.
-Primeras Pruebas Especificadas: La creación de un plan de pruebas y las matrices de trazabilidad proporcionan una guía sólida para el control de calidad en los siguientes sprints.
+Se alcanzó la meta del 40% de historias de usuario completadas, manteniendo un ritmo de trabajo adecuado y cumpliendo con los plazos establecidos. La creación y documentación de las decisiones de diseño y el diagrama de capas facilitaron la alineación del equipo y la definición de una arquitectura sólida. Además, la refactorización y las pruebas unitarias implementadas han asegurado que el código se mantenga limpio, funcional y fácil de modificar en el futuro, y la creación de un plan de pruebas y las matrices de trazabilidad proporcionan una guía sólida para el control de calidad en los siguientes sprints.
 
 ## Aspectos negativos:
 
