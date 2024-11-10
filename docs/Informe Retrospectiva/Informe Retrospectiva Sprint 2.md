@@ -10,11 +10,19 @@ El objetivo principal de este Sprint 2 fue completar un 40% de las historias de 
 
 ## Participantes:
 
-En este segundo sprint, hemos seguido participado en el proyecto todos los miembros del grupo L4-4, con una media de trabajo similar.
+En este segundo sprint, hemos seguido participando en el proyecto todos los miembros del grupo L4-4, con una media de trabajo similar.
+
+## Aspectos positivos:
+
+Cumplimiento de Objetivos: Se alcanzó la meta del 40% de historias de usuario completadas, manteniendo un ritmo de trabajo adecuado y cumpliendo con los plazos establecidos.
+Documentación del Diseño: La creación y documentación de las decisiones de diseño y el diagrama de capas facilitaron la alineación del equipo y la definición de una arquitectura sólida.
+Calidad del Código: La refactorización y las pruebas unitarias implementadas han asegurado que el código se mantenga limpio, funcional y fácil de modificar en el futuro.
+Primeras Pruebas Especificadas: La creación de un plan de pruebas y las matrices de trazabilidad proporcionan una guía sólida para el control de calidad en los siguientes sprints.
 
 ## Aspectos negativos:
 
 Hemos tenido varios problemas a la hora de la implementación ya que hay muchas cosas que no sabíamos hacer debido a nuestro desconocimiento. La creación de pruebas unitarias fue más laboriosa de lo previsto debido a que es la primera vez que llevamos a cabo la implementación de estos tests. Algunas decisiones de diseño requerían evaluar múltiples alternativas y todos los miembros del grupo tuvimos que llegar a un consenso y las decisiones se documentaron adecuadamente.
+Además, en los últimos días antes de este entregable, tuvimos una carga de trabajo mayor a la prevista debido a que nos dejamos ir demasiado.
 
 ## Lecciones aprendidas: 
 
@@ -30,4 +38,4 @@ Para llevar a cabo este sprint se ha usado https://marvelapp.com/ para la creaci
 
 ## Reflexión final:
 
-A pesar de la entrega de todas las tareas solicitadas, en futuros sprints se trabajará en mejorar la definición de todos los aspectos del documento, ya que en este primer sprint solamente se han llevado a cabo bocetos o ideas ciegas de lo que el usuario puede hacer/ necesita o las reglas de negocio que el sistema implantará.
+En general, el Sprint 2 fue exitoso y se alcanzaron los objetivos establecidos. La combinación de desarrollo, diseño y pruebas sentó una base sólida para las siguientes fases del proyecto. La implementación de buenas prácticas como la refactorización y las pruebas unitarias ha contribuido significativamente a la calidad y la sostenibilidad del código. Con las acciones de mejora identificadas, el equipo está en una posición favorable para continuar el desarrollo con éxito en el Sprint 3.
