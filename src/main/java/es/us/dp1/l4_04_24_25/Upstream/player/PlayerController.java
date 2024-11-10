@@ -33,10 +33,7 @@ public class PlayerController {
 
      @GetMapping("/{id}")
     public Player getPlayerById(@PathVariable("id")Integer id){
-        Optional<Player> m= playerService.getPlayerById(id);
-        if(!m.isPresent())
-            throw new ResourceNotFoundException("Player", "id", id);
-        return m.get();
+        return playerService.getPlayerById(id);
     }
     
 }
