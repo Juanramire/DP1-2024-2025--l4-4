@@ -500,7 +500,7 @@ Ahora solo se necesita una clase para ello y lo hace más legible.
 En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
 
 #### Estado inicial del código
-
+```
 @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId){
         Salmon s = salmonRepository.getSalmonById(salmonId);
@@ -520,13 +520,15 @@ En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a o
         t.setSalmon(sal);
         save(t);
     }
-    
+    ```
 #### Estado del código refactorizado
 #### TileRepository
+```
 @Query("SELECT t FROM Tile t JOIN t.salmons s WHERE s.id = :id")
     Optional<Tile> findTileBySalmonId(@Param("id") int id) throws DataAccessException;
-
+```
 #### TileService
+```
  @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId){
         Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);
@@ -553,7 +555,7 @@ En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a o
             throw new IllegalArgumentException("La loseta no tiene espacio suficiente");
         }
     }
-
+```
 #### Problema que nos hizo realizar la refactorización
 Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
