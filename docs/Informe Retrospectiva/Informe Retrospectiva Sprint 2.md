@@ -25,3 +25,11 @@ Hemos obtenido una mayor comprensión en la herramienta de GitHub, así como una
 ## Aspectos a mejorar en futuros Sprints:
 
 Concreción de los mockups, mejoras en ciertos puntos de la implementación, las historias de usuario y reglas de negocio. Todos estos aspectos se definirán en sprints posteriores cuando el juego se empiece a implementar en mayores cantidades y obtengamos un mejor punto de vista de las posibles nuevas reglas de negocio y consecuencias que tendrá cada historia de usuario.
+
+## Aplicaciones externas que hemos usado:
+
+Para llevar a cabo este sprint se ha usado https://marvelapp.com/ para la creación de mockups,  https://chat.openai.com para contrastar información y dudas, y https://www.planttext.com para la creación de los distintos diagramas a través de código
+
+## Reflexión final:
+
+A pesar de la entrega de todas las tareas solicitadas, en futuros sprints se trabajará en mejorar la definición de todos los aspectos del documento, ya que en este primer sprint solamente se han llevado a cabo bocetos o ideas ciegas de lo que el usuario puede hacer/ necesita o las reglas de negocio que el sistema implantará.
