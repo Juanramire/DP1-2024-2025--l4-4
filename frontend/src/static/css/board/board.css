@@ -17,7 +17,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px; /* Sin espacio entre filas */
+    gap: 1px; /* Sin espacio entre filas */
+    margin-left: 50px;
+    margin-right: 50px;
 }
 
 .board-row {
@@ -40,13 +42,49 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
     color: #333;
     margin: 0;
-    margin-bottom: 10px; /* Espacio entre filas */
+    margin-bottom: 1px; /* Espacio entre filas */
 }
 
 .board-cell:hover {
     background-color: lightblue; /* Color de fondo al pasar el puntero (por ejemplo, azul claro) */
 }
 
+.player-cell{
+    clip-path: polygon(
+        50% 0%, 
+        100% 25%, 100% 75%, 
+        50% 100%, 
+        0% 75%, 0% 25%
+    );
+    margin-left: 15px;
+    margin-right: 25px;
+}
+
+.circle {
+    width: 120px;
+    height: 120px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../../images/logo_upstream.jpg');
+    background-size: cover;
+    border-radius: 50%;
+    margin: 250px;
+    margin-left: 0px; /* Ajusta este valor para mover más a la izquierda */
+    display: inline-block;
+  }
+
+  .player-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px; /* Espacio debajo del nombre */
+  }
+
+  .player-name {
+    font-size: 16px;
+    color: #333;
+    margin-top: 5px; /* Espacio entre el círculo y el nombre */
+    text-align: center;
+  }
+  
+  
