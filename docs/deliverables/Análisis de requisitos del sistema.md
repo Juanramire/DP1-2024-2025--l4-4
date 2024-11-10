@@ -103,8 +103,7 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 
 
 
-### H6-(ISSUE#28): Editar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/97]) 
-Como jugador quiero que el sistema me permita editar una partida que he creado. 
+
 
 ### H6-(ISSUE#28): Editar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/97]) 
 Como jugador quiero que el sistema me permita editar una partida que he creado. 
