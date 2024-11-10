@@ -1,15 +1,11 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
-import java.util.List;
-import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class TileService {
-    /*
+    
     private final TileRepository tileRepository;
 
     @Autowired
@@ -17,8 +13,8 @@ public class TileService {
         this.tileRepository = tileRepository;
     }
 
-    @Transactional(readOnly = true)
-    public List<Tile> getAllTile(){
+    /* @Transactional(readOnly = true)
+    public Iterable<Tile> getAllTile(){
         return tileRepository.findAll();
     }
 
@@ -38,9 +34,10 @@ public class TileService {
         tileRepository.deleteById(id);
     }
 
-   /*  @Transactional
+    @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId){
-        Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);
+        Object salmonRepository;
+                Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);
         Optional<Tile> to = tileRepository.getTileById(tileId);
         if (so.isEmpty() || to.isEmpty()) {
             throw new IllegalArgumentException("Salmón o loseta no encontrados");
@@ -64,6 +61,6 @@ public class TileService {
         }else{
             throw new IllegalArgumentException("La loseta no tienen ");
         }
-    }  */
+    } */
     
 }

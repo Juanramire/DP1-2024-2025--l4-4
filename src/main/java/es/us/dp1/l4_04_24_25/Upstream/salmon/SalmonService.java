@@ -1,0 +1,100 @@
+package es.us.dp1.l4_04_24_25.Upstream.salmon;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
+
+@Service
+public class SalmonService {
+
+    private final SalmonRepository salmonRepository;
+
+    @Autowired
+    public SalmonService(SalmonRepository salmonRepository) {
+        this.salmonRepository = salmonRepository;
+    }
+
+    public boolean swim(Salmon salmonOrigin,Tile swimDestination) {
+        if (swimDestination == null) {
+            System.out.println("Invalid swim destination.");
+            return false;  // Si la loseta de destino es inválida, no hace nada
+        }
+
+        // Actualizar la posición del salmón a la de la loseta de destino
+        salmonOrigin.setX(swimDestination.getX());
+        salmonOrigin.setY(swimDestination.getY());
+
+        return true;  
+    }
+
+    public boolean jump(Salmon salmonOrigin,Tile jumpDestination) {
+        if (jumpDestination == null) {
+            System.out.println("Invalid swim destination.");
+            return false;  // Si la loseta de destino es inválida, no hace nada
+        }
+
+        // Actualizar la posición del salmón a la de la loseta de destino
+        salmonOrigin.setX(jumpDestination.getX());
+        salmonOrigin.setY(jumpDestination.getY());
+
+        return true;  
+    }
+
+    private boolean canMoveToTile(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+
+        // Los movimientos válidos son aquellos en los que las coordenadas
+        // (x, y) de la loseta de destino son adyacentes a las del salmón.
+        boolean isAdjacent = (Math.abs(salmon.getX()- targetX) == 1 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX);           // Movimiento vertical
+
+        return isAdjacent;
+    }
+    private boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+
+        // Los movimientos válidos son aquellos en los que las coordenadas
+        // (x, y) de la loseta de destino son adyacentes a las del salmón.
+        boolean canJump = (Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX);           // Movimiento vertical
+
+        return canJump;
+    }
+
+    public boolean swim(Integer salmonId, Tile destinationTile) {
+        Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
+        if (salmonOptional.isPresent()) {
+            Salmon salmon = salmonOptional.get();
+
+            // Verificar si el salmón puede nadar a la loseta de destino.
+            if (canMoveToTile(salmon, destinationTile)) {
+                swim(salmon, destinationTile);
+                salmonRepository.save(salmon);
+                return true;
+            }
+        }
+        return false;
+    }
+    public boolean jump(Integer salmonId, Tile destinationTile) {
+        Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
+        if (salmonOptional.isPresent()) {
+            Salmon salmon = salmonOptional.get();
+
+            // Verificar si el salmón puede saltar a la loseta de destino.
+            if (canJumpToTile(salmon, destinationTile)) {
+                jump(salmon, destinationTile);
+                salmonRepository.save(salmon);
+                return true;
+            }
+        }
+        return false;
+    }
+   
+}
