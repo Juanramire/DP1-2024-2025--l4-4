@@ -492,6 +492,6 @@ export default function AchievementList() {
 }
 ```
 #### Problema que nos hizo realizar la refactorización
-_Ej: Era difícil añadir información para implementar la lógica de negocio en cada una de las fases del juego (en nuestro caso varía bastante)_
+Se necesitaban dos clases para una solo función, donde dependiendo si eras administrador o jugador te mostraba la opción de crear un logro o no.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
-_Ej: Ahora podemos añadir arbitrariamente los datos que nos hagan falta al contexto de la partida para que sea más sencillo llevar a cabo los turnos y jugadas_
+Ahora solo se necesita una clase para ello y lo hace más legible. 
