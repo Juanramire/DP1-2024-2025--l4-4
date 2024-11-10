@@ -353,7 +353,6 @@ export default function AchievementListPlayer() {
 }
 ```
 
-```
 _Puedes añadir información sobre el lenguaje concreto en el que está escrito el código para habilitar el coloreado de sintaxis tal y como se especifica en [este tutorial](https://docs.github.com/es/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks)_
 
 #### Estado del código refactorizado
