@@ -492,6 +492,6 @@ export default function AchievementList() {
 }
 ```
 #### Problema que nos hizo realizar la refactorización
-Se necesitaban dos clases para una solo función, donde dependiendo si eras administrador o jugador te mostraba la opción de crear un logro o no.
+Se necesitaban dos clases para una solo función, donde dependiendo si eras administrador o jugador te mostraba la opción de crear un logro, editarlo o eliminarlo o no te mostraba nada.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
 Ahora solo se necesita una clase para ello y lo hace más legible. 
