@@ -1,4 +1,4 @@
-# Informe de retrospectiva Sprint 1
+# Informe de retrospectiva Sprint 2
 
 ## Introducción: 
 
@@ -13,3 +13,15 @@ Se lograron entregar las funcionalidades principales como las historias de usuar
 ## Participantes:
 
 En este primer sprint, han participado en el proyecto todos los miembros del grupo L4-4, con una media de trabajo similar.
+
+## Aspectos negativos:
+
+Trabajar telemáticamente, debido a la imposibilidad de reunirnos presencialmente, hizo que todo este proceso sea menos fluido. Por otra parte, cabe destacar una falta de organización, cada integrante ha realizado en orden distinto los apartados del proyecto en sus horas libres, aunque siempre pidiendo opinión al resto de participantes de su trabajo realizado en el proyecto.
+
+## Lecciones aprendidas: 
+
+Hemos obtenido una mayor comprensión en la herramienta de GitHub, así como una mejor visión del trabajo en equipo y conocimiento en la distribución de un videojuego.
+
+## Aspectos a mejorar en futuros Sprints:
+
+Concreción de los mockups, mejoras en ciertos puntos de la implementación, las historias de usuario y reglas de negocio. Todos estos aspectos se definirán en sprints posteriores cuando el juego se empiece a implementar en mayores cantidades y obtengamos un mejor punto de vista de las posibles nuevas reglas de negocio y consecuencias que tendrá cada historia de usuario.
