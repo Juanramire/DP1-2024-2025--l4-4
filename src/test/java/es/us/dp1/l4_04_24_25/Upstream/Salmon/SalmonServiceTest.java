@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.Salmon;
+package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -12,9 +12,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
-import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
-import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 
 @ExtendWith(MockitoExtension.class)
