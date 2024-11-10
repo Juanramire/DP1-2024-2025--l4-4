@@ -1,5 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
@@ -32,9 +33,12 @@ public class Tile extends BaseEntity {
         this.y = y;
     }
 
+     // Constructor sin parámetros (necesario para JPA)
+     public Tile() {}
+
     @OneToMany
     @JoinColumn(name = "salmon_id")
-    private List<Salmon> salmons;
+    private List<Salmon> salmons = new ArrayList<>();
 
     public void addSalmon(Salmon salmon){
         this.salmons.add(salmon);

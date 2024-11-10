@@ -21,12 +21,14 @@ public class Salmon extends BaseEntity {
 
     private int x;
 
-    private int y;
+    private int y;  
 
     public Salmon(int x , int y){
         this.x = x;
         this.y = y;
     }
+       // Constructor sin parámetros (necesario para JPA)
+       public Salmon() {}
 
     @Enumerated(EnumType.STRING)
     private SalmonState state;
