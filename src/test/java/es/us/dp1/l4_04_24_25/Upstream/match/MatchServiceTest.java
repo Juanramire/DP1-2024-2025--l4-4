@@ -22,7 +22,7 @@ import es.us.dp1.l4_04_24_25.Upstream.user.User;
 
 
 @ExtendWith(MockitoExtension.class)
-public class MatchTest {
+public class MatchServiceTest {
 
     //Lo que necesita el matchService
     @Mock
@@ -60,7 +60,6 @@ public class MatchTest {
         when(matchRepository.findById(anyInt())).thenReturn(Optional.of(match));
         matchService.findPlayersByMatchId(2);
         verify(match).getPlayers();
-
     }
 
     @Test
@@ -85,12 +84,4 @@ public class MatchTest {
         matchService.addPlayerToMatch(5, mock(User.class));
         verify(playerRepository).save(any(Player.class));
     }
-
-
-
-
-
-    
-
-    
 }

@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+
 
 @Service
 public class PlayerService {
@@ -29,7 +31,7 @@ public class PlayerService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Player> getPlayerById(Integer id){
-        return playerRepository.findById(id);
+    public Player getPlayerById(Integer id){
+        return playerRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("player", "id", id));
     }
 }
