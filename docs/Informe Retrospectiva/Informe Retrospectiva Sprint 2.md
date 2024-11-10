@@ -23,15 +23,21 @@ Además, en los últimos días antes de este entregable, tuvimos una carga de tr
 
 ## Lecciones aprendidas: 
 
-Hemos obtenido una mayor comprensión en la herramienta de GitHub, así como una mejor visión del trabajo en equipo y conocimiento en la distribución de un videojuego.
+Documentación Estructurada de Decisiones de Diseño: Documentar las decisiones de diseño de manera clara desde el principio facilitó la comunicación del equipo. Aprendimos que un formato consistente ahorra tiempo y reduce ambigüedades.
+Refactorización Continua: Mantener la refactorización como una práctica regular mejoró la mantenibilidad del código. Aprendimos que es clave incluirla en cada sprint para evitar problemas a largo plazo.
+Pruebas Unitarias: Las pruebas unitarias requieren tiempo de desarrollo y ajustes. Aprendimos a planificar mejor para incluir estas pruebas y aprovechar su beneficio en detección de errores.
+Claridad en Roles y Responsabilidades: Asignar tareas con roles claros fue fundamental. Aprendimos que una mejor distribución previene confusiones y aumenta la eficiencia, sin dejar de lado el trabajo cooperativo.
+Feedback Temprano del Equipo: La retroalimentación temprana del equipo mejoró la calidad de los diagramas y decisiones de diseño. Aprendimos a involucrar al equipo desde etapas tempranas para reducir cambios mayores.
+
 
 ## Aspectos a mejorar en futuros Sprints:
 
-Concreción de los mockups, mejoras en ciertos puntos de la implementación, las historias de usuario y reglas de negocio. Todos estos aspectos se definirán en sprints posteriores cuando el juego se empiece a implementar en mayores cantidades y obtengamos un mejor punto de vista de las posibles nuevas reglas de negocio y consecuencias que tendrá cada historia de usuario.
+Debemos detallar aún más los casos de prueba para asegurar una cobertura completa de las funcionalidades, incluyendo pruebas para los casos de borde y posibles excepciones. En relación con la planificación de la refactorización en etapas para evitar que afecte el flujo de desarrollo en futuras tareas del sprint.
+También tenemos que mejorar la distribución de la carga del trabajo durante el mes para que no se nos eche el tiempo encima como nos ha pasado en este sprint.
 
 ## Aplicaciones externas que hemos usado:
 
-Para llevar a cabo este sprint se ha usado https://marvelapp.com/ para la creación de mockups,  https://chat.openai.com para contrastar información y dudas, y https://www.planttext.com para la creación de los distintos diagramas a través de código
+Para llevar a cabo este sprint se ha usado https://plantUML.com para llevar a cabo el diagrama de capas, https://chat.openai.com para contrastar información y dudas, y https://www.planttext.com para la modificación de los diagramas conceptual y de diseño.
 
 ## Reflexión final:
 
