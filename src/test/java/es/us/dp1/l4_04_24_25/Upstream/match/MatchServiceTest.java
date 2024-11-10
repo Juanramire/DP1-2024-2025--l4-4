@@ -60,7 +60,6 @@ public class MatchServiceTest {
         when(matchRepository.findById(anyInt())).thenReturn(Optional.of(match));
         matchService.findPlayersByMatchId(2);
         verify(match).getPlayers();
-
     }
 
     @Test
@@ -85,12 +84,4 @@ public class MatchServiceTest {
         matchService.addPlayerToMatch(5, mock(User.class));
         verify(playerRepository).save(any(Player.class));
     }
-
-
-
-
-
-    
-
-    
 }

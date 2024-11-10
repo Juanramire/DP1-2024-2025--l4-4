@@ -70,7 +70,7 @@ export default function PlayerList() {
   const handlePlay = (event) => {
     event.preventDefault();
     
-    // Crear el board en la base de datos y obtener el `boardId`
+    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController)
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
       headers: {
@@ -85,6 +85,7 @@ export default function PlayerList() {
         return response.json();
       })
       .then((data) => {
+        //Navega a ese board que ya ha cerado
         const boardId = data.id;
         navigate(`/board/${boardId}`);
       })
