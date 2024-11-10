@@ -121,7 +121,7 @@ Inconvenientes: Puede confundir a los usuarios si no comprenden cuándo o por qu
 
 Finalmente, se optó por la alternativa 2.b (icono de “ojo” que permite alternar la visibilidad de la contraseña) debido l control total por parte del usuario sobre cuándo mostrar u ocultar su contraseña. Esta solución fue la preferida dado que reduce la frustración del usuario sin introducir complejidad innecesaria y proporciona una experiencia intuitiva y fácilmente adaptable. Además, este enfoque minimiza el riesgo de exposición de la contraseña al no mostrarla automáticamente, sino solo bajo solicitud explícita del usuario, maximizando así tanto la seguridad como la facilidad de uso.
 
-## Decisión 2: Restricción de edición de partidas solo para el creador
+### Decisión 2: Restricción de edición de partidas solo para el creador
 #### Descripción del problema:
 
 Durante el desarrollo de creación de partidas en la aplicación, se planteó la necesidad de controlar quién puede editar los detalles de una partida una vez creada. En el diseño original, cualquier jugador participante en la partida podía visualizar la opción de edición. Sin embargo, esto generaba aumentaba el riesgo de conflictos si varios usuarios intentaban editar la partida simultáneamente. Era fundamental que el creador de la partida fuera el único con permiso para modificarla, asegurando así que los detalles de la partida permanecieran controlados por un único usuario.
@@ -145,7 +145,7 @@ Inconvenientes: Agrega complejidad al diseño de la aplicación y podría result
 #### Justificación de la solución adoptada: 
 Se seleccionó la alternativa 2.b en la cual solo el creador de la partida puede editarla y los demás usuarios no visualizan la opción de edición. Esta solución fue elegida por su simplicidad y su enfoque en la claridad y la consistencia de los datos, al evitar la posibilidad de cambios accidentales por parte de otros jugadores. Además, elimina confusiones en la interfaz al no mostrar funciones innecesarias para los usuarios que no tienen permisos de edición. Esta decisión asegura que la experiencia del usuario sea intuitiva y que la gestión de la partida permanezca bajo el control de quien la creó, manteniendo la organización del sistema y la estabilidad de los datos de las partidas.
 
-## Decisión 3: Configuración de privacidad de partidas mediante contraseña
+### Decisión 3: Configuración de privacidad de partidas mediante contraseña
 #### Descripción del problema:
 
 Para gestionar el acceso a las partidas en la aplicación, surgió la necesidad de establecer un mecanismo que permitiera distinguir entre partidas públicas y privadas. Esto daría a los usuarios control sobre quién puede unirse a sus partidas. La opción más sencilla y accesible para los usuarios era la de configurar una partida como privada al añadir una contraseña durante el proceso de creación. Sin embargo, esto requería definir un flujo claro: en caso de que el usuario dejara el campo de contraseña vacío, la partida se crearía como pública y estaría abierta a cualquier jugador.
