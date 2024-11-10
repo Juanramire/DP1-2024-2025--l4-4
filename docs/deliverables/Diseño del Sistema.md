@@ -96,58 +96,78 @@ Describir porqué era interesante aplicar el patrón.
 ## Decisiones de diseño
 _En esta sección describiremos las decisiones de diseño que se han tomado a lo largo del desarrollo de la aplicación que vayan más allá de la mera aplicación de patrones de diseño o arquitectónicos._
 
-### Decisión X
-#### Descripción del problema:*
+### Decisión 1: Implementación de la visibilidad de la contraseña mediante el icono de ojo
+#### Descripción del problema:
 
-Describir el problema de diseño que se detectó, o el porqué era necesario plantearse las posibilidades de diseño disponibles para implementar la funcionalidad asociada a esta decisión de diseño.
+Uno de los requerimientos de usabilidad identificados durante el desarrollo de la aplicación era facilitar al usuario la posibilidad de ver su contraseña mientras la ingresa al crear o editar un partido. Esto permitiría reducir los errores al introducir la contraseña y mejorar la experiencia del usuario. Sin embargo, implementar esta función implicaba tomar decisiones de diseño respecto a la interfaz y la seguridad de los usuarios.
 
 #### Alternativas de solución evaluadas:
-Especificar las distintas alternativas que se evaluaron antes de seleccionar el diseño concreto implementado finalmente en el sistema. Si se considera oportuno se pude incluir las ventajas e inconvenientes de cada alternativa
+#### Alternativa 1.a: No mostrar ninguna opción de visibilidad de contraseña, dejando la entrada oculta por defecto.
+
+Ventajas: Se mantiene la entrada de la contraseña completamente privada y evita posibles exposiciones de la misma en situaciones públicas.
+Inconvenientes: Podría generar frustración en los usuarios debido a errores al escribir la contraseña sin poder visualizarla.
+
+#### Alternativa 1.b: Implementar un icono de “ojo” para permitir al usuario alternar entre ver y ocultar la contraseña.
+
+Ventajas: Mejora la experiencia del usuario al permitirle verificar visualmente la contraseña si lo desea. Esto ayuda a reducir errores de tecleo y posibles fricciones en el proceso de inicio de sesión.
+Inconvenientes: Existe un pequeño riesgo de que otros puedan ver la contraseña si el usuario elige mostrarla en un entorno inseguro.
+
+#### Alternativa 1.c: Activar la visibilidad de la contraseña de manera automática durante un periodo breve después de que el usuario la escribe, desactivándose automáticamente luego de unos segundos.
+
+Ventajas: Proporciona un equilibrio entre facilidad de uso y seguridad, al mostrar la contraseña solo brevemente.
+Inconvenientes: Puede confundir a los usuarios si no comprenden cuándo o por qué la contraseña se oculta automáticamente. Además, requiere implementar una lógica de temporización adicional, lo que añade complejidad.
 
 #### Justificación de la solución adoptada
 
-Describir porqué se escogió la solución adoptada. Si se considera oportuno puede hacerse en función de qué  ventajas/inconvenientes de cada una de las soluciones consideramos más importantes.
-Os recordamos que la decisión sobre cómo implementar las distintas reglas de negocio, cómo informar de los errores en el frontend, y qué datos devolver u obtener a través de las APIs y cómo personalizar su representación en caso de que sea necesario son decisiones de diseño relevantes.
+Finalmente, se optó por la alternativa 2.b (icono de “ojo” que permite alternar la visibilidad de la contraseña) debido l control total por parte del usuario sobre cuándo mostrar u ocultar su contraseña. Esta solución fue la preferida dado que reduce la frustración del usuario sin introducir complejidad innecesaria y proporciona una experiencia intuitiva y fácilmente adaptable. Además, este enfoque minimiza el riesgo de exposición de la contraseña al no mostrarla automáticamente, sino solo bajo solicitud explícita del usuario, maximizando así tanto la seguridad como la facilidad de uso.
 
-_Ejemplos de uso de la plantilla con otras decisiones de diseño:_
-
-### Decisión 1: Importación de datos reales para demostración
+## Decisión 2: Restricción de edición de partidas solo para el creador
 #### Descripción del problema:
 
-Como grupo nos gustaría poder hacer pruebas con un conjunto de datos reales suficientes, porque resulta más motivador. El problema es al incluir todos esos datos como parte del script de inicialización de la base de datos, el arranque del sistema para desarrollo y pruebas resulta muy tedioso.
+Durante el desarrollo de creación de partidas en la aplicación, se planteó la necesidad de controlar quién puede editar los detalles de una partida una vez creada. En el diseño original, cualquier jugador participante en la partida podía visualizar la opción de edición. Sin embargo, esto generaba aumentaba el riesgo de conflictos si varios usuarios intentaban editar la partida simultáneamente. Era fundamental que el creador de la partida fuera el único con permiso para modificarla, asegurando así que los detalles de la partida permanecieran controlados por un único usuario.
 
 #### Alternativas de solución evaluadas:
+#### Alternativa 2.a: Permitir que todos los participantes puedan editar la partida.
 
-*Alternativa 1.a*: Incluir los datos en el propio script de inicialización de la BD (data.sql).
+Ventajas: Da flexibilidad a los usuarios, especialmente en partidas de equipo, permitiendo a cualquiera hacer ajustes rápidamente.
+Inconvenientes: Puede dar lugar a inconsistencias si varios jugadores realizan ediciones sin coordinación. También existe el riesgo de que un usuario no autorizado modifique detalles críticos de la partida.
 
-*Ventajas:*
-•	Simple, no requiere nada más que escribir el SQL que genere los datos.
-*Inconvenientes:*
-•	Ralentiza todo el trabajo con el sistema para el desarrollo. 
-•	Tenemos que buscar nosotros los datos reales
+#### Alternativa 2.b: Solo el creador de la partida tiene acceso a la opción de edición, y los demás jugadores no pueden ver esta funcionalidad en su interfaz.
 
-*Alternativa 1.b*: Crear un script con los datos adicionales a incluir (extra-data.sql) y un controlador que se encargue de leerlo y lanzar las consultas a petición cuando queramos tener más datos para mostrar.
-*Ventajas:*
-•	Podemos reutilizar parte de los datos que ya tenemos especificados en (data.sql).
-•	No afecta al trabajo diario de desarrollo y pruebas de la aplicación
-*Inconvenientes:*
-•	Puede suponer saltarnos hasta cierto punto la división en capas si no creamos un servicio de carga de datos. 
-•	Tenemos que buscar nosotros los datos reales adicionales
+Ventajas: Garantiza que los cambios sean realizados solo por la persona responsable de la partida, manteniendo la consistencia de los datos. Además, oculta la opción de edición para los demás usuarios, evitando confusiones y reduciendo la interfaz a las opciones necesarias para cada rol.
+Inconvenientes: Limita la capacidad de otros jugadores de realizar ajustes si el creador no está disponible, lo que podría afectar en partidas a largo plazo.
 
-*Alternativa 1.c*: Crear un controlador que llame a un servicio de importación de datos, que a su vez invoca a un cliente REST de la API de datos oficiales de XXXX para traerse los datos, procesarlos y poder grabarlos desde el servicio de importación.
+#### Alternativa 2.c: Permitir la edición solo al creador, pero agregar una función de "solicitud de edición" para que los demás participantes puedan proponer cambios, que el creador podrá aprobar o rechazar.
 
-*Ventajas:*
-•	No necesitamos inventarnos ni buscar nosotros lo datos.
-•	Cumple 100% con la división en capas de la aplicación.
-•	No afecta al trabajo diario de desarrollo y pruebas de la aplicación
-*Inconvenientes:*
-•	Supone mucho más trabajo. 
-•	Añade cierta complejidad al proyecto
+Ventajas: Proporciona una opción intermedia en la que solo el creador edita, pero los demás jugadores pueden sugerir modificaciones, lo que mejora la colaboración en la partida.
+Inconvenientes: Agrega complejidad al diseño de la aplicación y podría resultar confuso para los usuarios. Además, requeriría notificaciones y manejo adicional de solicitudes, aumentando la carga de trabajo para el creador.
 
-*Justificación de la solución adoptada*
-Como consideramos que la división en capas es fundamental y no queremos renunciar a un trabajo ágil durante el desarrollo de la aplicación, seleccionamos la alternativa de diseño 1.c.
+#### Justificación de la solución adoptada: 
+Se seleccionó la alternativa 2.b en la cual solo el creador de la partida puede editarla y los demás usuarios no visualizan la opción de edición. Esta solución fue elegida por su simplicidad y su enfoque en la claridad y la consistencia de los datos, al evitar la posibilidad de cambios accidentales por parte de otros jugadores. Además, elimina confusiones en la interfaz al no mostrar funciones innecesarias para los usuarios que no tienen permisos de edición. Esta decisión asegura que la experiencia del usuario sea intuitiva y que la gestión de la partida permanezca bajo el control de quien la creó, manteniendo la organización del sistema y la estabilidad de los datos de las partidas.
 
-## Refactorizaciones aplicadas
+## Decisión 3: Configuración de privacidad de partidas mediante contraseña
+#### Descripción del problema:
+
+Para gestionar el acceso a las partidas en la aplicación, surgió la necesidad de establecer un mecanismo que permitiera distinguir entre partidas públicas y privadas. Esto daría a los usuarios control sobre quién puede unirse a sus partidas. La opción más sencilla y accesible para los usuarios era la de configurar una partida como privada al añadir una contraseña durante el proceso de creación. Sin embargo, esto requería definir un flujo claro: en caso de que el usuario dejara el campo de contraseña vacío, la partida se crearía como pública y estaría abierta a cualquier jugador.
+
+#### Alternativas de solución evaluadas:
+#### Alternativa 3.a: Hacer que todas las partidas sean privadas y siempre requieran una contraseña.
+
+Ventajas: Mayor control sobre quién puede unirse a las partidas, lo que aumenta la privacidad para todos los usuarios y elimina la posibilidad de que alguien acceda sin permiso.
+Inconvenientes: Obliga a los usuarios a establecer una contraseña cada vez, lo cual puede ser inconveniente y añadir pasos innecesarios en el caso de partidas que quieren ser públicas.
+
+#### Alternativa 3.b: Implementar una opción de "Privacidad" en el formulario de creación de partida, donde el usuario elige explícitamente entre "pública" o "privada", y solo en el caso de ser privada se solicita una contraseña.
+
+Ventajas: Da claridad al usuario al permitirle decidir directamente si la partida es pública o privada, y solo requiere una contraseña en el segundo caso.
+Inconvenientes: Añade un paso adicional en el formulario y se puede alargar el proceso de creación para los usuarios que solo quieren jugar rápidamente.
+
+#### Alternativa 3.c: Crear partidas públicas por defecto si no se introduce una contraseña en el campo correspondiente. Si el usuario introduce una contraseña, la partida se configura automáticamente como privada.
+
+Ventajas: Simplifica el flujo de creación de partidas al no requerir pasos adicionales. Al mismo tiempo, permite al usuario controlar la privacidad de la partida con solo añadir o no una contraseña, haciendo que el proceso sea más rápido e intuitivo.
+Inconvenientes: Podría generar confusión en usuarios que no estén seguros de si una partida es pública o privada hasta después de crearla, aunque este riesgo se minimiza con mensajes claros en la interfaz.
+
+#### Justificación de la solución adoptada: 
+Se seleccionó la alternativa 3.c en la que la partida se configura como pública si el usuario no introduce una contraseña y como privada si la incluye. Esta solución fue preferida por su simplicidad y efectividad, permitiendo a los usuarios elegir el nivel de privacidad de una partida de manera rápida y natural. La decisión también evita añadir pasos adicionales en el proceso de creación, haciendo que la aplicación sea más accesible y rápida de usar. Además, esta configuración intuitiva disminuye la probabilidad de errores, pues el usuario decide la privacidad simplemente dejando el campo vacío o llenándolo con una contraseña.
 
 Si ha hecho refactorizaciones en su código, puede documentarlas usando el siguiente formato:
 
