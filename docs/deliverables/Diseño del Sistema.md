@@ -171,7 +171,7 @@ Se seleccionó la alternativa 3.c en la que la partida se configura como públic
 
 Si ha hecho refactorizaciones en su código, puede documentarlas usando el siguiente formato:
 
-### Refactorización X: 
+### Refactorización 1: 
 En esta refactorización añadimos un mapa de parámtros a la partida para ayudar a personalizar la información precalculada de la que partimos en cada fase del juego.
 #### Estado inicial del código
 ``` 
@@ -495,3 +495,70 @@ export default function AchievementList() {
 Se necesitaban dos clases para una solo función, donde dependiendo si eras administrador o jugador te mostraba la opción de crear un logro, editarlo o eliminarlo o no te mostraba nada.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
 Ahora solo se necesita una clase para ello y lo hace más legible. 
+
+### Refactorización 1: 
+En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
+
+#### Estado inicial del código
+```
+@Transactional
+    public void moveSalmonToTile(Integer salmonId, Integer tileId){
+        Salmon s = salmonRepository.getSalmonById(salmonId);
+        Tile t = tileRepository.getTileById(tileId);
+        List<Tile> tiles = tileRepository.findAll();
+        Optional<Tile> tileWithSalmon = tiles.stream()
+                                     .filter(x -> x.getSalmon() != null && x.getSalmon().getId() == salmonId)
+                                     .findFirst();
+        if(tileWithSalmon.isPresent()){
+            List<Salmon> ls = tileWithSalmon.get().getSalmon(); 
+            ls.removeIf(x -> x.getId() == salmonId); 
+            tileWithSalmon.get().setSalmon(ls);
+            save(tileWithSalmon.get());
+        }
+        List<Salmon> sal = t.getSalmon();
+        sal.add(s);
+        t.setSalmon(sal);
+        save(t);
+    }
+```
+#### Estado del código refactorizado
+##### TileRepository
+```
+@Query("SELECT t FROM Tile t JOIN t.salmons s WHERE s.id = :id")
+    Optional<Tile> findTileBySalmonId(@Param("id") int id) throws DataAccessException;
+```
+##### TileService
+```
+ @Transactional
+    public void moveSalmonToTile(Integer salmonId, Integer tileId){
+        Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);
+        Optional<Tile> to = tileRepository.getTileById(tileId);
+        if (so.isEmpty() || to.isEmpty()) {
+            throw new IllegalArgumentException("Salmón o loseta no encontrados");
+        }
+        if(to.get().getCapacity() > to.get().getSalmons().size()){
+            Tile t = to.get();
+            Salmon s = so.get();
+            Optional<Tile> tileWithSalmon = tileRepository.findTileBySalmonId(salmonId);
+            if(tileWithSalmon.isPresent()){
+                Tile tWS = tileWithSalmon.get();
+                List<Salmon> ls = tWS.getSalmons(); 
+                ls.removeIf(x -> x.getId().equals(salmonId)); 
+                tWS.setSalmons(ls);
+                save(tWS);
+            }
+            List<Salmon> sal = t.getSalmons();
+            sal.add(s); 
+            t.setSalmons(sal);
+            save(t);
+        }else{
+            throw new IllegalArgumentException("La loseta no tiene espacio suficiente");
+        }
+    }
+```
+#### Problema que nos hizo realizar la refactorización
+Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+#### Ventajas que presenta la nueva versión del código respecto de la versión original
+Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
+
+    
