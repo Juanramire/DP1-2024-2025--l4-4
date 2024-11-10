@@ -2,11 +2,15 @@
 
 ## Introducción: 
 
-Fecha: 6 de octubre, 2024.
+Fecha: 10 de Noviembre, 2024.
 
 Equipo: L4-4, (Juan Ramírez, Jesús Villalba, Mario Rivas, Ángel Ferrer, Álvaro Baladrón).
 
-El objetivo principal de este Sprint 2 fue: Ampliar el el documento de requisitos del sistema hasta completar un 40% de las historias de usuario elicitadas, avanzar en la documentación de diseño. Del documento de diseño del sistema, establecer una primera versión de los diagramas de dominio y de capas, además de documentar las decisiones de diseño tomadas así como la rafactorización de código antiguo. Respecto al plan de pruebas, realizar las matrices de trazabilidad para las pruebas implementadas. Por último, en el repositorio asociado al proyecto, implementar las pruebas unitarias relacionadas con los servicios en backend y el 40% de las historias de usuario.
+El objetivo principal de este Sprint 2 fue: 
+Ampliar el el documento de requisitos del sistema hasta completar un 40% de las historias de usuario elicitadas, avanzar en la documentación de diseño. 
+Del documento de diseño del sistema, establecer una primera versión de los diagramas de dominio y de capas, además de documentar las decisiones de diseño tomadas así como la rafactorización de código antiguo. 
+Respecto al plan de pruebas, realizar las matrices de trazabilidad para las pruebas implementadas. 
+Por último, en el repositorio asociado al proyecto, implementar las pruebas unitarias relacionadas con los servicios en backend y el 40% de las historias de usuario.
 
 ## Participantes:
 
