@@ -520,7 +520,7 @@ En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a o
         t.setSalmon(sal);
         save(t);
     }
-    ```
+```
 #### Estado del código refactorizado
 #### TileRepository
 ```
