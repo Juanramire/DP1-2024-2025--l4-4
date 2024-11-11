@@ -189,7 +189,7 @@ Inconvenientes: Requiere el desarrollo de dos pantallas, lo que implica un esfue
 Se seleccionó la alternativa 4.b, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
 
 
-##Refactorizaciones
+## Refactorizaciones
 
 ### Refactorización 1: 
 En esta refactorización añadimos un mapa de parámetros a la partida para ayudar a personalizar la información precalculada de la que partimos en cada fase del juego.
