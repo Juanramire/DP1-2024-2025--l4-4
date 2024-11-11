@@ -40,6 +40,7 @@ En general, el Sprint 2 fue exitoso y se alcanzaron los objetivos establecidos. 
 ## Clockify:
 
 ![image](https://github.com/user-attachments/assets/0114e8b3-6d9b-4cac-9986-54958728aafe)
+![image](https://github.com/user-attachments/assets/0514e620-2a6e-4ed6-814f-f64e8ca93341)
 
 
 
