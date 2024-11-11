@@ -175,18 +175,19 @@ Se seleccionó la alternativa 3.c en la que la partida se configura como públic
 Para mejorar la experiencia de usuario al unirse a partidas, era necesario implementar un flujo diferenciado de acceso según el tipo de partida. Si una partida es pública, cualquier usuario debería poder unirse fácilmente desde una pantalla con un botón de "Join". En el caso de una partida privada, también debería mostrarse el botón de "Join", pero con un campo adicional para ingresar la contraseña.
 
 #### Alternativas de solución evaluadas:
-#### Alternativa 4.a: Crear una pantalla genérica de acceso a partidas, donde el usuario ingrese una contraseña opcionalmente (sin diferenciar entre pública o privada).
 
-Ventajas: Simplifica el desarrollo al usar una sola pantalla de acceso para todas las partidas.
-Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuándo la contraseña es necesaria y cuándo no. 
-
-#### Alternativa 4.b: Crear pantallas diferenciadas para partidas públicas y privadas; la primera solo con un botón de "Join" y la segunda con el botón y un campo para ingresar la contraseña.
+#### Alternativa 4.a: Crear pantallas diferenciadas para partidas públicas y privadas; la primera solo con un botón de "Join" y la segunda con el botón y un campo para ingresar la contraseña.
 
 Ventajas: Mejora la experiencia de usuario al hacer el flujo de acceso claro y adaptado a cada tipo de partida, reduciendo errores y confusión.
 Inconvenientes: Requiere el desarrollo de dos pantallas, lo que implica un esfuerzo adicional de diseño y programación.
 
+#### Alternativa 4.b: Crear una pantalla genérica de acceso a partidas, donde el usuario ingrese una contraseña opcionalmente (sin diferenciar entre pública o privada).
+
+Ventajas: Simplifica el desarrollo al usar una sola pantalla de acceso para todas las partidas.
+Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuándo la contraseña es necesaria y cuándo no. 
+
 #### Justificación de la solución adoptada: 
-Se seleccionó la alternativa 4.b, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
+Se seleccionó la alternativa 4.a, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
 
 
 ## Refactorizaciones
