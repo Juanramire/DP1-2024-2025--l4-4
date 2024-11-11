@@ -51,20 +51,25 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | HU-17: Gestión de logros | [UTB-2:testGetById_Success](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\statistic\AchievementServiceTest.java) | Verifica coge un logro por la id correctamente. | Implementada |Unitaria en backend |
 | HU-18: Crear/Modificar Logros | [UTB-3:testSaveAchievement_Valid](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\statistic\AchievementServiceTest.java) | Verifica que cuando se se crea un nuevo logro se guarde correctamente. | Implementada | Unitaria en backend |
 | HU-19:Gestión de logros | [UTB-4:testDeleteAchievementById](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\statistic\AchievementServiceTest.java) | Verifica que se borre el logro asociado a un id correctamente. | Implementada |Unitaria en backend |
-| HU-07: Crear partida | [UTB-1:serviceCreated ](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que la partida se crea correctamente con los jugadores. | Implementada | Unitaria en backend|
-| HU-11: Mover ficha | [UTB-1:testSwimValidMove](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Salmon\SalmonServiceTest.java) | Verifica el jugador realiza un movimiento de nado válido. | Implementada |Unitaria en backend |
-| HU-11: Mover ficha | [UTB-2:testJumpValidMove](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Salmon\SalmonServiceTest.java) | Verifica el jugador realiza un movimiento de salto válido. | Implementada |Unitaria en backend |
-| HU-23: Visualización de fichas en el tablero | [UTB-1:testMoveSalmonToTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Tile\TileServiceTest.java) | Verifica las fichas que se encuentran en la loseta se guarden correctamente. | Implementada | Unitaria en backend |
-| HU-26: Colocar loseta | [UTB-2:testSaveTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Tile\TileServiceTest.java) | Verifica que seguarde la loseta colocada correctamente. | Implementada |Unitaria en backend |
+| HU-07: Crear partida | [UTB-5:serviceCreated](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que la partida se crea correctamente con los jugadores. | Implementada | Unitaria en backend|
+| HU-11: Mover ficha | [UTB-6:testSwimValidMove](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Salmon\SalmonServiceTest.java) | Verifica el jugador realiza un movimiento de nado válido. | Implementada |Unitaria en backend |
+| HU-11: Mover ficha | [UTB-7:testJumpValidMove](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Salmon\SalmonServiceTest.java) | Verifica el jugador realiza un movimiento de salto válido. | Implementada |Unitaria en backend |
+| HU-23: Visualización de fichas en el tablero | [UTB-8:testMoveSalmonToTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Tile\TileServiceTest.java) | Verifica las fichas que se encuentran en la loseta se guarden correctamente. | Implementada | Unitaria en backend |
+| HU-26: Colocar loseta | [UTB-9:testSaveTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Tile\TileServiceTest.java) | Verifica que seguarde la loseta colocada correctamente. | Implementada |Unitaria en backend |
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
-| Prueba             | HU-01 | HU-02 | HU-03 | HU-04 |
-|--------------------|-------|-------|-------|-------|
-| UTB-1:TestLogin          |   X   |       |       |       |
-| UTB-2:TestRegister       |       |   X   |       |       |
-| UTB-3:TestOrder          |       |       |   X   |       |
-| UTB-4:TestCancelOrder    |       |       |       |   X   |
+| Prueba             | HU-17 | HU-18 | HU-19 | HU-07 | HU-11 | HU-23 | HU-26 |
+|--------------------|-------|-------|-------|-------|-------|-------|-------|
+| UTB-1:testGetAchievement          |   X   |       |       |       |
+| UTB-2:testGetById_Success       |       |   X   |       |       |
+| UTB-3:testSaveAchievement_Valid          |       |       |   X   |       |
+| UTB-4:testDeleteAchievementById    |       |       |       |   X   |
+| UTB-5:serviceCreated    |       |       |       |   X   |
+| UTB-6:testSwimValidMove    |       |       |       |   X   |
+| UTB-7:testJumpValidMove    |       |       |       |   X   |
+| UTB-8:testMoveSalmonToTile    |       |       |       |   X   |
+| UTB-9:testSaveTile    |       |       |       |   X   |
 
 ## 6. Criterios de Aceptación
 
