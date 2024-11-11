@@ -218,6 +218,7 @@ Como administrador quiero que el sistema me permita crear/modificar logros con l
 ### H19-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
 Como jugador quiero ver el número de jugadores actuales en la player list esperando a comenzar la partida.
 
+*- Mockup de la interfaz de usuario H19*
 
 ![image](https://github.com/user-attachments/assets/5cb09198-55e3-4f42-a7b8-3f1db8947f88)
 
@@ -231,6 +232,7 @@ Como creador de la partida quiero que me aparezca un botón de play para iniciar
 
 
 *- Mockup de la interfaz de usuario H20, H21*
+
 ![image](https://github.com/user-attachments/assets/f1e0c1ab-b314-4e44-a17a-baaf7ab3db63)
 
 
