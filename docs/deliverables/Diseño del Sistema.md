@@ -190,6 +190,31 @@ Se seleccionó la alternativa 4.a, creando pantallas diferenciadas para partidas
 
 
 
+
+
+
+### Decisión 5: Control Exclusivo del Comienzo de la Partida por el Creador
+#### Descripción del problema:
+
+Para evitar problemas de sincronización y control en el inicio de la partida, era necesario establecer un mecanismo en el que solo el creador tuviera el permiso de comenzar la partida. Esto asegura que los jugadores tengan tiempo suficiente para unirse y prepararse antes de que la partida comience, y evita que cualquier otro jugador inicie el juego accidentalmente o sin coordinación.
+
+#### Alternativas de solución evaluadas:
+
+#### Alternativa 5.a: Permitir que cualquier jugador pueda iniciar la partida cuando esté listo.
+
+Ventajas: Proporciona flexibilidad a los jugadores y permite que cualquier participante pueda comenzar si el creador no está disponible.
+Inconvenientes: Puede generar caos y problemas de coordinación, ya que la partida podría comenzar sin que todos los jugadores estén preparados.
+
+#### Alternativa 5.b: Restringir el botón de "Play" exclusivamente al creador de la partida, de modo que solo él tenga la capacidad de comenzar el juego.
+
+Ventajas: Mejora la organización y la experiencia de juego al asegurar que todos los jugadores estén preparados y coordinados antes de iniciar.
+Inconvenientes: Depende exclusivamente de la disponibilidad del creador para iniciar la partida, lo que podría ocasionar retrasos si el creador no está listo. 
+
+#### Justificación de la solución adoptada: 
+Se optó por la alternativa 5.b, permitiendo que solo el creador tenga acceso al botón de "Play" para iniciar la partida. Esta decisión garantiza un mejor control y coordinación, ya que el creador tiene la autoridad para iniciar el juego cuando todos los jugadores estén listos. Además, mejora la experiencia general al evitar inicios no planificados.
+
+
+
 ## Refactorizaciones
 
 ### Refactorización 1: 
