@@ -216,6 +216,29 @@ Como administrador quiero que el sistema me permita crear/modificar logros con l
 
 ![image](https://github.com/user-attachments/assets/733b3119-db88-47f0-9cbd-cbbe51a32c6c)
 
+### H18-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
+Como jugador quiero ver el número de jugadores actuales en la player list esperando a comenzar la partida.
+
+### H19-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
+Como jugador quiero ver el número de jugadores actuales esperando a comenzar la partida.
+
+### H20-(ISSUE#101): Ver la lista de jugadores que participarán en la partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/101])
+Como jugador quiero ver el nombre de los jugadores con los que jugaré la partida, una vez metidos en la player list.
+
+### H21-(ISSUE#102): Visualización del botón play([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/102])
+Como creador de la partida quiero que me aparezca un botón de play para iniciar la partida cuando quiera.
+
+### H21-(ISSUE#103): Visualización de player en el tablero ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/103])
+Como jugador quiero ver un icono de cada participante de la partida para poder identificarlos.
+
+### H22-(ISSUE#104): Visualización de las fichas en el tablero ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/104])
+Como jugador quiero ver mis fichas en el tablero para poder planear una estrategia dependiendo del desarrollo de la partida.
+
+### H23-(ISSUE#105): Establecimiento de color de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/105])
+Como jugador quiero ver el color que se me otorga en cada partida para distinguir mis fichas de los demás.
+
+### H24-(ISSUE#106): Establecimiento de turno de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/106])
+Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un orden lógico de turnos.
 
 
 ## Diagrama conceptual del sistema
@@ -243,7 +266,7 @@ Una persona menor de 8 años no podrá registrarse para jugar.
 
 ### R5- Número de jugadores 
 
-De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas (uso de la variante remolino en las losetas de roca). 
+De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas (uso de la variante remolino en las losetas de roca). Además de que no podré participar en una partida donde ya estén jugando 5 jugadores.
 
 ### R6- Reparto de ficha inicial 
 
