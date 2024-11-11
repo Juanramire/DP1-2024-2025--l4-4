@@ -261,6 +261,13 @@ Como jugador quiero ver mis fichas en el tablero para poder planear una estrateg
 ### H24-(ISSUE#105): Establecimiento de color de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/105])
 Como jugador quiero ver el color que se me otorga en cada partida para distinguir mis fichas de los demás.
 
+
+*- Mockup de la interfaz de usuario H22, H23, H24*
+
+![image](https://github.com/user-attachments/assets/62181db8-4179-4913-81e2-50732195fd97)
+
+
+
 ### H25-(ISSUE#106): Establecimiento de turno de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/106])
 Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un orden lógico de turnos.
 
