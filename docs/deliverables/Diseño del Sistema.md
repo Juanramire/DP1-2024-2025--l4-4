@@ -168,7 +168,6 @@ Inconvenientes: Podría generar confusión en usuarios que no estén seguros de 
 Se seleccionó la alternativa 3.c en la que la partida se configura como pública si el usuario no introduce una contraseña y como privada si la incluye. Esta solución fue preferida por su simplicidad y efectividad, permitiendo a los usuarios elegir el nivel de privacidad de una partida de manera rápida y natural. La decisión también evita añadir pasos adicionales en el proceso de creación, haciendo que la aplicación sea más accesible y rápida de usar. Además, esta configuración intuitiva disminuye la probabilidad de errores, pues el usuario decide la privacidad simplemente dejando el campo vacío o llenándolo con una contraseña.
 
 
-
 ### Decisión 4: Pantallas de Acceso Diferenciadas para Partidas Públicas y Privadas
 #### Descripción del problema:
 
@@ -188,6 +187,7 @@ Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuán
 
 #### Justificación de la solución adoptada: 
 Se seleccionó la alternativa 4.a, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
+
 
 
 ## Refactorizaciones
