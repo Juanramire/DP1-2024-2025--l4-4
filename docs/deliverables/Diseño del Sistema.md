@@ -171,8 +171,10 @@ Se seleccionó la alternativa 3.c en la que la partida se configura como públic
 
 Si ha hecho refactorizaciones en su código, puede documentarlas usando el siguiente formato:
 
+##Refactorizaciones
+
 ### Refactorización 1: 
-En esta refactorización añadimos un mapa de parámtros a la partida para ayudar a personalizar la información precalculada de la que partimos en cada fase del juego.
+En esta refactorización añadimos un mapa de parámetros a la partida para ayudar a personalizar la información precalculada de la que partimos en cada fase del juego.
 #### Estado inicial del código
 ``` 
 import { Table, Button } from "reactstrap";
@@ -354,8 +356,6 @@ export default function AchievementListPlayer() {
 }
 ```
 
-_Puedes añadir información sobre el lenguaje concreto en el que está escrito el código para habilitar el coloreado de sintaxis tal y como se especifica en [este tutorial](https://docs.github.com/es/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks)_
-
 #### Estado del código refactorizado
 
 ```
@@ -496,7 +496,7 @@ Se necesitaban dos clases para una solo función, donde dependiendo si eras admi
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
 Ahora solo se necesita una clase para ello y lo hace más legible. 
 
-### Refactorización 1: 
+### Refactorización 2: 
 En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
 
 #### Estado inicial del código
