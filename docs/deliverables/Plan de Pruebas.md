@@ -61,7 +61,7 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 
 | Prueba                            | HU-17 | HU-18 | HU-19 | HU-07 | HU-11 | HU-23 | HU-26 |
 |-----------------------------------|-------|-------|-------|-------|-------|-------|-------|
-| UTB-1:testGetAchievement          |   X   |-------|-------|-------|-------|-------|-------|
+| UTB-1:testGetAchievement          |X|-------|-------|-------|-------|-------|-------|
 | UTB-2:testGetById_Success         |   X   |-------|-------|-------|-------|-------|-------|
 | UTB-3:testSaveAchievement_Valid   |-------|   X   |-------|-------|-------|-------|-------|
 | UTB-4:testDeleteAchievementById   |-------|-------|   X   |-------|-------|-------|-------|
