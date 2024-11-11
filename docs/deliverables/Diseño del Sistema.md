@@ -47,7 +47,8 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
 
 
-![your-UML-diagram-name](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/gii-is-DP1/group-project-seed/main/docs/diagrams/LayersUMLPackageDiagram.iuml)
+![VLN1ZjiW5Bpp5IYdvB8_q2fAqjDAQHjjsWz0zgk3YY42lAgrwh_Ns2YCWKRAWSmy3_C6_7nmNbW_z8hTHVDRTCGt5qkEj1TU6itFOYIxuH-CDKeunqz6sFQBqTuQfSX6zAlmpIsXFC8N5PukyQjGlT4b_aCgAj6VhgPnR6wItgadxGixrs3UUTaWWpkKuDLFxGF3EMD_MGhbD3YfQ](https://github.com/user-attachments/assets/8712ae61-566d-465b-817e-9bb1a2da0eb7)
+
 
 
 
@@ -187,10 +188,6 @@ Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuán
 
 #### Justificación de la solución adoptada: 
 Se seleccionó la alternativa 4.a, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
-
-
-
-
 
 
 ### Decisión 5: Control Exclusivo del Comienzo de la Partida por el Creador
