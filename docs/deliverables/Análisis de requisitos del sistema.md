@@ -113,7 +113,7 @@ Como jugador quiero que el sistema me permita crear una partida para jugar.
 Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado o sepa el código de unión. 
 
 
-*- Mockup de las interfaces de usuario H6 y H7*
+*- Mockup de las interfaces de usuario H7 y H8*
 
 
 ![image](https://github.com/user-attachments/assets/1b3a8f0b-3b1e-414e-ba8f-db0b3ffa4d68)
@@ -124,7 +124,7 @@ Como jugador quiero que el sistema me permita unirme a una partida en la cual es
 Como jugador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
 
 
-*- Mockup de la interfaz de usuario H8*
+*- Mockup de la interfaz de usuario H9*
 
 
 ![image](https://github.com/user-attachments/assets/72a0eb9f-5450-495c-8768-f472a9915089)
@@ -135,7 +135,7 @@ Como jugador quiero que el sistema me deje invitar a los amigos que desee (un m�
 Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones no tener que esperar hasta que el resto de los jugadores acaben la partida. 
 
 
-*- Mockup de la interfaz de usuario H9*
+*- Mockup de la interfaz de usuario H10*
 
 
 ![image](https://github.com/user-attachments/assets/a5226fc1-0962-4b25-8a40-e45ee282fbb4)
@@ -152,7 +152,7 @@ Como jugador quiero que el sistema me permita mover una ficha durante una partid
 Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (por ejemplo, un apartado de mensajería).
 
 
-*- Mockup de la interfaz de usuario H11 y H13*
+*- Mockup de la interfaz de usuario H12 y H14*
 
 
 ![image](https://github.com/user-attachments/assets/562dff28-269a-47c1-ab5b-b6510f976579)
@@ -162,7 +162,7 @@ Como jugador quiero que el sistema me permita tener una lista con los amigos que
 ### H13-(ISSUE#34): Añadir amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/34]) 
 Como jugador quiero que el sistema me permita añadir personas a mi lista de amigos para luego poder invitarlos en partidas o unirme a ellos. 
 
-*- Mockup de la interfaz de usuario H12*
+*- Mockup de la interfaz de usuario H13*
 
 
 ![image](https://github.com/user-attachments/assets/a1012a05-f63b-4b94-9437-fcd2efa87f85)
@@ -177,7 +177,7 @@ Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de 
 Como jugador quiero que el sistema me permita cambiar mi estado a "listo para jugar". Una vez todos los jugadores tengan este mismo estado comenzará la regla de negocio R1 (Iniciar partida). 
 
 
-*- Mockup de la interfaz de usuario H14*
+*- Mockup de la interfaz de usuario H15*
 
 
 ![image](https://github.com/user-attachments/assets/07662276-e098-448e-862b-1300094cb93c)
@@ -187,7 +187,7 @@ Como jugador quiero que el sistema me permita cambiar mi estado a "listo para ju
 ### H16-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
 
-*- Mockup de la interfaz de usuario H15*
+*- Mockup de la interfaz de usuario H16*
 
 
 ![image](https://github.com/user-attachments/assets/052a675d-a32e-46a0-9b2b-75d6b5d3148c)
