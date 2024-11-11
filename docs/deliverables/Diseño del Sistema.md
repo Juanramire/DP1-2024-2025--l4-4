@@ -1,7 +1,5 @@
 # Documento de diseño del sistema
 
-_Esta es una plantilla que sirve como guía para realizar este entregable. Por favor, mantén las mismas secciones y los contenidos que se indican para poder hacer su revisión más ágil._ 
-
 ## Introducción
 
 En este proyecto se implementará de forma online el juego Upstream, un juego por turnos de 2 - 5 jugadores. Con una duración aproximada de 20-30 minutos.
@@ -99,7 +97,7 @@ _En esta sección describiremos las decisiones de diseño que se han tomado a lo
 ### Decisión 1: Implementación de la visibilidad de la contraseña mediante el icono de ojo
 #### Descripción del problema:
 
-Uno de los requerimientos de usabilidad identificados durante el desarrollo de la aplicación era facilitar al usuario la posibilidad de ver su contraseña mientras la ingresa al crear o editar un partido. Esto permitiría reducir los errores al introducir la contraseña y mejorar la experiencia del usuario. Sin embargo, implementar esta función implicaba tomar decisiones de diseño respecto a la interfaz y la seguridad de los usuarios.
+Uno de los requerimientos de usabilidad identificados durante el desarrollo de la aplicación era facilitar al usuario la posibilidad de ver su contraseña mientras la ingresa al crear o editar una partida. Esto permitiría reducir los errores al introducir la contraseña y mejorar la experiencia del usuario.
 
 #### Alternativas de solución evaluadas:
 #### Alternativa 1.a: No mostrar ninguna opción de visibilidad de contraseña, dejando la entrada oculta por defecto.
@@ -169,7 +167,7 @@ Inconvenientes: Podría generar confusión en usuarios que no estén seguros de 
 #### Justificación de la solución adoptada: 
 Se seleccionó la alternativa 3.c en la que la partida se configura como pública si el usuario no introduce una contraseña y como privada si la incluye. Esta solución fue preferida por su simplicidad y efectividad, permitiendo a los usuarios elegir el nivel de privacidad de una partida de manera rápida y natural. La decisión también evita añadir pasos adicionales en el proceso de creación, haciendo que la aplicación sea más accesible y rápida de usar. Además, esta configuración intuitiva disminuye la probabilidad de errores, pues el usuario decide la privacidad simplemente dejando el campo vacío o llenándolo con una contraseña.
 
-Si ha hecho refactorizaciones en su código, puede documentarlas usando el siguiente formato:
+
 
 ##Refactorizaciones
 
