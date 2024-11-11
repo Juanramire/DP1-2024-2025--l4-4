@@ -101,7 +101,7 @@ public class MatchController {
 
     @GetMapping("/{matchId}/status")
     public Boolean getMatchStatus(@PathVariable Integer matchId) {
-        Boolean status = matchService.getMatchStatus(matchId); // Ejemplo de uso de un servicio
+        Boolean status = matchService.getMatchStatus(matchId); 
         return status;
     }
 }
