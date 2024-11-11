@@ -15,6 +15,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardRepository;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
@@ -31,11 +32,14 @@ public class MatchServiceTest {
     @Mock
     private PlayerRepository playerRepository;
 
+    @Mock
+    private BoardRepository boardRepository;
+
     private MatchService matchService;
 
     @BeforeEach
     public void setUp (){
-        matchService = new MatchService(matchRepository, playerRepository);
+        matchService = new MatchService(matchRepository, playerRepository, boardRepository);
     }
 
     @Test

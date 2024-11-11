@@ -98,4 +98,10 @@ public class MatchController {
         List<Player> players = matchService.findPlayersByMatchId(matchId);
         return ResponseEntity.ok(players);
     }
+
+    @GetMapping("/{matchId}/status")
+    public Boolean getMatchStatus(@PathVariable Integer matchId) {
+        Boolean status = matchService.getMatchStatus(matchId); 
+        return status;
+    }
 }
