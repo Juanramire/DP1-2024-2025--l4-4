@@ -103,15 +103,13 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 
 
 
-
-
 ### H6-(ISSUE#28): Editar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/97]) 
 Como jugador quiero que el sistema me permita editar una partida que he creado. 
 
-### H6-(ISSUE#28): Crear partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/28]) 
+### H7-(ISSUE#28): Crear partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/28]) 
 Como jugador quiero que el sistema me permita crear una partida para jugar.  
 
-### H7-(ISSUE#29): Unirse a una partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/29]) 
+### H8-(ISSUE#29): Unirse a una partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/29]) 
 Como jugador quiero que el sistema me permita unirme a una partida en la cual esté invitado o sepa el código de unión. 
 
 
@@ -122,7 +120,7 @@ Como jugador quiero que el sistema me permita unirme a una partida en la cual es
 
 
 
-### H8-(ISSUE#30): Invitar amigos a mi partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/30])
+### H9-(ISSUE#30): Invitar amigos a mi partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/30])
 Como jugador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
 
 
@@ -133,7 +131,7 @@ Como jugador quiero que el sistema me deje invitar a los amigos que desee (un m�
 
 
 
-### H9-(ISSUE#31): Abandonar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/31]) 
+### H10-(ISSUE#31): Abandonar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/31]) 
 Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones no tener que esperar hasta que el resto de los jugadores acaben la partida. 
 
 
@@ -144,13 +142,13 @@ Como jugador quiero que el sistema me permita abandonar la partida que estoy jug
 
 
 
-### H10-(ISSUE#32): Mover ficha ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/32]) 
+### H11-(ISSUE#32): Mover ficha ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/32]) 
 Como jugador quiero que el sistema me permita mover una ficha durante una partida para seguir el transcurso del juego. Podemos mover ficha de dos formas distintas: 
 
 - Moverse de una loseta a otra sin obstáculos entre medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. 
 - Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta (no se puede cambiar de dirección durante el salto). 
 
-### H11-(ISSUE#33): Lista de amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/33]) 
+### H12-(ISSUE#33): Lista de amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/33]) 
 Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (por ejemplo, un apartado de mensajería).
 
 
@@ -161,7 +159,7 @@ Como jugador quiero que el sistema me permita tener una lista con los amigos que
 
 
 
-### H12-(ISSUE#34): Añadir amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/34]) 
+### H13-(ISSUE#34): Añadir amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/34]) 
 Como jugador quiero que el sistema me permita añadir personas a mi lista de amigos para luego poder invitarlos en partidas o unirme a ellos. 
 
 *- Mockup de la interfaz de usuario H12*
@@ -171,10 +169,11 @@ Como jugador quiero que el sistema me permita añadir personas a mi lista de ami
 
 
 
-### H13-(ISSUE#35): Eliminar amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/35]) 
+### H14-(ISSUE#35): Eliminar amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/35]) 
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos. 
 
-### H14-(ISSUE#36): Listo para jugar ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/36]) 
+
+### H15-(ISSUE#36): Listo para jugar ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/36]) 
 Como jugador quiero que el sistema me permita cambiar mi estado a "listo para jugar". Una vez todos los jugadores tengan este mismo estado comenzará la regla de negocio R1 (Iniciar partida). 
 
 
@@ -185,7 +184,7 @@ Como jugador quiero que el sistema me permita cambiar mi estado a "listo para ju
 
 
 
-### H15-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
+### H16-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
 
 *- Mockup de la interfaz de usuario H15*
@@ -195,7 +194,7 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 
 
 
-### H16-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
+### H17-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
 Como jugador quiero poder ver los logros disponibles. Y como administrador (desarrollador) quiero poder verlos, crearlos, editarlos o eliminarlos.
 
 Para administradores:
@@ -209,35 +208,43 @@ Para jugadores:
 ![image](https://github.com/user-attachments/assets/2448d61e-e97c-4d81-beae-37b83e221e78)
 
 
-### H17-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
+### H18-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
 Como administrador quiero que el sistema me permita crear/modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
 
 *- Mockup de la interfaz de usuario H17*
 
 ![image](https://github.com/user-attachments/assets/733b3119-db88-47f0-9cbd-cbbe51a32c6c)
 
-### H18-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
+### H19-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
 Como jugador quiero ver el número de jugadores actuales en la player list esperando a comenzar la partida.
 
-### H19-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
-Como jugador quiero ver el número de jugadores actuales esperando a comenzar la partida.
+
+![image](https://github.com/user-attachments/assets/5cb09198-55e3-4f42-a7b8-3f1db8947f88)
+
 
 ### H20-(ISSUE#101): Ver la lista de jugadores que participarán en la partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/101])
 Como jugador quiero ver el nombre de los jugadores con los que jugaré la partida, una vez metidos en la player list.
 
+
 ### H21-(ISSUE#102): Visualización del botón play([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/102])
 Como creador de la partida quiero que me aparezca un botón de play para iniciar la partida cuando quiera.
 
-### H21-(ISSUE#103): Visualización de player en el tablero ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/103])
+
+*- Mockup de la interfaz de usuario H20, H21*
+![image](https://github.com/user-attachments/assets/f1e0c1ab-b314-4e44-a17a-baaf7ab3db63)
+
+
+
+### H22-(ISSUE#103): Visualización de player en el tablero ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/103])
 Como jugador quiero ver un icono de cada participante de la partida para poder identificarlos.
 
-### H22-(ISSUE#104): Visualización de las fichas en el tablero ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/104])
+### H23-(ISSUE#104): Visualización de las fichas en el tablero ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/104])
 Como jugador quiero ver mis fichas en el tablero para poder planear una estrategia dependiendo del desarrollo de la partida.
 
-### H23-(ISSUE#105): Establecimiento de color de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/105])
+### H24-(ISSUE#105): Establecimiento de color de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/105])
 Como jugador quiero ver el color que se me otorga en cada partida para distinguir mis fichas de los demás.
 
-### H24-(ISSUE#106): Establecimiento de turno de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/106])
+### H25-(ISSUE#106): Establecimiento de turno de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/106])
 Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un orden lógico de turnos.
 
 
