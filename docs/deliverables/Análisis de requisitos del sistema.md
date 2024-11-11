@@ -99,12 +99,23 @@ Como jugador o administrador quiero que el sistema me permita iniciar sesión co
 Como jugador o administrador quiero que el sistema me permita cerrar mi sesión para poder iniciar sesión con otras cuentas.  
 
 
+*- Mockup de la interfaz de usuario H5*
+
+
 ![image](https://github.com/user-attachments/assets/9252f1c7-4fc4-4fb1-9253-17e58a9ecbc3)
 
 
 
 ### H6-(ISSUE#28): Editar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/97]) 
 Como jugador quiero que el sistema me permita editar una partida que he creado. 
+
+
+*- Mockup de la interfaz de usuario H6*
+
+
+![image](https://github.com/user-attachments/assets/1f4e05b5-5d1f-474c-9990-efedbaabb619)
+
+
 
 ### H7-(ISSUE#28): Crear partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/28]) 
 Como jugador quiero que el sistema me permita crear una partida para jugar.  
@@ -162,6 +173,7 @@ Como jugador quiero que el sistema me permita tener una lista con los amigos que
 ### H13-(ISSUE#34): Añadir amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/34]) 
 Como jugador quiero que el sistema me permita añadir personas a mi lista de amigos para luego poder invitarlos en partidas o unirme a ellos. 
 
+
 *- Mockup de la interfaz de usuario H13*
 
 
@@ -187,6 +199,7 @@ Como jugador quiero que el sistema me permita cambiar mi estado a "listo para ju
 ### H16-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto.
 
+
 *- Mockup de la interfaz de usuario H16*
 
 
@@ -198,11 +211,13 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 Como jugador quiero poder ver los logros disponibles. Y como administrador (desarrollador) quiero poder verlos, crearlos, editarlos o eliminarlos.
 
 Para administradores:
+
 *- Mockup de la interfaz de usuario H16.1*
 
 ![image](https://github.com/user-attachments/assets/2a6e3d36-8bf7-4905-b31a-82615a2ac93a)
 
 Para jugadores:
+
 *- Mockup de la interfaz de usuario H16.2*
 
 ![image](https://github.com/user-attachments/assets/2448d61e-e97c-4d81-beae-37b83e221e78)
@@ -211,7 +226,7 @@ Para jugadores:
 ### H18-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
 Como administrador quiero que el sistema me permita crear/modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
 
-*- Mockup de la interfaz de usuario H17*
+*- Mockup de la interfaz de usuario H18*
 
 ![image](https://github.com/user-attachments/assets/733b3119-db88-47f0-9cbd-cbbe51a32c6c)
 
