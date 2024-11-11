@@ -59,17 +59,17 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
-| Prueba             | HU-17 | HU-18 | HU-19 | HU-07 | HU-11 | HU-23 | HU-26 |
-|--------------------|-------|-------|-------|-------|-------|-------|-------|
-| UTB-1:testGetAchievement          |   X   |       |       |       |
-| UTB-2:testGetById_Success       |       |   X   |       |       |
-| UTB-3:testSaveAchievement_Valid          |       |       |   X   |       |
-| UTB-4:testDeleteAchievementById    |       |       |       |   X   |
-| UTB-5:serviceCreated    |       |       |       |   X   |
-| UTB-6:testSwimValidMove    |       |       |       |   X   |
-| UTB-7:testJumpValidMove    |       |       |       |   X   |
-| UTB-8:testMoveSalmonToTile    |       |       |       |   X   |
-| UTB-9:testSaveTile    |       |       |       |   X   |
+| Prueba                            | HU-17 | HU-18 | HU-19 | HU-07 | HU-11 | HU-23 | HU-26 |
+|-----------------------------------|-------|-------|-------|-------|-------|-------|-------|
+| UTB-1:testGetAchievement          |   X   |-------|-------|-------|-------|-------|-------|
+| UTB-2:testGetById_Success         |-------|-------|-------|-------|-------|-------|-------|
+| UTB-3:testSaveAchievement_Valid   |-------|-------|-------|-------|-------|-------|-------|
+| UTB-4:testDeleteAchievementById   |-------|-------|-------|-------|-------|-------|-------|
+| UTB-5:serviceCreated              |-------|-------|-------|-------|-------|-------|-------|
+| UTB-6:testSwimValidMove           |-------|-------|-------|-------|-------|-------|-------|
+| UTB-7:testJumpValidMove           |-------|-------|-------|-------|-------|-------|-------|
+| UTB-8:testMoveSalmonToTile        |-------|-------|-------|-------|-------|-------|-------|  
+| UTB-9:testSaveTile                |-------|-------|-------|-------|-------|-------|-------|
 
 ## 6. Criterios de Aceptación
 
