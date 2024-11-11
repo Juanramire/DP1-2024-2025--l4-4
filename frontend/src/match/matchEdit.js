@@ -136,6 +136,7 @@ export default function MatchEdit() {
               onChange={handleChange}
               className="custom-input"
               min="1" // optional: ensures at least one player
+              max="5"
             />
           </div>
 
