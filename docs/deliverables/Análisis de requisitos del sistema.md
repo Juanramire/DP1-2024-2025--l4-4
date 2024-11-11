@@ -277,6 +277,8 @@ Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un 
 ![image](https://github.com/user-attachments/assets/f280a7db-3e4a-4305-b356-4059c568da95)
 
 
+### H26-(ISSUE#108): Establecimiento de turno de jugador ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/108])
+Como jugador quiero colocar una loseta cada vez que sea mi turno a la hora de montar el tablero para empezar a jugar.
 
 ## Diagrama conceptual del sistema
 
