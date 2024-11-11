@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardRepository;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
@@ -17,11 +19,13 @@ public class MatchService {
 
     private final MatchRepository matchRepository;
     private final PlayerRepository playerRepository;
+    private final BoardRepository boardRepository;
 
     @Autowired
-    public MatchService(MatchRepository matchRepository, PlayerRepository playerRepository) {
+    public MatchService(MatchRepository matchRepository, PlayerRepository playerRepository, BoardRepository boardRepository) {
         this.matchRepository = matchRepository;
         this.playerRepository = playerRepository;
+        this.boardRepository = boardRepository;
     }
 
     @Transactional(readOnly = true)
@@ -70,5 +74,11 @@ public class MatchService {
         Match match = matchRepository.findById(matchId)
             .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
         return match.getPlayers();
+    }
+
+    @Transactional(readOnly = true)
+    public Boolean getMatchStatus(Integer matchId) {
+        Optional<Board> board = boardRepository.findBoardByMatchId(matchId);
+        return board.isPresent();
     }
 }

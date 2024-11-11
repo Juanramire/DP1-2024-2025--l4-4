@@ -23,7 +23,6 @@ export default function PlayerList() {
   );
 
   useEffect(() => {
-    // Obtener el nombre de la partida
     fetch(`/api/v1/matches/${matchId}`, {
       headers: {
         Authorization: `Bearer ${jwt}`,
@@ -35,42 +34,16 @@ export default function PlayerList() {
         }
         return response.json();
       })
-      .then((data) => {
-        setMatchName(data.name);
-      })
+      .then((data) => setMatchName(data.name))
       .catch((error) => {
-        console.error("Error fetching match details:", error);
-        setMessage("There was an error fetching match details.");
-        setVisible(true);
-      });
-
-    // Obtener la lista de jugadores
-    fetch(`/api/v1/matches/${matchId}/players`, {
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch players");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        console.log("Data received from API:", data);
-        setPlayers(data);
-      })
-      .catch((error) => {
-        console.error("Error fetching players:", error);
-        setMessage("There was an error fetching players.");
+        setMessage("Error fetching match details.");
         setVisible(true);
       });
   }, [matchId]);
 
   const handlePlay = (event) => {
     event.preventDefault();
-    
-    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController)
+
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
       headers: {
@@ -85,16 +58,42 @@ export default function PlayerList() {
         return response.json();
       })
       .then((data) => {
-        //Navega a ese board que ya ha cerado
         const boardId = data.id;
+        localStorage.setItem('boardId', boardId); // Se guarda localmente para que sea accesible por los dos player
         navigate(`/board/${boardId}`);
+        
       })
       .catch((error) => {
-        console.error("Error creating board:", error);
-        setMessage("There was an error creating the board.");
+        setMessage("Error creating board.");
         setVisible(true);
       });
   };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/matches/${matchId}/status`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => response.json())
+        .then((status) => {
+          if (status) {  // Aquí `status` es directamente el valor true o false
+            clearInterval(interval); // Detiene el polling
+            const storedBoardId = localStorage.getItem('boardId'); //saca la contante local que es accesible por los dos players
+            navigate(`/board/${storedBoardId}`); // Redirige al tablero de la partida
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching match status:", error);
+          setMessage("Error checking match status.");
+          setVisible(true);
+        });
+    }, 5000); // Poll cada 5 segundos
+  
+    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+  }, [matchId, navigate]);
+  
 
   return (
     <div className="matchList-page-container">
