@@ -117,7 +117,7 @@ Inconvenientes: Puede confundir a los usuarios si no comprenden cuándo o por qu
 
 #### Justificación de la solución adoptada
 
-Finalmente, se optó por la alternativa 2.b (icono de “ojo” que permite alternar la visibilidad de la contraseña) debido l control total por parte del usuario sobre cuándo mostrar u ocultar su contraseña. Esta solución fue la preferida dado que reduce la frustración del usuario sin introducir complejidad innecesaria y proporciona una experiencia intuitiva y fácilmente adaptable. Además, este enfoque minimiza el riesgo de exposición de la contraseña al no mostrarla automáticamente, sino solo bajo solicitud explícita del usuario, maximizando así tanto la seguridad como la facilidad de uso.
+Finalmente, se optó por la alternativa 1.b (icono de “ojo” que permite alternar la visibilidad de la contraseña) debido l control total por parte del usuario sobre cuándo mostrar u ocultar su contraseña. Esta solución fue la preferida dado que reduce la frustración del usuario sin introducir complejidad innecesaria y proporciona una experiencia intuitiva y fácilmente adaptable. Además, este enfoque minimiza el riesgo de exposición de la contraseña al no mostrarla automáticamente, sino solo bajo solicitud explícita del usuario, maximizando así tanto la seguridad como la facilidad de uso.
 
 ### Decisión 2: Restricción de edición de partidas solo para el creador
 #### Descripción del problema:
