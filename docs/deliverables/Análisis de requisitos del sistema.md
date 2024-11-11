@@ -272,6 +272,12 @@ Como jugador quiero ver el color que se me otorga en cada partida para distingui
 Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un orden lógico de turnos.
 
 
+*- Mockup de la interfaz de usuario H25*
+
+![image](https://github.com/user-attachments/assets/f280a7db-3e4a-4305-b356-4059c568da95)
+
+
+
 ## Diagrama conceptual del sistema
 
 ![image](https://github.com/user-attachments/assets/51ff76d1-1747-4b30-87c1-cc383dbd827d)
