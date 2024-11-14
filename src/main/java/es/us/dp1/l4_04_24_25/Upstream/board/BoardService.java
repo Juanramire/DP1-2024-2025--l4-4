@@ -36,4 +36,9 @@ public class BoardService {
     public void delete(Integer id) {
         boardRepository.deleteById(id);
     }
+
+    @Transactional(readOnly = true)
+    public Optional<Board> getBoardByMatchId(Integer id) {
+        return boardRepository.findBoardByMatchId(id);
+    }
 }

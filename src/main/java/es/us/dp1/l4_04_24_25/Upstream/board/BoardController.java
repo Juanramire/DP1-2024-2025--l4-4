@@ -3,6 +3,7 @@ package es.us.dp1.l4_04_24_25.Upstream.board;
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.ResponseEntity;
@@ -85,4 +86,11 @@ public class BoardController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/match/{id}")
+    public Board getBoardByMatchId(@PathVariable("id")Integer id){
+        Optional<Board> b = boardService.getBoardByMatchId(id);
+        if(!b.isPresent())
+            throw new ResourceNotFoundException("Board", "match_id", id);
+        return b.get();
+    }
 }
