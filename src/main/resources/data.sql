@@ -20,6 +20,6 @@ INSERT INTO appusers(id,username,password,authority) VALUES (16,'GDT3477','$2a$1
 INSERT INTO appusers(id,username,password,authority) VALUES (17,'CHI1762','$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e',2);
 INSERT INTO appusers(id,username,password,authority) VALUES (18,'MHN4567','$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e',2);
 
-INSERT INTO match(id,name,code,start,finish, user_id, number_of_players) VALUES (1,'Fiesta para todos!!!! UNETE!',null,null,null, 1, 4),
-                                                             (2,'Partida privada ya comenzada','super-secret','2023-04-11 15:20',null, 1, 5),
-                                                             (3,'Partida abierta ya terminada',null,'2023-04-11 18:20','2023-04-11 19:20', 1, 6);
+INSERT INTO match(id,name,code,start,finish, user_id, number_of_players) VALUES (1,'Fiesta para todos!!!! UNETE!',null,null,null, 1, 2),
+                                                             (2,'Partida privada ya comenzada','super-secret','2023-04-11 15:20',null, 1, 4),
+                                                             (3,'Partida abierta ya terminada',null,'2023-04-11 18:20','2023-04-11 19:20', 1, 5);

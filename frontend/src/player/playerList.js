@@ -43,7 +43,8 @@ export default function PlayerList() {
 
   const handlePlay = (event) => {
     event.preventDefault();
-
+    
+    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController)
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
       headers: {
@@ -59,7 +60,6 @@ export default function PlayerList() {
       })
       .then((data) => {
         const boardId = data.id;
-        localStorage.setItem('boardId', boardId); // Se guarda localmente para que sea accesible por los dos player
         navigate(`/board/${boardId}`);
         
       })
@@ -70,18 +70,41 @@ export default function PlayerList() {
   };
 
   useEffect(() => {
+    // Establece un intervalo que se ejecuta cada 5 segundos
     const interval = setInterval(() => {
+      // Realiza una solicitud para obtener el estado del partido
       fetch(`/api/v1/matches/${matchId}/status`, {
         headers: {
           Authorization: `Bearer ${jwt}`,
         },
       })
-        .then((response) => response.json())
+        .then((response) => response.json()) 
         .then((status) => {
           if (status) {  // Aquí `status` es directamente el valor true o false
-            clearInterval(interval); // Detiene el polling
-            const storedBoardId = localStorage.getItem('boardId'); //saca la contante local que es accesible por los dos players
-            navigate(`/board/${storedBoardId}`); // Redirige al tablero de la partida
+            // Si el estado es true, detiene el polling
+            clearInterval(interval);
+            // Realiza una solicitud para obtener el tablero asociado con el partido
+            fetch(`/api/v1/board/match/${matchId}`, {
+              headers: {
+                Authorization: `Bearer ${jwt}`,
+              },
+            })
+              .then((response) => {
+                if (!response.ok) {
+                  
+                  throw new Error("Failed to fetch board by match ID");
+                }
+                return response.json(); 
+              })
+              .then((board) => {
+                const storedBoardId = board.id; // Obtiene el ID del tablero
+                navigate(`/board/${storedBoardId}`); // Redirige al tablero de la partida
+              })
+              .catch((error) => {
+                console.error("Error fetching board by match ID:", error);
+                setMessage("Error fetching board by match ID.");
+                setVisible(true);
+              });
           }
         })
         .catch((error) => {
@@ -89,10 +112,11 @@ export default function PlayerList() {
           setMessage("Error checking match status.");
           setVisible(true);
         });
-    }, 5000); // Poll cada 5 segundos
-  
-    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
-  }, [matchId, navigate]);
+    }, 3000); // Poll cada 3 segundos
+
+    // Limpia el intervalo cuando el componente se desmonte
+    return () => clearInterval(interval);
+  }, [matchId, navigate]); // Dependencias del useEffect: se ejecuta cuando matchId o navigate cambian
   
 
   return (

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Form, Input, Label } from "reactstrap";
 import getErrorModal from "./../util/getErrorModal";
 import getIdFromUrl from "./../util/getIdFromUrl";
-import useFetchState from "./../util/useFetchState";
+import useFetchStateNo from "./../util/useFetchStateNo";
 import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa"; // Iconos de ojo
 
@@ -21,7 +21,7 @@ export default function MatchEdit() {
   
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
-  const [match, setMatch] = useFetchState(
+  const [match, setMatch] = useFetchStateNo(
     emptyMatch,
     `/api/v1/matches/${id}`,
     jwt,

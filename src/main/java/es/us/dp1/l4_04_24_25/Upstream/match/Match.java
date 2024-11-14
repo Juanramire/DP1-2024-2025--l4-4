@@ -23,7 +23,6 @@ public class Match extends NamedEntity {
     private String code;
     private LocalDateTime start;
     private LocalDateTime finish;
-
     private Integer numberOfPlayers;
 
     @OneToMany

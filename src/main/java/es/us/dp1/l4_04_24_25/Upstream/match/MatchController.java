@@ -86,21 +86,21 @@ public class MatchController {
 
     //Para unirse a un juego:
     @PostMapping("/{matchId}/join")
-    public ResponseEntity<String> joinMatch(@PathVariable Integer matchId) {
+    public ResponseEntity<String> joinMatch(@PathVariable("matchId") Integer id) {
         User currentUser = userService.findCurrentUser();
-        matchService.addPlayerToMatch(matchId, currentUser);
+        matchService.addPlayerToMatch(id, currentUser);
         return ResponseEntity.ok("Player joined the match successfully.");
     } 
 
     @GetMapping("/{matchId}/players")
-    public ResponseEntity<List<Player>> getPlayersByMatchId(@PathVariable Integer matchId) {
-        List<Player> players = matchService.findPlayersByMatchId(matchId);
+    public ResponseEntity<List<Player>> getPlayersByMatchId(@PathVariable("matchId") Integer id) {
+        List<Player> players = matchService.findPlayersByMatchId(id);
         return ResponseEntity.ok(players);
     }
 
     @GetMapping("/{matchId}/status")
-    public Boolean getMatchStatus(@PathVariable Integer matchId) {
-        Boolean status = matchService.getMatchStatus(matchId); 
+    public Boolean getMatchStatus(@PathVariable("matchId") Integer id) {
+        Boolean status = matchService.getMatchStatus(id); 
         return status;
     }
 }
