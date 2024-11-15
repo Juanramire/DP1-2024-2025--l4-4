@@ -58,7 +58,7 @@ export default function JoinMatch() {
         if (response.ok) {
           navigate(`/matches/${matchId}/players`);
         } else {
-          setMessage("Invalid code! Please check and try again.");
+          setMessage("Invalid! Please check and try again.");
           setVisible(true);
         }
       })
