@@ -18,8 +18,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -34,10 +37,14 @@ public class MatchController {
 
     private final MatchService matchService;
     private final UserService userService;
+    private final BoardService boardService;
+    private final PlayerService playerService;
 
-    public MatchController(MatchService matchService, UserService userService) {
+    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService) {
         this.matchService = matchService;
         this.userService = userService;
+        this.boardService = boardService;
+        this.playerService = playerService;
     }
 
     @GetMapping
@@ -80,7 +87,16 @@ public class MatchController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteGame(@PathVariable("id")Integer id){
-        if(getMatchById(id)!=null) matchService.delete(id);
+        if(getMatchById(id)!=null) {
+            if(boardService.getBoardByMatchId(id).isPresent()){
+                Board b = boardService.getBoardByMatchId(id).get();
+                boardService.delete(b.getId());
+            }
+            matchService.getMatchById(id).get().getPlayers().forEach(p -> {
+                playerService.delete(p.getId());  
+            });
+            matchService.delete(id);
+        }
         return ResponseEntity.noContent().build();
     }
 
