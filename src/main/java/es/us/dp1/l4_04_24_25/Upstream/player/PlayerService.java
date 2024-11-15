@@ -30,6 +30,11 @@ public class PlayerService {
         return playerRepository.save(p);
     }
 
+    @Transactional
+    public void delete(Integer id) {
+        playerRepository.deleteById(id);
+    }
+
     @Transactional(readOnly = true)
     public Player getPlayerById(Integer id){
         return playerRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("player", "id", id));
