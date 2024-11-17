@@ -45,7 +45,7 @@ public class MatchServiceTest {
     @Test
     public void MatchIdNotExists(){
         when(matchRepository.findById(anyInt())).thenReturn(Optional.empty());
-        assertThrows(ResourceNotFoundException.class, () -> matchService.addPlayerToMatch(5, mock(User.class)));
+        assertThrows(ResourceNotFoundException.class, () -> matchService.addPlayerToMatch(5, mock(User.class), 0));
     }
 
     @Test
@@ -74,7 +74,7 @@ public class MatchServiceTest {
         when(playerlist.size()).thenReturn(5);
         when(match.getPlayers()).thenReturn(playerlist);
         when(matchRepository.findById(5)).thenReturn(Optional.of(match));
-        assertThrows(IllegalArgumentException.class, () -> matchService.addPlayerToMatch(5, mock(User.class)));
+        assertThrows(IllegalArgumentException.class, () -> matchService.addPlayerToMatch(5, mock(User.class), 0));
     }
 
     @Test
@@ -85,7 +85,7 @@ public class MatchServiceTest {
         when(playerlist.size()).thenReturn(2);
         when(match.getPlayers()).thenReturn(playerlist);
         when(matchRepository.findById(5)).thenReturn(Optional.of(match));
-        matchService.addPlayerToMatch(5, mock(User.class));
+        matchService.addPlayerToMatch(5, mock(User.class), 0);
         verify(playerRepository).save(any(Player.class));
     }
 }

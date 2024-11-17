@@ -1,29 +1,54 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
-import { Button, Card, CardBody } from "reactstrap";
+import { Card, CardBody } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
-function getRandomColor() {
-  const letters = '0123456789ABCDEF';
-  let color = '#';
-  for (let i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 16)];
+const getPlayerColor = (colour) => {
+  switch (colour) {
+    case "GREEN":
+      return "green";
+    case "RED":
+      return "red";
+    case "BLUE":
+      return "blue";
+    case "YELLOW":
+      return "yellow";
+    case "ORANGE":
+      return "orange";
+    default:
+      return "black";
   }
-  return color;
-}
+};
 
 export default function BoardList() {
   const { boardId } = useParams();
-  const [board, setBoard] = useState([]);
-  const [numberOfPlayers, setNumberOfPlayers] = useState(0);
-  const [playerColors, setPlayerColors] = useState([]); // Array de colores para los jugadores
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
+  const [numberOfPlayers, setNumberOfPlayers] = useState([]);
+  const [players, setPlayers] = useState([]);
+  const [board, setBoard] = useState([]);
+
+  useEffect(() => {
+    fetch(`/api/v1/board/${boardId}`, {
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => { 
+        setPlayers(data.match.players); 
+        setNumberOfPlayers(data.match.players.length); 
+      })
+      .catch((error) => {
+        setMessage("Error fetching players.");
+        setVisible(true);
+      });
+  }, [boardId]);
 
   useEffect(() => {
     const initialBoard = [
@@ -32,31 +57,6 @@ export default function BoardList() {
       Array(5).fill(null),
     ];
     setBoard(initialBoard);
-
-    fetch(`/api/v1/board/${boardId}`, {
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch board data");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setBoard(data.board || initialBoard);
-        setNumberOfPlayers(data.match.numberOfPlayers);
-
-        // Generamos un color aleatorio para cada jugador
-        const colors = Array.from({ length: data.match.numberOfPlayers }, () => getRandomColor());
-        setPlayerColors(colors);
-      })
-      .catch((error) => {
-        console.error("Error fetching board data:", error);
-        setMessage("There was an error fetching board data.");
-        setVisible(true);
-      });
   }, [boardId]);
 
   const handleCellClick = (rowIndex, colIndex) => {
@@ -87,15 +87,15 @@ export default function BoardList() {
             ))}
           </div>
 
-          {/* Renderizamos el número de jugadores con colores aleatorios */}
+          {/* Renderizamos el número de jugadores con los colores*/}
           <div className="player-list">
             {Array.from({ length: numberOfPlayers }).map((_, index) => (
-              <div
-                key={index}
+              <div 
+                key={index} 
                 className="player-card"
-                style={{ backgroundColor: playerColors[index] }} // Aplicamos el color aleatorio
+                style = {{ backgroundColor: getPlayerColor(players[index].colour) }}
               >
-                Player {index + 1}
+                {players[index].user ? players[index].user.username : "No Username"}
               </div>
             ))}
           </div>

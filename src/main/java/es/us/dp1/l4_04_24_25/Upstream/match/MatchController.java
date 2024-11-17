@@ -88,6 +88,7 @@ public class MatchController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteGame(@PathVariable("id")Integer id){
         if(getMatchById(id)!=null) {
+
             if(boardService.getBoardByMatchId(id).isPresent()){
                 Board b = boardService.getBoardByMatchId(id).get();
                 boardService.delete(b.getId());
@@ -95,6 +96,7 @@ public class MatchController {
             matchService.getMatchById(id).get().getPlayers().forEach(p -> {
                 playerService.delete(p.getId());  
             });
+
             matchService.delete(id);
         }
         return ResponseEntity.noContent().build();
@@ -104,7 +106,8 @@ public class MatchController {
     @PostMapping("/{matchId}/join")
     public ResponseEntity<String> joinMatch(@PathVariable("matchId") Integer id) {
         User currentUser = userService.findCurrentUser();
-        matchService.addPlayerToMatch(id, currentUser);
+        int playerIndex = matchService.findPlayersByMatchId(id).size(); // Obtener el índice del jugador basado en el número de jugadores actuales
+        matchService.addPlayerToMatch(id, currentUser, playerIndex); 
         return ResponseEntity.ok("Player joined the match successfully.");
     } 
 
