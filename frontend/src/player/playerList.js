@@ -120,7 +120,7 @@ export default function PlayerList() {
           setMessage("Error checking match status.");
           setVisible(true);
         });
-    }, 3000); // Poll cada 3 segundos
+    }, 1000); // Poll cada 3 segundos
 
     // Limpia el intervalo cuando el componente se desmonte
     return () => clearInterval(interval);
@@ -148,12 +148,12 @@ export default function PlayerList() {
           </CardBody>
         </Card>
         <div className="text-center mt-3">
-          {players.length === matches.numberOfPlayers && (
-            <Button color="primary" onClick={handlePlay}>
+{/*           {players.length === matches.numberOfPlayers && (
+ */}            <Button color="primary" onClick={handlePlay}>
               Play
             </Button>
-          )}
-        </div>
+{/*           )}
+ */}        </div>
       </div>
     </div>
   );

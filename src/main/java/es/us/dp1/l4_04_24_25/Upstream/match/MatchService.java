@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardRepository;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
@@ -53,8 +54,10 @@ public class MatchService {
         matchRepository.deleteById(id);
     }
 
+    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.BLUE, Colour.YELLOW, Colour.ORANGE};
+
     @Transactional
-    public void addPlayerToMatch(Integer matchId, User user) {
+    public void addPlayerToMatch(Integer matchId, User user, int playerIndex) {
         Match match = matchRepository.findById(matchId)
             .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
 
@@ -66,6 +69,7 @@ public class MatchService {
         Player player = new Player();
         player.setUser(user);
         player.setMatch(match);
+        player.setColour(COLOURS[playerIndex % COLOURS.length]); // Asigna el color basado en el índice del jugador
         playerRepository.save(player);
     }
 
