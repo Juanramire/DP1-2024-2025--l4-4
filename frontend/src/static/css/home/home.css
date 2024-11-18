@@ -65,5 +65,15 @@
     border-radius: 8px; /* Bordes redondeados */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra para el efecto de elevación */
     width: 80%; /* Ancho del recuadro */
-    max-width: 800px; /* Ancho máximo del recuadro */
+    max-width: 1500px; /* Ancho máximo del recuadro */
+}
+
+.custom-button {
+    background-color: darkblue;
+    border-color: darkblue;
+    color: white;
+    font-size: 1.25rem; /* Tamaño de fuente más grande */
+    padding: 0.5rem 1rem; /* Aumenta el padding para hacer el botón más grande */
+    text-decoration: none; /* Elimina el subrayado */
+    border-radius: 8px; /* Bordes redondeados */
 }

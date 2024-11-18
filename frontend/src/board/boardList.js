@@ -7,7 +7,7 @@ import '../static/css/board/board.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
-const colors = ["green", "red", "blue", "yellow", "orange", "purple", "pink", "brown"];
+const colors = ["green", "red", "white", "yellow", "purple"];
 
 const getPlayerColor = () => {
   const randomIndex = Math.floor(Math.random() * colors.length);
