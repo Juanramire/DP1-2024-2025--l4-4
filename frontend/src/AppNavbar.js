@@ -111,7 +111,7 @@ function AppNavbar() {
 
     return (
         <div>
-            <Navbar expand="md" dark color="light">
+            <Navbar expand="md" style={{ backgroundColor: "white" }}>
                 <NavbarBrand href="/">
                     <img src= {logo} style={{ height: 40, width: 220 }} />
                 </NavbarBrand>

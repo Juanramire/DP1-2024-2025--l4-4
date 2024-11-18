@@ -149,7 +149,7 @@ export default function PlayerList() {
         </Card>
         <div className="text-center mt-3">
 {/*           {players.length === matches.numberOfPlayers && (
- */}            <Button color="primary" onClick={handlePlay}>
+ */}            <Button size= 'lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handlePlay}>
               Play
             </Button>
 {/*           )}
