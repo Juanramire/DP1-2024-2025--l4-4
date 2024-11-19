@@ -9,10 +9,22 @@ const jwt = tokenService.getLocalAccessToken();
 
 const colors = ["green", "red", "white", "yellow", "purple"];
 
-const getPlayerColor = () => {
-  const randomIndex = Math.floor(Math.random() * colors.length);
-  return colors[randomIndex];
-};
+const getPlayerColor = (colour) => {
+  switch (colour) {
+    case "GREEN":
+      return "green";
+    case "RED":
+      return "red";
+    case "BLUE":
+      return "blue";
+    case "YELLOW":
+      return "yellow";
+    case "ORANGE":
+      return "orange";
+    default:
+      return "black";
+  }
+}
 
 export default function BoardList() {
   const { boardId } = useParams();
