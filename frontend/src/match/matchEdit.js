@@ -1,7 +1,7 @@
 import { useState } from "react";
 import tokenService from "../services/token.service";
 import { Link } from "react-router-dom";
-import { Form, Input, Label } from "reactstrap";
+import { Button, Form, Input, Label } from "reactstrap";
 import getErrorModal from "./../util/getErrorModal";
 import getIdFromUrl from "./../util/getIdFromUrl";
 import useFetchStateNo from "./../util/useFetchStateNo";
@@ -141,11 +141,11 @@ export default function MatchEdit() {
           </div>
 
           <div className="custom-button-row">
-            <button className="auth-button">Save</button>
+            <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Save</Button>
             <Link
               to={`/matches`}
-              className="auth-button"
-              style={{ textDecoration: "none" }}
+              className="custom-button"
+              size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}
             >
               Cancel
             </Link>

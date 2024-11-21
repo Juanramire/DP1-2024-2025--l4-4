@@ -7,6 +7,8 @@ import '../static/css/board/board.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
+const colors = ["green", "red", "white", "yellow", "purple"];
+
 const getPlayerColor = (colour) => {
   switch (colour) {
     case "GREEN":
@@ -22,7 +24,7 @@ const getPlayerColor = (colour) => {
     default:
       return "black";
   }
-};
+}
 
 export default function BoardList() {
   const { boardId } = useParams();
