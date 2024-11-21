@@ -24,6 +24,8 @@ public class Tile extends BaseEntity {
     @PositiveOrZero
     Integer capacity;
 
+    private String image;
+
     private int x;
 
     private int y;
