@@ -7,7 +7,6 @@ import '../static/css/board/board.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
-const colors = ["green", "red", "white", "yellow", "purple"];
 
 const getPlayerColor = (colour) => {
   switch (colour) {
@@ -38,6 +37,18 @@ export default function BoardList() {
 
 
   useEffect(() => {
+    const initialTiles = [
+      { id: 1, image: "/loseta_agua.png"},
+      { id: 2, image: "image2.png" },
+      { id: 3, image: "image3.png" },
+      { id: 4, image: "image4.png" },
+      { id: 5, image: "image5.png" },
+    ];
+    setTileStack(initialTiles);
+
+  }, []);
+
+  useEffect(() => {
     fetch(`/api/v1/board/${boardId}`, {
       headers: {
         Authorization: `Bearer ${jwt}`,
@@ -47,6 +58,7 @@ export default function BoardList() {
       .then((data) => {
         setPlayers(data.match.players);
         setNumberOfPlayers(data.match.players.length);
+
       })
       .catch((error) => {
         setMessage("Error fetching players.");
@@ -63,25 +75,27 @@ export default function BoardList() {
     setBoard(initialBoard);
   }, [boardId]);
 
-  useEffect(() => {
-    // Inicializa la pila de losetas
-    const initialTileStack = ["Tile1", "Tile2", "Tile3", "Tile4", "Tile5"];
-    setTileStack(initialTileStack);
-  }, []);
+
 
   const handleCellClick = (rowIndex, colIndex) => {
     console.log(`Cell clicked: Row ${rowIndex}, Column ${colIndex}`);
   };
 
   const handleTileClick = (tile) => {
-    console.log(`Tile clicked: ${tile}`);
+    console.log(`Tile clicked: ${tile.id}`);
   };
 
   const handleCellDrop = (e, rowIndex, colIndex) => {
-    const tile = e.dataTransfer.getData("tile");
+    const tileId = e.dataTransfer.getData("tileId");
+    const tileImage = e.dataTransfer.getData("tileImage");
     const newBoard = [...board];
-    newBoard[rowIndex][colIndex] = tile;
+    newBoard[rowIndex][colIndex] = { id: tileId, image: tileImage };
     setBoard(newBoard);
+  };
+
+  const handleDragStart = (e, tile) => {
+    e.dataTransfer.setData("tileId", tile.id);
+    e.dataTransfer.setData("tileImage", tile.image);
   };
 
   const handleDragOver = (e) => {
@@ -92,17 +106,17 @@ export default function BoardList() {
     <div className="board-page-container">
       {modal}
       <div className="board-grid">
-        {board.map((row, rowIndex) => (
-          <div key={rowIndex} className="board-row">
-            {row.map((cell, colIndex) => (
-              <div
-                key={colIndex}
-                className="board-cell"
-                onClick={() => handleCellClick(rowIndex, colIndex)}
-                onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
-                onDragOver={handleDragOver}
-              >
-                {cell}
+      {board.map((row, rowIndex) => (
+        <div key={rowIndex} className="board-row">
+          {row.map((cell, colIndex) => (
+            <div
+              key={colIndex}
+              className="board-cell"
+              onClick={() => handleCellClick(rowIndex, colIndex)}
+              onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
+              onDragOver={handleDragOver}
+            >
+              {cell && <img src={cell.image} alt={`Tile ${cell.id}`} />}
               </div>
             ))}
           </div>
@@ -121,18 +135,17 @@ export default function BoardList() {
         </div>
       </div>
       <div className="tile-stack">
-        {tileStack.map((tile, index) => (
-          <div
-            key={index}
-            className="tile"
-            onClick={() => handleTileClick(tile)}
-            draggable
-            onDragStart={(e) => e.dataTransfer.setData("tile", tile)}
-          >
-            {tile}
-          </div>
-        ))}
-      </div>
+      {tileStack.map((tile) => (
+        <img
+          key={tile.id}
+          src={tile.image}
+          alt={`Tile ${tile.id}`}
+          draggable
+          onDragStart={(e) => handleDragStart(e, tile)}
+          onClick={() => handleTileClick(tile)}
+        />
+      ))}
+    </div>
     </div>
   );
 }
