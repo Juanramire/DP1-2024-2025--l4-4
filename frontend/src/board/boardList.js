@@ -7,6 +7,8 @@ import '../static/css/board/board.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
+const colors = ["green", "red", "white", "yellow", "purple"];
+
 const getPlayerColor = (colour) => {
   switch (colour) {
     case "GREEN":
@@ -22,7 +24,7 @@ const getPlayerColor = (colour) => {
     default:
       return "black";
   }
-};
+}
 
 export default function BoardList() {
   const { boardId } = useParams();
@@ -32,6 +34,8 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
+  const [tileStack, setTileStack] = useState([]);
+
 
   useEffect(() => {
     fetch(`/api/v1/board/${boardId}`, {
@@ -40,9 +44,9 @@ export default function BoardList() {
       },
     })
       .then((response) => response.json())
-      .then((data) => { 
-        setPlayers(data.match.players); 
-        setNumberOfPlayers(data.match.players.length); 
+      .then((data) => {
+        setPlayers(data.match.players);
+        setNumberOfPlayers(data.match.players.length);
       })
       .catch((error) => {
         setMessage("Error fetching players.");
@@ -59,48 +63,76 @@ export default function BoardList() {
     setBoard(initialBoard);
   }, [boardId]);
 
+  useEffect(() => {
+    // Inicializa la pila de losetas
+    const initialTileStack = ["Tile1", "Tile2", "Tile3", "Tile4", "Tile5"];
+    setTileStack(initialTileStack);
+  }, []);
+
   const handleCellClick = (rowIndex, colIndex) => {
     console.log(`Cell clicked: Row ${rowIndex}, Column ${colIndex}`);
+  };
+
+  const handleTileClick = (tile) => {
+    console.log(`Tile clicked: ${tile}`);
+  };
+
+  const handleCellDrop = (e, rowIndex, colIndex) => {
+    const tile = e.dataTransfer.getData("tile");
+    const newBoard = [...board];
+    newBoard[rowIndex][colIndex] = tile;
+    setBoard(newBoard);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
   };
 
   return (
     <div className="board-page-container">
       {modal}
-      <Card>
-        <CardBody>
-          <div className="board-grid">
-            {board.map((row, rowIndex) => (
+      <div className="board-grid">
+        {board.map((row, rowIndex) => (
+          <div key={rowIndex} className="board-row">
+            {row.map((cell, colIndex) => (
               <div
-                key={rowIndex}
-                className="board-row"
-                style={{ "--offset": rowIndex % 2 }}
+                key={colIndex}
+                className="board-cell"
+                onClick={() => handleCellClick(rowIndex, colIndex)}
+                onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
+                onDragOver={handleDragOver}
               >
-                {row.map((cell, colIndex) => (
-                  <button
-                    key={colIndex}
-                    className="board-cell"
-                    onClick={() => handleCellClick(rowIndex, colIndex)}
-                  >
-                  </button>
-                ))}
+                {cell}
               </div>
             ))}
           </div>
-
-          {/* Renderizamos el número de jugadores con los colores*/}
-          <div className="player-list">
-            {Array.from({ length: numberOfPlayers }).map((_, index) => (
-              <div 
-                key={index} 
-                className="player-card"
-                style = {{ backgroundColor: getPlayerColor(players[index].colour) }}
-              >
-                {players[index].user ? players[index].user.username : "No Username"}
-              </div>
-            ))}
+        ))}
+        {/* Renderizamos el número de jugadores con los colores*/}
+        <div className="player-list">
+          {Array.from({ length: numberOfPlayers }).map((_, index) => (
+            <div
+              key={index}
+              className="player-card"
+              style={{ backgroundColor: getPlayerColor(players[index].colour) }}
+            >
+              {players[index].user ? players[index].user.username : "No Username"}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="tile-stack">
+        {tileStack.map((tile, index) => (
+          <div
+            key={index}
+            className="tile"
+            onClick={() => handleTileClick(tile)}
+            draggable
+            onDragStart={(e) => e.dataTransfer.setData("tile", tile)}
+          >
+            {tile}
           </div>
-        </CardBody>
-      </Card>
+        ))}
+      </div>
     </div>
   );
 }

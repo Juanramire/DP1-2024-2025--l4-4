@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import tokenService from "../services/token.service";
-import { Form, Input, Label } from "reactstrap";
+import { Button, Form, Input, Label } from "reactstrap";
 import getErrorModal from "./../util/getErrorModal";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
@@ -107,7 +107,7 @@ export default function JoinMatch() {
             </div>
           )}
           <div className="custom-button-row">
-            <button className="auth-button">Join</button>
+            <Button size= 'lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Join</Button>
           </div>
         </Form>
       </div>

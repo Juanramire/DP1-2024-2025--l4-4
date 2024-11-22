@@ -1,7 +1,7 @@
 import { useState } from "react";
 import tokenService from "../services/token.service";
 import { Link } from "react-router-dom";
-import { Form, Input, Label } from "reactstrap";
+import { Button, Form, Input, Label } from "reactstrap";
 import getErrorModal from "./../util/getErrorModal";
 import getIdFromUrl from "./../util/getIdFromUrl";
 import useFetchStateNo from "./../util/useFetchStateNo";
@@ -15,8 +15,8 @@ export default function MatchEdit() {
   const emptyMatch = {
     id: id === "new" ? null : id,
     name: "",
-    code: "",        // Added for consistency
-    numberOfPlayers: "" // New field for number of players
+    code: "",        
+    numberOfPlayers: "" 
   };
   
   const [message, setMessage] = useState(null);
@@ -94,12 +94,12 @@ export default function MatchEdit() {
             />
           </div>
 
-          {/* Code input with show/hide functionality */}
+          
           <div className="custom-form-input">
             <Label for="code" className="custom-form-input-label">Code</Label>
             <div style={{ position: "relative" }}>
               <Input
-                type={showCode ? "text" : "password"} // Toggle visibility based on state
+                type={showCode ? "text" : "password"} 
                 name="code"
                 id="code"
                 value={match.code || ""}
@@ -108,7 +108,7 @@ export default function MatchEdit() {
               />
               <button
                 type="button"
-                onClick={() => setShowCode(!showCode)} // Toggle the state on click
+                onClick={() => setShowCode(!showCode)} 
                 style={{
                   position: "absolute",
                   right: "10px",
@@ -135,17 +135,17 @@ export default function MatchEdit() {
               value={match.numberOfPlayers || ""}
               onChange={handleChange}
               className="custom-input"
-              min="1" // optional: ensures at least one player
+              min="1" 
               max="5"
             />
           </div>
 
           <div className="custom-button-row">
-            <button className="auth-button">Save</button>
+            <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Save</Button>
             <Link
               to={`/matches`}
-              className="auth-button"
-              style={{ textDecoration: "none" }}
+              className="custom-button"
+              size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}
             >
               Cancel
             </Link>

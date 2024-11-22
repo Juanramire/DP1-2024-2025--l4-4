@@ -1,108 +1,85 @@
 .board-page-container {
-    display: flex;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../../images/back_pattern.jpg');
-    background-size: cover;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../../images/back_pattern.jpg');
+  background-size: cover;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
 .board-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px; /* Sin espacio entre filas */
-    margin-left: 50px;
-    margin-right: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-left: 100px;
+  margin-right: 100px;
+  margin-bottom: 100px;
+  margin-top: 100px;
 }
 
 .board-row {
-    display: flex;
-    gap: 10px;
-    
+  display: flex;
+  gap: 10px;
+
 }
 
 .board-cell {
-    width: 140px;
-    height: 150px;
-    background-color: darkcyan;
-    border: 2px;
-    clip-path: polygon(
-        50% 0%, 
-        100% 25%, 100% 75%, 
-        50% 100%, 
-        0% 75%, 0% 25%
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333;
-    margin: 0;
-    margin-bottom: 1px; /* Espacio entre filas */
+  width: 140px;
+  height: 150px;
+  background-color: darkcyan;
+  border: 2px;
+  clip-path: polygon(50% 0%,
+      100% 25%, 100% 75%,
+      50% 100%,
+      0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  margin: 0;
+  margin-bottom: 1px;
+  /* Espacio entre filas */
+  
 }
 
 .board-cell:hover {
-    background-color: lightblue; /* Color de fondo al pasar el puntero (por ejemplo, azul claro) */
+  background-color: lightblue;
+  /* Color de fondo al pasar el puntero (por ejemplo, azul claro) */
 }
 
-.player-cell{
-    clip-path: polygon(
-        50% 0%, 
-        100% 25%, 100% 75%, 
-        50% 100%, 
-        0% 75%, 0% 25%
-    );
-    margin-left: 15px;
-    margin-right: 25px;
+.player-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+  /* Aumenta el margen superior para separar */
+  justify-content: center;
+  /* Opcional: centra los rectángulos horizontalmente */
 }
 
-.circle {
-    width: 120px;
-    height: 120px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../../images/logo_upstream.jpg');
-    background-size: cover;
-    border-radius: 50%;
-    margin: 250px;
-    margin-left: 0px; /* Ajusta este valor para mover más a la izquierda */
-    display: inline-block;
-  }
+.player-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #abd6a0;
+  width: 100px;
+  text-align: center;
+}
 
-  .player-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 20px; /* Espacio debajo del nombre */
-  }
+.selected-ficha-container {
+  margin-top: 20px;
+  text-align: center;
+}
 
-  .player-name {
-    font-size: 16px;
-    color: #333;
-    margin-top: 5px; /* Espacio entre el círculo y el nombre */
-    text-align: center;
-  }
-
-  .player-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 30px; /* Aumenta el margen superior para separar */
-    justify-content: center; /* Opcional: centra los rectángulos horizontalmente */
-  }
-  
-  
-  .player-card {
-    border: 1px solid #ccc;
-    padding: 10px;
-    border-radius: 5px;
-    background-color: #abd6a0;
-    width: 100px;
-    text-align: center;
-  }
-  
-  
+.selected-ficha {
+  width: 50px;
+  height: 50px;
+  margin-top: 10px;
+}

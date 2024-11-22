@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Form, Input, Label } from "reactstrap";
+import { Button, Form, Input, Label } from "reactstrap";
 import tokenService from "../../services/token.service";
 import "../../static/css/admin/adminPage.css";
 import getErrorModal from "../../util/getErrorModal";
@@ -136,13 +136,9 @@ export default function UserEditAdmin() {
             )}
           </div>
           <div className="custom-button-row">
-            <button className="auth-button">Save</button>
-            <Link
-              to={`/users`}
-              className="auth-button"
-              style={{ textDecoration: "none" }}
-            >
-              Cancel
+            <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Save</Button>
+            <Link to={`/users`}>
+              <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Cancel</Button>
             </Link>
           </div>
         </Form>
