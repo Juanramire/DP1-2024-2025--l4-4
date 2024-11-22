@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
-import { Card, CardBody } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 
 const jwt = tokenService.getLocalAccessToken();
-
-const colors = ["green", "red", "white", "yellow", "purple"];
 
 const getPlayerColor = (colour) => {
   switch (colour) {
@@ -107,6 +104,7 @@ export default function BoardList() {
             ))}
           </div>
         ))}
+
         {/* Renderizamos el número de jugadores con los colores*/}
         <div className="player-list">
           {Array.from({ length: numberOfPlayers }).map((_, index) => (
@@ -120,6 +118,7 @@ export default function BoardList() {
           ))}
         </div>
       </div>
+        
       <div className="tile-stack">
         {tileStack.map((tile, index) => (
           <div
