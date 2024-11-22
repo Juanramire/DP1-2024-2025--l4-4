@@ -36,7 +36,7 @@ export default function BoardList() {
   const [tileStack, setTileStack] = useState([]);
 
 
-  useEffect(() => {
+  /* useEffect(() => {
     const initialTiles = [
       { id: 1, image: "/loseta_agua.png"},
       { id: 2, image: "image2.png" },
@@ -46,6 +46,20 @@ export default function BoardList() {
     ];
     setTileStack(initialTiles);
 
+  }, []); */
+
+  const getRandomTile = () => {
+    const tiles = [
+      { id: 1, image: "/loseta_agua.png" },
+      { id: 2, image: "/aguila.png" },
+      { id: 3, image: "/salto_agua.png" },
+    ];
+    const randomIndex = Math.floor(Math.random() * tiles.length);
+    return tiles[randomIndex];
+  }
+
+  useEffect(() => {
+    setTileStack([getRandomTile()]);
   }, []);
 
   useEffect(() => {
@@ -76,7 +90,6 @@ export default function BoardList() {
   }, [boardId]);
 
 
-
   const handleCellClick = (rowIndex, colIndex) => {
     console.log(`Cell clicked: Row ${rowIndex}, Column ${colIndex}`);
   };
@@ -91,6 +104,7 @@ export default function BoardList() {
     const newBoard = [...board];
     newBoard[rowIndex][colIndex] = { id: tileId, image: tileImage };
     setBoard(newBoard);
+    setTileStack([getRandomTile()]); 
   };
 
   const handleDragStart = (e, tile) => {
