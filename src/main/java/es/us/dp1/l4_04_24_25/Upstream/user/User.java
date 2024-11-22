@@ -58,7 +58,7 @@ public class User extends BaseEntity {
     private List<Match> matches = new ArrayList<>();
 
 	@OneToMany
-	@JoinColumn(name = "achievement_id")
+	@JoinColumn(name = "user_id")
 	private List<Achievement> achievements;
 
 

@@ -120,7 +120,7 @@ export default function PlayerList() {
           setMessage("Error checking match status.");
           setVisible(true);
         });
-    }, 1000); // Poll cada 3 segundos
+    }, 1000); // Poll cada 1 segundos
 
     // Limpia el intervalo cuando el componente se desmonte
     return () => clearInterval(interval);
