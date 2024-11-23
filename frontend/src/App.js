@@ -19,7 +19,7 @@ import AchievementEdit from "./achievements/achievementEdit";
 import MatchList from "./match/matchList";
 import MatchEdit from "./match/matchEdit";
 import MatchJoin from "./match/matchJoin"; // Importa el componente
-import StatisticsList from "./statistics";
+import FriendsList from "./friends/FriendList";
 import PlayerList from "./player/playerList";
 import BoardList from "./board/boardList";
 
@@ -68,6 +68,7 @@ function App() {
         <>
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
           <Route path="/developers" element={<DeveloperList />} />
+          <Route path="/friends" element={<FriendsList/>} />
         </>
       );
     }
@@ -88,10 +89,9 @@ function App() {
         <Route path="/matches/:matchId/join" element={<PrivateRoute><MatchJoin /></PrivateRoute>} />
         <Route path="/matches/:matchId/players" element={<PrivateRoute><PlayerList /></PrivateRoute>} />
         <Route path="/board/:boardId" element={<PrivateRoute><BoardList /></PrivateRoute>} />
-
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/statistics" element={<StatisticsList />} />
+        
       </>
     );
   }

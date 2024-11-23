@@ -119,12 +119,12 @@ export default function BoardList() {
             {row.map((cell, colIndex) => (
               <div
                 key={colIndex}
-                className="board-cell"
+                className={`board-cell ${(colIndex === 0) || (colIndex ===1 && rowIndex ===1) ? 'water-tile' : ''}`}
                 onClick={() => handleCellClick(rowIndex, colIndex)}
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
               >
-                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} />}
+                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
               </div>
             ))}
           </div>

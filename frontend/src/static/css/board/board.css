@@ -33,7 +33,7 @@
 .board-cell {
   width: 140px;
   height: 150px;
-  background-color: darkcyan;
+  background-color: lightblue;
   border: 2px;
   clip-path: polygon(50% 0%,
       100% 25%, 100% 75%,
@@ -45,12 +45,12 @@
   color: #333;
   margin: 0;
   margin-bottom: 1px;
-  /* Espacio entre filas */
+  object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
   
 }
 
 .board-cell:hover {
-  background-color: lightblue;
+  background-color: darkblue;
   /* Color de fondo al pasar el puntero (por ejemplo, azul claro) */
 }
 
@@ -88,4 +88,10 @@
   width: 140px; /* Ajusta este valor al tamaño de tus losetas */
   height: 150px; /* Ajusta este valor al tamaño de tus losetas */
   object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
+}
+
+.water-tile {
+  background-image: url('frontend/public/loseta_mar.png'); /* Ruta a la imagen de loseta de agua */
+  background-size: cover;
+  background-repeat: no-repeat;
 }
