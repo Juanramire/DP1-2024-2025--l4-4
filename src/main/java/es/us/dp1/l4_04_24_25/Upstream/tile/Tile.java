@@ -31,10 +31,6 @@ public class Tile extends BaseEntity {
     private String image;
 
     @ManyToOne
-    @JoinColumn(name = "tileStack_id")
-    private TileStack tileStack;
-
-    @ManyToOne
     @JoinColumn(name = "board_id")
     private Board board;
 
