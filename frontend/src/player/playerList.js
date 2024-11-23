@@ -4,7 +4,6 @@ import tokenService from "../services/token.service";
 import { Table, Card, CardBody, Button } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import useFetchState from "../util/useFetchState";
-import useFetchStateNo from "../util/useFetchStateNo";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -15,13 +14,7 @@ export default function PlayerList() {
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
-  const [matches, setMatches] = useFetchStateNo(
-    [],
-    `/api/v1/matches/${matchId}`,
-    tokenService.getLocalAccessToken(),
-    setMessage,
-    setVisible
-  );
+
   const [players, setPlayers] = useFetchState(
     [],
     `/api/v1/matches/${matchId}/players`,
@@ -120,7 +113,7 @@ export default function PlayerList() {
           setMessage("Error checking match status.");
           setVisible(true);
         });
-    }, 1000); // Poll cada 3 segundos
+    }, 1000); // Poll cada 1 segundos
 
     // Limpia el intervalo cuando el componente se desmonte
     return () => clearInterval(interval);

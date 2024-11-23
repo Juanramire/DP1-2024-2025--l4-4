@@ -1,26 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
-import { Card, CardBody } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 
 
 const jwt = tokenService.getLocalAccessToken();
 
-
 const getPlayerColor = (colour) => {
   switch (colour) {
     case "GREEN":
-      return "green";
+      return "#90ee90"; // Light green
     case "RED":
-      return "red";
+      return "#ffcccb"; // Light red
     case "BLUE":
-      return "blue";
+      return "#add8e6"; // Light blue
     case "YELLOW":
-      return "yellow";
+      return "#ffffe0"; // Light yellow
     case "ORANGE":
-      return "orange";
+      return "#ffdab9"; // Light orange
     default:
       return "black";
   }
@@ -129,6 +127,7 @@ export default function BoardList() {
             ))}
           </div>
         ))}
+
         {/* Renderizamos el número de jugadores con los colores*/}
         <div className="player-list">
           {Array.from({ length: numberOfPlayers }).map((_, index) => (
@@ -143,6 +142,7 @@ export default function BoardList() {
           ))}
         </div>
       </div>
+        
       <div className="tile-stack">
         {tileStack.map((tile) => (
           <img

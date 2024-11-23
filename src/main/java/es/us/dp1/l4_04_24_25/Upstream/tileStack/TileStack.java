@@ -17,6 +17,7 @@ import lombok.Setter;
 @Entity
 public class TileStack extends BaseEntity{
     @OneToMany
+    @JoinColumn(name = "tileStack_id")
     private List<Tile> tiles;
 
     @OneToOne
