@@ -83,3 +83,9 @@
   height: 50px;
   margin-top: 10px;
 }
+
+.tile-image {
+  width: 140px; /* Ajusta este valor al tamaño de tus losetas */
+  height: 150px; /* Ajusta este valor al tamaño de tus losetas */
+  object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
+}
