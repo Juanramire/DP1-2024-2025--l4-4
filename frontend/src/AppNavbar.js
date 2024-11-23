@@ -58,8 +58,9 @@ function AppNavbar() {
                     <NavItem>
                         <NavLink style={{ color: "black" }} tag={Link} to="/statistics">Statistics</NavLink>
                     </NavItem>
-                    
-                    
+                    <NavItem>
+                        <NavLink style={{ color: "black" }} tag={Link} to="/friends"> Friends</NavLink>
+                    </NavItem>
                 </>
            )
         }      
@@ -87,9 +88,7 @@ function AppNavbar() {
     } else {
         userLinks = (
             <>
-                <NavItem>
-                    <NavLink style={{ color: "black" }} tag={Link} to="/dashboard">Dashboard</NavLink>
-                </NavItem>
+                
             </>
         )
         userLogout = (
