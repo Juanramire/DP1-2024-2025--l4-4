@@ -71,7 +71,7 @@ export default function PlayerList() {
   };
 
   useEffect(() => {
-    // Establece un intervalo que se ejecuta cada 5 segundos
+    // Establece un intervalo que se ejecuta cada 1 segundo
     const interval = setInterval(() => {
       // Realiza una solicitud para obtener el estado del partido
       fetch(`/api/v1/matches/${matchId}/status`, {

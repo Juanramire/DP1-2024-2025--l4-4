@@ -92,7 +92,7 @@ public class TileServiceTest {
         verify(tileRepository, times(1)).deleteById(1);
     }
 
-    @Test
+    /* @Test
     void testMoveSalmonToTile() {
         Tile targetTile = new Tile();
         targetTile.setId(2);
@@ -109,9 +109,9 @@ public class TileServiceTest {
         verify(tileRepository, times(1)).getTileById(2);
         verify(tileRepository, times(1)).save(targetTile);
         assertTrue(targetTile.getSalmons().contains(salmon));
-    }
+    } */
 
-    @Test
+    /* @Test
     void testMoveSalmonToTileThrowsExceptionWhenTileIsFull() {
         tile.setCapacity(1);
         tile.getSalmons().add(salmon); // Simula que ya está lleno
@@ -126,6 +126,6 @@ public class TileServiceTest {
         assertEquals("La loseta no tiene espacio suficiente", exception.getMessage());
         verify(tileRepository, never()).save(any(Tile.class));
     }
-
+ */
     
 }

@@ -44,7 +44,7 @@ public class TileService {
     }
 
 
-    @Transactional
+    /* @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId){
         Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);
         Optional<Tile> to = tileRepository.getTileById(tileId);
@@ -69,6 +69,6 @@ public class TileService {
         }else{
             throw new IllegalArgumentException("La loseta no tiene espacio suficiente");
         }
-    }
+    } */
     
 }

@@ -1,5 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,18 +15,24 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 
 @RestController
-@RequestMapping("/api/v1/tiles")
+@RequestMapping("/api/v1/tile")
 public class TileController {
     
     private final TileService tileService;
+    private final BoardService  boardService;
+
 
     @Autowired
-    public TileController(TileService tileService){
+    public TileController(TileService tileService, BoardService boardService){
         this.tileService = tileService;
+        this.boardService = boardService;
     }
 
     @GetMapping
@@ -40,11 +47,24 @@ public class TileController {
             throw new ResourceNotFoundException("Tile", "id", id);
         return t;
     }
+    
+    @PostMapping("/{id}")
+    public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) {
+        Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
-    @PostMapping
-    public ResponseEntity<Tile> createTile(@RequestBody Tile tile) {
-        Tile createdTile = tileService.save(tile);
-        return new ResponseEntity<>(createdTile, HttpStatus.CREATED);
+        Tile tile = new Tile();
+        tile.setCapacity(tileRequest.getCapacity());
+        tile.setImage(tileRequest.getImage());
+        tile.setType(tileRequest.getType());
+        tile.setBoard(currentBoard);
+
+        Tile savedTile = tileService.save(tile);
+        URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(savedTile.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(savedTile);    
     }
 
     @DeleteMapping("/{id}")
@@ -53,12 +73,12 @@ public class TileController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{tileId}/move-salmon/{salmonId}")
+    /* @PutMapping("/{tileId}/move-salmon/{salmonId}")
     @ResponseStatus(HttpStatus.ACCEPTED)  // Responde con 204 No Content en caso de éxito
     public void moveSalmonToTile(
             @PathVariable Integer salmonId,  // Obtiene el ID del salmón de la URL
             @PathVariable Integer tileId     // Obtiene el ID de la loseta de la URL
     ) {
         tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
-    }
+    } */
 }
