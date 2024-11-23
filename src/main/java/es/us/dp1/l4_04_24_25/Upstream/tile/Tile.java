@@ -8,6 +8,8 @@ import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -22,7 +24,8 @@ import lombok.Setter;
 public class Tile extends BaseEntity {
 
     @NotNull
-    TileType type;
+    @Enumerated(EnumType.STRING)
+    private TileType type;
 
     @NotNull
     @PositiveOrZero
