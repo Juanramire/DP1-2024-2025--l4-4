@@ -5,6 +5,7 @@ import { Card, CardBody } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 
+
 const jwt = tokenService.getLocalAccessToken();
 
 
@@ -34,19 +35,11 @@ export default function BoardList() {
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
   const [tileStack, setTileStack] = useState([]);
+  const [currentTurn, setCurrentTurn] = useState(0);
 
-
-  /* useEffect(() => {
-    const initialTiles = [
-      { id: 1, image: "/loseta_agua.png"},
-      { id: 2, image: "image2.png" },
-      { id: 3, image: "image3.png" },
-      { id: 4, image: "image4.png" },
-      { id: 5, image: "image5.png" },
-    ];
-    setTileStack(initialTiles);
-
-  }, []); */
+  const nextTurn = () => {
+    setCurrentTurn((prevTurn) => (prevTurn + 1) % players.length);
+  };
 
   const getRandomTile = () => {
     const tiles = [
@@ -57,6 +50,8 @@ export default function BoardList() {
     const randomIndex = Math.floor(Math.random() * tiles.length);
     return tiles[randomIndex];
   }
+
+
 
   useEffect(() => {
     setTileStack([getRandomTile()]);
@@ -72,7 +67,6 @@ export default function BoardList() {
       .then((data) => {
         setPlayers(data.match.players);
         setNumberOfPlayers(data.match.players.length);
-
       })
       .catch((error) => {
         setMessage("Error fetching players.");
@@ -82,13 +76,12 @@ export default function BoardList() {
 
   useEffect(() => {
     const initialBoard = [
-      Array(5).fill(null),
-      Array(6).fill(null),
-      Array(5).fill(null),
+      Array(8).fill(null),
+      Array(9).fill(null),
+      Array(8).fill(null),
     ];
     setBoard(initialBoard);
   }, [boardId]);
-
 
   const handleCellClick = (rowIndex, colIndex) => {
     console.log(`Cell clicked: Row ${rowIndex}, Column ${colIndex}`);
@@ -104,7 +97,8 @@ export default function BoardList() {
     const newBoard = [...board];
     newBoard[rowIndex][colIndex] = { id: tileId, image: tileImage };
     setBoard(newBoard);
-    setTileStack([getRandomTile()]); 
+    setTileStack([getRandomTile()]);
+    nextTurn();
   };
 
   const handleDragStart = (e, tile) => {
@@ -120,17 +114,17 @@ export default function BoardList() {
     <div className="board-page-container">
       {modal}
       <div className="board-grid">
-      {board.map((row, rowIndex) => (
-        <div key={rowIndex} className="board-row">
-          {row.map((cell, colIndex) => (
-            <div
-              key={colIndex}
-              className="board-cell"
-              onClick={() => handleCellClick(rowIndex, colIndex)}
-              onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
-              onDragOver={handleDragOver}
-            >
-              {cell && <img src={cell.image} alt={`Tile ${cell.id}`} />}
+        {board.map((row, rowIndex) => (
+          <div key={rowIndex} className="board-row">
+            {row.map((cell, colIndex) => (
+              <div
+                key={colIndex}
+                className="board-cell"
+                onClick={() => handleCellClick(rowIndex, colIndex)}
+                onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
+                onDragOver={handleDragOver}
+              >
+                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} />}
               </div>
             ))}
           </div>
@@ -140,26 +134,28 @@ export default function BoardList() {
           {Array.from({ length: numberOfPlayers }).map((_, index) => (
             <div
               key={index}
-              className="player-card"
+              className={`player-card ${index === currentTurn ? 'current-turn' : ''}`}
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
+              {index === currentTurn && '*'}
             </div>
           ))}
         </div>
       </div>
       <div className="tile-stack">
-      {tileStack.map((tile) => (
-        <img
-          key={tile.id}
-          src={tile.image}
-          alt={`Tile ${tile.id}`}
-          draggable
-          onDragStart={(e) => handleDragStart(e, tile)}
-          onClick={() => handleTileClick(tile)}
-        />
-      ))}
-    </div>
+        {tileStack.map((tile) => (
+          <img
+            key={tile.id}
+            src={tile.image}
+            alt={`Tile ${tile.id}`}
+            draggable
+            onDragStart={(e) => handleDragStart(e, tile)}
+            onClick={() => handleTileClick(tile)}
+            className="tile-image"
+          />
+        ))}
+      </div>
     </div>
   );
 }

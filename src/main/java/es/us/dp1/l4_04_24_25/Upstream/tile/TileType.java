@@ -6,7 +6,6 @@ public enum TileType {
     ROCK,
     HERON,
     BEAR,
-    EAGLE,
-    SPAWN;
+    EAGLE;
      
 }
