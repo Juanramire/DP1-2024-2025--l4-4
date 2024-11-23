@@ -33,7 +33,7 @@ export default function BoardList() {
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
   const [tileStack, setTileStack] = useState([]);
-  const [currentTurn, setCurrentTurn] = useState(0);
+  const [currentTurn, setCurrentTurn] = useState([]);
 
   const nextTurn = () => {
     setCurrentTurn((prevTurn) => (prevTurn + 1) % players.length);
@@ -89,18 +89,46 @@ export default function BoardList() {
     console.log(`Tile clicked: ${tile.id}`);
   };
 
+  {/* Función para colocar la tile en el tablero y crearla*/}
   const handleCellDrop = (e, rowIndex, colIndex) => {
-    const tileId = e.dataTransfer.getData("tileId");
     const tileImage = e.dataTransfer.getData("tileImage");
     const newBoard = [...board];
-    newBoard[rowIndex][colIndex] = { id: tileId, image: tileImage };
+    newBoard[rowIndex][colIndex] = {  image: tileImage };
     setBoard(newBoard);
+
+    // Llamada a la API para crear la tile
+    fetch(`/api/v1/tile/${boardId}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        capacity: players.length,
+        image: tileStack[0].image,
+        type: tileStack[0].image === "/loseta_agua.png" ? "WATER" : tileStack[0].image === "/aguila.png" ? "EAGLE" : "ROCK",
+      }),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to create tile");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("Tile created:", data);
+      })
+      .catch((error) => {
+        console.error("Error creating tile:", error);
+        setMessage("Error creating tile.");
+        setVisible(true);
+      });
+
     setTileStack([getRandomTile()]);
     nextTurn();
   };
 
   const handleDragStart = (e, tile) => {
-    e.dataTransfer.setData("tileId", tile.id);
     e.dataTransfer.setData("tileImage", tile.image);
   };
 

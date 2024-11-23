@@ -23,11 +23,11 @@ import lombok.Setter;
 @Entity
 public class Tile extends BaseEntity {
 
-    @NotNull
+    //@NotNull
     @Enumerated(EnumType.STRING)
     private TileType type;
 
-    @NotNull
+    //@NotNull
     @PositiveOrZero
     Integer capacity;
 
@@ -51,11 +51,11 @@ public class Tile extends BaseEntity {
     // Constructor sin parámetros (necesario para JPA)
     public Tile() {}
 
-    @OneToMany
+    /* @OneToMany
     @JoinColumn(name = "salmon_id")
     private List<Salmon> salmons = new ArrayList<>();
 
     public void addSalmon(Salmon salmon){
         this.salmons.add(salmon);
-    }
+    } */
 }

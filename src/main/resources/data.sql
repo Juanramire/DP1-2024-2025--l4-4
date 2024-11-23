@@ -24,9 +24,6 @@ INSERT INTO match(id,name,code,start,finish, user_id, number_of_players) VALUES 
                                                              (2,'Partida privada ya comenzada','super-secret','2023-04-11 15:20',null, 1, 4),
                                                              (3,'Partida abierta ya terminada',null,'2023-04-11 18:20','2023-04-11 19:20', 1, 5);
 
-INSERT INTO achievement(id,threshold, user_id, name, badge_image, description, metric) VALUES (1, 10, 1, 'Experiencia basica', 'https://cdn-icons-png.flaticon.com/512/5243/5243423.png', 'Si juegas 10 partidas o mas', 'GAMES_PLAYED'),
-                                                                                              (2, 25, 1, 'Explorador', 'https://cdn-icons-png.flaticon.com/512/603/603855.png', 'Si juegas 25 partidas o mas', 'GAMES_PLAYED'),
-                                                                                              (3, 20, 1, 'Experto', 'https://cdn-icons-png.flaticon.com/512/4737/4737471.png', 'Si ganas 20 partidas o mas', 'VICTORIES');
-
-INSERT INTO tile(board_id, capacity, id, tile_stack_id, type, x , y, image) VALUES (null, 1, 1, null, 'WATER', 1, 1, '/loseta_agua.png'),
-                                                                                    (null, 1, 2, null, 'EAGLE', 1, 2, '/aguila.png');
+INSERT INTO achievement(id,threshold, user_id, name, badge_image, description, metric) VALUES (1, 10, null, 'Experiencia basica', 'https://cdn-icons-png.flaticon.com/512/5243/5243423.png', 'Si juegas 10 partidas o mas', 'GAMES_PLAYED'),
+                                                                                              (2, 25, null, 'Explorador', 'https://cdn-icons-png.flaticon.com/512/603/603855.png', 'Si juegas 25 partidas o mas', 'GAMES_PLAYED'),
+                                                                                              (3, 20, null, 'Experto', 'https://cdn-icons-png.flaticon.com/512/4737/4737471.png', 'Si ganas 20 partidas o mas', 'VICTORIES');
