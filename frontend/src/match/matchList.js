@@ -21,7 +21,7 @@ export default function MatchList() {
   const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
 
   const matchesList = matches.map((match) => {
-    const currentPlayersCount = match.players ? match.players.length : 0; // Asegúrate de que players no sea null
+    const currentPlayersCount = match.players ? match.players.length : 0; // Asegura que players no sea null
     return (
       <tr key={match.id}>
         <td className="text-center">{match.name}</td>
@@ -32,7 +32,7 @@ export default function MatchList() {
         <td className="text-center">
           <ButtonGroup>
             <>
-              {/* Asegúrate de que match.user no sea null y tenga un id */}
+              {/* Asegura que match.user no sea null y tenga un id */}
               {match.user && match.user.id === currentUserId && (
                 <>
                   <Button
