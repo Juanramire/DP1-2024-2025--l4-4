@@ -71,4 +71,9 @@ public class TileService {
         }
     } */
     
+
+    @Transactional(readOnly = true)
+    public List<Tile> getTilesByBoardId(Integer id){
+        return tileRepository.getTilesByBoardId(id);
+    }
 }

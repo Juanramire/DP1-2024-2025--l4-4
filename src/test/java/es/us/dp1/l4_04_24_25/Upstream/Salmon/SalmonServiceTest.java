@@ -40,9 +40,9 @@ public class SalmonServiceTest {
         salmon.setX(0);
         salmon.setY(0);
 
-        originTile = new Tile(0, 0);
+       /*  originTile = new Tile(0, 0);
         adjacentTile = new Tile(1, 0); // Adyacente en el eje X para nadar
-        distantTile = new Tile(2, 0);  // Dos posiciones en el eje X para saltar
+        distantTile = new Tile(2, 0); */  // Dos posiciones en el eje X para saltar
     }
 
     @Test
