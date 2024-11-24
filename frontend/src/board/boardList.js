@@ -52,12 +52,11 @@ export default function BoardList() {
     return tiles[randomIndex];
   }
 
-
-
   useEffect(() => {
     setTileStack([getRandomTile()]);
-  }, []);
+  }, [boardId]);
 
+  // Obtiene los jugadores
   useEffect(() => {
     fetch(`/api/v1/board/${boardId}`, {
       headers: {
@@ -75,6 +74,7 @@ export default function BoardList() {
       });
   }, [boardId]);
 
+  // Obtiene el tablero
   useEffect(() => {
     const initialBoard = [
       Array(8).fill(null),
@@ -84,15 +84,7 @@ export default function BoardList() {
     setBoard(initialBoard);
   }, [boardId]);
 
-  const handleCellClick = (rowIndex, colIndex) => {
-    console.log(`Cell clicked: Row ${rowIndex}, Column ${colIndex}`);
-  };
-
-  const handleTileClick = (tile) => {
-    console.log(`Tile clicked: ${tile.id}`);
-  };
-
-  {/* Función para colocar la tile en el tablero y crearla*/}
+  // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");
     const newBoard = [...board];
@@ -112,6 +104,8 @@ export default function BoardList() {
         type: tileStack[0].image === "/loseta_agua.png" ? "WATER" : tileStack[0].image === "/aguila.png" ? "EAGLE" : 
         tileStack[0].image === "/roca.png" ? "ROCK" : tileStack[0].image === "/garza.png" ? "HERON" : tileStack[0].image === "/salto_agua.png" ? "WATERFALL" : 
         "BEAR",
+        x: colIndex,
+        y: rowIndex,
       }),
     })
       .then((response) => {
@@ -133,10 +127,41 @@ export default function BoardList() {
     nextTurn();
   };
 
+  // Polling para obtener las tiles del board
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/tile/board/${boardId}`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch tiles");
+          }
+          return response.json();
+        })
+        .then((tiles) => {
+          const newBoard = [...board];
+          tiles.forEach((tile) => {
+            newBoard[tile.y][tile.x] = tile;
+          });
+          setBoard(newBoard);
+        })
+        .catch((error) => {
+          console.error("Error fetching tiles:", error);
+        });
+    }, 1000); // Poll cada 1 segundo
+
+    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+  }, [boardId, board, currentTurn]);
+
+  // Función para permitir el drag de la tile (desde la tileStack)
   const handleDragStart = (e, tile) => {
     e.dataTransfer.setData("tileImage", tile.image);
   };
 
+  // Función para permitir el drop de la tile
   const handleDragOver = (e) => {
     e.preventDefault();
   };
@@ -151,7 +176,6 @@ export default function BoardList() {
               <div
                 key={colIndex}
                 className={`board-cell ${(colIndex === 0) || (colIndex ===1 && rowIndex ===1) ? 'water-tile' : ''}`}
-                onClick={() => handleCellClick(rowIndex, colIndex)}
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
               >
@@ -184,7 +208,6 @@ export default function BoardList() {
             alt={`Tile ${tile.id}`}
             draggable
             onDragStart={(e) => handleDragStart(e, tile)}
-            onClick={() => handleTileClick(tile)}
             className="tile-image"
           />
         ))}

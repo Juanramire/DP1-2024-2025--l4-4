@@ -22,11 +22,11 @@ import lombok.Setter;
 @Entity
 public class Tile extends BaseEntity {
 
-    //@NotNull
+    @NotNull
     @Enumerated(EnumType.STRING)
     private TileType type;
 
-    //@NotNull
+    @NotNull
     @PositiveOrZero
     Integer capacity;
 
@@ -40,13 +40,8 @@ public class Tile extends BaseEntity {
 
     private int y;
 
-    public Tile(int x , int y){
-        this.x = x;
-        this.y = y;
-    }
-
     // Constructor sin parámetros (necesario para JPA)
-    public Tile() {}
+    //public Tile() {}
 
     /* @OneToMany
     @JoinColumn(name = "salmon_id")

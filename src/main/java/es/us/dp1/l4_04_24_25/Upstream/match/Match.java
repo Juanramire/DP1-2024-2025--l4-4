@@ -38,7 +38,4 @@ public class Match extends NamedEntity {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
-
-    
-
 }

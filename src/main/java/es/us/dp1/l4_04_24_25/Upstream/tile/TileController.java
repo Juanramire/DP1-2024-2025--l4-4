@@ -57,6 +57,8 @@ public class TileController {
         tile.setImage(tileRequest.getImage());
         tile.setType(tileRequest.getType());
         tile.setBoard(currentBoard);
+        tile.setX(tileRequest.getX());
+        tile.setY(tileRequest.getY());
 
         Tile savedTile = tileService.save(tile);
         URI location = ServletUriComponentsBuilder
@@ -81,4 +83,9 @@ public class TileController {
     ) {
         tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
     } */
+
+    @GetMapping("/board/{id}")
+    public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){
+        return tileService.getTilesByBoardId(id);
+    }
 }

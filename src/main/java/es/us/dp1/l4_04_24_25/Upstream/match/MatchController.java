@@ -23,6 +23,7 @@ import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -39,12 +40,14 @@ public class MatchController {
     private final UserService userService;
     private final BoardService boardService;
     private final PlayerService playerService;
+    private final TileService tileService;
 
-    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService) {
+    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService, TileService tileService) {
         this.matchService = matchService;
         this.userService = userService;
         this.boardService = boardService;
         this.playerService = playerService;
+        this.tileService = tileService;
     }
 
     @GetMapping
@@ -61,7 +64,7 @@ public class MatchController {
     }
 
     @PostMapping()
-    public ResponseEntity<Match> createGame(@Valid @RequestBody Match m){
+    public ResponseEntity<Match> createMatch(@Valid @RequestBody Match m){
         User currentUser = userService.findCurrentUser();
         m.setUser(currentUser);
         
@@ -76,7 +79,7 @@ public class MatchController {
     }
 
     @PutMapping(value="/{id}")
-    public ResponseEntity<Void> updateGame(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
+    public ResponseEntity<Void> updateMatch(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
         Match mToUpdate = getMatchById(id);
         
         // Asegurarse de copiar el número de jugadores en el objeto a actualizar
@@ -86,15 +89,22 @@ public class MatchController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteGame(@PathVariable("id")Integer id){
-        if(getMatchById(id)!=null) {
+    public ResponseEntity<Void> deleteGame(@PathVariable("id") Integer id) {
+        if (getMatchById(id) != null) {
 
-            if(boardService.getBoardByMatchId(id).isPresent()){
+            if (boardService.getBoardByMatchId(id).isPresent()) {
                 Board b = boardService.getBoardByMatchId(id).get();
+                tileService.getAllTile().stream()
+                    .filter(t -> t.getBoard().getId().equals(b.getId()))
+                    .forEach(t -> {
+                        tileService.delete(t.getId());
+                    });
+
                 boardService.delete(b.getId());
             }
+
             matchService.getMatchById(id).get().getPlayers().forEach(p -> {
-                playerService.delete(p.getId());  
+                playerService.delete(p.getId());
             });
 
             matchService.delete(id);

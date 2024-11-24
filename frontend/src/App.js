@@ -57,7 +57,6 @@ function App() {
         <>
           <Route path="/users" exact={true} element={<PrivateRoute><UserListAdmin /></PrivateRoute>} />
           <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
-          <Route path="/developers" element={<DeveloperList />} />
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
           <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit /></PrivateRoute>} />
         </>
@@ -67,8 +66,6 @@ function App() {
       ownerRoutes = (
         <>
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
-          <Route path="/developers" element={<DeveloperList />} />
-          <Route path="/friends" element={<FriendsList/>} />
         </>
       );
     }
@@ -84,6 +81,7 @@ function App() {
   } else {
     userRoutes = (
       <>
+        <Route path="/developers" element={<DeveloperList />} />
         <Route path="/matches" element={<PrivateRoute><MatchList /></PrivateRoute>} />
         <Route path="/matches/:matchId" exact={true} element={<PrivateRoute><MatchEdit /></PrivateRoute>} />
         <Route path="/matches/:matchId/join" element={<PrivateRoute><MatchJoin /></PrivateRoute>} />
@@ -91,7 +89,7 @@ function App() {
         <Route path="/board/:boardId" element={<PrivateRoute><BoardList /></PrivateRoute>} />
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
-        
+        <Route path="/friends" element={<FriendsList/>} />
       </>
     );
   }
