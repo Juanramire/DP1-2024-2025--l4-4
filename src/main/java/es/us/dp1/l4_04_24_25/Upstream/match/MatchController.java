@@ -80,10 +80,10 @@ public class MatchController {
 
     @PutMapping(value="/{id}")
     public ResponseEntity<Void> updateMatch(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
-        Match mToUpdate = getMatchById(id);
+        Match mToUpdate = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
         
         // Asegurarse de copiar el número de jugadores en el objeto a actualizar
-        BeanUtils.copyProperties(m, mToUpdate, "id");
+        BeanUtils.copyProperties(m, mToUpdate, "id", "players", "user", "code", "finish", "numberOfPlayers", "name");
         matchService.save(mToUpdate);
         return ResponseEntity.noContent().build();
     }

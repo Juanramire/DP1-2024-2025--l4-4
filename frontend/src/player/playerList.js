@@ -45,7 +45,8 @@ export default function PlayerList() {
   const handlePlay = (event) => {
     event.preventDefault();
     
-    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController)
+    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController) 
+    // también modifica la fecha de inicio del match
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
       headers: {
@@ -62,10 +63,34 @@ export default function PlayerList() {
       .then((data) => {
         const boardId = data.id;
         navigate(`/board/${boardId}`);
-        
+
+        fetch(`/api/v1/matches/${matchId}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${jwt}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            start: new Date().toISOString(),
+          }),
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Failed to update match");
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log("Match updated:", data);
+          })
+          .catch((error) => {
+            setMessage("Error updating match." + error);
+            setVisible(true);
+          });
+          
       })
       .catch((error) => {
-        setMessage("Error creating board.");
+        setMessage("Error creating board." + error);
         setVisible(true);
       });
   };

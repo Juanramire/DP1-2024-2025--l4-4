@@ -3,7 +3,6 @@ package es.us.dp1.l4_04_24_25.Upstream.board;
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.ResponseEntity;
