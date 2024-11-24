@@ -6,7 +6,6 @@ import java.util.List;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
-import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -36,8 +35,6 @@ public class Tile extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "board_id")
     private Board board;
-
-    
 
     private int x;
 

@@ -1,11 +1,9 @@
 package es.us.dp1.l4_04_24_25.Upstream.friends;
 
-import java.util.List;
-
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
-import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,7 +14,10 @@ public class Friend extends BaseEntity{
 
     private String name;
 
-    @ManyToMany
-    private List<Player> friends;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private Friend friends;
+
+    
     
 }
