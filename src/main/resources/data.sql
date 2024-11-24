@@ -30,6 +30,3 @@ INSERT INTO achievement(id,threshold, user_id, name, badge_image, description, m
 
 INSERT INTO tile(board_id, capacity, id, tile_stack_id, type, x , y, image) VALUES (null, 1, 1, null, 'WATER', 1, 1, '/loseta_agua.png'),
                                                                                     (null, 1, 2, null, 'EAGLE', 1, 2, '/aguila.png');
-
--- Insertar amigos para el nuevo usuario
-INSERT INTO friend(id, user_id) VALUES (2, 4), (3, 4), (1, 4);
