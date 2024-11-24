@@ -2,10 +2,11 @@ package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 public enum TileType {
     
-   WATER,
+    WATER,
     ROCK,
     HERON,
     BEAR,
+    WATERFALL,
     EAGLE;
      
 }

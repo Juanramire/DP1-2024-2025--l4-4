@@ -43,7 +43,10 @@ export default function BoardList() {
     const tiles = [
       { id: 1, image: "/loseta_agua.png" },
       { id: 2, image: "/aguila.png" },
-      { id: 3, image: "/salto_agua.png" },
+      { id: 3, image: "/garza.png" },
+      { id: 4, image: "/roca.png" },
+      { id: 5, image: "/oso.png" },
+      { id: 6, image: "/salto_agua.png" },
     ];
     const randomIndex = Math.floor(Math.random() * tiles.length);
     return tiles[randomIndex];
@@ -106,7 +109,9 @@ export default function BoardList() {
       body: JSON.stringify({
         capacity: players.length,
         image: tileStack[0].image,
-        type: tileStack[0].image === "/loseta_agua.png" ? "WATER" : tileStack[0].image === "/aguila.png" ? "EAGLE" : "ROCK",
+        type: tileStack[0].image === "/loseta_agua.png" ? "WATER" : tileStack[0].image === "/aguila.png" ? "EAGLE" : 
+        tileStack[0].image === "/roca.png" ? "ROCK" : tileStack[0].image === "/garza.png" ? "HERON" : tileStack[0].image === "/salto_agua.png" ? "WATERFALL" : 
+        "BEAR",
       }),
     })
       .then((response) => {
