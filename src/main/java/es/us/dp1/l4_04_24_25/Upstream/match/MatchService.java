@@ -1,7 +1,10 @@
 package es.us.dp1.l4_04_24_25.Upstream.match;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -54,7 +57,6 @@ public class MatchService {
         matchRepository.deleteById(id);
     }
 
-    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.BLUE, Colour.YELLOW, Colour.ORANGE};
 
     @Transactional
     public void addPlayerToMatch(Integer matchId, User user, int playerIndex) {
@@ -65,11 +67,9 @@ public class MatchService {
         if (match.getPlayers().size() >= match.getNumberOfPlayers()) {
             throw new IllegalArgumentException("Cannot join the match. The maximum number of players has been reached.");
         }
-
         Player player = new Player();
         player.setUser(user);
         player.setMatch(match);
-        player.setColour(COLOURS[playerIndex % COLOURS.length]); // Asigna el color basado en el índice del jugador
         playerRepository.save(player);
     }
 

@@ -21,6 +21,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
@@ -67,7 +68,7 @@ public class MatchController {
     public ResponseEntity<Match> createMatch(@Valid @RequestBody Match m){
         User currentUser = userService.findCurrentUser();
         m.setUser(currentUser);
-        
+        m.setColour(Colour.GREEN);
         // Guardar el nuevo campo de número de jugadores
         Match savedMatch = matchService.save(m);
         URI location = ServletUriComponentsBuilder

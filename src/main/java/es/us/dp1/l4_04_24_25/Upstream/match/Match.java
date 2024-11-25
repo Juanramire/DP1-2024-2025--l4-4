@@ -5,6 +5,7 @@ import java.util.List;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.model.NamedEntity;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import jakarta.persistence.Entity;
@@ -38,4 +39,6 @@ public class Match extends NamedEntity {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    private Colour colour;
 }
