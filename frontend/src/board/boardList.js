@@ -58,20 +58,23 @@ export default function BoardList() {
 
   // Obtiene los jugadores
   useEffect(() => {
-    fetch(`/api/v1/board/${boardId}`, {
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setPlayers(data.match.players);
-        setNumberOfPlayers(data.match.players.length);
+    const interval = setInterval(() => {
+      fetch(`/api/v1/board/${boardId}`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
       })
-      .catch((error) => {
-        setMessage("Error fetching players.");
-        setVisible(true);
-      });
+        .then((response) => response.json())
+        .then((data) => {
+          setPlayers(data.match.players);
+          setNumberOfPlayers(data.match.players.length);
+        })
+        .catch((error) => {
+          setMessage("Error fetching players.");
+          setVisible(true);
+        });
+    },1000)
+    return () => clearInterval(interval);
   }, [boardId]);
 
   // Obtiene el tablero
