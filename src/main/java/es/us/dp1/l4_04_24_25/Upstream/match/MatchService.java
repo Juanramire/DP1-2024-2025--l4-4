@@ -57,8 +57,6 @@ public class MatchService {
         matchRepository.deleteById(id);
     }
 
-    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.BLUE, Colour.YELLOW, Colour.ORANGE};
-
 
     @Transactional
     public void addPlayerToMatch(Integer matchId, User user, int playerIndex) {
@@ -69,13 +67,9 @@ public class MatchService {
         if (match.getPlayers().size() >= match.getNumberOfPlayers()) {
             throw new IllegalArgumentException("Cannot join the match. The maximum number of players has been reached.");
         }
-        List<Colour> list = new ArrayList<Colour>(Arrays.asList(COLOURS));
-        list.removeIf(a -> match.getPlayers().stream().anyMatch(p -> p.getColour().equals(a)));
-        Random number = new Random(System.nanoTime());
         Player player = new Player();
         player.setUser(user);
         player.setMatch(match);
-        player.setColour(list.get(number.nextInt(0, list.size()))); // Asigna el color basado en el índice del jugador
         playerRepository.save(player);
     }
 

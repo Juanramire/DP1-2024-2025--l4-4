@@ -1,8 +1,11 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +22,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -49,15 +54,21 @@ public class BoardController {
             throw new ResourceNotFoundException("Board", "id", id);
         return b.get();
     }
-
+    
+    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.BLUE, Colour.YELLOW, Colour.ORANGE};
     //Le pasa Id del match
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
-
-        Match currenMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
-
+        List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS));
+        Match currentMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
+        Random number = new Random(System.nanoTime());
+        for(Player p: currentMatch.getPlayers()){
+            Colour cl = ls.get(number.nextInt(0, ls.size()));
+            p.setColour(cl);
+            ls.remove(cl);
+        }
         Board board = new Board();
-        board.setMatch(currenMatch);
+        board.setMatch(currentMatch);
         
         // Guardar el nuevo campo de número de jugadores
         Board savedBoard = boardService.save(board);
