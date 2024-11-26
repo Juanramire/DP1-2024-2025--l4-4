@@ -116,8 +116,6 @@ Inconvenientes: Requiere inicialización del tamaño fijo del tablero.
 Finalmente, Se optó por la matriz bidimensional para representar el tablero (Tile[][]) debido a la facilidad de acceso y manipulación de coordenadas, facilitando la lógica de movimiento y colocación de las fichas.
 
 
-
-
 ### Decisión 2: Generación dinámica de colores para los jugadores al crear un tablero
 #### Descripción del problema:
 
@@ -141,6 +139,36 @@ Se optó por la Alternativa 2.b, implementando un sistema que asigna colores ún
 #### Impacto en el código
 
 El método createBoard dentro de BoardController implementa esta lógica de asignación de colores, lo que optimiza el proceso y mejora la experiencia del usuario al inicio de cada partida.
+
+
+
+
+
+### Decisión 3: Validación de existencia del tablero antes de operaciones CRUD
+#### Descripción del problema:
+
+En operaciones de actualización (PUT) y eliminación (DELETE) del tablero, se debe asegurar que el recurso existe en la base de datos antes de realizar cualquier acción. Sin esta validación, podrían ocurrir errores que afectarían la integridad de la aplicación.
+
+#### Alternativas de solución evaluadas:
+#### Alternativa 3.a: Realizar las operaciones directamente sin validación previa.
+
+Ventajas: Simplifica la implementación al no necesitar verificaciones adicionales.
+Inconvenientes: Puede generar excepciones no controladas si el recurso no existe, lo que impactaría negativamente en la estabilidad de la aplicación.
+
+#### Alternativa 3.b: Implementar una validación manual con bloques condicionales (if-else).
+
+Ventajas: Permite un control más detallado del flujo de validación.
+Inconvenientes: Duplica código y requiere lógica adicional en cada método, lo que puede dificultar el mantenimiento.
+
+#### Alternativa 3.c: Utilizar un método de validación centralizada mediante servicios reutilizables (solución adoptada).
+
+Ventajas: Centraliza la lógica de validación, reutilizándola en múltiples endpoints. Esto reduce la duplicación de código y mejora la consistencia en la gestión de recursos.
+Inconvenientes: Requiere la creación de métodos adicionales en la capa de servicio, añadiendo complejidad inicial.
+
+#### Justificación de la solución adoptada
+
+Se eligió la alternativa 3.c, implementando una validación a través del servicio boardService.getBoardById(id). Esta solución asegura que cada operación CRUD verifique la existencia del tablero, arrojando una excepción (ResourceNotFoundException) en caso de que no se encuentre. Esta estrategia mejora la robustez del sistema, ya que garantiza que solo se manipulen recursos válidos.
+
 
 ## Refactorizaciones
 
