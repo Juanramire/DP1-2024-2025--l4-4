@@ -159,9 +159,10 @@ export default function BoardList() {
   }, [boardId, board]);
 
   // Función para permitir el drag de la tile (desde la tileStack)
-  const handleDragStart = (e, tile) => {
-    e.dataTransfer.setData("tileImage", tile.image);
-  };
+const handleDragStart = (e, tile, columnIndex) => {
+  e.dataTransfer.setData("tileImage", tile.image);
+  e.dataTransfer.setData("sourceColumn", columnIndex);
+};
 
   // Función para permitir el drop de la tile
   const handleDragOver = (e) => {
@@ -196,7 +197,7 @@ export default function BoardList() {
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
-              {index === currentTurn && '*'}
+              {index === currentTurn && <div className= "turn-indicator"></div>}
             </div>
           ))}
         </div>
