@@ -45,8 +45,9 @@
   color: #333;
   margin: 0;
   margin-bottom: 1px;
-  object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
-  
+  object-fit: cover;
+  /* Asegura que la imagen se ajuste correctamente */
+
 }
 
 .board-cell:hover {
@@ -85,13 +86,26 @@
 }
 
 .tile-image {
-  width: 140px; /* Ajusta este valor al tamaño de tus losetas */
-  height: 150px; /* Ajusta este valor al tamaño de tus losetas */
-  object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
+  width: 140px;
+  /* Ajusta este valor al tamaño de tus losetas */
+  height: 150px;
+  /* Ajusta este valor al tamaño de tus losetas */
+  object-fit: cover;
+  /* Asegura que la imagen se ajuste correctamente */
 }
 
 .water-tile {
-  background-image: url('frontend/public/loseta_mar.png'); /* Ruta a la imagen de loseta de agua */
+  background-image: url('frontend/public/loseta_mar.png');
+  /* Ruta a la imagen de loseta de agua */
   background-size: cover;
   background-repeat: no-repeat;
+}
+
+.turn-indicator {
+  width: 25px;
+  height: 25px;
+  background-color: black;
+  border-radius: 50%;
+  display: inline-block;
+  margin-top: 5px; /* Ajusta el margen según sea necesario */
 }
