@@ -62,7 +62,7 @@ public class BoardController {
         List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS));
         Match currentMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
         Random number = new Random(System.nanoTime());
-        for(Player p: currentMatch.getPlayers()){
+        for(Player p : currentMatch.getPlayers()){
             Colour cl = ls.get(number.nextInt(0, ls.size()));
             p.setColour(cl);
             ls.remove(cl);
@@ -70,7 +70,6 @@ public class BoardController {
         Board board = new Board();
         board.setMatch(currentMatch);
         
-        // Guardar el nuevo campo de número de jugadores
         Board savedBoard = boardService.save(board);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -102,5 +101,11 @@ public class BoardController {
         if(!b.isPresent())
             throw new ResourceNotFoundException("Board", "match_id", id);
         return b.get();
+    }
+
+    @GetMapping("/{id}/turno")
+    public int getTurnoByBoardId(@PathVariable("id") Integer id) {
+        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+        return board.getTurno();
     }
 }

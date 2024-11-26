@@ -7,8 +7,9 @@ import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,4 +26,8 @@ public class Board extends BaseEntity {
     @OneToOne
     @JoinColumn(name = "match_id")
     private Match match;
+
+    @NotNull
+    @Min(0)
+    private int turno;
 }
