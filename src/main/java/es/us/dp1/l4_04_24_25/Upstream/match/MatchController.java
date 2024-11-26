@@ -68,7 +68,7 @@ public class MatchController {
     public ResponseEntity<Match> createMatch(@Valid @RequestBody Match m){
         User currentUser = userService.findCurrentUser();
         m.setUser(currentUser);
-        m.setColour(Colour.GREEN);
+
         // Guardar el nuevo campo de número de jugadores
         Match savedMatch = matchService.save(m);
         URI location = ServletUriComponentsBuilder

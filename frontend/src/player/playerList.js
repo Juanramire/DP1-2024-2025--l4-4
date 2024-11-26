@@ -4,6 +4,7 @@ import tokenService from "../services/token.service";
 import { Table, Card, CardBody, Button } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import useFetchState from "../util/useFetchState";
+// import useFetchStateNo from "../util/useFetchStateNo";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -22,6 +23,14 @@ export default function PlayerList() {
     setMessage,
     setVisible
   );
+
+  /* const [matches, setMatches] = useFetchStateNo(
+    [],
+    `/api/v1/matches/${matchId}`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  ); */
 
   useEffect(() => {
     fetch(`/api/v1/matches/${matchId}`, {
@@ -45,7 +54,7 @@ export default function PlayerList() {
   const handlePlay = (event) => {
     event.preventDefault();
     
-    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController) 
+    // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController) asociandole un color random a cada player
     // también modifica la fecha de inicio del match
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
