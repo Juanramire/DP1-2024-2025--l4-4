@@ -116,6 +116,32 @@ Inconvenientes: Requiere inicialización del tamaño fijo del tablero.
 Finalmente, Se optó por la matriz bidimensional para representar el tablero (Tile[][]) debido a la facilidad de acceso y manipulación de coordenadas, facilitando la lógica de movimiento y colocación de las fichas.
 
 
+
+
+### Decisión 2: Generación dinámica de colores para los jugadores al crear un tablero
+#### Descripción del problema:
+
+Al crear un nuevo tablero asociado a una partida, era necesario asignar colores únicos a cada jugador de forma automática. Esto aseguraba una experiencia de usuario más fluida, evitando conflictos o repetición de colores entre los jugadores.
+
+#### Alternativas de solución evaluadas:
+#### Alternativa 2.a: Permitir que los jugadores seleccionen sus propios colores manualmente antes de iniciar la partida.
+
+Ventajas: Da a los jugadores más control sobre su personalización.
+Inconvenientes: Más compleja la gestión de coordenadas en dos dimensiones.
+
+#### Alternativa 2.b: Generar colores de forma aleatoria utilizando una lista predefinida y eliminando los colores asignados para evitar repeticiones.
+
+Ventajas: Simplifica el flujo de creación del tablero al no requerir interacción adicional del usuario.
+Inconvenientes: Los jugadores no pueden elegir sus colores, lo que podría ser menos satisfactorio para algunos.
+
+#### Justificación de la solución adoptada
+
+Se optó por la Alternativa 2.b, implementando un sistema que asigna colores únicos a los jugadores al azar al momento de crear el tablero. Esta decisión se justificó por su simplicidad y su capacidad para garantizar que los colores sean únicos sin requerir pasos adicionales del usuario. Además, se utilizó la clase Random para seleccionar un color de una lista predefinida y eliminarlo de esta una vez asignado, asegurando la no repetición.
+
+#### Impacto en el código
+
+El método createBoard dentro de BoardController implementa esta lógica de asignación de colores, lo que optimiza el proceso y mejora la experiencia del usuario al inicio de cada partida.
+
 ## Refactorizaciones
 
 ### Refactorización 1: 
