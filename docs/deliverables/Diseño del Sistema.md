@@ -106,11 +106,6 @@ Se necesitaba una estructura de datos para representar el tablero del juego y ma
 Ventajas: Simplicidad en la implementación.
 Inconvenientes: Más compleja la gestión de coordenadas en dos dimensiones.
 
-#### Alternativa 1.b: Implementar un icono de “ojo” para permitir al usuario alternar entre ver y ocultar la contraseña.
-
-Ventajas: Mejora la experiencia del usuario al permitirle verificar visualmente la contraseña si lo desea. Esto ayuda a reducir errores de tecleo y posibles fricciones en el proceso de inicio de sesión.
-Inconvenientes: Existe un pequeño riesgo de que otros puedan ver la contraseña si el usuario elige mostrarla en un entorno inseguro.
-
 #### Alternativa 1.b: Matriz bidimensional (Tile[][])
 
 Ventajas: Facilita la gestión de las posiciones (x, y) y el acceso directo a cada celda.
