@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
-
+import useFetchState from "../util/useFetchState";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -33,11 +33,13 @@ export default function BoardList() {
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
   const [tileStack, setTileStack] = useState([]);
-  const [currentTurn, setCurrentTurn] = useState([]);
-
-  const nextTurn = () => {
-    setCurrentTurn((prevTurn) => (prevTurn + 1) % players.length);
-  };
+  const [currentTurn, setCurrentTurn] = useFetchState(
+    [],
+    `/api/v1/board/${boardId}/turno`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
 
   const getRandomTile = () => {
     const tiles = [
@@ -58,7 +60,6 @@ export default function BoardList() {
 
   // Obtiene los jugadores
   useEffect(() => {
-    const interval = setInterval(() => {
       fetch(`/api/v1/board/${boardId}`, {
         headers: {
           Authorization: `Bearer ${jwt}`,
@@ -70,12 +71,11 @@ export default function BoardList() {
           setNumberOfPlayers(data.match.players.length);
         })
         .catch((error) => {
-          setMessage("Error fetching players.");
+          setMessage("Error fetching players." + error);
           setVisible(true);
         });
-    },1000)
-    return () => clearInterval(interval);
   }, [boardId]);
+
 
   // Obtiene el tablero
   useEffect(() => {
@@ -127,7 +127,6 @@ export default function BoardList() {
       });
 
     setTileStack([getRandomTile()]);
-    nextTurn();
   };
 
   // Polling para obtener las tiles del board
@@ -157,7 +156,7 @@ export default function BoardList() {
     }, 1000); // Poll cada 1 segundo
 
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
-  }, [boardId, board, currentTurn]);
+  }, [boardId, board]);
 
   // Función para permitir el drag de la tile (desde la tileStack)
   const handleDragStart = (e, tile) => {
@@ -188,7 +187,7 @@ export default function BoardList() {
           </div>
         ))}
 
-        {/* Renderizamos el número de jugadores con los colores*/}
+        {/* Renderizamos los jugadores con los colores*/}
         <div className="player-list">
           {Array.from({ length: numberOfPlayers }).map((_, index) => (
             <div

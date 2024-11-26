@@ -60,6 +60,9 @@ public class TileController {
         tile.setX(tileRequest.getX());
         tile.setY(tileRequest.getY());
 
+        currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+        boardService.save(currentBoard);
+
         Tile savedTile = tileService.save(tile);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
