@@ -15,8 +15,8 @@ public interface TileRepository extends CrudRepository<Tile,Integer> {
 
     Optional<Tile> getTileById(Integer id);
 
-    /* @Query("SELECT t FROM Tile t JOIN t.salmons s WHERE s.id = :id")
-    Optional<Tile> findTileBySalmonId(@Param("id") int id) throws DataAccessException; */
+    @Query("SELECT t FROM Tile t JOIN t.salmons s WHERE s.id = :id")
+    Optional<Tile> findTileBySalmonId(@Param("id") int id) throws DataAccessException;
 
     @Query("SELECT t FROM Tile t WHERE t.board.id = :id")
     List<Tile> getTilesByBoardId(Integer id);
