@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.Random;
 
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +38,7 @@ public class BoardController {
     private final BoardService boardService;
     private final MatchService matchService;
 
+    @Autowired
     public BoardController(BoardService boardService, MatchService matchService){
         this.boardService = boardService;
         this.matchService = matchService;
@@ -108,4 +110,11 @@ public class BoardController {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTurno();
     }
+
+    @PostMapping("/{boardId}/initializeSalmones/{playerId}")
+    public ResponseEntity<Void> initializeSalmones(@PathVariable Integer boardId, @PathVariable Integer playerId) {
+        boardService.initializeSalmones(boardId, playerId);
+        return ResponseEntity.ok().build();
+    }
+    
 }

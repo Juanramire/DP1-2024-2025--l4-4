@@ -160,6 +160,12 @@ export default function BoardList() {
 
   // Función para permitir el drag de la tile (desde la tileStack)
 const handleDragStart = (e, tile, columnIndex) => {
+  const playerIndex = players.findIndex(player => player.user.username === tokenService.getUser().username);
+  if (playerIndex === -1 || playerIndex !== currentTurn) {
+    setMessage("It's not your turn.");
+    setVisible(true);
+    return;
+  }
   e.dataTransfer.setData("tileImage", tile.image);
   e.dataTransfer.setData("sourceColumn", columnIndex);
 };
