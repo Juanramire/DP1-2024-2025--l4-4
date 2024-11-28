@@ -19,10 +19,6 @@ import lombok.Setter;
 @Entity
 @EqualsAndHashCode(of = "id")
 public class Board extends BaseEntity {
-
-    @OneToOne(cascade = CascadeType.ALL)
-    private TileStack tileStack;
-
     @OneToOne
     @JoinColumn(name = "match_id")
     private Match match;

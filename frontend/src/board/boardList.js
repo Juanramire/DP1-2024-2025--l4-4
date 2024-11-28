@@ -42,6 +42,7 @@ const getSalmonImage = (playerColor) => {
       return "/fichaverde.png";
   }
 }
+
 export default function BoardList() {
   const { boardId } = useParams();
   const { playerId } = useParams();
@@ -51,7 +52,6 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
-  const [tileStack, setTileStack] = useState([]);
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
     `/api/v1/board/${boardId}/turno`,
@@ -60,23 +60,40 @@ export default function BoardList() {
     setVisible
   );
   const [salmons, setSalmons] = useState([]);
+  const [tileStack, setTileStack] = useState([]);
 
-  const getRandomTile = () => {
-    const tiles = [
-      { id: 1, image: "/loseta_agua.png" },
-      { id: 2, image: "/aguila.png" },
-      { id: 3, image: "/garza.png" },
-      { id: 4, image: "/roca.png" },
-      { id: 5, image: "/oso.png" },
-      { id: 6, image: "/salto_agua.png" },
+   // Obtiene el tablero
+   useEffect(() => {
+    const initialBoard = [
+      Array(8).fill(null),
+      Array(9).fill(null),
+      Array(8).fill(null),
     ];
-    const randomIndex = Math.floor(Math.random() * tiles.length);
-    return tiles[randomIndex];
-  }
-
-  useEffect(() => {
-    setTileStack([getRandomTile()]);
+    setBoard(initialBoard);
   }, [boardId]);
+
+  // Obtiene la tileStack
+  useEffect(() => {
+    fetch(`/api/v1/tileStack/${boardId}/board`, {
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+      },
+    })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to search tileStack");
+      }
+      return response.json();
+    })
+    .then((data) => {
+      setTileStack(data);
+    })
+    .catch((error) => {
+      console.error("Error searching tileStack:", error);
+      setMessage("Error searching tileStack.");
+      setVisible(true);
+    });
+  }, [currentTurn, boardId]);
 
   // Obtiene los jugadores
   useEffect(() => {
@@ -124,16 +141,6 @@ export default function BoardList() {
       });
   }, [boardId]); // Asegúrate de incluir playerId en las dependencias  
 
-  // Obtiene el tablero
-  useEffect(() => {
-    const initialBoard = [
-      Array(8).fill(null),
-      Array(9).fill(null),
-      Array(8).fill(null),
-    ];
-    setBoard(initialBoard);
-  }, [boardId]);
-
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");
@@ -149,10 +156,17 @@ export default function BoardList() {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        tileStack: {
+          id: tileStack.id,
+          type: tileStack.type,
+          image: tileStack.image,
+          used: tileStack.used,
+          board: tileStack.board,
+        },
         capacity: players.length,
-        image: tileStack[0].image,
-        type: tileStack[0].image === "/loseta_agua.png" ? "WATER" : tileStack[0].image === "/aguila.png" ? "EAGLE" : 
-        tileStack[0].image === "/roca.png" ? "ROCK" : tileStack[0].image === "/garza.png" ? "HERON" : tileStack[0].image === "/salto_agua.png" ? "WATERFALL" : 
+        image: tileStack.image,
+        type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" : 
+        tileStack.image === "/roca.png" ? "ROCK" : tileStack.image === "/garza.png" ? "HERON" : tileStack.image === "/salto_agua.png" ? "WATERFALL" : 
         "BEAR",
         x: colIndex,
         y: rowIndex,
@@ -173,7 +187,32 @@ export default function BoardList() {
         setVisible(true);
       });
 
-    setTileStack([getRandomTile()]);
+      // Actualiza la tileStack
+      fetch(`/api/v1/tileStack/${tileStack.id}`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          used: true,
+        }),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to update tileStack");
+          }
+          return response.text().then((text) => {
+            return text ? JSON.parse(text) : {};
+          });
+        })
+        .then((data) => {
+          console.log("TileStack updated:", data);
+        })
+        .catch((error) => {
+          setMessage("Error updating match." + error);
+          setVisible(true);
+        });     
   };
 
   // Polling para obtener las tiles del board
@@ -261,17 +300,15 @@ const handleDragStart = (e, tile, columnIndex) => {
         </div>
       </div>
         
-      <div className="tile-stack">
-        {tileStack.map((tile) => (
-          <img
-            key={tile.id}
-            src={tile.image}
-            alt={`Tile ${tile.id}`}
-            draggable
-            onDragStart={(e) => handleDragStart(e, tile)}
-            className="tile-image"
-          />
-        ))}
+        <div className="tile-stack">
+            <img
+              key={tileStack.id}
+              src= {tileStack.image}
+              alt="TileStack"
+              draggable
+              onDragStart={(e) => handleDragStart(e, tileStack)}
+              className="tile-image"
+            />
       </div>
     </div>
   );

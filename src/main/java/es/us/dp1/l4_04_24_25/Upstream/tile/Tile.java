@@ -6,12 +6,14 @@ import java.util.List;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Getter;
@@ -21,6 +23,10 @@ import lombok.Setter;
 @Setter
 @Entity
 public class Tile extends BaseEntity {
+
+    @OneToOne
+    @JoinColumn(name = "tileStack_id")
+    private TileStack tileStack;
 
     @NotNull
     @Enumerated(EnumType.STRING)
