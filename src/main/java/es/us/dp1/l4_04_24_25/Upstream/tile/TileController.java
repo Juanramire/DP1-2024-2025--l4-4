@@ -53,6 +53,7 @@ public class TileController {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
         Tile tile = new Tile();
+        tile.setTileStack(tileRequest.getTileStack());
         tile.setCapacity(tileRequest.getCapacity());
         tile.setImage(tileRequest.getImage());
         tile.setType(tileRequest.getType());

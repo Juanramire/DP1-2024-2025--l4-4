@@ -55,7 +55,6 @@ export default function PlayerList() {
     event.preventDefault();
     
     // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController) asociandole un color random a cada player
-    // también modifica la fecha de inicio del match
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
       headers: {
@@ -73,6 +72,30 @@ export default function PlayerList() {
         const boardId = data.id;
         navigate(`/board/${boardId}`);
 
+        // Crea TileStacks
+        fetch(`/api/v1/tileStack/${boardId}`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${jwt}`,
+            "Content-Type": "application/json",
+          },
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Failed to create tileStack");
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log("TileStack created:", data);
+          })
+          .catch((error) => {
+            console.error("Error creating tileStack:", error);
+            setMessage("Error creating tileStack.");
+            setVisible(true);
+          });
+
+        // Actualizar la fecha de inicio del match
         fetch(`/api/v1/matches/${matchId}`, {
           method: "PUT",
           headers: {
@@ -95,8 +118,7 @@ export default function PlayerList() {
           .catch((error) => {
             setMessage("Error updating match." + error);
             setVisible(true);
-          });
-          
+          });     
       })
       .catch((error) => {
         setMessage("Error creating board." + error);

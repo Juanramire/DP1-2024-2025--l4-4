@@ -3,11 +3,14 @@ package es.us.dp1.l4_04_24_25.Upstream.tileStack;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 
 @Service
@@ -20,19 +23,18 @@ public class TileStackService {
     }
 
     @Transactional(readOnly = true)
-    public List<TileStack> getAllTileStack(){
+    public List<TileStack> getAllTileStacks(){
         return tileStackRepository.findAll();
     }
 
     @Transactional (readOnly = true)
-    public TileStack getTileStackById(Integer id){
-        Optional<TileStack> t = tileStackRepository.getTileStackById(id);
-        return t.isEmpty()?null:t.get();
+    public Optional<TileStack> getTileStackById(Integer id){
+        return tileStackRepository.getTileStackById(id);
     }
 
     @Transactional
-    public TileStack save(TileStack t){
-        return tileStackRepository.save(t);
+    public TileStack save(TileStack ts){
+        return tileStackRepository.save(ts);
     }
 
     @Transactional
@@ -40,8 +42,24 @@ public class TileStackService {
         tileStackRepository.deleteById(id);
     }
 
+    @Transactional(readOnly = true)
+    public TileStack getTileStackByBoardId(Integer boardId){
+        List<TileStack> tileStack = tileStackRepository.getTileStackByBoardId(boardId);
+        if (tileStack.isEmpty()) {
+            throw new ResourceNotFoundException("TileStack", "id", boardId);
+        }
 
-    public void shuffleTiles(TileStack tileStack) {
+        List<TileStack> unusedTileStacks = tileStack.stream()
+        .filter(ts -> !(ts.getUsed() == true))
+        .collect(Collectors.toList());
+
+        Random random = new Random();
+        int randomIndex = random.nextInt(unusedTileStacks.size());
+        return unusedTileStacks.get(randomIndex); 
+    }
+
+
+    /* public void shuffleTiles(TileStack tileStack) {
         Collections.shuffle(tileStack.getTiles());
     }
 
@@ -54,5 +72,5 @@ public class TileStackService {
         tileStack.getTiles().remove(0);
         return res;
         
-    }    
+    }   */  
 }
