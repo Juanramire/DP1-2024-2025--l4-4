@@ -13,21 +13,35 @@ const getPlayerColor = (colour) => {
       return "#90ee90"; // Light green
     case "RED":
       return "#ffcccb"; // Light red
-    case "BLUE":
+    case "PURPLE":
       return "#add8e6"; // Light blue
     case "YELLOW":
       return "#ffffe0"; // Light yellow
-    case "ORANGE":
+    case "WHITE":
       return "#ffdab9"; // Light orange
     default:
       return "black";
   }
 }
 
-const getSalmonImage = (salmon) => {
-  return "/salmonVerde.png"; // Assuming all salmons use the same image
+const getSalmonImage = (playerColor) => {
+  const color = getPlayerColor(playerColor);
+  // Assuming you have different images for each color
+  switch (color) {
+    case "#90ee90":
+      return "/fichaverde.png";
+    case "#ffcccb":
+      return "/ficharoja.png";
+    case "#add8e6":
+      return "/fichamorada.jpg";
+    case "#ffffe0":
+      return "/fichaamarilla.jpg";
+    case "#ffdab9":
+      return "/fichaorange.png";
+    default:
+      return "/fichaverde.png";
+  }
 }
-
 export default function BoardList() {
   const { boardId } = useParams();
   const { playerId } = useParams();
@@ -224,7 +238,7 @@ const handleDragStart = (e, tile, columnIndex) => {
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
                 {salmons.map((salmon) => (
                   salmon.x === colIndex && salmon.y === rowIndex && (
-                    <img key={salmon.id} src={getSalmonImage(salmon)} alt="Salmon" className="tile-image" />
+                    <img key={salmon.id} src={getSalmonImage(salmon)} alt="Salmon" className="small-salmon" />
                   )
                 ))}
               </div>
