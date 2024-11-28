@@ -13,19 +13,38 @@ const getPlayerColor = (colour) => {
       return "#90ee90"; // Light green
     case "RED":
       return "#ffcccb"; // Light red
-    case "BLUE":
+    case "PURPLE":
       return "#add8e6"; // Light blue
     case "YELLOW":
       return "#ffffe0"; // Light yellow
-    case "ORANGE":
+    case "WHITE":
       return "#ffdab9"; // Light orange
     default:
       return "black";
   }
 }
 
+const getSalmonImage = (playerColor) => {
+  const color = getPlayerColor(playerColor);
+  // Assuming you have different images for each color
+  switch (color) {
+    case "#90ee90":
+      return "/fichaverde.png";
+    case "#ffcccb":
+      return "/ficharoja.png";
+    case "#add8e6":
+      return "/fichamorada.jpg";
+    case "#ffffe0":
+      return "/fichaamarilla.jpg";
+    case "#ffdab9":
+      return "/fichaorange.png";
+    default:
+      return "/fichaverde.png";
+  }
+}
 export default function BoardList() {
   const { boardId } = useParams();
+  const { playerId } = useParams();
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
@@ -39,6 +58,7 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [salmons, setSalmons] = useState([]);
 
   const [tileStack, setTileStack] = useState([]);
 
@@ -91,6 +111,44 @@ export default function BoardList() {
           setMessage("Error fetching players." + error);
           setVisible(true);
         });
+  }, [boardId]);
+
+  // Fetch salmons
+  useEffect(() => {
+    fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
+      method: 'POST', // Cambiado a POST
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        'Content-Type': 'application/json', // Asegura el tipo de contenido
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setSalmons(data);
+        } else {
+          setSalmons([]);
+        }
+      })
+      .catch((error) => {
+        setMessage(`Error fetching salmons: ${error.message}`);
+        setVisible(true);
+      });
+  }, [boardId]); // Asegúrate de incluir playerId en las dependencias  
+
+  // Obtiene el tablero
+  useEffect(() => {
+    const initialBoard = [
+      Array(8).fill(null),
+      Array(9).fill(null),
+      Array(8).fill(null),
+    ];
+    setBoard(initialBoard);
   }, [boardId]);
 
   // Función para colocar la tile en el tablero y crearla
@@ -197,9 +255,16 @@ export default function BoardList() {
   }, [boardId, board]);
 
   // Función para permitir el drag de la tile (desde la tileStack)
-  const handleDragStart = (e, tile) => {
-    e.dataTransfer.setData("tileImage", tile.image);
-  };
+const handleDragStart = (e, tile, columnIndex) => {
+  const playerIndex = players.findIndex(player => player.user.username === tokenService.getUser().username);
+  if (playerIndex === -1 || playerIndex !== currentTurn) {
+    setMessage("It's not your turn.");
+    setVisible(true);
+    return;
+  }
+  e.dataTransfer.setData("tileImage", tile.image);
+  e.dataTransfer.setData("sourceColumn", columnIndex);
+};
 
   // Función para permitir el drop de la tile
   const handleDragOver = (e) => {
@@ -220,6 +285,11 @@ export default function BoardList() {
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
+                {salmons.map((salmon) => (
+                  salmon.x === colIndex && salmon.y === rowIndex && (
+                    <img key={salmon.id} src={getSalmonImage(salmon)} alt="Salmon" className="small-salmon" />
+                  )
+                ))}
               </div>
             ))}
           </div>
@@ -234,7 +304,7 @@ export default function BoardList() {
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
-              {index === currentTurn && '*'}
+              {index === currentTurn && <div className= "turn-indicator"></div>}
             </div>
           ))}
         </div>

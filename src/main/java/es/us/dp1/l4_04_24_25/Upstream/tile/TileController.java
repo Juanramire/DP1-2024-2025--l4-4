@@ -79,14 +79,14 @@ public class TileController {
         return ResponseEntity.noContent().build();
     }
 
-    /* @PutMapping("/{tileId}/move-salmon/{salmonId}")
+    @PutMapping("/{tileId}/move-salmon/{salmonId}")
     @ResponseStatus(HttpStatus.ACCEPTED)  // Responde con 204 No Content en caso de éxito
     public void moveSalmonToTile(
             @PathVariable Integer salmonId,  // Obtiene el ID del salmón de la URL
             @PathVariable Integer tileId     // Obtiene el ID de la loseta de la URL
     ) {
         tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
-    } */
+    } 
 
     @GetMapping("/board/{id}")
     public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){
