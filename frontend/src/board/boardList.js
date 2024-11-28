@@ -42,6 +42,7 @@ const getSalmonImage = (playerColor) => {
       return "/fichaverde.png";
   }
 }
+
 export default function BoardList() {
   const { boardId } = useParams();
   const { playerId } = useParams();
@@ -59,7 +60,6 @@ export default function BoardList() {
     setVisible
   );
   const [salmons, setSalmons] = useState([]);
-
   const [tileStack, setTileStack] = useState([]);
 
    // Obtiene el tablero
@@ -140,16 +140,6 @@ export default function BoardList() {
         setVisible(true);
       });
   }, [boardId]); // Asegúrate de incluir playerId en las dependencias  
-
-  // Obtiene el tablero
-  useEffect(() => {
-    const initialBoard = [
-      Array(8).fill(null),
-      Array(9).fill(null),
-      Array(8).fill(null),
-    ];
-    setBoard(initialBoard);
-  }, [boardId]);
 
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
