@@ -24,8 +24,13 @@ const getPlayerColor = (colour) => {
   }
 }
 
+const getSalmonImage = (salmon) => {
+  return "/salmonVerde.png"; // Assuming all salmons use the same image
+}
+
 export default function BoardList() {
   const { boardId } = useParams();
+  const { playerId } = useParams();
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
@@ -40,6 +45,7 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [salmons, setSalmons] = useState([]);
 
   const getRandomTile = () => {
     const tiles = [
@@ -76,6 +82,33 @@ export default function BoardList() {
         });
   }, [boardId]);
 
+  // Fetch salmons
+  useEffect(() => {
+    fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
+      method: 'POST', // Cambiado a POST
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        'Content-Type': 'application/json', // Asegura el tipo de contenido
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setSalmons(data);
+        } else {
+          setSalmons([]);
+        }
+      })
+      .catch((error) => {
+        setMessage(`Error fetching salmons: ${error.message}`);
+        setVisible(true);
+      });
+  }, [boardId]); // Asegúrate de incluir playerId en las dependencias  
 
   // Obtiene el tablero
   useEffect(() => {
@@ -189,6 +222,11 @@ const handleDragStart = (e, tile, columnIndex) => {
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
+                {salmons.map((salmon) => (
+                  salmon.x === colIndex && salmon.y === rowIndex && (
+                    <img key={salmon.id} src={getSalmonImage(salmon)} alt="Salmon" className="tile-image" />
+                  )
+                ))}
               </div>
             ))}
           </div>
