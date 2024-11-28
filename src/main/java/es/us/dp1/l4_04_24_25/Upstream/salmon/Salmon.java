@@ -25,7 +25,9 @@ public class Salmon extends BaseEntity {
 
     private int x;
 
-    private int y;  
+    private int y; 
+
+    private String image;
 
     public Salmon(int x , int y){
         this.x = x;

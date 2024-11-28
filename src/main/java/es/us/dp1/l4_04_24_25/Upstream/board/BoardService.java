@@ -4,9 +4,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Arrays;
 import java.util.AbstractMap.SimpleEntry;
+import java.util.ArrayList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
@@ -22,13 +25,15 @@ public class BoardService {
     private BoardRepository boardRepository;
     private SalmonRepository salmonRepository;
     private PlayerService playerService;
+    private MatchService matchService;
 
     @Autowired
     public BoardService(BoardRepository boardRepository, 
-    PlayerService playerService, SalmonRepository salmonRepository){
+    PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService) {
         this.boardRepository = boardRepository;
         this.salmonRepository = salmonRepository;   
         this.playerService = playerService;
+        this.matchService = matchService;
     }
 
     @Transactional(readOnly = true)
@@ -55,23 +60,27 @@ public class BoardService {
     public Optional<Board> getBoardByMatchId(Integer id) {
         return boardRepository.findBoardByMatchId(id);
     }
-    //inicializa los salmones en el tablero
-    @Transactional(readOnly = true)
-    public void initializeSalmones(Integer boardId, Integer playerId) {
+    //inicializa los salmones en el tablero y devuelve la lista de salmones creados
+    @Transactional
+    public List<Salmon> initializeSalmones(Integer boardId) {
         List<SimpleEntry<Integer, Integer>> initialTiles = Arrays.asList(
             new SimpleEntry<>(0, 0),
             new SimpleEntry<>(0, 1),
             new SimpleEntry<>(0, 2),
             new SimpleEntry<>(1, 1)
         );
-        for (SimpleEntry<Integer, Integer> tileCoords : initialTiles) {
-            Salmon salmon = new Salmon(tileCoords.getKey(), tileCoords.getValue());
-            salmon.setPlayer(playerService.getPlayerById(playerId));
-            salmon.setPair(true);
-            salmon.setState(SalmonState.LIVE);
-            salmon.setBoard(getBoardById(boardId).get());
-            salmonRepository.save(salmon);
+        List<Salmon> salmons = new ArrayList<>();
+        for (Player player : matchService.findPlayersByMatchId(getBoardById(boardId).get().getMatch().getId())) {
+            for (SimpleEntry<Integer, Integer> tileCoords : initialTiles) {
+                Salmon salmon = new Salmon(tileCoords.getKey(), tileCoords.getValue());
+                salmon.setPlayer(player);
+                salmon.setPair(true);
+                salmon.setState(SalmonState.LIVE);
+                salmon.setBoard(getBoardById(boardId).get());
+                salmons.add(salmonRepository.save(salmon));
         }
+        }
+        return salmons;
     }
 }
 

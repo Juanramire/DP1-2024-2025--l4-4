@@ -4,11 +4,13 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Random;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,6 +27,7 @@ import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -111,10 +114,17 @@ public class BoardController {
         return board.getTurno();
     }
 
-    @PostMapping("/{boardId}/initializeSalmones/{playerId}")
-    public ResponseEntity<Void> initializeSalmones(@PathVariable Integer boardId, @PathVariable Integer playerId) {
-        boardService.initializeSalmones(boardId, playerId);
-        return ResponseEntity.ok().build();
+    @PostMapping("/{boardId}/initializeSalmones")
+    public ResponseEntity<?> initializeSalmones(@PathVariable Integer boardId) {
+    try {
+        List<Salmon> salmons = boardService.initializeSalmones(boardId);
+        return ResponseEntity.ok(salmons);
+    } catch (NoSuchElementException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Board or player not found.");
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error initializing salmons.");
     }
+}
+
     
 }
