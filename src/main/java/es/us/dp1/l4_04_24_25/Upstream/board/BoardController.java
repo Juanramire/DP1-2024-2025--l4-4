@@ -60,7 +60,7 @@ public class BoardController {
         return b.get();
     }
     
-    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.BLUE, Colour.YELLOW, Colour.ORANGE};
+    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.WHITE};
     //Le pasa Id del match
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
