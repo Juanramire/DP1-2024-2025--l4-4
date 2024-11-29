@@ -46,9 +46,6 @@ public class Tile extends BaseEntity {
 
     private int y;
 
-    // Constructor sin parámetros (necesario para JPA)
-    //public Tile() {}
-
     @OneToMany
     @JoinColumn(name = "salmon_id")
     private List<Salmon> salmons = new ArrayList<>();
