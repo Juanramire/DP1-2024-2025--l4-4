@@ -74,6 +74,7 @@ export default function BoardList() {
 
   // Obtiene la tileStack
   useEffect(() => {
+    
     fetch(`/api/v1/tileStack/${boardId}/board`, {
       headers: {
         Authorization: `Bearer ${jwt}`,

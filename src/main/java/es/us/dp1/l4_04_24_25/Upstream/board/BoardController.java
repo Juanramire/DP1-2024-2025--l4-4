@@ -40,11 +40,13 @@ public class BoardController {
 
     private final BoardService boardService;
     private final MatchService matchService;
+   
 
     @Autowired
-    public BoardController(BoardService boardService, MatchService matchService){
+    public BoardController(BoardService boardService, MatchService matchService){    
         this.boardService = boardService;
         this.matchService = matchService;
+       
     }
 
     @GetMapping
@@ -61,7 +63,7 @@ public class BoardController {
     }
     
     private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.WHITE};
-    //Le pasa Id del match
+    
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
         List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS));
@@ -81,6 +83,7 @@ public class BoardController {
                     .path("/{id}")
                     .buildAndExpand(savedBoard.getId())
                 .toUri();
+
         return ResponseEntity.created(location).body(savedBoard);
     }
 

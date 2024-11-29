@@ -1,5 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 
@@ -7,6 +9,8 @@ import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -26,4 +30,10 @@ public class Board extends BaseEntity {
     @NotNull
     @Min(0)
     private int turno;
+
+    @JsonIgnore
+    @OneToOne
+    private TileStack tileStack;
+
+   
 }

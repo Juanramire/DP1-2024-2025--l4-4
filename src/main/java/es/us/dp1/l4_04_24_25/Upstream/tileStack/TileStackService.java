@@ -1,6 +1,5 @@
 package es.us.dp1.l4_04_24_25.Upstream.tileStack;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -10,16 +9,25 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
-public class TileStackService {
-@Autowired
+@Slf4j
+public class TileStackService  {
+
+    
     private TileStackRepository tileStackRepository;
+
+    private BoardService boardService;
+
     @Autowired
-    public TileStackService(TileStackRepository tileStackRepository){
+    public TileStackService(TileStackRepository tileStackRepository, BoardService boardService){
         this.tileStackRepository = tileStackRepository;
+        this.boardService = boardService;
+
     }
 
     @Transactional(readOnly = true)
@@ -42,8 +50,8 @@ public class TileStackService {
         tileStackRepository.deleteById(id);
     }
 
-    @Transactional(readOnly = true)
-    public TileStack getTileStackByBoardId(Integer boardId){
+    @Transactional
+    public void actualizeTile(Integer boardId){
         List<TileStack> tileStack = tileStackRepository.getTileStackByBoardId(boardId);
         if (tileStack.isEmpty()) {
             throw new ResourceNotFoundException("TileStack", "id", boardId);
@@ -55,7 +63,21 @@ public class TileStackService {
 
         Random random = new Random();
         int randomIndex = random.nextInt(unusedTileStacks.size());
-        return unusedTileStacks.get(randomIndex); 
+       
+
+        Board fichaAct = boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
+        fichaAct.setTileStack(unusedTileStacks.get(randomIndex));
+        boardService.save(fichaAct);
+
+        log.info(String.format("id: %s", fichaAct.getTileStack().getId()));
+
+    }
+
+    @Transactional(readOnly = true)
+    public TileStack getTileStackByBoardId (Integer boardId){
+
+        return boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId)).getTileStack();
+       
     }
 
 

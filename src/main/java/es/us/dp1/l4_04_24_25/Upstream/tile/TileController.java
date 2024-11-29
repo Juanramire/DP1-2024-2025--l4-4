@@ -20,6 +20,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 
 @RestController
 @RequestMapping("/api/v1/tile")
@@ -27,12 +28,14 @@ public class TileController {
     
     private final TileService tileService;
     private final BoardService  boardService;
+    private final TileStackService tileStackService;
 
 
     @Autowired
-    public TileController(TileService tileService, BoardService boardService){
+    public TileController(TileService tileService, BoardService boardService, TileStackService tileStackService){
         this.tileService = tileService;
         this.boardService = boardService;
+        this.tileStackService = tileStackService;
     }
 
     @GetMapping
@@ -70,6 +73,9 @@ public class TileController {
                     .path("/{id}")
                     .buildAndExpand(savedTile.getId())
                 .toUri();
+
+        tileStackService.actualizeTile(id);
+        
         return ResponseEntity.created(location).body(savedTile);    
     }
 
