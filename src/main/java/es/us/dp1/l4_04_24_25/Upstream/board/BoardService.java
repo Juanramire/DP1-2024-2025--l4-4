@@ -1,23 +1,21 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Arrays;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
-import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 
 @Service
 public class BoardService {
