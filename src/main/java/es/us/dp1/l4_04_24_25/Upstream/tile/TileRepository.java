@@ -20,4 +20,9 @@ public interface TileRepository extends CrudRepository<Tile,Integer> {
 
     @Query("SELECT t FROM Tile t WHERE t.board.id = :id")
     List<Tile> getTilesByBoardId(Integer id);
+
+    @Query("SELECT t FROM Tile t WHERE t.x = :x AND t.y = :y")
+    Optional<Tile> getTileByCoordenadas(@Param("x") int x, @Param("y") int y);
+    
+
 }

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 
@@ -73,6 +74,12 @@ public class TileService {
         }
     }
     
+
+    @Transactional
+    public Tile getTileByCoordenadas(Integer x, Integer y){
+        Optional<Tile> t = tileRepository.getTileByCoordenadas(x, y);
+        return t.orElseThrow(() -> new ResourceNotFoundException("No se encuentra ninguna ficha en esas coordenadas"));
+    }
 
     @Transactional(readOnly = true)
     public List<Tile> getTilesByBoardId(Integer id){

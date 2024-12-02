@@ -62,8 +62,8 @@ export default function BoardList() {
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
 
-   // Obtiene el tablero
-   useEffect(() => {
+  // Obtiene el tablero
+  useEffect(() => {
     const initialBoard = [
       Array(8).fill(null),
       Array(9).fill(null),
@@ -74,44 +74,43 @@ export default function BoardList() {
 
   // Obtiene la tileStack
   useEffect(() => {
-    
     fetch(`/api/v1/tileStack/${boardId}/board`, {
       headers: {
         Authorization: `Bearer ${jwt}`,
       },
     })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Failed to search tileStack");
-      }
-      return response.json();
-    })
-    .then((data) => {
-      setTileStack(data);
-    })
-    .catch((error) => {
-      console.error("Error searching tileStack:", error);
-      setMessage("Error searching tileStack.");
-      setVisible(true);
-    });
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to search tileStack");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setTileStack(data);
+      })
+      .catch((error) => {
+        console.error("Error searching tileStack:", error);
+        setMessage("Error searching tileStack.");
+        setVisible(true);
+      });
   }, [currentTurn, boardId]);
 
   // Obtiene los jugadores
   useEffect(() => {
-      fetch(`/api/v1/board/${boardId}`, {
-        headers: {
-          Authorization: `Bearer ${jwt}`,
-        },
+    fetch(`/api/v1/board/${boardId}`, {
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setPlayers(data.match.players);
+        setNumberOfPlayers(data.match.players.length);
       })
-        .then((response) => response.json())
-        .then((data) => {
-          setPlayers(data.match.players);
-          setNumberOfPlayers(data.match.players.length);
-        })
-        .catch((error) => {
-          setMessage("Error fetching players." + error);
-          setVisible(true);
-        });
+      .catch((error) => {
+        setMessage("Error fetching players." + error);
+        setVisible(true);
+      });
   }, [boardId]);
 
   // Fetch salmons
@@ -146,47 +145,50 @@ export default function BoardList() {
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");
     const newBoard = [...board];
-    newBoard[rowIndex][colIndex] = {  image: tileImage };
+    newBoard[rowIndex][colIndex] = { image: tileImage };
     setBoard(newBoard);
+    const salmon = e.dataTransfer.getData("salmon");
+    console.log(salmon)
+    if (!salmon) {
 
-    // Llamada a la API para crear la tile
-    fetch(`/api/v1/tile/${boardId}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        tileStack: {
-          id: tileStack.id,
-          type: tileStack.type,
-          image: tileStack.image,
-          used: tileStack.used,
-          board: tileStack.board,
+      // Llamada a la API para crear la tile
+      fetch(`/api/v1/tile/${boardId}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+          "Content-Type": "application/json",
         },
-        capacity: players.length,
-        image: tileStack.image,
-        type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" : 
-        tileStack.image === "/roca.png" ? "ROCK" : tileStack.image === "/garza.png" ? "HERON" : tileStack.image === "/salto_agua.png" ? "WATERFALL" : 
-        "BEAR",
-        x: colIndex,
-        y: rowIndex,
-      }),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to create tile");
-        }
-        return response.json();
+        body: JSON.stringify({
+          tileStack: {
+            id: tileStack.id,
+            type: tileStack.type,
+            image: tileStack.image,
+            used: tileStack.used,
+            board: tileStack.board,
+          },
+          capacity: players.length,
+          image: tileStack.image,
+          type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" :
+            tileStack.image === "/roca.png" ? "ROCK" : tileStack.image === "/garza.png" ? "HERON" : tileStack.image === "/salto_agua.png" ? "WATERFALL" :
+              "BEAR",
+          x: colIndex,
+          y: rowIndex,
+        }),
       })
-      .then((data) => {
-        console.log("Tile created:", data);
-      })
-      .catch((error) => {
-        console.error("Error creating tile:", error);
-        setMessage("Error creating tile.");
-        setVisible(true);
-      });
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to create tile");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          console.log("Tile created:", data);
+        })
+        .catch((error) => {
+          console.error("Error creating tile:", error);
+          setMessage("Error creating tile.");
+          setVisible(true);
+        });
 
       // Actualiza la tileStack
       fetch(`/api/v1/tileStack/${tileStack.id}`, {
@@ -213,7 +215,34 @@ export default function BoardList() {
         .catch((error) => {
           setMessage("Error updating match." + error);
           setVisible(true);
-        });     
+        });
+
+    } else {
+
+      const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
+
+      fetch(`/api/v1/salmon/${salmon.id}/move`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          x: colIndex,
+          y: rowIndex,
+        }),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to create salmon");
+          }
+        })
+        .catch((error) => {
+          console.error("Error creating salmon:", error);
+          setMessage("Error creating salmon.");
+          setVisible(true);
+        });
+    }
   };
 
   // Polling para obtener las tiles del board
@@ -245,22 +274,52 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
+  // Polling para obtener las tiles del board
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/salmon/${boardId}`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch tiles");
+          }
+          return response.json();
+        })
+        .then((tiles) => {
+          setSalmons(tiles);
+        })
+        .catch((error) => {
+          console.error("Error fetching tiles:", error);
+        });
+    }, 1000); // Poll cada 1 segundo
+
+    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+  }, [boardId, board]);
+
   // Función para permitir el drag de la tile (desde la tileStack)
-const handleDragStart = (e, tile, columnIndex) => {
-  const playerIndex = players.findIndex(player => player.user.username === tokenService.getUser().username);
-  if (playerIndex === -1 || playerIndex !== currentTurn) {
-    setMessage("It's not your turn.");
-    setVisible(true);
-    return;
-  }
-  e.dataTransfer.setData("tileImage", tile.image);
-  e.dataTransfer.setData("sourceColumn", columnIndex);
-};
+  const handleDragStart = (e, tile, columnIndex) => {
+    const playerIndex = players.findIndex(player => player.user.username === tokenService.getUser().username);
+    if (playerIndex === -1 || playerIndex !== currentTurn) {
+      setMessage("It's not your turn.");
+      setVisible(true);
+      return;
+    }
+    e.dataTransfer.setData("tileImage", tile.image);
+    e.dataTransfer.setData("sourceColumn", columnIndex);
+  };
 
   // Función para permitir el drop de la tile
   const handleDragOver = (e) => {
     e.preventDefault();
+
   };
+
+  function arrastrarSalmon(e, salmon) {
+    e.dataTransfer.setData("salmon", JSON.stringify(salmon));
+  }
 
   return (
     <div className="board-page-container">
@@ -271,14 +330,18 @@ const handleDragStart = (e, tile, columnIndex) => {
             {row.map((cell, colIndex) => (
               <div
                 key={colIndex}
-                className={`board-cell ${(colIndex === 0) || (colIndex ===1 && rowIndex ===1) ? 'water-tile' : ''}`}
+                className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}`}
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
                 {salmons.map((salmon) => (
                   salmon.x === colIndex && salmon.y === rowIndex && (
-                    <img key={salmon.id} src={getSalmonImage(salmon)} alt="Salmon" className="small-salmon" />
+                    <img
+                      key={salmon.id}
+                      src={getSalmonImage(salmon)}
+                      alt="Salmon" className="small-salmon"
+                      onDragStart={(e) => arrastrarSalmon(e, salmon)} />
                   )
                 ))}
               </div>
@@ -295,21 +358,21 @@ const handleDragStart = (e, tile, columnIndex) => {
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
-              {index === currentTurn && <div className= "turn-indicator"></div>}
+              {index === currentTurn && <div className="turn-indicator"></div>}
             </div>
           ))}
         </div>
       </div>
-        
-        <div className="tile-stack">
-            <img
-              key={tileStack.id}
-              src= {tileStack.image}
-              alt="TileStack"
-              draggable
-              onDragStart={(e) => handleDragStart(e, tileStack)}
-              className="tile-image"
-            />
+
+      <div className="tile-stack">
+        <img
+          key={tileStack.id}
+          src={tileStack.image}
+          alt="TileStack"
+          draggable
+          onDragStart={(e) => handleDragStart(e, tileStack)}
+          className="tile-image"
+        />
       </div>
     </div>
   );
