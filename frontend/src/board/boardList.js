@@ -151,8 +151,8 @@ export default function BoardList() {
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");
-    const newBoard = [...board];
     newBoard[rowIndex][colIndex] = { image: tileImage };
+    const previousBoard = [...board]; // Guardar el estado anterior del tablero
     setBoard(newBoard);
     const salmon = e.dataTransfer.getData("salmon");
     console.log(salmon)
@@ -171,6 +171,9 @@ export default function BoardList() {
       if (colIndex !== setIndex) {
         setMessage("Quedan zonas por rellenar con losetas");
         setVisible(true);
+        setTimeout(() => {
+          window.location.reload(); // Recargar la página después de un retraso
+        }, 2000); // 2000 milisegundos = 2 segundos
         return;
       }
 
