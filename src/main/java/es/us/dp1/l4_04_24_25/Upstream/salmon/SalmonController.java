@@ -27,8 +27,11 @@ public class SalmonController {
     private final TileService tileService;
 
     @Autowired
-    private SalmonService salmonService; 
-
+    public SalmonController(SalmonService salmonService, TileService tileService) {
+        this.salmonService = salmonService;
+        this.tileService = tileService;
+    }
+    
    /*  // Endpoint para nadar
     @PutMapping("/{salmonId}/swim")
     public ResponseEntity<String> swim(@PathVariable Integer salmonId, @RequestBody Tile destinationTile) {

@@ -21,17 +21,12 @@ public class SalmonService {
     @Autowired
     public SalmonService(SalmonRepository salmonRepository, BoardService boardService) {
         this.salmonRepository = salmonRepository;
+        this.boardService = boardService;
     }
 
     @Transactional(readOnly = true)
     public List<Salmon> getAllSalmons(){
         return salmonRepository.findAll();
-    }
-
-    @Transactional (readOnly = true)
-    public Salmon getSalmonById(Integer id){
-        Optional<Salmon> s = salmonRepository.getSalmonById(id);
-        return s.isEmpty()?null:s.get();
     }
 
     @Transactional
