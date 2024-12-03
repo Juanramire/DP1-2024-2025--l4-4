@@ -104,8 +104,6 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
-        tileStackService.actualizeTile(id);
-
         return ResponseEntity.created(URI.create(ServletUriComponentsBuilder.fromCurrentRequest().toUriString())).build();    
     }
 

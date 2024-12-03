@@ -6,8 +6,6 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-
 public interface TileStackRepository extends CrudRepository<TileStack,Integer> {
     List<TileStack> findAll();
 

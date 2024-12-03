@@ -63,14 +63,12 @@ public class TileStackService  {
 
         Random random = new Random();
         int randomIndex = random.nextInt(unusedTileStacks.size());
-       
-
+        
         Board fichaAct = boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
         fichaAct.setTileStack(unusedTileStacks.get(randomIndex));
         boardService.save(fichaAct);
 
         log.info(String.format("id: %s", fichaAct.getTileStack().getId()));
-
     }
 
     @Transactional(readOnly = true)
