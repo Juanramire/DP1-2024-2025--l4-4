@@ -151,7 +151,6 @@ export default function BoardList() {
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");
-    const newBoard = [...board];
     newBoard[rowIndex][colIndex] = { image: tileImage };
     const previousBoard = [...board]; // Guardar el estado anterior del tablero
     setBoard(newBoard);
