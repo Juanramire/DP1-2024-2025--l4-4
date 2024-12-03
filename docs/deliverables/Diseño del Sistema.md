@@ -104,11 +104,13 @@ Se necesitaba una estructura de datos para representar el tablero del juego y ma
 #### Alternativa 1.a: Uso de una lista unidimensional (ArrayList)
 
 Ventajas: Simplicidad en la implementación.
+
 Inconvenientes: Más compleja la gestión de coordenadas en dos dimensiones.
 
 #### Alternativa 1.b: Matriz bidimensional (Tile[][])
 
 Ventajas: Facilita la gestión de las posiciones (x, y) y el acceso directo a cada celda.
+
 Inconvenientes: Requiere inicialización del tamaño fijo del tablero.
 
 #### Justificación de la solución adoptada
@@ -125,11 +127,13 @@ Al crear un nuevo tablero asociado a una partida, era necesario asignar colores 
 #### Alternativa 2.a: Permitir que los jugadores seleccionen sus propios colores manualmente antes de iniciar la partida.
 
 Ventajas: Da a los jugadores más control sobre su personalización.
+
 Inconvenientes: Más compleja la gestión de coordenadas en dos dimensiones.
 
 #### Alternativa 2.b: Generar colores de forma aleatoria utilizando una lista predefinida y eliminando los colores asignados para evitar repeticiones.
 
 Ventajas: Simplifica el flujo de creación del tablero al no requerir interacción adicional del usuario.
+
 Inconvenientes: Los jugadores no pueden elegir sus colores, lo que podría ser menos satisfactorio para algunos.
 
 #### Justificación de la solución adoptada
@@ -150,16 +154,19 @@ En operaciones de actualización (PUT) y eliminación (DELETE) del tablero, se d
 #### Alternativa 3.a: Realizar las operaciones directamente sin validación previa.
 
 Ventajas: Simplifica la implementación al no necesitar verificaciones adicionales.
+
 Inconvenientes: Puede generar excepciones no controladas si el recurso no existe, lo que impactaría negativamente en la estabilidad de la aplicación.
 
 #### Alternativa 3.b: Implementar una validación manual con bloques condicionales (if-else).
 
 Ventajas: Permite un control más detallado del flujo de validación.
+
 Inconvenientes: Duplica código y requiere lógica adicional en cada método, lo que puede dificultar el mantenimiento.
 
 #### Alternativa 3.c: Utilizar un método de validación centralizada mediante servicios reutilizables (solución adoptada).
 
 Ventajas: Centraliza la lógica de validación, reutilizándola en múltiples endpoints. Esto reduce la duplicación de código y mejora la consistencia en la gestión de recursos.
+
 Inconvenientes: Requiere la creación de métodos adicionales en la capa de servicio, añadiendo complejidad inicial.
 
 #### Justificación de la solución adoptada
@@ -176,11 +183,13 @@ Se necesitaba una manera eficiente de manejar el turno de los jugadores en el ju
 #### Alternativa 4.a: Uso de un entero (int) para representar el turno
 
 Ventajas: Implementación sencilla y directa. Además, facilita la alternancia entre jugadores (por ejemplo,0 para el primer jugador, 1 para el segundo, etc).
+
 Inconvenientes: Menor flexibilidad si se agregan más jugadores o reglas específicas. Tampoco ofrece una identificación clara en contextos donde los jugadores tienen características como colores asignados.
 
 #### Alternativa 4.b: Uso de una lista de colores (color[]) para gestionar los turnos
 
 Ventajas: Cada jugador está identificado por un color, lo que facilita la diferenciación visual y lógica. Mayor flexibilidad al agregar o eliminar jugadores.La asignación aleatoria de colores mejora la dinámica del juego y ofrece variedad en cada partida.
+
 Inconvenientes: La implementación es ligeramente más compleja debido a la necesidad de gestionar la lista de colores y su rotación.
 
 #### Alternativa 4.c: Uso de una cola (Queue) para gestionar los turnos
@@ -188,6 +197,7 @@ Inconvenientes: La implementación es ligeramente más compleja debido a la nece
 Ventajas: Permite una gestión ordenada y eficiente del turno de los jugadores, utilizando una estructura de tipo FIFO (First In, First Out).
 Facilita la implementación de reglas avanzadas, como saltos de turno o penalizaciones.
 Flexible y escalable, ideal si se agregan nuevos jugadores o modifican las reglas.
+
 Inconvenientes: Requiere un manejo adicional de la estructura de datos para gestionar correctamente el cambio de turnos.
 Puede ser innecesariamente compleja para juegos simples con un número fijo de jugadores y reglas básicas.
 
