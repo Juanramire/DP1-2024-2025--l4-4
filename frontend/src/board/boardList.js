@@ -301,7 +301,7 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
-  // Polling para obtener las tiles del board
+  // Polling para obtener los salmones del board
   useEffect(() => {
     const interval = setInterval(() => {
       fetch(`/api/v1/salmon/${boardId}`, {
