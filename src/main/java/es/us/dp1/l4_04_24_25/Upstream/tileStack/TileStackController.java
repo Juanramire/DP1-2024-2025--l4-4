@@ -104,8 +104,11 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
+        tileStackService.actualizeTile(id);
+
         return ResponseEntity.created(URI.create(ServletUriComponentsBuilder.fromCurrentRequest().toUriString())).build();    
     }
+
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTileStack(@PathVariable("id") Integer id){
@@ -127,4 +130,18 @@ public class TileStackController {
     public TileStack getTileStackByBoardId(@PathVariable("id") Integer id) {
         return tileStackService.getTileStackByBoardId(id);
     }
+
+    /* @PostMapping("/{id}/shuffle")
+    public void shuffleTiles(@PathVariable Integer id) {
+        TileStack tileStack = tileStackService.getTileStackById(id);
+        tileStackService.shuffleTiles(tileStack);
+    }
+
+    @GetMapping("/{id}/draw")
+    public Tile TakeTile(@PathVariable Integer id) {
+        TileStack tileStack = tileStackService.getTileStackById(id);
+        Tile t =  tileStackService.TakeTile(tileStack);
+        tileStackService.save(tileStack);
+        return t;
+    } */
 }
