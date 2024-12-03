@@ -151,15 +151,16 @@ export default function BoardList() {
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");
+    const newBoard = [...board];
     newBoard[rowIndex][colIndex] = { image: tileImage };
-    const previousBoard = [...board]; // Guardar el estado anterior del tablero
     setBoard(newBoard);
+
     const salmon = e.dataTransfer.getData("salmon");
     console.log(salmon)
     if (!salmon) {
       const tileCount = currentTilceCount;
       let setIndex;
-      if(rowIndex!=1){
+      if(rowIndex!==1){
         setIndex = Math.floor(tileCount / 3) + 1; // Calcula el índice del conjunto permitido
 
       // Verifica si la posición x es válida
@@ -216,7 +217,7 @@ export default function BoardList() {
           setVisible(true);
         });
 
-      // Actualiza la tileStack
+      // Actualiza la tileStack como usada
       fetch(`/api/v1/tileStack/${tileStack.id}`, {
         method: "PUT",
         headers: {

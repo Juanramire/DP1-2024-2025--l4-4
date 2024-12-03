@@ -1,10 +1,12 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
 import java.util.List;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
@@ -20,6 +22,21 @@ public class SalmonService {
     public SalmonService(SalmonRepository salmonRepository, BoardService boardService) {
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Salmon> getAllSalmons(){
+        return salmonRepository.findAll();
+    }
+
+    @Transactional
+    public Salmon save(Salmon s){
+        return salmonRepository.save(s);
+    }
+
+    @Transactional
+    public void delete(Integer id){
+        salmonRepository.deleteById(id);
     }
 
     public Salmon getSalmonById(Integer salmonId) {

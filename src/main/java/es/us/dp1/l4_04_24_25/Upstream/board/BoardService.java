@@ -59,6 +59,7 @@ public class BoardService {
     public Optional<Board> getBoardByMatchId(Integer id) {
         return boardRepository.findBoardByMatchId(id);
     }
+    
     //inicializa los salmones en el tablero y devuelve la lista de salmones creados
     @Transactional
     public List<Salmon> initializeSalmones(Integer boardId) {

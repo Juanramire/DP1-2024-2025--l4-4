@@ -72,6 +72,7 @@ public class TileController {
             currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
         }
         tileRequest.getTileStack().setUsed(true);
+        tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
 
         Tile savedTile = tileService.save(tile);
@@ -80,10 +81,8 @@ public class TileController {
                     .path("/{id}")
                     .buildAndExpand(savedTile.getId())
                 .toUri();
-
-        tileStackService.actualizeTile(id);
         
-        return ResponseEntity.created(location).body(savedTile);    
+        return ResponseEntity.created(location).body(savedTile); 
     }
 
     @DeleteMapping("/{id}")

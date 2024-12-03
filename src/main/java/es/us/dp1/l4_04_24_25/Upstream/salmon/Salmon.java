@@ -1,10 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

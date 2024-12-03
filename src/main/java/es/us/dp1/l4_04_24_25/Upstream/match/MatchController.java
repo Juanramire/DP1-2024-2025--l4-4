@@ -24,7 +24,9 @@ import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -42,13 +44,17 @@ public class MatchController {
     private final BoardService boardService;
     private final PlayerService playerService;
     private final TileService tileService;
+    private final TileStackService tileStackService;
+    private final SalmonService salmonService;
 
-    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService, TileService tileService) {
+    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService, TileService tileService, TileStackService tileStackService, SalmonService salmonService) {
         this.matchService = matchService;
         this.userService = userService;
         this.boardService = boardService;
         this.playerService = playerService;
         this.tileService = tileService;
+        this.tileStackService = tileStackService;
+        this.salmonService = salmonService;
     }
 
     @GetMapping
@@ -90,7 +96,7 @@ public class MatchController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteGame(@PathVariable("id") Integer id) {
+    public ResponseEntity<Void> deleteMatch(@PathVariable("id") Integer id) {
         if (getMatchById(id) != null) {
 
             if (boardService.getBoardByMatchId(id).isPresent()) {
@@ -99,6 +105,21 @@ public class MatchController {
                     .filter(t -> t.getBoard().getId().equals(b.getId()))
                     .forEach(t -> {
                         tileService.delete(t.getId());
+                    });
+
+                salmonService.getAllSalmons().stream()
+                    .filter(s -> s.getBoard().getId().equals(b.getId()))
+                    .forEach(s -> {
+                        salmonService.delete(s.getId());
+                    });
+
+                b.setTileStack(null);
+                boardService.save(b);
+
+                tileStackService.getAllTileStacks().stream()
+                    .filter(ts -> ts.getBoard().getId().equals(b.getId()))
+                    .forEach(ts -> {
+                        tileStackService.delete(ts.getId());
                     });
 
                 boardService.delete(b.getId());
