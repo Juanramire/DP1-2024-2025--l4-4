@@ -11,17 +11,21 @@ import org.springframework.transaction.annotation.Transactional;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
 @Service
 public class SalmonService {
 
     private final SalmonRepository salmonRepository;
     private final BoardService boardService;
+    private final TileRepository tileRepository;
 
     @Autowired
-    public SalmonService(SalmonRepository salmonRepository, BoardService boardService) {
+    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileRepository tileRepository) {
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
+        this.tileRepository = tileRepository;
     }
 
     @Transactional(readOnly = true)
@@ -104,6 +108,15 @@ public class SalmonService {
             if (canSwimToTile(salmon, destinationTile)) {
                 setSwim(salmon, destinationTile);
                 salmonRepository.save(salmon);
+                if (destinationTile.getType() == TileType.EAGLE) {
+                    //destinationTile.setType(TileType.WATER); // Voltear la loseta a agua de momento no volteamos
+                    if(salmon.isPair()){
+                        salmon.setPair(false);
+                        salmonRepository.save(salmon);
+                    }else{
+                        delete(salmon.getId());
+                    }
+                }
                 return true;
             }
         return false;
@@ -114,6 +127,15 @@ public class SalmonService {
             if (canJumpToTile(salmon, destinationTile)) {
                 setJump(salmon, destinationTile);
                 salmonRepository.save(salmon);
+                // Regla para loseta de oso
+                if (destinationTile.getType() == TileType.BEAR) {
+                    if(salmon.isPair()){
+                        salmon.setPair(false);
+                        salmonRepository.save(salmon);
+                    }else{
+                        delete(salmon.getId());
+                    }
+                }
                 return true;
             }
         
@@ -127,8 +149,19 @@ public class SalmonService {
             salmon.setX(destinationTile.getX());
             salmon.setY(destinationTile.getY());
             salmonRepository.save(salmon);
+            List<Salmon> salmons = destinationTile.getSalmons();
+            salmons.add(salmon);
+            destinationTile.setSalmons(salmons);
+            tileRepository.save(destinationTile);
             return true;
         }
         return false;
     }
+    
+    @Transactional
+    public Tile getTileByCoordenadas(int x, int y) {
+        return tileRepository.getTileByCoordenadas(x, y)
+        .orElseThrow(() -> new ResourceNotFoundException("Tile not found with coordinates: " + x + y));    
+    }
+
 }
