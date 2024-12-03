@@ -365,7 +365,7 @@ Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salm
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
 
-## Decisiones de diseño
+## Decisiones de diseño de la interfaz
 _En esta sección describiremos las decisiones de diseño que se han tomado a lo largo del desarrollo de la aplicación que vayan más allá de la mera aplicación de patrones de diseño o arquitectónicos._
 
 ### Decisión 1: Implementación de la visibilidad de la contraseña mediante el icono de ojo
