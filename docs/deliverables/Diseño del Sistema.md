@@ -113,7 +113,7 @@ Inconvenientes: Requiere inicialización del tamaño fijo del tablero.
 
 #### Justificación de la solución adoptada
 
-Finalmente, Se optó por la matriz bidimensional para representar el tablero (Tile[][]) debido a la facilidad de acceso y manipulación de coordenadas, facilitando la lógica de movimiento y colocación de las fichas.
+Finalmente, Se optó por la matriz bidimensional (alternativa 1.b) para representar el tablero (Tile[][]) debido a la facilidad de acceso y manipulación de coordenadas, facilitando la lógica de movimiento y colocación de las fichas.
 
 
 ### Decisión 2: Generación dinámica de colores para los jugadores al crear un tablero
@@ -134,14 +134,11 @@ Inconvenientes: Los jugadores no pueden elegir sus colores, lo que podría ser m
 
 #### Justificación de la solución adoptada
 
-Se optó por la Alternativa 2.b, implementando un sistema que asigna colores únicos a los jugadores al azar al momento de crear el tablero. Esta decisión se justificó por su simplicidad y su capacidad para garantizar que los colores sean únicos sin requerir pasos adicionales del usuario. Además, se utilizó la clase Random para seleccionar un color de una lista predefinida y eliminarlo de esta una vez asignado, asegurando la no repetición.
+Se optó por la alternativa 2.b, implementando un sistema que asigna colores únicos a los jugadores al azar al momento de crear el tablero. Esta decisión se justificó por su simplicidad y su capacidad para garantizar que los colores sean únicos sin requerir pasos adicionales del usuario. Además, se utilizó la clase Random para seleccionar un color de una lista predefinida y eliminarlo de esta una vez asignado, asegurando la no repetición.
 
 #### Impacto en el código
 
 El método createBoard dentro de BoardController implementa esta lógica de asignación de colores, lo que optimiza el proceso y mejora la experiencia del usuario al inicio de cada partida.
-
-
-
 
 
 ### Decisión 3: Validación de existencia del tablero antes de operaciones CRUD
@@ -168,6 +165,37 @@ Inconvenientes: Requiere la creación de métodos adicionales en la capa de serv
 #### Justificación de la solución adoptada
 
 Se eligió la alternativa 3.c, implementando una validación a través del servicio boardService.getBoardById(id). Esta solución asegura que cada operación CRUD verifique la existencia del tablero, arrojando una excepción (ResourceNotFoundException) en caso de que no se encuentre. Esta estrategia mejora la robustez del sistema, ya que garantiza que solo se manipulen recursos válidos.
+
+
+### Decisión 4: Gestión del turno de los jugadores
+#### Descripción del problema:
+
+Se necesitaba una manera eficiente de manejar el turno de los jugadores en el juego, asegurando que cada uno pueda realizar su movimiento de forma secuencial y ordenada.
+
+#### Alternativas de solución evaluadas:
+#### Alternativa 4.a: Uso de un entero (int) para representar el turno
+
+Ventajas: Implementación sencilla y directa. Además, facilita la alternancia entre jugadores (por ejemplo,0 para el primer jugador, 1 para el segundo, etc).
+Inconvenientes: Menor flexibilidad si se agregan más jugadores o reglas específicas. Tampoco ofrece una identificación clara en contextos donde los jugadores tienen características como colores asignados.
+
+#### Alternativa 4.b: Uso de una lista de colores (color[]) para gestionar los turnos
+
+Ventajas: Cada jugador está identificado por un color, lo que facilita la diferenciación visual y lógica. Mayor flexibilidad al agregar o eliminar jugadores.La asignación aleatoria de colores mejora la dinámica del juego y ofrece variedad en cada partida.
+Inconvenientes: La implementación es ligeramente más compleja debido a la necesidad de gestionar la lista de colores y su rotación.
+
+#### Alternativa 4.c: Uso de una cola (Queue) para gestionar los turnos
+
+Ventajas: Permite una gestión ordenada y eficiente del turno de los jugadores, utilizando una estructura de tipo FIFO (First In, First Out).
+Facilita la implementación de reglas avanzadas, como saltos de turno o penalizaciones.
+Flexible y escalable, ideal si se agregan nuevos jugadores o modifican las reglas.
+Inconvenientes: Requiere un manejo adicional de la estructura de datos para gestionar correctamente el cambio de turnos.
+Puede ser innecesariamente compleja para juegos simples con un número fijo de jugadores y reglas básicas.
+
+#### Justificación de la solución adoptada
+
+Se optó por utilizar un entero (int) para gestionar los turnos debido a que la implementación es simple y eficiente, y es adecuado para un número fijo de jugadores dado que el juego tiene un número predefinido de jugadores y no se requiere una estructura más compleja. De todas maneras, más adelante tomaremos otra decisión respecto al turno implementado la alternativa 4.b, usando la lista de colores y la propiedad color para la gestión de los turnos.
+
+
 
 
 ## Refactorizaciones
