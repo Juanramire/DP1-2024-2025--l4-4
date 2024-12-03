@@ -64,8 +64,10 @@ public class TileController {
         tile.setY(tileRequest.getY());
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
-        if (currentBoard.getTileCount()%3 == 0 && currentBoard.getTileCount()>12) {
-            currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+        if(currentBoard.getTileCount()>12){
+            if (currentBoard.getTileCount()%3 == 0 && currentBoard.getTileCount()>12) {
+                currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+            }
         }else{
             currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
         }
