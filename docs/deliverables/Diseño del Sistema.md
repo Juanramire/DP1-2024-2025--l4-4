@@ -193,7 +193,7 @@ Puede ser innecesariamente compleja para juegos simples con un número fijo de j
 
 #### Justificación de la solución adoptada
 
-Se optó por utilizar un entero (int) para gestionar los turnos debido a que la implementación es simple y eficiente, y es adecuado para un número fijo de jugadores dado que el juego tiene un número predefinido de jugadores y no se requiere una estructura más compleja. Probablemente, más adelante tomaremos otra decisión respecto al turno implementado la alternativa 4.b, usando la lista de colores y la propiedad color para la gestión de los turnos.
+Se ha optado por utilizar un entero (int) para gestionar los turnos debido a que la implementación es simple y eficiente, y es adecuado para un número fijo de jugadores dado que el juego tiene un número predefinido de jugadores y no se requiere una estructura más compleja. Probablemente, más adelante tomaremos otra decisión respecto al turno, implementando la alternativa 4.b, usando la lista de colores y la propiedad color para la gestión de los turnos.
 
 
 
