@@ -269,6 +269,7 @@ export default function BoardList() {
           setMessage("Error creating salmon.");
           setVisible(true);
         });
+
     }
   };
 

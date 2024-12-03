@@ -62,8 +62,10 @@ public class SalmonController {
 
         if (salmonService.canSwimToTile(salmon, tile)) {
             salmonService.swim(salmon, tile);
+            boolean success = salmonService.updatePosition(salmonId, tile);
             return ResponseEntity.ok("El salmón se ha movido a una nueva loseta.");
         } else if(salmonService.canJumpToTile(salmon, tile)) {
+            boolean success = salmonService.updatePosition(salmonId, tile);
             salmonService.jump(salmon, tile);
             return ResponseEntity.ok("El salmón se ha movido a una nueva loseta.");
         } else {
@@ -79,8 +81,9 @@ public class SalmonController {
 
     /* // Endpoint para actualizar la posición del salmón en una loseta
     @PutMapping("/{salmonId}/updatePosition")
-    public ResponseEntity<String> updatePosition(@PathVariable Integer salmonId, @RequestBody Tile destinationTile) {
-        boolean success = salmonService.updatePosition(salmonId, destinationTile);
+    public ResponseEntity<String> updatePosition(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
+        Tile tile = salmonService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY());
+        boolean success = salmonService.updatePosition(salmonId, tile);
         if (success) {
             return ResponseEntity.ok("La posición del salmón ha sido actualizada.");
         } else {
