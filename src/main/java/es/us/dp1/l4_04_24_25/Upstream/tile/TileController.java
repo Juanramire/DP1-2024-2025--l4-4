@@ -52,6 +52,8 @@ public class TileController {
     public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
+        boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
+        
         Tile tile = new Tile();
         tile.setTileStack(tileRequest.getTileStack());
         tile.setCapacity(tileRequest.getCapacity());
@@ -61,7 +63,14 @@ public class TileController {
         tile.setX(tileRequest.getX());
         tile.setY(tileRequest.getY());
 
-        currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+        currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+        if(currentBoard.getTileCount()>12){
+            if (currentBoard.getTileCount()%3 == 0 && currentBoard.getTileCount()>12) {
+                currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+            }
+        }else{
+            currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+        }
         tileRequest.getTileStack().setUsed(true);
         boardService.save(currentBoard);
 

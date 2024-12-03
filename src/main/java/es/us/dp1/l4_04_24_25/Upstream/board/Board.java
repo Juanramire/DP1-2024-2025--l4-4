@@ -35,5 +35,9 @@ public class Board extends BaseEntity {
     @OneToOne
     private TileStack tileStack;
 
+    @NotNull
+    @Min(0)
+    private int tileCount; // Nuevo campo para rastrear el conteo de losetas
+
    
 }

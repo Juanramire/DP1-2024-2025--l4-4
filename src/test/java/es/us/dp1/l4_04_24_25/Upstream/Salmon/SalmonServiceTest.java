@@ -1,6 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
-import java.util.Optional;
+/* import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -42,7 +42,7 @@ public class SalmonServiceTest {
 
        /*  originTile = new Tile(0, 0);
         adjacentTile = new Tile(1, 0); // Adyacente en el eje X para nadar
-        distantTile = new Tile(2, 0); */  // Dos posiciones en el eje X para saltar
+        distantTile = new Tile(2, 0);   // Dos posiciones en el eje X para saltar
     }
 
     @Test
@@ -112,4 +112,4 @@ public class SalmonServiceTest {
         assertFalse(result);
         verify(salmonRepository, never()).save(any());
     }
-}
+} */

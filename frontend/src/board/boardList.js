@@ -61,6 +61,13 @@ export default function BoardList() {
   );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
+  const [currentTilceCount, setCurrentTileCount] = useFetchState(
+    [],
+    `/api/v1/board/${boardId}/tileCount`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
 
   // Obtiene el tablero
   useEffect(() => {
@@ -93,7 +100,7 @@ export default function BoardList() {
         setMessage("Error searching tileStack.");
         setVisible(true);
       });
-  }, [currentTurn, boardId]);
+  }, [currentTilceCount, boardId]);
 
   // Obtiene los jugadores
   useEffect(() => {
@@ -150,6 +157,22 @@ export default function BoardList() {
     const salmon = e.dataTransfer.getData("salmon");
     console.log(salmon)
     if (!salmon) {
+      const tileCount = currentTilceCount;
+      let setIndex;
+      if(rowIndex!=1){
+        setIndex = Math.floor(tileCount / 3) + 1; // Calcula el índice del conjunto permitido
+
+      // Verifica si la posición x es válida
+        
+      }else{
+        setIndex = Math.floor(tileCount / 3) + 2; //Si nos fijamos los de en medio estan echado uno a la derecha
+
+      }
+      if (colIndex !== setIndex) {
+        setMessage("Quedan zonas por rellenar con losetas");
+        setVisible(true);
+        return;
+      }
 
       // Llamada a la API para crear la tile
       fetch(`/api/v1/tile/${boardId}`, {
@@ -303,7 +326,7 @@ export default function BoardList() {
   const handleDragStart = (e, tile, columnIndex) => {
     const playerIndex = players.findIndex(player => player.user.username === tokenService.getUser().username);
     if (playerIndex === -1 || playerIndex !== currentTurn) {
-      setMessage("It's not your turn.");
+      setMessage("No es tu turno");
       setVisible(true);
       return;
     }
