@@ -127,7 +127,11 @@ public class BoardController {
     } catch (Exception e) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error initializing salmons.");
     }
-}
+    }
 
-    
+    @GetMapping("/{id}/tileCount")
+    public int getTileCountByBoardId(@PathVariable("id") Integer id) {
+        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+        return board.getTileCount();
+    }
 }

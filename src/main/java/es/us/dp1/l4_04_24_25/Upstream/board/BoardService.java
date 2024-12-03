@@ -1,23 +1,22 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Arrays;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
-import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 
 @Service
 public class BoardService {
@@ -82,6 +81,30 @@ public class BoardService {
         }
         }
         return salmons;
+    }
+    @Transactional
+    public void updateTurno(Integer boardId, int newTurno) {
+        Board board = boardRepository.findById(boardId)
+            .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
+        board.setTurno(newTurno);
+        boardRepository.save(board);
+    }
+
+    
+    @Transactional
+    public void validateTilePlacement(Integer boardId, int x, int y) {
+        Board board = getBoardById(boardId)
+            .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
+        int tileCount = board.getTileCount();
+        int setIndex; // Calcula el índice del conjunto permitido
+        if(y==1){
+            setIndex = tileCount / 3 + 2;
+        }else{
+            setIndex = tileCount / 3 + 1;
+        }
+        if (x != setIndex) {
+            throw new IllegalArgumentException("Quedan posiciones por rellenar con losetas");
+        }
     }
 }
 

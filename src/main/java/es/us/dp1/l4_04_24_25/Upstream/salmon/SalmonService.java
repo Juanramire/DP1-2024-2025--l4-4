@@ -1,21 +1,25 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
 import java.util.List;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 
 @Service
 public class SalmonService {
 
     private final SalmonRepository salmonRepository;
+    private final BoardService boardService;
 
     @Autowired
-    public SalmonService(SalmonRepository salmonRepository) {
+    public SalmonService(SalmonRepository salmonRepository, BoardService boardService) {
         this.salmonRepository = salmonRepository;
     }
 
@@ -40,7 +44,16 @@ public class SalmonService {
         salmonRepository.deleteById(id);
     }
 
-    public boolean swim(Salmon salmonOrigin,Tile swimDestination) {
+    public Salmon getSalmonById(Integer salmonId) {
+        Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
+        return salmonOptional.orElseThrow(() -> new ResourceNotFoundException("salmon", "id", salmonId));
+    } 
+
+    public List<Salmon> getSalmonByBoard(Integer boardId){
+        return salmonRepository.findSalmonByBoard(boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId)));
+    }
+
+    public boolean setSwim(Salmon salmonOrigin,Tile swimDestination) {
         if (swimDestination == null) {
             System.out.println("Invalid swim destination.");
             return false;  // Si la loseta de destino es inválida, no hace nada
@@ -53,7 +66,7 @@ public class SalmonService {
         return true;  
     }
 
-    public boolean jump(Salmon salmonOrigin,Tile jumpDestination) {
+    public boolean setJump(Salmon salmonOrigin,Tile jumpDestination) {
         if (jumpDestination == null) {
             System.out.println("Invalid swim destination.");
             return false;  // Si la loseta de destino es inválida, no hace nada
@@ -66,7 +79,7 @@ public class SalmonService {
         return true;  
     }
 
-    private boolean canMoveToTile(Salmon salmon, Tile destinationTile) {
+    public boolean canSwimToTile(Salmon salmon, Tile destinationTile) {
         // Comprobación de si la loseta de destino es adyacente
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
@@ -78,7 +91,7 @@ public class SalmonService {
 
         return isAdjacent;
     }
-    private boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
+    public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
         // Comprobación de si la loseta de destino es adyacente
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
@@ -91,33 +104,36 @@ public class SalmonService {
         return canJump;
     }
 
-    public boolean swim(Integer salmonId, Tile destinationTile) {
-        Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
-        if (salmonOptional.isPresent()) {
-            Salmon salmon = salmonOptional.get();
-
+    public boolean swim(Salmon salmon, Tile destinationTile) {
             // Verificar si el salmón puede nadar a la loseta de destino.
-            if (canMoveToTile(salmon, destinationTile)) {
-                swim(salmon, destinationTile);
+            if (canSwimToTile(salmon, destinationTile)) {
+                setSwim(salmon, destinationTile);
                 salmonRepository.save(salmon);
                 return true;
             }
-        }
         return false;
     }
-    public boolean jump(Integer salmonId, Tile destinationTile) {
-        Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
-        if (salmonOptional.isPresent()) {
-            Salmon salmon = salmonOptional.get();
-
+    
+    public boolean jump(Salmon salmon, Tile destinationTile) {
             // Verificar si el salmón puede saltar a la loseta de destino.
             if (canJumpToTile(salmon, destinationTile)) {
-                jump(salmon, destinationTile);
+                setJump(salmon, destinationTile);
                 salmonRepository.save(salmon);
                 return true;
             }
+        
+        return false;
+    }
+
+    public boolean updatePosition(Integer salmonId, Tile destinationTile) {
+        Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
+        if (salmonOptional.isPresent()) {
+            Salmon salmon = salmonOptional.get();
+            salmon.setX(destinationTile.getX());
+            salmon.setY(destinationTile.getY());
+            salmonRepository.save(salmon);
+            return true;
         }
         return false;
     }
-   
 }

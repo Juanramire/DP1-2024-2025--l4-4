@@ -4,16 +4,13 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -55,6 +52,8 @@ public class TileController {
     public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
+        boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
+        
         Tile tile = new Tile();
         tile.setTileStack(tileRequest.getTileStack());
         tile.setCapacity(tileRequest.getCapacity());
@@ -64,7 +63,15 @@ public class TileController {
         tile.setX(tileRequest.getX());
         tile.setY(tileRequest.getY());
 
-        currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+        currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+        if(currentBoard.getTileCount()>12){
+            if (currentBoard.getTileCount()%3 == 0 && currentBoard.getTileCount()>12) {
+                currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+            }
+        }else{
+            currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+        }
+        tileRequest.getTileStack().setUsed(true);
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
 
@@ -84,14 +91,14 @@ public class TileController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{tileId}/move-salmon/{salmonId}")
+   /*  @PutMapping("/{tileId}/move-salmon/{salmonId}")
     @ResponseStatus(HttpStatus.ACCEPTED)  // Responde con 204 No Content en caso de éxito
     public void moveSalmonToTile(
             @PathVariable Integer salmonId,  // Obtiene el ID del salmón de la URL
             @PathVariable Integer tileId     // Obtiene el ID de la loseta de la URL
     ) {
         tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
-    } 
+    }  */
 
     @GetMapping("/board/{id}")
     public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){

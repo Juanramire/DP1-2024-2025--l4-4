@@ -7,43 +7,30 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.tile.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 
 
 @RestController
 @RequestMapping("/api/v1/salmon")
 public class SalmonController {
 
+    
+    private final SalmonService salmonService; 
+    private final TileService tileService;
+
     @Autowired
     private SalmonService salmonService; 
 
-    @GetMapping
-    public List<Salmon> getAllSalmons(){
-        return salmonService.getAllSalmons();
-    }
-
-    @GetMapping("/{id}")
-    public Salmon getSalmonById(@PathVariable("id")Integer id){
-        Salmon s = salmonService.getSalmonById(id);
-        if(s == null)
-            throw new ResourceNotFoundException("Salmon", "id", id);
-        return s;
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteSalmon(@PathVariable("id") Integer id){
-        salmonService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    // Endpoint para nadar
-    @PostMapping("/{salmonId}/swim")
+   /*  // Endpoint para nadar
+    @PutMapping("/{salmonId}/swim")
     public ResponseEntity<String> swim(@PathVariable Integer salmonId, @RequestBody Tile destinationTile) {
         boolean success = salmonService.swim(salmonId, destinationTile);
         if (success) {
@@ -54,13 +41,47 @@ public class SalmonController {
     }
 
     // Endpoint para saltar
-    @PostMapping("/{salmonId}/jump")
-    public ResponseEntity<String> jump(@PathVariable Integer salmonId, @RequestBody Tile destinationTile) {
+    @PutMapping("/{salmonId}/jump")
+    public ResponseEntity<String> jump(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
+        
         boolean success = salmonService.jump(salmonId, destinationTile);
         if (success) {
             return ResponseEntity.ok("El salmón ha saltado a una nueva loseta.");
         } else {
             return ResponseEntity.badRequest().body("Salto no permitido.");
         }
+    } */
+
+    @PutMapping("/{salmonId}/move")
+    public ResponseEntity<String> move(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
+        Salmon salmon = salmonService.getSalmonById(salmonId);
+        Tile tile = tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY());
+
+        if (salmonService.canSwimToTile(salmon, tile)) {
+            salmonService.swim(salmon, tile);
+            return ResponseEntity.ok("El salmón se ha movido a una nueva loseta.");
+        } else if(salmonService.canJumpToTile(salmon, tile)) {
+            salmonService.jump(salmon, tile);
+            return ResponseEntity.ok("El salmón se ha movido a una nueva loseta.");
+        } else {
+            return ResponseEntity.badRequest().body("Movimiento no permitido.");
+        }  
     }
+
+    @GetMapping("/{board}")
+    public ResponseEntity<List<Salmon>> getSalmonByBoard(@PathVariable Integer board) {
+        return ResponseEntity.ok(salmonService.getSalmonByBoard(board));
+    }
+
+
+    /* // Endpoint para actualizar la posición del salmón en una loseta
+    @PutMapping("/{salmonId}/updatePosition")
+    public ResponseEntity<String> updatePosition(@PathVariable Integer salmonId, @RequestBody Tile destinationTile) {
+        boolean success = salmonService.updatePosition(salmonId, destinationTile);
+        if (success) {
+            return ResponseEntity.ok("La posición del salmón ha sido actualizada.");
+        } else {
+            return ResponseEntity.badRequest().body("Actualización de posición no permitida.");
+        }
+    } */
 }
