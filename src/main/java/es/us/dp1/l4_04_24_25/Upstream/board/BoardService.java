@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
@@ -93,13 +94,13 @@ public class BoardService {
     }
 
     @Transactional
-    public void updateTurno(Integer boardId, int newTurno) {
-        Board board = boardRepository.findById(boardId)
-                .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
-        board.setTurno(newTurno);
+    public void updateTurno(Board board) {
+        List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
+            .subList(0, board.getMatch().getPlayers().size()));
+        board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
         boardRepository.save(board);
     }
-
+    
     @Transactional
     public void validateTilePlacement(Integer boardId, int x, int y) {
         Board board = getBoardById(boardId)
