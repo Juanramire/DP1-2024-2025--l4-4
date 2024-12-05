@@ -62,7 +62,7 @@ public class TileController {
         tile.setBoard(currentBoard);
         tile.setX(tileRequest.getX());
         tile.setY(tileRequest.getY());
-        tile.setRotation(tileRequest.getRotation());
+        
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
 

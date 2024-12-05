@@ -54,7 +54,7 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
-  const [angulo, setAngulo] = useState(0);
+ /*  const [angulo, setAngulo] = useState(0); */
   const ref = useRef(null);
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
@@ -65,7 +65,7 @@ export default function BoardList() {
   );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
-  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
+ /*  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image); */
   const [currentTilceCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
@@ -200,7 +200,7 @@ export default function BoardList() {
             used: tileStack.used,
             board: tileStack.board,
           },
-          rotation: angulo,
+          /* rotation: angulo, */
           capacity: players.length,
           image: tileStack.image,
           type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" :
@@ -451,11 +451,11 @@ export default function BoardList() {
           draggable
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
-          style={{ rotate: `${angulo}deg` }}
+          /* style={{ rotate: `${angulo}deg` }} */
         />
-        <div >
+       {/*  <div >
           <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
-        </div>
+        </div> */}
       </div>
     </div>
   );
