@@ -144,3 +144,8 @@
   background-size: cover;
   background-repeat: no-repeat;
 }
+
+.tile-stack-button {
+  margin-top: 50px; /* Ajusta este valor según sea necesario */
+  text-align: center; /* Centra el botón horizontalmente */
+}

@@ -53,4 +53,6 @@ public class Tile extends BaseEntity {
     public void addSalmon(Salmon salmon){
         this.salmons.add(salmon);
     }
+
+ 
 }

@@ -16,54 +16,53 @@ import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
-public class TileStackService  {
+public class TileStackService {
 
-    
     private TileStackRepository tileStackRepository;
 
     private BoardService boardService;
 
     @Autowired
-    public TileStackService(TileStackRepository tileStackRepository, BoardService boardService){
+    public TileStackService(TileStackRepository tileStackRepository, BoardService boardService) {
         this.tileStackRepository = tileStackRepository;
         this.boardService = boardService;
 
     }
 
     @Transactional(readOnly = true)
-    public List<TileStack> getAllTileStacks(){
+    public List<TileStack> getAllTileStacks() {
         return tileStackRepository.findAll();
     }
 
-    @Transactional (readOnly = true)
-    public Optional<TileStack> getTileStackById(Integer id){
+    @Transactional(readOnly = true)
+    public Optional<TileStack> getTileStackById(Integer id) {
         return tileStackRepository.getTileStackById(id);
     }
 
     @Transactional
-    public TileStack save(TileStack ts){
+    public TileStack save(TileStack ts) {
         return tileStackRepository.save(ts);
     }
 
     @Transactional
-    public void delete(Integer id){
+    public void delete(Integer id) {
         tileStackRepository.deleteById(id);
     }
 
     @Transactional
-    public void actualizeTile(Integer boardId){
+    public void actualizeTile(Integer boardId) {
         List<TileStack> tileStack = tileStackRepository.getTileStackByBoardId(boardId);
         if (tileStack.isEmpty()) {
             throw new ResourceNotFoundException("TileStack", "id", boardId);
         }
 
         List<TileStack> unusedTileStacks = tileStack.stream()
-        .filter(ts -> !(ts.getUsed() == true))
-        .collect(Collectors.toList());
+                .filter(ts -> !(ts.getUsed() == true))
+                .collect(Collectors.toList());
 
         Random random = new Random();
         int randomIndex = random.nextInt(unusedTileStacks.size());
-        
+
         Board fichaAct = boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
         fichaAct.setTileStack(unusedTileStacks.get(randomIndex));
         boardService.save(fichaAct);
@@ -72,25 +71,39 @@ public class TileStackService  {
     }
 
     @Transactional(readOnly = true)
-    public TileStack getTileStackByBoardId (Integer boardId){
+    public TileStack getTileStackByBoardId(Integer boardId) {
 
         return boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId)).getTileStack();
-       
+
     }
 
+    /*  @Transactional
+    public void rotateTile (Integer id, TileStack tile){
+        Integer currentRotation = tile.getRotation();
+        TileStack ts = tileStackRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("TileStack", "id", id));
 
-    /* public void shuffleTiles(TileStack tileStack) {
-        Collections.shuffle(tileStack.getTiles());
-    }
+        if (currentRotation.equals(0)){
+            ts.setRotation(currentRotation+90);
 
-    public Tile TakeTile(TileStack tileStack) {
-        Tile res;
-        if (tileStack.getTiles().isEmpty()) {
-            throw new IllegalArgumentException("No hay losetas en la pila de losetas");
+        }else if (currentRotation.equals(90)){
+            ts.setRotation(currentRotation+90);
+
+        }else if (currentRotation.equals(180)){
+            ts.setRotation(currentRotation+90);
+
+        }else if (currentRotation.equals(270)){
+            ts.setRotation(currentRotation-270);
         }
-        res = tileStack.getTiles().get(0);
-        tileStack.getTiles().remove(0);
-        return res;
-        
-    }   */  
+        save(tile);
+    } */
+    @Transactional
+    public void rotateTile(Integer id) {
+        TileStack tileStack = tileStackRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("TileStack", "id", id));
+        Integer currentRotation = tileStack.getRotation();
+        int newRotation = (currentRotation + 90) % 360; // Incrementa la rotación en 90 grados y asegura que esté en el rango de 0 a 359
+        tileStack.setRotation(newRotation);
+        save(tileStack); // Guarda los cambios en la base de datos
+    }
 }
