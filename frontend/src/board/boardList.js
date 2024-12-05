@@ -372,7 +372,7 @@ export default function BoardList() {
                   salmon.x === colIndex && salmon.y === rowIndex && (
                     <img
                       key={salmon.id}
-                      src={getSalmonImage(salmon)}
+                      src={getSalmonImage(salmon.player.colour)}
                       alt="Salmon" className="small-salmon"
                       onDragStart={(e) => arrastrarSalmon(e, salmon)} />
                   )
