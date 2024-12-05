@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
@@ -43,25 +43,7 @@ const getSalmonImage = (playerColor) => {
   }
 }
 
-const handleRotateClick = async (tileStackId) => {
-  try {
-    const token = tokenService.getLocalAccessToken();
-    const response = await fetch(`/api/v1/tileStack/${tileStackId}/rotate`, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (response.ok) {
-      console.log('Tile stack rotated');
-      // Aquí puedes agregar lógica adicional si necesitas actualizar el estado o la UI
-    } else {
-      console.error('Error rotating tile stack:', response.statusText);
-    }
-  } catch (error) {
-    console.error('Error rotating tile stack:', error);
-  }
-};
+
 
 export default function BoardList() {
   const { boardId } = useParams();
@@ -72,6 +54,8 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
+  const [angulo, setAngulo] = useState(0);
+  const ref = useRef(null);
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
     `/api/v1/board/${boardId}/turno`,
@@ -81,6 +65,7 @@ export default function BoardList() {
   );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
+  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
   const [currentTilceCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
@@ -139,6 +124,8 @@ export default function BoardList() {
         setVisible(true);
       });
   }, [boardId]);
+
+
 
   // Fetch salmons
   useEffect(() => {
@@ -213,6 +200,7 @@ export default function BoardList() {
             used: tileStack.used,
             board: tileStack.board,
           },
+          rotation: angulo,
           capacity: players.length,
           image: tileStack.image,
           type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" :
@@ -292,6 +280,40 @@ export default function BoardList() {
 
     }
   };
+
+  /* useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return; // Asegúrate de que el canvas exista
+    const context = canvas.getContext("2d");
+    const image = new Image();
+
+    image.onload = () => {
+      const radians = Math.PI/3; // Rotación de 180 grados
+
+      // Ajustar dimensiones del canvas para rotación
+      const sin = Math.abs(Math.sin(radians));
+      const cos = Math.abs(Math.cos(radians));
+      const newWidth = image.width * cos + image.height * sin;
+      const newHeight = image.width * sin + image.height * cos;
+
+      canvas.width = newWidth;
+      canvas.height = newHeight;
+
+      // Limpiar y rotar
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.translate(newWidth / 2, newHeight / 2);
+      context.rotate(radians);
+
+      // Dibujar imagen rotada
+      context.drawImage(image, -image.width / 2, -image.height / 2);
+
+      // Convertir canvas a URL y actualizar el estado
+      setRotatedSrc(canvas.toDataURL());
+    };
+
+    image.src = tileStack.image;
+  }, [angulo,  tileStack.image]);
+   */
 
   // Polling para obtener las tiles del board
   useEffect(() => {
@@ -388,16 +410,18 @@ export default function BoardList() {
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
-                {salmons.map((salmon) => (
-                  salmon.x === colIndex && salmon.y === rowIndex && (
-                    <img
-                      key={salmon.id}
-                      src={getSalmonImage(salmon.player.colour)}
-                      alt="Salmon" className="small-salmon"
-                      onDragStart={(e) => arrastrarSalmon(e, salmon)}
-                      style={{ position: 'absolute', zIndex: 10 }} />
-                  )
-                ))}
+                <div style={{ position: "absolute", Index: 10 }}>
+                  {salmons.map((salmon) => (
+                    salmon.x === colIndex && salmon.y === rowIndex && (
+                      <img
+                        key={salmon.id}
+                        src={getSalmonImage(salmon.player.colour)}
+                        alt="Salmon" className="small-salmon"
+                        onDragStart={(e) => arrastrarSalmon(e, salmon)}
+                      />
+                    )
+                  ))}
+                </div>
               </div>
             ))}
           </div>
@@ -419,6 +443,7 @@ export default function BoardList() {
       </div>
 
       <div className="tile-stack">
+      <canvas ref={ref} style={{ display: "none" }}></canvas>
         <img
           key={tileStack.id}
           src={tileStack.image}
@@ -426,9 +451,10 @@ export default function BoardList() {
           draggable
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
+          style={{ rotate: `${angulo}deg` }}
         />
-        <div className="tile-stack-button">
-          <button onClick={() => handleRotateClick(tileStack.id)}></button>
+        <div >
+          <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
         </div>
       </div>
     </div>

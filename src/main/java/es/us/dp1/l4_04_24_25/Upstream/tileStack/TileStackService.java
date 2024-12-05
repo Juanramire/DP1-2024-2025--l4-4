@@ -77,33 +77,5 @@ public class TileStackService {
 
     }
 
-    /*  @Transactional
-    public void rotateTile (Integer id, TileStack tile){
-        Integer currentRotation = tile.getRotation();
-        TileStack ts = tileStackRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("TileStack", "id", id));
-
-        if (currentRotation.equals(0)){
-            ts.setRotation(currentRotation+90);
-
-        }else if (currentRotation.equals(90)){
-            ts.setRotation(currentRotation+90);
-
-        }else if (currentRotation.equals(180)){
-            ts.setRotation(currentRotation+90);
-
-        }else if (currentRotation.equals(270)){
-            ts.setRotation(currentRotation-270);
-        }
-        save(tile);
-    } */
-    @Transactional
-    public void rotateTile(Integer id) {
-        TileStack tileStack = tileStackRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("TileStack", "id", id));
-        Integer currentRotation = tileStack.getRotation();
-        int newRotation = (currentRotation + 90) % 360; // Incrementa la rotación en 90 grados y asegura que esté en el rango de 0 a 359
-        tileStack.setRotation(newRotation);
-        save(tileStack); // Guarda los cambios en la base de datos
-    }
+    
 }

@@ -129,9 +129,5 @@ public class TileStackController {
         return tileStackService.getTileStackByBoardId(id);
     }
 
-    @GetMapping("/{id}/rotate")
-    public ResponseEntity<Void> rotateTileStack(@PathVariable("id") Integer id) {
-        tileStackService.rotateTile(id);
-        return ResponseEntity.noContent().build();
-    }
+    
 }

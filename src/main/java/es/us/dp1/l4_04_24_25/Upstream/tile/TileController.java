@@ -1,8 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 import java.net.URI;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +17,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 
 @RestController
@@ -65,6 +62,7 @@ public class TileController {
         tile.setBoard(currentBoard);
         tile.setX(tileRequest.getX());
         tile.setY(tileRequest.getY());
+        tile.setRotation(tileRequest.getRotation());
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
 
@@ -95,15 +93,7 @@ public class TileController {
         return ResponseEntity.noContent().build();
     }
 
-   /*  @PutMapping("/{tileId}/move-salmon/{salmonId}")
-    @ResponseStatus(HttpStatus.ACCEPTED)  // Responde con 204 No Content en caso de éxito
-    public void moveSalmonToTile(
-            @PathVariable Integer salmonId,  // Obtiene el ID del salmón de la URL
-            @PathVariable Integer tileId     // Obtiene el ID de la loseta de la URL
-    ) {
-        tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
-    }  */
-
+   
     @GetMapping("/board/{id}")
     public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){
         return tileService.getTilesByBoardId(id);
