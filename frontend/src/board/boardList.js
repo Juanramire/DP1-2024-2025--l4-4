@@ -33,15 +33,35 @@ const getSalmonImage = (playerColor) => {
     case "#ffcccb":
       return "/ficharoja.png";
     case "#add8e6":
-      return "/fichamorada.jpg";
+      return "/fichamorada.png";
     case "#ffffe0":
-      return "/fichaamarilla.jpg";
+      return "/fichaamarilla.png";
     case "#ffdab9":
       return "/fichaorange.png";
     default:
       return "/fichaverde.png";
   }
 }
+
+const handleRotateClick = async (tileStackId) => {
+  try {
+    const token = tokenService.getLocalAccessToken();
+    const response = await fetch(`/api/v1/tileStack/${tileStackId}/rotate`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (response.ok) {
+      console.log('Tile stack rotated');
+      // Aquí puedes agregar lógica adicional si necesitas actualizar el estado o la UI
+    } else {
+      console.error('Error rotating tile stack:', response.statusText);
+    }
+  } catch (error) {
+    console.error('Error rotating tile stack:', error);
+  }
+};
 
 export default function BoardList() {
   const { boardId } = useParams();
@@ -160,12 +180,12 @@ export default function BoardList() {
     if (!salmon) {
       const tileCount = currentTilceCount;
       let setIndex;
-      if(rowIndex!==1){
+      if (rowIndex !== 1) {
         setIndex = Math.floor(tileCount / 3) + 1; // Calcula el índice del conjunto permitido
 
-      // Verifica si la posición x es válida
-        
-      }else{
+        // Verifica si la posición x es válida
+
+      } else {
         setIndex = Math.floor(tileCount / 3) + 2; //Si nos fijamos los de en medio estan echado uno a la derecha
 
       }
@@ -360,9 +380,9 @@ export default function BoardList() {
               <div
                 key={colIndex}
                 className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}
-                ${(colIndex===8 && rowIndex ===1) ? 'desove-arriba' : (colIndex===8 && rowIndex === 0) ? 'desove-derecha' : 
-                  (colIndex===8 && rowIndex === 2) ? 'desove-izquierda' : 
-                  (colIndex===9 && rowIndex === 1) ? 'desove-abajo' : ``}`}
+                ${(colIndex === 8 && rowIndex === 1) ? 'desove-abajo' : (colIndex === 8 && rowIndex === 0) ? 'desove-izquierda' :
+                    (colIndex === 8 && rowIndex === 2) ? 'desove-derecha' :
+                      (colIndex === 9 && rowIndex === 1) ? 'desove-arriba' : ``}`}
 
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
@@ -374,7 +394,8 @@ export default function BoardList() {
                       key={salmon.id}
                       src={getSalmonImage(salmon)}
                       alt="Salmon" className="small-salmon"
-                      onDragStart={(e) => arrastrarSalmon(e, salmon)} />
+                      onDragStart={(e) => arrastrarSalmon(e, salmon)}
+                      style={{ position: 'absolute', zIndex: 10 }} />
                   )
                 ))}
               </div>
@@ -406,6 +427,9 @@ export default function BoardList() {
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
         />
+        <div className="tile-stack-button">
+          <button onClick={() => handleRotateClick(tileStack.id)}></button>
+        </div>
       </div>
     </div>
   );
