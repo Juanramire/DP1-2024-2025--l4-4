@@ -1,6 +1,8 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 
 @RestController
@@ -64,12 +67,13 @@ public class TileController {
         tile.setY(tileRequest.getY());
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+
         if(currentBoard.getTileCount()>12){
             if (currentBoard.getTileCount()%3 == 0 && currentBoard.getTileCount()>12) {
-                currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+                boardService.updateTurno(currentBoard);
             }
         }else{
-            currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+            boardService.updateTurno(currentBoard);
         }
         tileRequest.getTileStack().setUsed(true);
         tileStackService.actualizeTile(id);

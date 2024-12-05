@@ -329,8 +329,9 @@ export default function BoardList() {
 
   // Función para permitir el drag de la tile (desde la tileStack)
   const handleDragStart = (e, tile, columnIndex) => {
-    const playerIndex = players.findIndex(player => player.user.username === tokenService.getUser().username);
-    if (playerIndex === -1 || playerIndex !== currentTurn) {
+    const player = players.find(player => player.user.username === tokenService.getUser().username);
+    console.log(tokenService.getUser().username);
+    if (player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
@@ -386,11 +387,11 @@ export default function BoardList() {
           {Array.from({ length: numberOfPlayers }).map((_, index) => (
             <div
               key={index}
-              className={`player-card ${index === currentTurn ? 'current-turn' : ''}`}
+              className={`player-card ${players[index].colour === currentTurn ? 'current-turn' : ''}`}
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
-              {index === currentTurn && <div className="turn-indicator"></div>}
+              {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
             </div>
           ))}
         </div>
