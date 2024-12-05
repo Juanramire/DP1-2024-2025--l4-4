@@ -109,3 +109,38 @@
   display: inline-block;
   margin-top: 5px; /* Ajusta el margen según sea necesario */
 }
+
+.small-salmon{
+  width: 50px;
+  height: 50px;
+  z-index: -1;
+ 
+}
+
+.desove-arriba {
+  background-image: url('frontend/public/desovearriba.png');
+  /* Ruta a la imagen de loseta de desove arriba */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.desove-abajo {
+  background-image: url('frontend/public/desoveabajo.png');
+  /* Ruta a la imagen de loseta de desove abajo */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.desove-izquierda {
+  background-image: url('frontend/public/desoveizq.png');
+  /* Ruta a la imagen de loseta de desove izquierda */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.desove-derecha {
+  background-image: url('frontend/public/desovederecha.png');
+  /* Ruta a la imagen de loseta de desove derecha */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
