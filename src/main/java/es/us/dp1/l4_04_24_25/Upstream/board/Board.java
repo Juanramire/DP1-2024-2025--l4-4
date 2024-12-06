@@ -4,9 +4,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
-
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.Min;
@@ -24,9 +26,8 @@ public class Board extends BaseEntity {
     @JoinColumn(name = "match_id")
     private Match match;
 
-    @NotNull
-    @Min(0)
-    private int turno;
+    @Enumerated(EnumType.STRING)
+    private Colour turno;
 
     @JsonIgnore
     @OneToOne

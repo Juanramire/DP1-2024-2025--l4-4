@@ -85,4 +85,6 @@ public class TileService {
     public List<Tile> getTilesByBoardId(Integer id){
         return tileRepository.getTilesByBoardId(id);
     }
+
+   
 }

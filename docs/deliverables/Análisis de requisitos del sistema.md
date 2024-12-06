@@ -282,7 +282,7 @@ Como jugador quiero colocar una loseta cada vez que sea mi turno a la hora de mo
 
 ## Diagrama conceptual del sistema
 
-![image](https://github.com/user-attachments/assets/79abe90d-6344-4f78-abe4-e8d4a48e59a9)
+![image](https://github.com/user-attachments/assets/15b333b4-7d7e-4dcf-bb58-8caae954efbd)
 
 ## Reglas de Negocio
 

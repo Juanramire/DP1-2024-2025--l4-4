@@ -62,14 +62,16 @@ public class TileController {
         tile.setBoard(currentBoard);
         tile.setX(tileRequest.getX());
         tile.setY(tileRequest.getY());
+        
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+
         if(currentBoard.getTileCount()>12){
             if (currentBoard.getTileCount()%3 == 0 && currentBoard.getTileCount()>12) {
-                currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+                boardService.updateTurno(currentBoard);
             }
         }else{
-            currentBoard.setTurno((currentBoard.getTurno() + 1) % currentBoard.getMatch().getPlayers().size());
+            boardService.updateTurno(currentBoard);
         }
         tileRequest.getTileStack().setUsed(true);
         tileStackService.actualizeTile(id);
@@ -91,15 +93,7 @@ public class TileController {
         return ResponseEntity.noContent().build();
     }
 
-   /*  @PutMapping("/{tileId}/move-salmon/{salmonId}")
-    @ResponseStatus(HttpStatus.ACCEPTED)  // Responde con 204 No Content en caso de éxito
-    public void moveSalmonToTile(
-            @PathVariable Integer salmonId,  // Obtiene el ID del salmón de la URL
-            @PathVariable Integer tileId     // Obtiene el ID de la loseta de la URL
-    ) {
-        tileService.moveSalmonToTile(salmonId, tileId); // Llama al servicio para mover el salmón
-    }  */
-
+   
     @GetMapping("/board/{id}")
     public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){
         return tileService.getTilesByBoardId(id);

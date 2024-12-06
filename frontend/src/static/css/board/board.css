@@ -144,3 +144,10 @@
   background-size: cover;
   background-repeat: no-repeat;
 }
+
+.tile-stack-button {
+  width: 150px;
+  height: 50px;
+  margin-top: 50px; /* Ajusta este valor según sea necesario */
+  
+}

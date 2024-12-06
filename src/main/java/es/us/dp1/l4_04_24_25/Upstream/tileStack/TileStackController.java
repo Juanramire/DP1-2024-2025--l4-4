@@ -27,22 +27,21 @@ import jakarta.validation.Valid;
 public class TileStackController {
 
     private final TileStackService tileStackService;
-    private final BoardService  boardService;
+    private final BoardService boardService;
 
     @Autowired
-    public TileStackController(TileStackService tileStackService, BoardService boardService){
+    public TileStackController(TileStackService tileStackService, BoardService boardService) {
         this.tileStackService = tileStackService;
         this.boardService = boardService;
     }
 
-
     @GetMapping
-    public List<TileStack> getAllTileStacks(){
+    public List<TileStack> getAllTileStacks() {
         return tileStackService.getAllTileStacks();
     }
 
     @GetMapping("/{id}")
-    public TileStack getTileStackById(@PathVariable("id")Integer id){
+    public TileStack getTileStackById(@PathVariable("id") Integer id) {
         return tileStackService.getTileStackById(id).orElseThrow(() -> new ResourceNotFoundException("TileStack", "id", id));
     }
 
@@ -50,7 +49,7 @@ public class TileStackController {
     public ResponseEntity<TileStack> createTileStack(@PathVariable("id") Integer id) {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
-        for(int i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             TileStack tileStack = new TileStack();
             tileStack.setBoard(currentBoard);
             tileStack.setImage("/salto_agua.png");
@@ -59,7 +58,7 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
-        for(int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) {
             TileStack tileStack = new TileStack();
             tileStack.setBoard(currentBoard);
             tileStack.setImage("/aguila.png");
@@ -68,7 +67,7 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
-        for(int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             TileStack tileStack = new TileStack();
             tileStack.setBoard(currentBoard);
             tileStack.setImage("/oso.png");
@@ -77,7 +76,7 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
-        for(int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) {
             TileStack tileStack = new TileStack();
             tileStack.setBoard(currentBoard);
             tileStack.setImage("/garza.png");
@@ -86,7 +85,7 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
-        for(int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) {
             TileStack tileStack = new TileStack();
             tileStack.setBoard(currentBoard);
             tileStack.setImage("/roca.png");
@@ -95,7 +94,7 @@ public class TileStackController {
             tileStackService.save(tileStack);
         }
 
-        for(int i = 0; i < 7; i++) {
+        for (int i = 0; i < 7; i++) {
             TileStack tileStack = new TileStack();
             tileStack.setBoard(currentBoard);
             tileStack.setImage("/loseta_agua.png");
@@ -106,20 +105,19 @@ public class TileStackController {
 
         tileStackService.actualizeTile(id);
 
-        return ResponseEntity.created(URI.create(ServletUriComponentsBuilder.fromCurrentRequest().toUriString())).build();    
+        return ResponseEntity.created(URI.create(ServletUriComponentsBuilder.fromCurrentRequest().toUriString())).build();
     }
 
-
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTileStack(@PathVariable("id") Integer id){
+    public ResponseEntity<Void> deleteTileStack(@PathVariable("id") Integer id) {
         tileStackService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping(value="/{id}")
-    public ResponseEntity<Void> updateTileStack(@Valid @RequestBody TileStack tileStack, @PathVariable("id") Integer id){
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<Void> updateTileStack(@Valid @RequestBody TileStack tileStack, @PathVariable("id") Integer id) {
         TileStack tsToUpdate = getTileStackById(id);
-        
+
         // Asegurarse de copiar el número de jugadores en el objeto a actualizar
         BeanUtils.copyProperties(tileStack, tsToUpdate, "id", "board", "image", "type");
         tileStackService.save(tsToUpdate);
@@ -131,17 +129,5 @@ public class TileStackController {
         return tileStackService.getTileStackByBoardId(id);
     }
 
-    /* @PostMapping("/{id}/shuffle")
-    public void shuffleTiles(@PathVariable Integer id) {
-        TileStack tileStack = tileStackService.getTileStackById(id);
-        tileStackService.shuffleTiles(tileStack);
-    }
-
-    @GetMapping("/{id}/draw")
-    public Tile TakeTile(@PathVariable Integer id) {
-        TileStack tileStack = tileStackService.getTileStackById(id);
-        Tile t =  tileStackService.TakeTile(tileStack);
-        tileStackService.save(tileStack);
-        return t;
-    } */
+    
 }

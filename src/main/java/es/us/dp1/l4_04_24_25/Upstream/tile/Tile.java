@@ -53,4 +53,8 @@ public class Tile extends BaseEntity {
     public void addSalmon(Salmon salmon){
         this.salmons.add(salmon);
     }
+
+    /* @Max(360)
+    @Min(0)
+    private Integer rotation; */
 }

@@ -26,4 +26,6 @@ public class TileStack extends BaseEntity{
     private TileType type;
 
     private Boolean used;
+
+   
 }

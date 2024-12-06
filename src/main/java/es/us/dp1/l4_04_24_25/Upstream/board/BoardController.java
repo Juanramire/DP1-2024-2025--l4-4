@@ -66,8 +66,8 @@ public class BoardController {
     
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
-        List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS));
         Match currentMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
+        List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS).subList(0, currentMatch.getPlayers().size()));
         Random number = new Random(System.nanoTime());
         for(Player p : currentMatch.getPlayers()){
             Colour cl = ls.get(number.nextInt(0, ls.size()));
@@ -76,6 +76,7 @@ public class BoardController {
         }
         Board board = new Board();
         board.setMatch(currentMatch);
+        board.setTurno(Colour.GREEN);
         
         Board savedBoard = boardService.save(board);
         URI location = ServletUriComponentsBuilder
@@ -112,7 +113,7 @@ public class BoardController {
     }
 
     @GetMapping("/{id}/turno")
-    public int getTurnoByBoardId(@PathVariable("id") Integer id) {
+    public Colour getTurnoByBoardId(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTurno();
     }
