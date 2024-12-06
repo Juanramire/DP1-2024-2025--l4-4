@@ -130,10 +130,10 @@ export default function BoardList() {
   // Fetch salmons
   useEffect(() => {
     fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
-      method: 'POST', // Cambiado a POST
+      method: 'POST',
       headers: {
         Authorization: `Bearer ${jwt}`,
-        'Content-Type': 'application/json', // Asegura el tipo de contenido
+        'Content-Type': 'application/json',
       },
     })
       .then((response) => {
@@ -153,7 +153,7 @@ export default function BoardList() {
         setMessage(`Error fetching salmons: ${error.message}`);
         setVisible(true);
       });
-  }, [boardId]); // Asegúrate de incluir playerId en las dependencias  
+  }, [boardId]);
 
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
@@ -176,6 +176,7 @@ export default function BoardList() {
         setIndex = Math.floor(tileCount / 3) + 2; //Si nos fijamos los de en medio estan echado uno a la derecha
 
       }
+      
       if (colIndex !== setIndex) {
         setMessage("Quedan zonas por rellenar con losetas");
         setVisible(true);
@@ -224,7 +225,7 @@ export default function BoardList() {
           setMessage("Error creating tile.");
           setVisible(true);
         });
-
+        
       // Actualiza la tileStack como usada
       fetch(`/api/v1/tileStack/${tileStack.id}`, {
         method: "PUT",
@@ -344,7 +345,7 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
-  // Polling para obtener las tiles del board
+  // Polling para obtener los salmones del board
   useEffect(() => {
     const interval = setInterval(() => {
       fetch(`/api/v1/salmon/${boardId}`, {
