@@ -24,7 +24,6 @@ public class BoardService {
 
     private BoardRepository boardRepository;
     private SalmonRepository salmonRepository;
-    private PlayerService playerService;
     private MatchService matchService;
 
     @Autowired
@@ -32,7 +31,6 @@ public class BoardService {
             PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService) {
         this.boardRepository = boardRepository;
         this.salmonRepository = salmonRepository;
-        this.playerService = playerService;
         this.matchService = matchService;
     }
 
@@ -65,30 +63,34 @@ public class BoardService {
     @Transactional
     public List<Salmon> initializeSalmones(Integer boardId) {
         List<Salmon> salmons = new ArrayList<>();
-        if(boardRepository.findSalmonsByBoardId(boardId).isEmpty()){
+        if (boardRepository.findSalmonsByBoardId(boardId).isEmpty()) {
 
-        // Obtener el tablero una sola vez
-        Board board = getBoardById(boardId).orElseThrow(() -> new IllegalArgumentException("Tablero no encontrado"));
-        // Definir las posiciones iniciales
-        List<SimpleEntry<Integer, Integer>> initialTiles = Arrays.asList(
-                new SimpleEntry<>(0, 0),
-                new SimpleEntry<>(0, 1),
-                new SimpleEntry<>(0, 2),
-                new SimpleEntry<>(1, 1));
+            // Obtener el tablero una sola vez
+            Board board = getBoardById(boardId).orElseThrow(() -> new IllegalArgumentException("Tablero no encontrado"));
+            // Definir las posiciones iniciales
+            List<SimpleEntry<Integer, Integer>> initialTiles = Arrays.asList(
+                    new SimpleEntry<>(0, 0),
+                    new SimpleEntry<>(0, 1),
+                    new SimpleEntry<>(0, 2),
+                    new SimpleEntry<>(1, 1));
 
+            // Obtener los jugadores de la partida asociada
+            List<Player> players = matchService.findPlayersByMatchId(board.getMatch().getId());
+            int playerIndex = 0;
 
-        // Iterar sobre los jugadores de la partida asociada
-        for (Player player : matchService.findPlayersByMatchId(board.getMatch().getId())) {
-            // Crear un salmón por cada posición inicial
-            for (SimpleEntry<Integer, Integer> tileCoords : initialTiles) {
-                Salmon salmon = new Salmon(tileCoords.getKey(), tileCoords.getValue());
-                salmon.setPlayer(player);
-                salmon.setPair(true);
-                salmon.setState(SalmonState.LIVE);
-                salmon.setBoard(board); // Reutiliza la variable 'board'
-                salmons.add(salmonRepository.save(salmon));
+            // Crear un salmón por cada posición inicial y asignar un jugador secuencialmente
+            while (playerIndex < players.size()) {
+                for (SimpleEntry<Integer, Integer> tileCoords : initialTiles) {
+                    Player player = players.get(playerIndex);
+                    Salmon salmon = new Salmon(tileCoords.getKey(), tileCoords.getValue());
+                    salmon.setPlayer(player);
+                    salmon.setPair(true);
+                    salmon.setState(SalmonState.LIVE);
+                    salmon.setBoard(board); // Reutiliza la variable 'board'
+                    salmons.add(salmonRepository.save(salmon));
+                } 
+                playerIndex++;
             }
-        }
         }
         return salmons;
     }

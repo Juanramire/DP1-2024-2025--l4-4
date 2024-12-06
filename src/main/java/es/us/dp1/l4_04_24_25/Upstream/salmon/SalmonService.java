@@ -107,9 +107,11 @@ public class SalmonService {
             // Verificar si el salmón puede nadar a la loseta de destino.
             if (canSwimToTile(salmon, destinationTile)) {
                 setSwim(salmon, destinationTile);
+                salmon.getPlayer().setMovement(salmon.getPlayer().getMovement()+1);
                 salmonRepository.save(salmon);
                 if (destinationTile.getType() == TileType.EAGLE) {
-                    //destinationTile.setType(TileType.WATER); // Voltear la loseta a agua de momento no volteamos
+                    destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
+                    destinationTile.setImage("/loseta_agua.png");
                     if(salmon.isPair()){
                         salmon.setPair(false);
                         salmonRepository.save(salmon);
@@ -126,6 +128,7 @@ public class SalmonService {
             // Verificar si el salmón puede saltar a la loseta de destino.
             if (canJumpToTile(salmon, destinationTile)) {
                 setJump(salmon, destinationTile);
+                salmon.getPlayer().setMovement(salmon.getPlayer().getMovement()+2);
                 salmonRepository.save(salmon);
                 // Regla para loseta de oso
                 if (destinationTile.getType() == TileType.BEAR) {
@@ -141,6 +144,7 @@ public class SalmonService {
         
         return false;
     }
+    
 
     public boolean updatePosition(Integer salmonId, Tile destinationTile) {
         Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
@@ -163,5 +167,4 @@ public class SalmonService {
         return tileRepository.getTileByCoordenadas(x, y)
         .orElseThrow(() -> new ResourceNotFoundException("Tile not found with coordinates: " + x + y));    
     }
-
 }
