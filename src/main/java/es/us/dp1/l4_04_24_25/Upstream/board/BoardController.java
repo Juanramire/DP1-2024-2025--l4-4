@@ -135,4 +135,11 @@ public class BoardController {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTileCount();
     }
+
+    /*@GetMapping("/{boardId}/round")
+    public ResponseEntity<Integer> getRound(@PathVariable Integer boardId) {
+        Board board = boardService.getBoardById(boardId)
+                .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
+        return ResponseEntity.ok(board.getRound());
+    }*/
 }

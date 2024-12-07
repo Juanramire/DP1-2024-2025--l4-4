@@ -66,6 +66,9 @@ public class TileController {
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
 
+        /*if(currentBoard.getTileCount() == 11){
+            currentBoard.setRound(1);
+        }*/
         if(currentBoard.getTileCount()>12){
             if (currentBoard.getTileCount()%3 == 0) {
                 boardService.updateTurno(currentBoard);

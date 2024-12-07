@@ -102,6 +102,17 @@ public class BoardService {
         board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
         boardRepository.save(board);
     }
+    /*public void updateTurno(Board board) {
+        int numberOfPlayers = board.getMatch().getPlayers().size();
+        List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
+            .subList(0, numberOfPlayers));
+        board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
+        Integer movement = boardRepository.findSumOfMovementsByBoardId(board.getId());
+        if(movement % (numberOfPlayers * 5) == 0 && movement != 0) {
+            board.setRound(board.getRound() + 1);
+        }
+        boardRepository.save(board);
+    }*/
     
     @Transactional
     public void validateTilePlacement(Integer boardId, int x, int y) {
