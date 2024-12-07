@@ -74,6 +74,14 @@ export default function BoardList() {
     setVisible
   );
 
+  /*const [round, setRound] = useFetchState(
+    0,
+    `/api/v1/board/${boardId}/round`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );*/
+
   // Obtiene el tablero
   useEffect(() => {
     const initialBoard = [
@@ -254,6 +262,11 @@ export default function BoardList() {
         });
 
     } else {
+      /*if (round === 0) {
+        setMessage("El tablero no está completo.");
+        setVisible(true);
+        return;
+      }*/
 
       const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
 

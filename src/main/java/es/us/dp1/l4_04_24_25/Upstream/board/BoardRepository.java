@@ -19,4 +19,7 @@ public interface BoardRepository extends CrudRepository<Board, Integer> {
     @Query("SELECT s FROM Salmon s WHERE s.board.id = :boardId")
     List<Salmon> findSalmonsByBoardId(@Param("boardId") int boardId) throws DataAccessException;
 
+    /*@Query("SELECT SUM(p.movement) FROM Player p JOIN p.match m JOIN Board b ON m = b.match WHERE b.id = :boardId")
+    Integer findSumOfMovementsByBoardId(@Param("boardId") Integer boardId);
+*/
 }
