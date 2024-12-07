@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -12,10 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
-import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
@@ -26,13 +22,13 @@ public class SalmonController {
 
     private final SalmonService salmonService;
     private final TileService tileService;
-    private final BoardService boardService;
+    //private final BoardService boardService;
 
     @Autowired
     public SalmonController(SalmonService salmonService, TileService tileService, BoardService boardService) {
         this.salmonService = salmonService;
         this.tileService = tileService;
-        this.boardService = boardService;
+        //this.boardService = boardService;
     }
 
     /*
@@ -100,11 +96,11 @@ public class SalmonController {
 
         if (salmonService.canSwimToTile(salmon, tile)) {
             salmonService.swim(salmon, tile);
-            boolean success = salmonService.updatePosition(salmonId, tile);
+            //boolean success = salmonService.updatePosition(salmonId, tile);
             return ResponseEntity.ok("El salmón se ha movido a una nueva loseta.");
         } else if(salmonService.canJumpToTile(salmon, tile)) {
             salmonService.jump(salmon, tile);
-            boolean success = salmonService.updatePosition(salmonId, tile);
+            //boolean success = salmonService.updatePosition(salmonId, tile);
             return ResponseEntity.ok("El salmón se ha movido a una nueva loseta.");
         } else {
             return ResponseEntity.badRequest().body("Movimiento no permitido.");
