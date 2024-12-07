@@ -74,12 +74,20 @@ export default function BoardList() {
     setVisible
   );
 
+  /*const [round, setRound] = useFetchState(
+    0,
+    `/api/v1/board/${boardId}/round`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );*/
+
   // Obtiene el tablero
   useEffect(() => {
     const initialBoard = [
-      Array(9).fill(null),
-      Array(10).fill(null),
-      Array(9).fill(null),
+      Array(12).fill(null),
+      Array(13).fill(null),
+      Array(12).fill(null),
     ];
     setBoard(initialBoard);
   }, [boardId]);
@@ -254,6 +262,11 @@ export default function BoardList() {
         });
 
     } else {
+      /*if (round === 0) {
+        setMessage("El tablero no está completo.");
+        setVisible(true);
+        return;
+      }*/
 
       const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
 
@@ -403,9 +416,10 @@ export default function BoardList() {
               <div
                 key={colIndex}
                 className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}
-                ${(colIndex === 8 && rowIndex === 1) ? 'desove-abajo' : (colIndex === 8 && rowIndex === 0) ? 'desove-izquierda' :
-                    (colIndex === 8 && rowIndex === 2) ? 'desove-derecha' :
-                      (colIndex === 9 && rowIndex === 1) ? 'desove-arriba' : ``}`}
+                ${(colIndex === 11 && rowIndex === 1) ? 'desove-abajo' :
+                   (colIndex === 11 && rowIndex === 0) ? 'desove-izquierda' :
+                    (colIndex === 11 && rowIndex === 2) ? 'desove-derecha' :
+                      (colIndex === 12 && rowIndex === 1) ? 'desove-arriba' : ``}`}
 
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}

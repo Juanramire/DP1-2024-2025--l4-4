@@ -29,6 +29,8 @@ public class Board extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private Colour turno;
 
+    //private int round;
+
     @JsonIgnore
     @OneToOne
     private TileStack tileStack;
