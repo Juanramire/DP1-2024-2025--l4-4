@@ -67,7 +67,7 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
     - $\color{red}{\textsf{FrequentCoPlayersTable – Muestra los jugadores  con los que más se  ha jugado (de M en M donde M es un parámetro definido por la configuración del componente). Concretamente, se mostrarán la el nombre, la fecha de la última partida, la localización del jugador el porcentaje de partidas jugadas por ambos en las que el usuario ha ganado y si el jugador es amigo o no del usuario.}}$
 
 
-## HOME
+### HOME
 ![image](https://github.com/user-attachments/assets/ee7debc9-fbf8-4246-9789-61fb1e9fbfd5)
   
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
@@ -75,13 +75,21 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
   - $\color{red}{\textsf{Button – Botón de crear partida}}$
   - $\color{red}{\textsf{Button – Botón de unirse a una partida}}$ 
 
-CREATE MATCH
+###CREATE MATCH
 ![image](https://github.com/user-attachments/assets/0dadf449-9558-404b-9c78-8e014434e7fe)
 
 
-MATCHES
-![image](https://github.com/user-attachments/assets/f32c27d0-d017-4bc1-8fcd-026f303571ea)
+###MATCHES
+![image](https://github.com/user-attachments/assets/46ac4d47-e4b2-4f9e-ab49-801b1967b179)
 
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de partidas}}$
+  - $\color{orange}{\textsf{Text-center – Contenedor del título MATCHES}}$
+  - $\color{green}{\textsf{Button – Boton para crear una partida nueva}}$
+  - $\color{blue}{\textsf{Table – Contenedor de la información de las partidas existentes}}$
+      - $\color{purple}{\textsf{Thread – Campos de la tabla}}$
+      - $\color{brown}{\textsf{TBody – Cuerpo de la tabla}}$
+      - $\color{black}{\textsf{Button – Botón de unirse a la partida}}$
 
 JOIN
 ![image](https://github.com/user-attachments/assets/5699ec8c-c5e6-429c-87f6-3eb02ad11df7)
