@@ -66,6 +66,35 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
     - $\color{yellow}{\textsf{PopularCardsChart – Muestra la proporción de las N (parámetro de configuración) cartas más jugadas en el juego por el jugador.}}$
     - $\color{red}{\textsf{FrequentCoPlayersTable – Muestra los jugadores  con los que más se  ha jugado (de M en M donde M es un parámetro definido por la configuración del componente). Concretamente, se mostrarán la el nombre, la fecha de la última partida, la localización del jugador el porcentaje de partidas jugadas por ambos en las que el usuario ha ganado y si el jugador es amigo o no del usuario.}}$
 
+
+HOME
+![image](https://github.com/user-attachments/assets/dcf30e92-38b7-4b3a-9ac1-6eb6e0618286)
+
+
+CREATE MATCH
+![image](https://github.com/user-attachments/assets/0dadf449-9558-404b-9c78-8e014434e7fe)
+
+
+MATCHES
+![image](https://github.com/user-attachments/assets/f32c27d0-d017-4bc1-8fcd-026f303571ea)
+
+
+JOIN
+![image](https://github.com/user-attachments/assets/5699ec8c-c5e6-429c-87f6-3eb02ad11df7)
+
+
+PLAYER LIST
+![image](https://github.com/user-attachments/assets/f4cd6cb0-1b69-49b4-a680-539acf3649ca)
+
+
+BOARD
+![image](https://github.com/user-attachments/assets/00c2da29-c965-4efb-995c-642e61d321cf)
+
+
+
+
+
+
 ## Documentación de las APIs
 Se considerará parte del documento de diseño del sistema la documentación generada para las APIs, que debe incluir como mínimo, una descripción general de las distintas APIs/tags  proporcionadas. Una descripción de los distintos endpoints y operaciones soportadas. Y la especificación de las políticas de seguridad especificadas para cada endpoint y operación. Por ejemplo: “la operación POST sobre el endpoint /api/v1/game, debe realizarse por parte de un usuario autenticado como Player”.
 
