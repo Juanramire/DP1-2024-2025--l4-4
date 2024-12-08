@@ -63,7 +63,7 @@ Como jugador quiero que el sistema me permita crear una nueva cuenta para poder 
 
 
 ### H2-(ISSUE#24): Eliminar una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/24]) 
-Como jugador o administrador quiero que el sistema me permita eliminar mi cuenta para poder borrar is datos de la bsae de datos.  
+Como jugador o administrador quiero que el sistema me permita eliminar mi cuenta para poder borrar mis datos de la base de datos.  
 
 
 *- Mockup de la interfaz de usuario H2*
@@ -143,7 +143,7 @@ Como jugador quiero que el sistema me deje invitar a los amigos que desee (un m√
 
 
 ### H10-(ISSUE#31): Abandonar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/31]) 
-Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones no tener que esperar hasta que el resto de los jugadores acaben la partida. 
+Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones, no tener que esperar hasta que el resto de los jugadores acaben la partida. 
 
 
 *- Mockup de la interfaz de usuario H10*
@@ -279,6 +279,7 @@ Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un 
 
 ### H26-(ISSUE#108): Colocar loseta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/108])
 Como jugador quiero colocar una loseta cada vez que sea mi turno a la hora de montar el tablero para empezar a jugar.
+
 
 ## Diagrama conceptual del sistema
 
