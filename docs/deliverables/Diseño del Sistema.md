@@ -50,6 +50,7 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 ![VLN1ZjiW5Bpp5IYdvB8_q2fAqjDAQHjjsWz0zgk3YY42lAgrwh_Ns2YCWKRAWSmy3_C6_7nmNbW_z8hTHVDRTCGt5qkEj1TU6itFOYIxuH-CDKeunqz6sFQBqTuQfSX6zAlmpIsXFC8N5PukyQjGlT4b_aCgAj6VhgPnR6wItgadxGixrs3UUTaWWpkKuDLFxGF3EMD_MGhbD3YfQ](https://github.com/user-attachments/assets/8712ae61-566d-465b-817e-9bb1a2da0eb7)
 
 
+![Diagrama de capas](https://github.com/user-attachments/assets/65b9d0c2-0cf3-4401-924b-f2a30a4a28bb)
 
 
 ## Descomposición del mockups del tablero de juego en componentes
