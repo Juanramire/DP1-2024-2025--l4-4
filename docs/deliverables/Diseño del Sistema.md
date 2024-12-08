@@ -68,7 +68,8 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
 
 
 HOME
-![image](https://github.com/user-attachments/assets/dcf30e92-38b7-4b3a-9ac1-6eb6e0618286)
+![image](https://github.com/user-attachments/assets/ee7debc9-fbf8-4246-9789-61fb1e9fbfd5)
+
 
 
 CREATE MATCH
