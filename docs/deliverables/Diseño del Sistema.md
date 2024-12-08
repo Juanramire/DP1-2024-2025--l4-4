@@ -67,10 +67,13 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
     - $\color{red}{\textsf{FrequentCoPlayersTable – Muestra los jugadores  con los que más se  ha jugado (de M en M donde M es un parámetro definido por la configuración del componente). Concretamente, se mostrarán la el nombre, la fecha de la última partida, la localización del jugador el porcentaje de partidas jugadas por ambos en las que el usuario ha ganado y si el jugador es amigo o no del usuario.}}$
 
 
-HOME
+## HOME
 ![image](https://github.com/user-attachments/assets/ee7debc9-fbf8-4246-9789-61fb1e9fbfd5)
-
-
+  
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{orange}{\textsf{Auth-button-intro – Contenedor de los botones de create y join}}$
+  - $\color{red}{\textsf{Button – Botón de crear partida}}$
+  - $\color{red}{\textsf{Button – Botón de unirse a una partida}}$ 
 
 CREATE MATCH
 ![image](https://github.com/user-attachments/assets/0dadf449-9558-404b-9c78-8e014434e7fe)
