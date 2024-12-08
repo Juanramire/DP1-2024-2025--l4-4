@@ -67,6 +67,7 @@ public class BoardController {
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
         Match currentMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
+        // Asignar colores a los jugadores
         List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS).subList(0, currentMatch.getPlayers().size()));
         Random number = new Random(System.nanoTime());
         for(Player p : currentMatch.getPlayers()){

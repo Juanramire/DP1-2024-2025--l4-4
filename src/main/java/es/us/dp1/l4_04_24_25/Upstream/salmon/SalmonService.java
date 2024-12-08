@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
@@ -94,11 +95,12 @@ public class SalmonService {
         // Comprobación de si la loseta de destino es adyacente
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
+        int movement = salmon.getPlayer().getMovement();
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean canJump = (Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX);           // Movimiento vertical
+        boolean canJump = ((Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX)) && movement % 5 != 4;           // Movimiento vertical
 
         return canJump;
     }
@@ -107,8 +109,14 @@ public class SalmonService {
             // Verificar si el salmón puede nadar a la loseta de destino.
             if (canSwimToTile(salmon, destinationTile)) {
                 setSwim(salmon, destinationTile);
-                salmon.getPlayer().setMovement(salmon.getPlayer().getMovement()+1);
+                Player player = salmon.getPlayer();
+                player.setMovement(salmon.getPlayer().getMovement()+1);
                 salmonRepository.save(salmon);
+
+                if(player.getMovement() % 5 == 0){
+                    boardService.updateTurno(salmon.getBoard());
+                }
+
                 if (destinationTile.getType() == TileType.EAGLE) {
                     destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
                     destinationTile.setImage("/loseta_agua.png");
@@ -128,8 +136,14 @@ public class SalmonService {
             // Verificar si el salmón puede saltar a la loseta de destino.
             if (canJumpToTile(salmon, destinationTile)) {
                 setJump(salmon, destinationTile);
-                salmon.getPlayer().setMovement(salmon.getPlayer().getMovement()+2);
+                Player player = salmon.getPlayer();
+                player.setMovement(salmon.getPlayer().getMovement()+2);
                 salmonRepository.save(salmon);
+                
+                if (player.getMovement() % 5 == 0) {
+                    boardService.updateTurno(salmon.getBoard());                    
+                }
+
                 // Regla para loseta de oso
                 if (destinationTile.getType() == TileType.BEAR) {
                     if(salmon.isPair()){

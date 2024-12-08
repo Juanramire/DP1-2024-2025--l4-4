@@ -44,5 +44,3 @@ public class Salmon extends BaseEntity {
     @JoinColumn(name = "board_id")
     private Board board;
 }
-
-

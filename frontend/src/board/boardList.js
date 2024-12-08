@@ -403,8 +403,26 @@ export default function BoardList() {
   };
 
   function arrastrarSalmon(e, salmon) {
+    // Obtén el jugador actual (basado en el turno y el token del usuario)
+    const player = players.find(player => player.user.username === tokenService.getUser().username);
+
+    // Verifica si es el turno del jugador actual
+    if (player?.colour !== currentTurn) {
+        setMessage("No es tu turno");
+        setVisible(true);
+        return;
+    }
+
+    // Verifica si el salmón pertenece al jugador actual (por color)
+    if (salmon.player.colour !== player?.colour) {
+        setMessage("No puedes mover un salmón que no te pertenece");
+        setVisible(true);
+        return;
+    }
+
+    // Si pasa las validaciones, permite arrastrar
     e.dataTransfer.setData("salmon", JSON.stringify(salmon));
-  }
+}
 
   return (
     <div className="board-page-container">
