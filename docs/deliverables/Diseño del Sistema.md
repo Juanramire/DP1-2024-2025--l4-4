@@ -52,20 +52,6 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 ## Descomposición del mockups del tablero de juego en componentes
 
 En esta sección procesaremos el mockup del tablero de juego (o los mockups si el tablero cambia en las distintas fases del juego). Etiquetaremos las zonas de cada una de las pantallas para identificar componentes a implementar. Para cada mockup se especificará el árbol de jerarquía de componentes, así como, para cada componente el estado que necesita mantener, las llamadas a la API que debe realizar y los parámetros de configuración global que consideramos que necesita usar cada componente concreto. 
-Por ejemplo, para la pantalla de visualización de métricas del usuario en un hipotético módulo de juego social:
-
-![Descomposición en componentes de la interfaz de estadísticas](https://github.com/gii-is-DP1/react-petclinic/assets/756431/12b36c37-39ed-422e-b8d9-56c94753cbdc)
-
-  - App – Componente principal de la aplicación
-    - $\color{orange}{\textsf{NavBar – Barra de navegación lateral}}$
-      - $\color{darkred}{\textsf{[ NavButton ]. Muestra un botón de navegación con un icono asociado.}}$
-    - $\color{darkblue}{\textsf{UserNotificationArea – Área de notificaciones e identificación del usuario actual}}$
-    - $\color{blue}{\textsf{MetricsBar – En este componente se muestran las métricas principales del juego. Se mostrarán 4 métricas: partidas jugadas, puntos logrados, tiempo total, y cartas jugadas.}}$
-      - $\color{darkgreen}{\textsf{[ MetricWell ] – Proporciona el valor y el incremento semanal de una métrica concreta. }}$
-    - $\color{purple}{\textsf{GamesEvolutionChart – Muestra la tendencia de evolución en ellos últimos 4 meses en cuanto a partida jugadas, ganadas, perdidas y abandonadas.}}$
-    - $\color{yellow}{\textsf{PopularCardsChart – Muestra la proporción de las N (parámetro de configuración) cartas más jugadas en el juego por el jugador.}}$
-    - $\color{red}{\textsf{FrequentCoPlayersTable – Muestra los jugadores  con los que más se  ha jugado (de M en M donde M es un parámetro definido por la configuración del componente). Concretamente, se mostrarán la el nombre, la fecha de la última partida, la localización del jugador el porcentaje de partidas jugadas por ambos en las que el usuario ha ganado y si el jugador es amigo o no del usuario.}}$
-
 
 ### HOME
 ![image](https://github.com/user-attachments/assets/ee7debc9-fbf8-4246-9789-61fb1e9fbfd5)
@@ -75,11 +61,17 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
   - $\color{red}{\textsf{Button – Botón de crear partida}}$
   - $\color{red}{\textsf{Button – Botón de unirse a una partida}}$ 
 
-###CREATE MATCH
-![image](https://github.com/user-attachments/assets/0dadf449-9558-404b-9c78-8e014434e7fe)
+### CREATE MATCH
+![image](https://github.com/user-attachments/assets/83311797-e149-42ff-ae87-791138dffac4)
 
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Auth-page-container – Contenedor de la ventana}}$
+  - $\color{green}{\textsf{Auth-form-container – Contenedor del formulario}}$
+    - $\color{blue}{\textsf{Custom-form-input – Entrada de información del formulario}}$
+    - $\color{purple}{\textsf{Custom-button-row – Contenedor de los botones de save y cancel}}$
+      - $\color{brown}{\textsf{Button – Botones de save y cancel}}$
 
-###MATCHES
+### MATCHES
 ![image](https://github.com/user-attachments/assets/46ac4d47-e4b2-4f9e-ab49-801b1967b179)
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
@@ -91,15 +83,22 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
       - $\color{brown}{\textsf{TBody – Cuerpo de la tabla}}$
       - $\color{black}{\textsf{Button – Botón de unirse a la partida}}$
 
-JOIN
+### JOIN
 ![image](https://github.com/user-attachments/assets/5699ec8c-c5e6-429c-87f6-3eb02ad11df7)
 
 
-PLAYER LIST
-![image](https://github.com/user-attachments/assets/f4cd6cb0-1b69-49b4-a680-539acf3649ca)
+### PLAYER LIST
+![image](https://github.com/user-attachments/assets/a315d26f-6b0b-4e2b-9cb5-bb26da81bf3a)
+
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
+  - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
+  - $\color{green}{\textsf{Card – Contenedor donde iran cada uno de los jugadores}}$
+    - $\color{blue}{\textsf{Card-body – Fila del contenedor con el nombre del jugador}}$
+  - $\color{purple}{\textsf{Button – Botón de play}}$
 
 
-BOARD
+### BOARD
 ![image](https://github.com/user-attachments/assets/00c2da29-c965-4efb-995c-642e61d321cf)
 
 
