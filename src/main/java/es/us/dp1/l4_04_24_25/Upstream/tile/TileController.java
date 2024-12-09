@@ -101,4 +101,5 @@ public class TileController {
     public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){
         return tileService.getTilesByBoardId(id);
     }
+    
 }

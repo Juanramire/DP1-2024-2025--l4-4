@@ -9,7 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
@@ -20,12 +22,14 @@ public class SalmonService {
     private final SalmonRepository salmonRepository;
     private final BoardService boardService;
     private final TileRepository tileRepository;
+    private final PlayerService playerService;
 
     @Autowired
-    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileRepository tileRepository) {
+    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileRepository tileRepository, PlayerService playerService) {
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
         this.tileRepository = tileRepository;
+        this.playerService = playerService;
     }
 
     @Transactional(readOnly = true)
@@ -82,11 +86,13 @@ public class SalmonService {
         // Comprobación de si la loseta de destino es adyacente
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
+        int count = salmon.getBoard().getTileCount();
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean isAdjacent = (Math.abs(salmon.getX()- targetX) == 1 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX);           // Movimiento vertical
+        boolean isAdjacent = ((Math.abs(salmon.getX()- targetX) == 1 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX))
+                && count > 12;           // Movimiento vertical
 
         return isAdjacent;
     }
@@ -95,11 +101,14 @@ public class SalmonService {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
         int movement = salmon.getPlayer().getMovement();
+        int count = salmon.getBoard().getTileCount();
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean canJump = ((Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX)) && movement % 5 != 4;           // Movimiento vertical
+        boolean canJump = (((Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX)) 
+                && movement % 5 != 4)
+                && count > 12;           // Movimiento vertical
 
         return canJump;
     }
@@ -107,20 +116,33 @@ public class SalmonService {
     public boolean swim(Salmon salmon, Tile destinationTile) {
             // Verificar si el salmón puede nadar a la loseta de destino.
             if (canSwimToTile(salmon, destinationTile)) {
-                setSwim(salmon, destinationTile);
                 Player player = salmon.getPlayer();
+                Integer mult = salmon.isPair()? 2 : 1;  
+                player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
+                                            - mult*Tile.getPuntos(salmon.getX(), salmon.getY()));
+                playerService.save(player);      
+                setSwim(salmon, destinationTile);
                 player.setMovement(salmon.getPlayer().getMovement()+1);
                 salmonRepository.save(salmon);
-
                 if(player.getMovement() % 5 == 0){
                     boardService.updateTurno(salmon.getBoard());
                 }
-
                 if (destinationTile.getType() == TileType.EAGLE) {
                     destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
                     destinationTile.setImage("/loseta_agua.png");
                     if(salmon.isPair()){
                         salmon.setPair(false);
+                        if (player.getColour().equals(Colour.RED)) {
+                            salmon.setImage("/ficharoja_unico.png");
+                        } else if (player.getColour().equals(Colour.GREEN)) {
+                            salmon.setImage("/fichaverde_unico.png");
+                        } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                            salmon.setImage("/fichamorada_unico.png");
+                        } else if (player.getColour().equals(Colour.YELLOW)) {
+                            salmon.setImage("/fichaamarilla_unico.png");
+                        } else {
+                            salmon.setImage("/fichaorange_unico.png");
+                        } */
                         salmonRepository.save(salmon);
                     }else{
                         delete(salmon.getId());
@@ -134,8 +156,12 @@ public class SalmonService {
     public boolean jump(Salmon salmon, Tile destinationTile) {
             // Verificar si el salmón puede saltar a la loseta de destino.
             if (canJumpToTile(salmon, destinationTile)) {
-                setJump(salmon, destinationTile);
                 Player player = salmon.getPlayer();
+                Integer mult = salmon.isPair()? 2 : 1;  
+                player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
+                                            - mult*Tile.getPuntos(salmon.getX(), salmon.getY()));
+                playerService.save(player);
+                setJump(salmon, destinationTile);
                 player.setMovement(salmon.getPlayer().getMovement()+2);
                 salmonRepository.save(salmon);
                 
@@ -147,6 +173,17 @@ public class SalmonService {
                 if (destinationTile.getType() == TileType.BEAR) {
                     if(salmon.isPair()){
                         salmon.setPair(false);
+                        if (player.getColour().equals(Colour.RED)) {
+                            salmon.setImage("/ficharoja_unico.png");
+                        } else if (player.getColour().equals(Colour.GREEN)) {
+                            salmon.setImage("/fichaverde_unico.png");
+                        } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                            salmon.setImage("/fichamorada_unico.png");
+                        } else if (player.getColour().equals(Colour.YELLOW)) {
+                            salmon.setImage("/fichaamarilla_unico.png");
+                        } else {
+                            salmon.setImage("/fichaorange_unico.png");
+                        } */
                         salmonRepository.save(salmon);
                     }else{
                         delete(salmon.getId());

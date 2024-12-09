@@ -7,6 +7,7 @@ public enum TileType {
     HERON,
     BEAR,
     WATERFALL,
-    EAGLE;
+    EAGLE,
+    DESOVE;
      
 }

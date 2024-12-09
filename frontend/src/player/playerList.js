@@ -202,7 +202,7 @@ export default function PlayerList() {
               Play
             </Button>
 {/*           )}
- */}        </div>
+ */}    </div>
       </div>
     </div>
   );

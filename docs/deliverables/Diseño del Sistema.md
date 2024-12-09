@@ -46,28 +46,65 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
 
-
-![VLN1ZjiW5Bpp5IYdvB8_q2fAqjDAQHjjsWz0zgk3YY42lAgrwh_Ns2YCWKRAWSmy3_C6_7nmNbW_z8hTHVDRTCGt5qkEj1TU6itFOYIxuH-CDKeunqz6sFQBqTuQfSX6zAlmpIsXFC8N5PukyQjGlT4b_aCgAj6VhgPnR6wItgadxGixrs3UUTaWWpkKuDLFxGF3EMD_MGhbD3YfQ](https://github.com/user-attachments/assets/8712ae61-566d-465b-817e-9bb1a2da0eb7)
-
-
+![Diagrama de capas](https://github.com/user-attachments/assets/65b9d0c2-0cf3-4401-924b-f2a30a4a28bb)
 
 
 ## Descomposición del mockups del tablero de juego en componentes
 
 En esta sección procesaremos el mockup del tablero de juego (o los mockups si el tablero cambia en las distintas fases del juego). Etiquetaremos las zonas de cada una de las pantallas para identificar componentes a implementar. Para cada mockup se especificará el árbol de jerarquía de componentes, así como, para cada componente el estado que necesita mantener, las llamadas a la API que debe realizar y los parámetros de configuración global que consideramos que necesita usar cada componente concreto. 
-Por ejemplo, para la pantalla de visualización de métricas del usuario en un hipotético módulo de juego social:
 
-![Descomposición en componentes de la interfaz de estadísticas](https://github.com/gii-is-DP1/react-petclinic/assets/756431/12b36c37-39ed-422e-b8d9-56c94753cbdc)
+### HOME
+![image](https://github.com/user-attachments/assets/ee7debc9-fbf8-4246-9789-61fb1e9fbfd5)
+  
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{orange}{\textsf{Auth-button-intro – Contenedor de los botones de create y join}}$
+  - $\color{red}{\textsf{Button – Botón de crear partida}}$
+  - $\color{red}{\textsf{Button – Botón de unirse a una partida}}$ 
 
-  - App – Componente principal de la aplicación
-    - $\color{orange}{\textsf{NavBar – Barra de navegación lateral}}$
-      - $\color{darkred}{\textsf{[ NavButton ]. Muestra un botón de navegación con un icono asociado.}}$
-    - $\color{darkblue}{\textsf{UserNotificationArea – Área de notificaciones e identificación del usuario actual}}$
-    - $\color{blue}{\textsf{MetricsBar – En este componente se muestran las métricas principales del juego. Se mostrarán 4 métricas: partidas jugadas, puntos logrados, tiempo total, y cartas jugadas.}}$
-      - $\color{darkgreen}{\textsf{[ MetricWell ] – Proporciona el valor y el incremento semanal de una métrica concreta. }}$
-    - $\color{purple}{\textsf{GamesEvolutionChart – Muestra la tendencia de evolución en ellos últimos 4 meses en cuanto a partida jugadas, ganadas, perdidas y abandonadas.}}$
-    - $\color{yellow}{\textsf{PopularCardsChart – Muestra la proporción de las N (parámetro de configuración) cartas más jugadas en el juego por el jugador.}}$
-    - $\color{red}{\textsf{FrequentCoPlayersTable – Muestra los jugadores  con los que más se  ha jugado (de M en M donde M es un parámetro definido por la configuración del componente). Concretamente, se mostrarán la el nombre, la fecha de la última partida, la localización del jugador el porcentaje de partidas jugadas por ambos en las que el usuario ha ganado y si el jugador es amigo o no del usuario.}}$
+### CREATE MATCH
+![image](https://github.com/user-attachments/assets/83311797-e149-42ff-ae87-791138dffac4)
+
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Auth-page-container – Contenedor de la ventana}}$
+  - $\color{green}{\textsf{Auth-form-container – Contenedor del formulario}}$
+    - $\color{blue}{\textsf{Custom-form-input – Entrada de información del formulario}}$
+    - $\color{purple}{\textsf{Custom-button-row – Contenedor de los botones de save y cancel}}$
+      - $\color{brown}{\textsf{Button – Botones de save y cancel}}$
+
+### MATCHES
+![image](https://github.com/user-attachments/assets/46ac4d47-e4b2-4f9e-ab49-801b1967b179)
+
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de partidas}}$
+  - $\color{orange}{\textsf{Text-center – Contenedor del título MATCHES}}$
+  - $\color{green}{\textsf{Button – Boton para crear una partida nueva}}$
+  - $\color{blue}{\textsf{Table – Contenedor de la información de las partidas existentes}}$
+      - $\color{purple}{\textsf{Thread – Campos de la tabla}}$
+      - $\color{brown}{\textsf{TBody – Cuerpo de la tabla}}$
+      - $\color{black}{\textsf{Button – Botón de unirse a la partida}}$
+
+### JOIN
+![image](https://github.com/user-attachments/assets/5699ec8c-c5e6-429c-87f6-3eb02ad11df7)
+
+
+### PLAYER LIST
+![image](https://github.com/user-attachments/assets/a315d26f-6b0b-4e2b-9cb5-bb26da81bf3a)
+
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
+  - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
+  - $\color{green}{\textsf{Card – Contenedor donde iran cada uno de los jugadores}}$
+    - $\color{blue}{\textsf{Card-body – Fila del contenedor con el nombre del jugador}}$
+  - $\color{purple}{\textsf{Button – Botón de play}}$
+
+
+### BOARD
+![image](https://github.com/user-attachments/assets/00c2da29-c965-4efb-995c-642e61d321cf)
+
+
+
+
+
 
 ## Documentación de las APIs
 Se considerará parte del documento de diseño del sistema la documentación generada para las APIs, que debe incluir como mínimo, una descripción general de las distintas APIs/tags  proporcionadas. Una descripción de los distintos endpoints y operaciones soportadas. Y la especificación de las políticas de seguridad especificadas para cada endpoint y operación. Por ejemplo: “la operación POST sobre el endpoint /api/v1/game, debe realizarse por parte de un usuario autenticado como Player”.

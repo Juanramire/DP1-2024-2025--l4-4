@@ -4,6 +4,7 @@ import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
+import { Button } from "reactstrap";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -424,6 +425,27 @@ export default function BoardList() {
     e.dataTransfer.setData("salmon", JSON.stringify(salmon));
 }
 
+const handleupdateTurn = (event) => {
+  event.preventDefault();
+  fetch(`/api/v1/board/${boardId}/nextTurn`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${jwt}`,
+      "Content-Type": "application/json",
+    },
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to update turn");
+      }
+      setCurrentTurn((prevTurn) => (prevTurn + 1) % numberOfPlayers);
+    })
+    .catch((error) => {
+      setMessage("Error updating turn." + error);
+      setVisible(true);
+    });
+};
+
   return (
     <div className="board-page-container">
       {modal}
@@ -448,7 +470,7 @@ export default function BoardList() {
                     salmon.x === colIndex && salmon.y === rowIndex && (
                       <img
                         key={salmon.id}
-                        src={getSalmonImage(salmon.player.colour)}
+                        src={salmon.image}
                         alt="Salmon" className="small-salmon"
                         onDragStart={(e) => arrastrarSalmon(e, salmon)}
                       />
@@ -469,8 +491,12 @@ export default function BoardList() {
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
+              <p>
+                points: {players[index].points}
+              </p>
               {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
             </div>
+
           ))}
         </div>
       </div>
@@ -489,6 +515,14 @@ export default function BoardList() {
        {/*  <div >
           <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
         </div> */}
+      </div>
+
+      <div className="text-center mt-3">
+          {currentTilceCount >= 13 && (
+            <Button size= 'lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
+              Skip
+            </Button>
+          )}
       </div>
     </div>
   );
