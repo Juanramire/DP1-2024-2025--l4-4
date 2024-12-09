@@ -28,7 +28,7 @@ public class TileService {
         Tile t1 = new Tile();
         t1.setCapacity(100);
         t1.setType(TileType.DESOVE);
-        t1.setImage("/desovearriba.png");
+        t1.setImage("/desoveizquierda.png");
         t1.setX(11);
         t1.setY(0);
         t1.setBoard(board);
@@ -37,7 +37,7 @@ public class TileService {
         Tile t2 = new Tile();
         t2.setCapacity(100);
         t2.setType(TileType.DESOVE);
-        t2.setImage("/desoveizquierda.png");
+        t2.setImage("/desoveabajo.png");
         t2.setX(11);
         t2.setY(1);
         t2.setBoard(board);
@@ -46,7 +46,7 @@ public class TileService {
         Tile t3 = new Tile();
         t3.setCapacity(100);
         t3.setType(TileType.DESOVE);
-        t3.setImage("/desoveabajo.png");
+        t3.setImage("/desovederecha.png");
         t3.setX(11);
         t3.setY(2);
         t3.setBoard(board);
@@ -55,7 +55,7 @@ public class TileService {
         Tile t4 = new Tile();
         t4.setCapacity(100);
         t4.setType(TileType.DESOVE);
-        t4.setImage("/desovederecha.png");
+        t4.setImage("/desovearriba.png");
         t4.setX(12);
         t4.setY(1);
         t4.setBoard(board);
