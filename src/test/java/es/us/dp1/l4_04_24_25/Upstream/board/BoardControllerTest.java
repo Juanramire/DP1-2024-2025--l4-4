@@ -1,4 +1,5 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
+
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -21,7 +22,6 @@ import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 
-
 @ExtendWith(MockitoExtension.class)
 public class BoardControllerTest {
 
@@ -41,6 +41,30 @@ public class BoardControllerTest {
         board = new Board();
         board.setId(1);
     }
+
+    /* @Test
+    void testCreateBoard_Success() {
+        Match match = new Match();
+        match.setId(1);
+        Player player1 = new Player();
+        Player player2 = new Player();
+        match.setPlayers(List.of(player1, player2));
+
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
+        when(boardService.save(any(Board.class))).thenAnswer(invocation -> {
+            Board board = invocation.getArgument(0);
+            board.setId(1);
+            return board;
+        });
+
+        ResponseEntity<Board> response = boardController.createBoard(1);
+
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertEquals(1, response.getBody().getId());
+        assertEquals(match, response.getBody().getMatch());
+        assertEquals(Colour.GREEN, response.getBody().getTurno());
+    } */
 
     @Test
     void testGetBoardById_Success() {
@@ -131,7 +155,7 @@ public class BoardControllerTest {
     }
 
     private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.WHITE};
-    
+
     @Test
     void testGetTurnoByBoardId_Success() {
         when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
