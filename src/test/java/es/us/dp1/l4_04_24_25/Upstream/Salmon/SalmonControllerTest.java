@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
@@ -96,5 +97,47 @@ public class SalmonControllerTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(salmonList, response.getBody());
+    }
+
+    @Test
+    public void testMoveSwimSuccess() {
+        when(salmonService.getSalmonById(1)).thenReturn(salmon);
+        when(tileService.getTileByCoordenadas(coordenadas.getX(), coordenadas.getY())).thenReturn(tile);
+        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(true);
+        when(salmonService.updatePosition(1, tile)).thenReturn(true);
+
+        ResponseEntity<String> response = salmonController.move(1, coordenadas);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("El salmón se ha movido a una nueva loseta.true", response.getBody());
+        verify(salmonService).swim(salmon, tile);
+    }
+
+    @Test
+    public void testMoveJumpSuccess() {
+        when(salmonService.getSalmonById(1)).thenReturn(salmon);
+        when(tileService.getTileByCoordenadas(coordenadas.getX(), coordenadas.getY())).thenReturn(tile);
+        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(false);
+        when(salmonService.canJumpToTile(salmon, tile)).thenReturn(true);
+        when(salmonService.updatePosition(1, tile)).thenReturn(true);
+
+        ResponseEntity<String> response = salmonController.move(1, coordenadas);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("El salmón se ha movido a una nueva loseta.true", response.getBody());
+        verify(salmonService).jump(salmon, tile);
+    }
+
+    @Test
+    public void testMoveFailure() {
+        when(salmonService.getSalmonById(1)).thenReturn(salmon);
+        when(tileService.getTileByCoordenadas(coordenadas.getX(), coordenadas.getY())).thenReturn(tile);
+        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(false);
+        when(salmonService.canJumpToTile(salmon, tile)).thenReturn(false);
+
+        ResponseEntity<String> response = salmonController.move(1, coordenadas);
+
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("Movimiento no permitido.", response.getBody());
     }
 }
