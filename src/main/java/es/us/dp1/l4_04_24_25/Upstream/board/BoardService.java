@@ -87,6 +87,17 @@ public class BoardService {
                     salmon.setPair(true);
                     salmon.setState(SalmonState.LIVE);
                     salmon.setBoard(board); // Reutiliza la variable 'board'
+                    if(player.getColour().equals(Colour.RED)) {
+                        salmon.setImage("/ficharoja.png");
+                    } else if(player.getColour().equals(Colour.GREEN)) {
+                        salmon.setImage("/fichaverde.png");
+                    } else if(player.getColour().equals(Colour.PURPLE)) {
+                        salmon.setImage("/fichamorada.png");
+                    } else if(player.getColour().equals(Colour.YELLOW)) {
+                        salmon.setImage("/fichaamarilla.png");
+                    }else{
+                        salmon.setImage("/fichaorange.png");
+                    }
                     salmons.add(salmonRepository.save(salmon));
                 } 
                 playerIndex++;
@@ -100,6 +111,7 @@ public class BoardService {
         List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
             .subList(0, board.getMatch().getPlayers().size()));
         board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
+        board.getMatch().getPlayers().forEach(player -> player.setMovement(0));
         boardRepository.save(board);
     }
     

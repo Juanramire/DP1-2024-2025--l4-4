@@ -130,7 +130,7 @@ public class BoardControllerTest {
         assertThrows(ResourceNotFoundException.class, () -> boardController.getBoardByMatchId(1));
     }
 
-    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.WHITE};
+    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.ORANGE};
     
     @Test
     void testGetTurnoByBoardId_Success() {
