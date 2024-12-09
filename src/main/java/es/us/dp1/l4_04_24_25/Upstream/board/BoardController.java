@@ -141,6 +141,6 @@ public class BoardController {
     public ResponseEntity<Void> nextTurn(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         boardService.updateTurno(board);
-    return ResponseEntity.noContent().build();
+        return ResponseEntity.noContent().build();
     }
 }
