@@ -38,8 +38,8 @@ En general, el Sprint 3 fue exitoso y se alcanzaron los objetivos establecidos. 
 
 ## Clockify:
 
-![image](https://github.com/user-attachments/assets/3ba46b12-df47-48ad-aef3-d1c717545dd9)
-![image](https://github.com/user-attachments/assets/0514e620-2a6e-4ed6-814f-f64e8ca93341)
+![image](https://github.com/user-attachments/assets/a4646868-7beb-47ef-bc91-992835eb3d11)
+![image](https://github.com/user-attachments/assets/0fceb523-c674-4f00-86a1-31aa77a1f893)
 
 
 
