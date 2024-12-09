@@ -1,5 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
+import java.beans.Transient;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,7 +55,22 @@ public class Tile extends BaseEntity {
         this.salmons.add(salmon);
     }
 
+    public static Integer getPuntos(Integer x, Integer y){
+        if(x==11 && y==1){
+            return 1;
+        }else if(x==11 && y==0){
+            return 2;
+        }else if(x==12 && y==1){
+            return 3;
+        }else if(x==11 && y==2){
+            return 9;
+    }
+    else {
+        return 0;
+    }
     /* @Max(360)
     @Min(0)
     private Integer rotation; */
+} 
+
 }

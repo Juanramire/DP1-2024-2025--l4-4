@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
@@ -22,6 +23,45 @@ public class TileService {
         this.tileRepository = tileRepository;
         this.salmonRepository = salmonRepository;
     }
+
+    public void initializeTile(Board board) {
+        Tile t1 = new Tile();
+        t1.setCapacity(100);
+        t1.setType(TileType.DESOVE);
+        t1.setImage("/desovearriba.png");
+        t1.setX(11);
+        t1.setY(0);
+        t1.setBoard(board);
+        save(t1);
+    
+        Tile t2 = new Tile();
+        t2.setCapacity(100);
+        t2.setType(TileType.DESOVE);
+        t2.setImage("/desoveizquierda.png");
+        t2.setX(11);
+        t2.setY(1);
+        t2.setBoard(board);
+        save(t2);
+    
+        Tile t3 = new Tile();
+        t3.setCapacity(100);
+        t3.setType(TileType.DESOVE);
+        t3.setImage("/desoveabajo.png");
+        t3.setX(11);
+        t3.setY(2);
+        t3.setBoard(board);
+        save(t3);
+    
+        Tile t4 = new Tile();
+        t4.setCapacity(100);
+        t4.setType(TileType.DESOVE);
+        t4.setImage("/desovederecha.png");
+        t4.setX(12);
+        t4.setY(1);
+        t4.setBoard(board);
+        save(t4);
+    }
+    
 
     @Transactional(readOnly = true)
     public List<Tile> getAllTile(){
