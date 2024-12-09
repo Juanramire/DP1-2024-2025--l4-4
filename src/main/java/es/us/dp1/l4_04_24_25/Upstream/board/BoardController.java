@@ -62,7 +62,7 @@ public class BoardController {
         return b.get();
     }
     
-    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.WHITE};
+    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.ORANGE};
     
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
@@ -137,10 +137,10 @@ public class BoardController {
         return board.getTileCount();
     }
 
-    /*@GetMapping("/{boardId}/round")
-    public ResponseEntity<Integer> getRound(@PathVariable Integer boardId) {
-        Board board = boardService.getBoardById(boardId)
-                .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
-        return ResponseEntity.ok(board.getRound());
-    }*/
+    @PutMapping("/{id}/nextTurn")
+    public ResponseEntity<Void> nextTurn(@PathVariable("id") Integer id) {
+        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+        boardService.updateTurno(board);
+    return ResponseEntity.noContent().build();
+    }
 }
