@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
@@ -132,6 +133,17 @@ public class SalmonService {
                     destinationTile.setImage("/loseta_agua.png");
                     if(salmon.isPair()){
                         salmon.setPair(false);
+                        if (player.getColour().equals(Colour.RED)) {
+                            salmon.setImage("/ficharoja_unico.png");
+                        } else if (player.getColour().equals(Colour.GREEN)) {
+                            salmon.setImage("/fichaverde_unico.png");
+                        } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                            salmon.setImage("/fichamorada_unico.png");
+                        } else if (player.getColour().equals(Colour.YELLOW)) {
+                            salmon.setImage("/fichaamarilla_unico.png");
+                        } else {
+                            salmon.setImage("/fichaorange_unico.png");
+                        } */
                         salmonRepository.save(salmon);
                     }else{
                         delete(salmon.getId());
@@ -162,6 +174,17 @@ public class SalmonService {
                 if (destinationTile.getType() == TileType.BEAR) {
                     if(salmon.isPair()){
                         salmon.setPair(false);
+                        if (player.getColour().equals(Colour.RED)) {
+                            salmon.setImage("/ficharoja_unico.png");
+                        } else if (player.getColour().equals(Colour.GREEN)) {
+                            salmon.setImage("/fichaverde_unico.png");
+                        } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                            salmon.setImage("/fichamorada_unico.png");
+                        } else if (player.getColour().equals(Colour.YELLOW)) {
+                            salmon.setImage("/fichaamarilla_unico.png");
+                        } else {
+                            salmon.setImage("/fichaorange_unico.png");
+                        } */
                         salmonRepository.save(salmon);
                     }else{
                         delete(salmon.getId());
