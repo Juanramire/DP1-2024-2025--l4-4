@@ -28,6 +28,7 @@ import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -40,12 +41,14 @@ public class BoardController {
 
     private final BoardService boardService;
     private final MatchService matchService;
+    private final TileService tileService;
    
 
     @Autowired
-    public BoardController(BoardService boardService, MatchService matchService){    
+    public BoardController(BoardService boardService, MatchService matchService, TileService tileService){    
         this.boardService = boardService;
         this.matchService = matchService;
+        this.tileService = tileService;
        
     }
 
@@ -85,7 +88,7 @@ public class BoardController {
                     .path("/{id}")
                     .buildAndExpand(savedBoard.getId())
                 .toUri();
-
+        tileService.initializeTile(savedBoard);
         return ResponseEntity.created(location).body(savedBoard);
     }
 

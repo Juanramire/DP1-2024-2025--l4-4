@@ -491,8 +491,12 @@ const handleupdateTurn = (event) => {
               style={{ backgroundColor: getPlayerColor(players[index].colour) }}
             >
               {players[index].user ? players[index].user.username : "No Username"}
+              <p>
+                points: {players[index].points}
+              </p>
               {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
             </div>
+
           ))}
         </div>
       </div>
