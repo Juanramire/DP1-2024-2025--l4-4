@@ -24,6 +24,7 @@ public class TileService {
         this.salmonRepository = salmonRepository;
     }
 
+    @Transactional
     public void initializeTile(Board board) {
         Tile t1 = new Tile();
         t1.setCapacity(100);

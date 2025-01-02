@@ -47,15 +47,18 @@ public class SalmonService {
         salmonRepository.deleteById(id);
     }
 
+    @Transactional(readOnly = true)
     public Salmon getSalmonById(Integer salmonId) {
         Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
         return salmonOptional.orElseThrow(() -> new ResourceNotFoundException("salmon", "id", salmonId));
     } 
 
+    @Transactional(readOnly = true)
     public List<Salmon> getSalmonByBoard(Integer boardId){
         return salmonRepository.findSalmonByBoard(boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId)));
     }
 
+    @Transactional
     public boolean setSwim(Salmon salmonOrigin,Tile swimDestination) {
         if (swimDestination == null) {
             System.out.println("Invalid swim destination.");
@@ -69,6 +72,7 @@ public class SalmonService {
         return true;  
     }
 
+    @Transactional
     public boolean setJump(Salmon salmonOrigin,Tile jumpDestination) {
         if (jumpDestination == null) {
             System.out.println("Invalid swim destination.");
@@ -103,6 +107,8 @@ public class SalmonService {
 
         return isAdjacent;
     }
+
+    
     public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
         // Comprobación de si la loseta de destino es adyacente
         int targetX = destinationTile.getX();
@@ -202,7 +208,7 @@ public class SalmonService {
         return false;
     }
     
-
+    @Transactional
     public boolean updatePosition(Integer salmonId, Tile destinationTile) {
         Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
         if (salmonOptional.isPresent()) {
