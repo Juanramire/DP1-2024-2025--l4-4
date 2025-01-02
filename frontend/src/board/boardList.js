@@ -55,7 +55,7 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
- /*  const [angulo, setAngulo] = useState(0); */
+  /*  const [angulo, setAngulo] = useState(0); */
   const ref = useRef(null);
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
@@ -66,7 +66,7 @@ export default function BoardList() {
   );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
- /*  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image); */
+  /*  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image); */
   const [currentTilceCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
@@ -185,7 +185,7 @@ export default function BoardList() {
         setIndex = Math.floor(tileCount / 3) + 2; //Si nos fijamos los de en medio estan echado uno a la derecha
 
       }
-      
+
       if (colIndex !== setIndex) {
         setMessage("Quedan zonas por rellenar con losetas");
         setVisible(true);
@@ -234,7 +234,7 @@ export default function BoardList() {
           setMessage("Error creating tile.");
           setVisible(true);
         });
-        
+
       // Actualiza la tileStack como usada
       fetch(`/api/v1/tileStack/${tileStack.id}`, {
         method: "PUT",
@@ -359,6 +359,7 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
+  console.log(salmons);
   // Polling para obtener los salmones del board
   useEffect(() => {
     const interval = setInterval(() => {
@@ -409,42 +410,42 @@ export default function BoardList() {
 
     // Verifica si es el turno del jugador actual
     if (player?.colour !== currentTurn) {
-        setMessage("No es tu turno");
-        setVisible(true);
-        return;
+      setMessage("No es tu turno");
+      setVisible(true);
+      return;
     }
 
     // Verifica si el salmón pertenece al jugador actual (por color)
     if (salmon.player.colour !== player?.colour) {
-        setMessage("No puedes mover un salmón que no te pertenece");
-        setVisible(true);
-        return;
+      setMessage("No puedes mover un salmón que no te pertenece");
+      setVisible(true);
+      return;
     }
 
     // Si pasa las validaciones, permite arrastrar
     e.dataTransfer.setData("salmon", JSON.stringify(salmon));
-}
+  }
 
-const handleupdateTurn = (event) => {
-  event.preventDefault();
-  fetch(`/api/v1/board/${boardId}/nextTurn`, {
-    method: "PUT",
-    headers: {
-      Authorization: `Bearer ${jwt}`,
-      "Content-Type": "application/json",
-    },
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Failed to update turn");
-      }
-      setCurrentTurn((prevTurn) => (prevTurn + 1) % numberOfPlayers);
+  const handleupdateTurn = (event) => {
+    event.preventDefault();
+    fetch(`/api/v1/board/${boardId}/nextTurn`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        "Content-Type": "application/json",
+      },
     })
-    .catch((error) => {
-      setMessage("Error updating turn." + error);
-      setVisible(true);
-    });
-};
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to update turn");
+        }
+        setCurrentTurn((prevTurn) => (prevTurn + 1) % numberOfPlayers);
+      })
+      .catch((error) => {
+        setMessage("Error updating turn." + error);
+        setVisible(true);
+      });
+  };
 
   return (
     <div className="board-page-container">
@@ -457,21 +458,22 @@ const handleupdateTurn = (event) => {
                 key={colIndex}
                 className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}
                 ${(colIndex === 11 && rowIndex === 1) ? 'desove-abajo' :
-                   (colIndex === 11 && rowIndex === 0) ? 'desove-izquierda' :
-                    (colIndex === 11 && rowIndex === 2) ? 'desove-derecha' :
-                      (colIndex === 12 && rowIndex === 1) ? 'desove-arriba' : ``}`}
+                    (colIndex === 11 && rowIndex === 0) ? 'desove-izquierda' :
+                      (colIndex === 11 && rowIndex === 2) ? 'desove-derecha' :
+                        (colIndex === 12 && rowIndex === 1) ? 'desove-arriba' : ``}`}
 
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
-                <div style={{ position: "absolute", Index: 10 }}>
+                <div style={{ position: "relative" }}>
                   {salmons.map((salmon) => (
                     salmon.x === colIndex && salmon.y === rowIndex && (
                       <img
                         key={salmon.id}
                         src={salmon.image}
-                        alt="Salmon" className="small-salmon"
+                        alt={`Salmon of ${salmon.player.colour}`}
+                        className="small-salmon"
                         onDragStart={(e) => arrastrarSalmon(e, salmon)}
                       />
                     )
@@ -502,7 +504,7 @@ const handleupdateTurn = (event) => {
       </div>
 
       <div className="tile-stack">
-      <canvas ref={ref} style={{ display: "none" }}></canvas>
+        <canvas ref={ref} style={{ display: "none" }}></canvas>
         <img
           key={tileStack.id}
           src={tileStack.image}
@@ -510,19 +512,20 @@ const handleupdateTurn = (event) => {
           draggable
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
-          /* style={{ rotate: `${angulo}deg` }} */
+        /* style={{ rotate: `${angulo}deg` }} */
         />
-       {/*  <div >
+        {/*  <div >
           <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
         </div> */}
       </div>
 
       <div className="text-center mt-3">
-          {currentTilceCount >= 13 && (
-            <Button size= 'lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
-              Skip
-            </Button>
-          )}
+
+        {currentTilceCount >= 13 && (
+          <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
+            Skip
+          </Button>
+        )}
       </div>
     </div>
   );

@@ -8,9 +8,7 @@ export default function PlanList() {
   
     return (
       <div className="pricing-page-container">
-        <div>
-          <h1 className="pricing-title">Pricing Plans</h1>
-        </div>
+        
         <div className="section-pricing">
           <div className="pricing-container">
             <div className="pricing-card text-center">
