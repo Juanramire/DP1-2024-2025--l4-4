@@ -90,9 +90,16 @@ public class SalmonService {
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean isAdjacent = ((Math.abs(salmon.getX()- targetX) == 1 && salmon.getY() == targetY)  // Movimiento horizontal
+        boolean isAdjacent = false;
+        if (salmon.getY() == 1) {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
                 || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX))
                 && count > 12;           // Movimiento vertical
+        }else {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1))
+                && count > 12;           // Movimiento vertical
+        }
 
         return isAdjacent;
     }
@@ -105,8 +112,8 @@ public class SalmonService {
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean canJump = (((Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX)) 
+        boolean canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) 
                 && movement % 5 != 4)
                 && count > 12;           // Movimiento vertical
 
