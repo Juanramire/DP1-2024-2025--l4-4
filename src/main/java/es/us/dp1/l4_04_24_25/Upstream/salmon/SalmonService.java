@@ -47,15 +47,18 @@ public class SalmonService {
         salmonRepository.deleteById(id);
     }
 
+    @Transactional(readOnly = true)
     public Salmon getSalmonById(Integer salmonId) {
         Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
         return salmonOptional.orElseThrow(() -> new ResourceNotFoundException("salmon", "id", salmonId));
     } 
 
+    @Transactional(readOnly = true)
     public List<Salmon> getSalmonByBoard(Integer boardId){
         return salmonRepository.findSalmonByBoard(boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId)));
     }
 
+    @Transactional
     public boolean setSwim(Salmon salmonOrigin,Tile swimDestination) {
         if (swimDestination == null) {
             System.out.println("Invalid swim destination.");
@@ -69,6 +72,7 @@ public class SalmonService {
         return true;  
     }
 
+    @Transactional
     public boolean setJump(Salmon salmonOrigin,Tile jumpDestination) {
         if (jumpDestination == null) {
             System.out.println("Invalid swim destination.");
@@ -90,12 +94,21 @@ public class SalmonService {
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean isAdjacent = ((Math.abs(salmon.getX()- targetX) == 1 && salmon.getY() == targetY)  // Movimiento horizontal
+        boolean isAdjacent = false;
+        if (salmon.getY() == 1) {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
                 || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX))
                 && count > 12;           // Movimiento vertical
+        }else {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1))
+                && count > 12;           // Movimiento vertical
+        }
 
         return isAdjacent;
     }
+
+    
     public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
         // Comprobación de si la loseta de destino es adyacente
         int targetX = destinationTile.getX();
@@ -105,8 +118,8 @@ public class SalmonService {
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean canJump = (((Math.abs(salmon.getX()- targetX) == 2 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() == targetX)) 
+        boolean canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY)  // Movimiento horizontal
+                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) 
                 && movement % 5 != 4)
                 && count > 12;           // Movimiento vertical
 
@@ -195,7 +208,7 @@ public class SalmonService {
         return false;
     }
     
-
+    @Transactional
     public boolean updatePosition(Integer salmonId, Tile destinationTile) {
         Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);
         if (salmonOptional.isPresent()) {

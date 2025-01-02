@@ -466,7 +466,7 @@ export default function BoardList() {
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
-                <div style={{ position: "relative" }}>
+                <div style={{ position: "absolute", Index: 10 }}>
                   {salmons.map((salmon) => (
                     salmon.x === colIndex && salmon.y === rowIndex && (
                       <img
