@@ -95,10 +95,18 @@ public class SalmonService {
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
         boolean isAdjacent = false;
-        if (salmon.getY() == 1) {
+        if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
                 || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX))
                 && count > 12;           // Movimiento vertical
+        }else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
+            isAdjacent = (targetX == 11 && targetY == 1) && count > 12;
+        }else if (salmon.getY() == 1 && salmon.getX() == 11) {
+            isAdjacent = (targetX == 11 && targetY == 0) && count > 12;
+        }else if (salmon.getY() == 0 && salmon.getX() == 11) {
+            isAdjacent = (targetX == 12 && targetY == 1) && count > 12;
+        }else if (salmon.getY() == 1 && salmon.getX() == 12) {
+            isAdjacent = (targetX == 11 && targetY == 2) && count > 12;
         }else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
                 || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1))
@@ -118,10 +126,18 @@ public class SalmonService {
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-        boolean canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) 
-                && movement % 5 != 4)
-                && count > 12;           // Movimiento vertical
+
+        boolean canJump = false;
+        if((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9){
+            canJump = false;
+        }else if(salmon.getY() == 1 && salmon.getX() == 10){
+            canJump = false;
+        }else{
+            canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY)  // Movimiento horizontal
+            || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) 
+            && movement % 5 != 4)
+            && count > 12;           // Movimiento vertical
+        }
 
         return canJump;
     }
