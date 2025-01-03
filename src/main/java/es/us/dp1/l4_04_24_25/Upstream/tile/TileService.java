@@ -61,6 +61,42 @@ public class TileService {
         t4.setY(1);
         t4.setBoard(board);
         save(t4);
+
+        Tile t5 = new Tile();
+        t5.setCapacity(board.getMatch().getPlayers().size());
+        t5.setType(TileType.WATER);
+        t5.setImage("/loseta_agua.png");
+        t5.setX(0);
+        t5.setY(0);
+        t5.setBoard(board);
+        save(t5);
+
+        Tile t6 = new Tile();
+        t6.setCapacity(board.getMatch().getPlayers().size());
+        t6.setType(TileType.WATER);
+        t6.setImage("/loseta_agua.png");
+        t6.setX(0);
+        t6.setY(1);
+        t6.setBoard(board);
+        save(t6);
+
+        Tile t7 = new Tile();
+        t7.setCapacity(0);
+        t7.setType(TileType.WATER);
+        t7.setImage("/loseta_agua.png");
+        t7.setX(1);
+        t7.setY(1);
+        t7.setBoard(board);
+        save(t7);
+
+        Tile t8 = new Tile();
+        t8.setCapacity(board.getMatch().getPlayers().size());
+        t8.setType(TileType.WATER);
+        t8.setImage("/loseta_agua.png");
+        t8.setX(0);
+        t8.setY(2);
+        t8.setBoard(board);
+        save(t8);
     }
     
 

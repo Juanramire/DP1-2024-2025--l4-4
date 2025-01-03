@@ -99,20 +99,50 @@ public class SalmonService {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
                 || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)) // Movimiento vertical
                 && count > 12
-                && destinationTile.getCapacity() > 0;           
+                && destinationTile.getCapacity() > 0;
+                if (destinationTile.getType() == TileType.ROCK) {
+                    isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                    
+                };           
         }else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
             isAdjacent = (targetX == 11 && targetY == 1) && count > 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         }else if (salmon.getY() == 1 && salmon.getX() == 11) {
             isAdjacent = (targetX == 11 && targetY == 0) && count > 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         }else if (salmon.getY() == 0 && salmon.getX() == 11) {
             isAdjacent = (targetX == 12 && targetY == 1) && count > 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         }else if (salmon.getY() == 1 && salmon.getX() == 12) {
             isAdjacent = (targetX == 11 && targetY == 2) && count > 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         }else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
                 || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
                 && count > 12
-                && destinationTile.getCapacity() > 0;           
+                && destinationTile.getCapacity() > 0; 
+                if (destinationTile.getType() == TileType.ROCK) {
+                    isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                    
+                };          
         }
 
         return isAdjacent;
@@ -138,92 +168,117 @@ public class SalmonService {
             || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) // Movimiento vertical
             && movement % 5 != 4)
             && count > 12
-            && destinationTile.getCapacity() > 0;           
+            && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                canJump = canJump && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };           
         }
 
         return canJump;
     }
 
     public boolean swim(Salmon salmon, Tile destinationTile) {
-            // Verificar si el salmón puede nadar a la loseta de destino.
-            if (canSwimToTile(salmon, destinationTile)) {
-                Player player = salmon.getPlayer();
-                Integer mult = salmon.isPair()? 2 : 1;  
-                player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
-                                            - mult*Tile.getPuntos(salmon.getX(), salmon.getY()));
-                playerService.save(player);      
-                setSwim(salmon, destinationTile);
-                player.setMovement(salmon.getPlayer().getMovement()+1);
-                destinationTile.setCapacity(destinationTile.getSalmons().size());
-                salmonRepository.save(salmon);
-                if(player.getMovement() % 5 == 0){
-                    boardService.updateTurno(salmon.getBoard());
-                }
-                if (destinationTile.getType() == TileType.EAGLE) {
-                    destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
-                    destinationTile.setImage("/loseta_agua.png");
-                    if(salmon.isPair()){
-                        salmon.setPair(false);
-                        if (player.getColour().equals(Colour.RED)) {
-                            salmon.setImage("/ficharoja_unico.png");
-                        } else if (player.getColour().equals(Colour.GREEN)) {
-                            salmon.setImage("/fichaverde_unico.png");
-                        } /* else if (player.getColour().equals(Colour.PURPLE)) {
-                            salmon.setImage("/fichamorada_unico.png");
-                        } else if (player.getColour().equals(Colour.YELLOW)) {
-                            salmon.setImage("/fichaamarilla_unico.png");
-                        } else {
-                            salmon.setImage("/fichaorange_unico.png");
-                        } */
-                        salmonRepository.save(salmon);
-                    }else{
-                        delete(salmon.getId());
-                    }
-                }
-                return true;
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+
+        Tile destino = getTileByCoordenadas(targetX, targetY);
+
+        Tile origen = getTileByCoordenadas(salmon.getX(), salmon.getY());
+
+        // Verificar si el salmón puede nadar a la loseta de destino.
+        if (canSwimToTile(salmon, destinationTile)) {
+            Player player = salmon.getPlayer();
+            Integer mult = salmon.isPair()? 2 : 1;  
+            player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
+                                        - mult*Tile.getPuntos(salmon.getX(), salmon.getY()));
+            playerService.save(player);      
+            setSwim(salmon, destinationTile);
+            player.setMovement(salmon.getPlayer().getMovement()+1);
+        
+            origen.setCapacity(origen.getCapacity()+1);
+            destino.setCapacity(destino.getCapacity()-1);
+
+            salmonRepository.save(salmon);
+            if(player.getMovement() % 5 == 0){
+                boardService.updateTurno(salmon.getBoard());
             }
+            if (destinationTile.getType() == TileType.EAGLE) {
+                destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
+                destinationTile.setImage("/loseta_agua.png");
+                if(salmon.isPair()){
+                    salmon.setPair(false);
+                    if (player.getColour().equals(Colour.RED)) {
+                        salmon.setImage("/ficharoja_unico.png");
+                    } else if (player.getColour().equals(Colour.GREEN)) {
+                        salmon.setImage("/fichaverde_unico.png");
+                    } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                        salmon.setImage("/fichamorada_unico.png");
+                    } else if (player.getColour().equals(Colour.YELLOW)) {
+                        salmon.setImage("/fichaamarilla_unico.png");
+                    } else {
+                        salmon.setImage("/fichaorange_unico.png");
+                    } */
+                    salmonRepository.save(salmon);
+                }else{
+                    delete(salmon.getId());
+                }
+            }
+            return true;
+        }
         return false;
     }
     
     public boolean jump(Salmon salmon, Tile destinationTile) {
-            // Verificar si el salmón puede saltar a la loseta de destino.
-            if (canJumpToTile(salmon, destinationTile)) {
-                Player player = salmon.getPlayer();
-                Integer mult = salmon.isPair()? 2 : 1;  
-                player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
-                                            - mult*Tile.getPuntos(salmon.getX(), salmon.getY()));
-                playerService.save(player);
-                setJump(salmon, destinationTile);
-                player.setMovement(salmon.getPlayer().getMovement()+2);
-                salmonRepository.save(salmon);
-                
-                if (player.getMovement() % 5 == 0) {
-                    boardService.updateTurno(salmon.getBoard());                    
-                }
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
 
-                // Regla para loseta de oso
-                if (destinationTile.getType() == TileType.BEAR) {
-                    if(salmon.isPair()){
-                        salmon.setPair(false);
-                        if (player.getColour().equals(Colour.RED)) {
-                            salmon.setImage("/ficharoja_unico.png");
-                        } else if (player.getColour().equals(Colour.GREEN)) {
-                            salmon.setImage("/fichaverde_unico.png");
-                        } /* else if (player.getColour().equals(Colour.PURPLE)) {
-                            salmon.setImage("/fichamorada_unico.png");
-                        } else if (player.getColour().equals(Colour.YELLOW)) {
-                            salmon.setImage("/fichaamarilla_unico.png");
-                        } else {
-                            salmon.setImage("/fichaorange_unico.png");
-                        } */
-                        salmonRepository.save(salmon);
-                    }else{
-                        delete(salmon.getId());
-                    }
-                }
-                return true;
+        Tile destino = getTileByCoordenadas(targetX, targetY);
+
+        Tile origen = getTileByCoordenadas(salmon.getX(), salmon.getY());
+
+        // Verificar si el salmón puede saltar a la loseta de destino.
+        if (canJumpToTile(salmon, destinationTile)) {
+            Player player = salmon.getPlayer();
+            Integer mult = salmon.isPair()? 2 : 1;  
+            player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
+                                        - mult*Tile.getPuntos(salmon.getX(), salmon.getY()));
+            playerService.save(player);
+            setJump(salmon, destinationTile);
+            player.setMovement(salmon.getPlayer().getMovement()+2);
+
+            origen.setCapacity(origen.getCapacity()+1);
+            destino.setCapacity(destino.getCapacity()-1);
+
+            salmonRepository.save(salmon);
+            
+            if (player.getMovement() % 5 == 0) {
+                boardService.updateTurno(salmon.getBoard());                    
             }
-        
+
+            // Regla para loseta de oso
+            if (destinationTile.getType() == TileType.BEAR) {
+                if(salmon.isPair()){
+                    salmon.setPair(false);
+                    if (player.getColour().equals(Colour.RED)) {
+                        salmon.setImage("/ficharoja_unico.png");
+                    } else if (player.getColour().equals(Colour.GREEN)) {
+                        salmon.setImage("/fichaverde_unico.png");
+                    } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                        salmon.setImage("/fichamorada_unico.png");
+                    } else if (player.getColour().equals(Colour.YELLOW)) {
+                        salmon.setImage("/fichaamarilla_unico.png");
+                    } else {
+                        salmon.setImage("/fichaorange_unico.png");
+                    } */
+                    salmonRepository.save(salmon);
+                }else{
+                    delete(salmon.getId());
+                }
+            }
+            return true;
+        }
         return false;
     }
     
@@ -247,6 +302,6 @@ public class SalmonService {
     @Transactional
     public Tile getTileByCoordenadas(int x, int y) {
         return tileRepository.getTileByCoordenadas(x, y)
-        .orElseThrow(() -> new ResourceNotFoundException("Tile not found with coordinates: " + x + y));    
+        .orElseThrow(() -> new ResourceNotFoundException("Tile not found with coordinates: " + x + "," + y));    
     }
 }

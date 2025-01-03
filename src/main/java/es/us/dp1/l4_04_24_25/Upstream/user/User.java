@@ -55,7 +55,7 @@ public class User extends BaseEntity {
 
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 	@JsonIgnore
-    private List<Match> matches = new ArrayList<>();
+    private List<Match> matches;
 
 	@OneToMany
 	@JoinColumn(name = "user_id")
