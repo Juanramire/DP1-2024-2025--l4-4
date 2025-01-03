@@ -74,6 +74,7 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [initialized, setInitialized] = useState(false); // Estado para controlar la inicialización
 
   /*const [round, setRound] = useFetchState(
     0,
@@ -145,30 +146,32 @@ export default function BoardList() {
 
   // Fetch salmons
   useEffect(() => {
-    fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        'Content-Type': 'application/json',
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        return response.json();
+    if (!initialized) {
+      fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+          'Content-Type': 'application/json',
+        },
       })
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setSalmons(data);
-        } else {
-          setSalmons([]);
-        }
-      })
-      .catch((error) => {
-        setMessage(`Error fetching salmons: ${error.message}`);
-        setVisible(true);
-      });
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (Array.isArray(data)) {
+            setSalmons(data);
+          } else {
+            setSalmons([]);
+          }
+        })
+        .catch((error) => {
+          setMessage(`Error fetching salmons: ${error.message}`);
+          setVisible(true);
+        });
+    }
   }, [boardId]);
 
   // Función para colocar la tile en el tablero y crearla
