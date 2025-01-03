@@ -49,7 +49,7 @@ public class Tile extends BaseEntity {
 
     @OneToMany
     @JoinColumn(name = "tile_id")
-    private List<Salmon> salmons = new ArrayList<>();
+    private List<Salmon> salmons;
 
     public void addSalmon(Salmon salmon){
         this.salmons.add(salmon);
