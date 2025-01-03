@@ -115,7 +115,6 @@ public class SalmonService {
 
         return isAdjacent;
     }
-
     
     public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
         // Comprobación de si la loseta de destino es adyacente
