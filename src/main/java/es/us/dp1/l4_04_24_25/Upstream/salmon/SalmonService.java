@@ -97,20 +97,22 @@ public class SalmonService {
         boolean isAdjacent = false;
         if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX))
-                && count > 12;           // Movimiento vertical
+                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)) // Movimiento vertical
+                && count > 12
+                && destinationTile.getCapacity() > 0;           
         }else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
-            isAdjacent = (targetX == 11 && targetY == 1) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 1) && count > 12 && destinationTile.getCapacity() > 0;
         }else if (salmon.getY() == 1 && salmon.getX() == 11) {
-            isAdjacent = (targetX == 11 && targetY == 0) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 0) && count > 12 && destinationTile.getCapacity() > 0;
         }else if (salmon.getY() == 0 && salmon.getX() == 11) {
-            isAdjacent = (targetX == 12 && targetY == 1) && count > 12;
+            isAdjacent = (targetX == 12 && targetY == 1) && count > 12 && destinationTile.getCapacity() > 0;
         }else if (salmon.getY() == 1 && salmon.getX() == 12) {
-            isAdjacent = (targetX == 11 && targetY == 2) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 2) && count > 12 && destinationTile.getCapacity() > 0;
         }else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY)  // Movimiento horizontal
-                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1))
-                && count > 12;           // Movimiento vertical
+                || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
+                && count > 12
+                && destinationTile.getCapacity() > 0;           
         }
 
         return isAdjacent;
@@ -133,9 +135,10 @@ public class SalmonService {
             canJump = false;
         }else{
             canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY)  // Movimiento horizontal
-            || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) 
+            || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) // Movimiento vertical
             && movement % 5 != 4)
-            && count > 12;           // Movimiento vertical
+            && count > 12
+            && destinationTile.getCapacity() > 0;           
         }
 
         return canJump;
@@ -151,6 +154,7 @@ public class SalmonService {
                 playerService.save(player);      
                 setSwim(salmon, destinationTile);
                 player.setMovement(salmon.getPlayer().getMovement()+1);
+                destinationTile.setCapacity(destinationTile.getSalmons().size());
                 salmonRepository.save(salmon);
                 if(player.getMovement() % 5 == 0){
                     boardService.updateTurno(salmon.getBoard());
