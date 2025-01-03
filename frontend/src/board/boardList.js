@@ -104,10 +104,17 @@ export default function BoardList() {
         if (!response.ok) {
           throw new Error("Failed to search tileStack");
         }
-        return response.json();
+        return response.text(); // Obtén la respuesta como texto
       })
-      .then((data) => {
-        setTileStack(data);
+      .then((text) => {
+        if (text) {
+          // Parsear solo si el texto no está vacío
+          const data = JSON.parse(text);
+          setTileStack(data);
+        } else {
+          console.warn("Respuesta vacía al buscar tileStack");
+          setTileStack([]); // Establecer un valor predeterminado
+        }
       })
       .catch((error) => {
         console.error("Error searching tileStack:", error);
@@ -466,7 +473,7 @@ export default function BoardList() {
                 onDragOver={handleDragOver}
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
-                <div style={{ position: "relative" }}>
+                <div style={{ position: "absolute", Index: 10 }}>
                   {salmons.map((salmon) => (
                     salmon.x === colIndex && salmon.y === rowIndex && (
                       <img
