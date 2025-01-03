@@ -62,60 +62,63 @@ public class BoardService {
     // inicializa los salmones en el tablero y devuelve la lista de salmones creados
     @Transactional
     public List<Salmon> initializeSalmones(Integer boardId) {
-    List<Salmon> salmons = new ArrayList<>();
+        List<Salmon> salmons = new ArrayList<>();
 
-    // Verificar si ya existen salmones en el tablero
-    if (boardRepository.findSalmonsByBoardId(boardId).isEmpty()) {
-        // Obtener el tablero y jugadores asociados
-        Board board = getBoardById(boardId).orElseThrow(() -> new IllegalArgumentException("Tablero no encontrado"));
-        List<Player> players = matchService.findPlayersByMatchId(board.getMatch().getId());
+        // Verificar si ya existen salmones en el tablero
+        if (boardRepository.findSalmonsByBoardId(boardId).isEmpty()) {
+            // Obtener el tablero y jugadores asociados
+            Board board = getBoardById(boardId).orElseThrow(() -> new IllegalArgumentException("Tablero no encontrado"));
+            List<Player> players = matchService.findPlayersByMatchId(board.getMatch().getId());
 
-        // Definir las posiciones iniciales
-        List<SimpleEntry<Integer, Integer>> initialTiles = Arrays.asList(
-                new SimpleEntry<>(0, 0),
-                new SimpleEntry<>(1, 1),
-                new SimpleEntry<>(0, 1),
-                new SimpleEntry<>(0, 2)
-        );
+            // Definir las posiciones iniciales
+            List<SimpleEntry<Integer, Integer>> initialTiles = Arrays.asList(
+                    new SimpleEntry<>(0, 0),
+                    new SimpleEntry<>(1, 1),
+                    new SimpleEntry<>(0, 1),
+                    new SimpleEntry<>(0, 2)
+            );
 
-        // Crear un salmón para cada jugador en cada loseta inicial
-        for (SimpleEntry<Integer, Integer> tileCoords : initialTiles) {
-            for (Player player : players) {
-                Salmon salmon = new Salmon(tileCoords.getKey(), tileCoords.getValue());
-                salmon.setPlayer(player);
-                salmon.setPair(true);
-                salmon.setState(SalmonState.LIVE);
-                salmon.setBoard(board);
+            // Validar jugadores y losetas iniciales
+            if (players.isEmpty()) {
+                throw new IllegalStateException("No hay jugadores en la partida.");
+            }
 
-                // Asignar imagen según el color del jugador
-                switch (player.getColour()) {
-                    case RED:
-                        salmon.setImage("/ficharoja.png");
-                        break;
-                    case GREEN:
-                        salmon.setImage("/fichaverde.png");
-                        break;
-                    case PURPLE:
-                        salmon.setImage("/fichamorada.png");
-                        break;
-                    case YELLOW:
-                        salmon.setImage("/fichaamarilla.png");
-                        break;
-                    default:
-                        salmon.setImage("/fichaorange.png");
-                        break;
+            // Crear los salmones: un salmón por jugador en cada loseta inicial
+            for (SimpleEntry<Integer, Integer> tileCoords : initialTiles) {
+                for (Player player : players) {
+                    Salmon salmon = new Salmon(tileCoords.getKey(), tileCoords.getValue());
+                    salmon.setPlayer(player);
+                    salmon.setPair(true);
+                    salmon.setState(SalmonState.LIVE);
+                    salmon.setBoard(board);
+
+                    // Asignar imagen según el color del jugador
+                    switch (player.getColour()) {
+                        case RED:
+                            salmon.setImage("/ficharoja.png");
+                            break;
+                        case GREEN:
+                            salmon.setImage("/fichaverde.png");
+                            break;
+                        case PURPLE:
+                            salmon.setImage("/fichamorada.png");
+                            break;
+                        case YELLOW:
+                            salmon.setImage("/fichaamarilla.png");
+                            break;
+                        default:
+                            salmon.setImage("/fichaorange.png");
+                            break;
+                    }
+
+                    // Guardar el salmón y agregarlo a la lista
+                    salmons.add(salmonRepository.save(salmon));
                 }
-
-                // Guardar el salmón y agregarlo a la lista
-                salmons.add(salmonRepository.save(salmon));
             }
         }
+
+        return salmons;
     }
-
-    return salmons;
-}
-
-
 
     @Transactional
     public void updateTurno(Board board) {
