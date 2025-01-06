@@ -84,8 +84,13 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
       - $\color{black}{\textsf{Button – Botón de unirse a la partida}}$
 
 ### JOIN
-![image](https://github.com/user-attachments/assets/5699ec8c-c5e6-429c-87f6-3eb02ad11df7)
+![image](https://github.com/user-attachments/assets/14f96007-a41c-42f5-884f-8b7ec3e2e3ef)
 
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Auth-page-container – Contenedor del contenido de la ventana}}$
+  - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
+  - $\color{purple}{\textsf{Button – Botón de unirse a la lista de jugadores}}$
+      
 
 ### PLAYER LIST
 ![image](https://github.com/user-attachments/assets/a315d26f-6b0b-4e2b-9cb5-bb26da81bf3a)
