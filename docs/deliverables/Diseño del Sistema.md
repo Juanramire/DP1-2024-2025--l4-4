@@ -104,12 +104,18 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 
 
 ### BOARD
-![image](https://github.com/user-attachments/assets/00c2da29-c965-4efb-995c-642e61d321cf)
+![image](https://github.com/user-attachments/assets/c492720c-bbae-4994-bda6-b41db22ad920)
 
 
-
-
-
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Board-page-container – Contenedor de los elementos del tablero}}$
+  - $\color{orange}{\textsf{Board-grid – Contenedor del conjunto de losetas}}$
+    - $\color{green}{\textsf{Board-row – Fila de losetas}}$
+    -  $\color{brown}{\textsf{Board-cell – Loseta}}$
+  - $\color{blue}{\textsf{Player-list – Jugadores que participarán en la partida}}$
+    - $\color{purple}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
+  - $\color{black}{\textsf{Tile-stack –Pila de losetas, de la cual los jugadores cogerán las fichas para colocarlas}}$
+      
 
 ## Documentación de las APIs
 Se considerará parte del documento de diseño del sistema la documentación generada para las APIs, que debe incluir como mínimo, una descripción general de las distintas APIs/tags  proporcionadas. Una descripción de los distintos endpoints y operaciones soportadas. Y la especificación de las políticas de seguridad especificadas para cada endpoint y operación. Por ejemplo: “la operación POST sobre el endpoint /api/v1/game, debe realizarse por parte de un usuario autenticado como Player”.
