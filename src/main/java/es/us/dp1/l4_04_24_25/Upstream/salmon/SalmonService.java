@@ -14,6 +14,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
 @Service
@@ -21,14 +22,14 @@ public class SalmonService {
 
     private final SalmonRepository salmonRepository;
     private final BoardService boardService;
-    private final TileRepository tileRepository;
+    private final TileService tileService;
     private final PlayerService playerService;
 
     @Autowired
-    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileRepository tileRepository, PlayerService playerService) {
+    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileService tileService, PlayerService playerService) {
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
-        this.tileRepository = tileRepository;
+        this.tileService = tileService;
         this.playerService = playerService;
     }
 
@@ -75,7 +76,7 @@ public class SalmonService {
     @Transactional
     public boolean setJump(Salmon salmonOrigin,Tile jumpDestination) {
         if (jumpDestination == null) {
-            System.out.println("Invalid swim destination.");
+            System.out.println("Invalid jump destination.");
             return false;  // Si la loseta de destino es inválida, no hace nada
         }
 
@@ -183,9 +184,9 @@ public class SalmonService {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
 
-        Tile destino = getTileByCoordenadas(targetX, targetY);
+        Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
 
-        Tile origen = getTileByCoordenadas(salmon.getX(), salmon.getY());
+        Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
         // Verificar si el salmón puede nadar a la loseta de destino.
         if (canSwimToTile(salmon, destinationTile)) {
@@ -201,7 +202,7 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity()-1);
 
             salmonRepository.save(salmon);
-            if(player.getMovement() % 5 == 0){
+            if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());
             }
             if (destinationTile.getType() == TileType.EAGLE) {
@@ -234,9 +235,9 @@ public class SalmonService {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
 
-        Tile destino = getTileByCoordenadas(targetX, targetY);
+        Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
 
-        Tile origen = getTileByCoordenadas(salmon.getX(), salmon.getY());
+        Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
         // Verificar si el salmón puede saltar a la loseta de destino.
         if (canJumpToTile(salmon, destinationTile)) {
@@ -293,15 +294,9 @@ public class SalmonService {
             List<Salmon> salmons = destinationTile.getSalmons();
             salmons.add(salmon);
             destinationTile.setSalmons(salmons);
-            tileRepository.save(destinationTile);
+            tileService.save(destinationTile);
             return true;
         }
         return false;
-    }
-    
-    @Transactional
-    public Tile getTileByCoordenadas(int x, int y) {
-        return tileRepository.getTileByCoordenadas(x, y)
-        .orElseThrow(() -> new ResourceNotFoundException("Tile not found with coordinates: " + x + "," + y));    
     }
 }

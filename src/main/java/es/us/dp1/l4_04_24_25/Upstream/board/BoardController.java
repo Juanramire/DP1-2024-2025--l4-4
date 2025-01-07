@@ -28,6 +28,7 @@ import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -45,11 +46,10 @@ public class BoardController {
    
 
     @Autowired
-    public BoardController(BoardService boardService, MatchService matchService, TileService tileService){    
+    public BoardController(BoardService boardService, MatchService matchService, TileService tileService) {    
         this.boardService = boardService;
         this.matchService = matchService;
         this.tileService = tileService;
-       
     }
 
     @GetMapping

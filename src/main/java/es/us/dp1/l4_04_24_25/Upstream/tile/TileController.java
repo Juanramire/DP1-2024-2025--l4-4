@@ -54,15 +54,7 @@ public class TileController {
 
         boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
         
-        Tile tile = new Tile();
-        tile.setTileStack(tileRequest.getTileStack());
-        tile.setCapacity(tileRequest.getCapacity());
-        tile.setImage(tileRequest.getImage());
-        tile.setType(tileRequest.getType());
-        tile.setBoard(currentBoard);
-        tile.setX(tileRequest.getX());
-        tile.setY(tileRequest.getY());
-        
+        Tile tile = tileService.createTile(currentBoard, tileRequest);
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
 
@@ -80,14 +72,13 @@ public class TileController {
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
 
-        Tile savedTile = tileService.save(tile);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(savedTile.getId())
+                    .buildAndExpand(tile.getId())
                 .toUri();
         
-        return ResponseEntity.created(location).body(savedTile); 
+        return ResponseEntity.created(location).body(tile); 
     }
 
     @DeleteMapping("/{id}")

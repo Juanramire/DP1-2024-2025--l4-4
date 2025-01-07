@@ -142,8 +142,6 @@ export default function BoardList() {
       });
   }, [boardId]);
 
-
-
   // Fetch salmons
   useEffect(() => {
     if (!initialized) {
@@ -281,6 +279,7 @@ export default function BoardList() {
 
       const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
 
+      // Llamada a la API para mover el salmón
       fetch(`/api/v1/salmon/${salmon.id}/move`, {
         method: "PUT",
         headers: {
@@ -302,7 +301,6 @@ export default function BoardList() {
           setMessage("Error creating salmon.");
           setVisible(true);
         });
-
     }
   };
 
