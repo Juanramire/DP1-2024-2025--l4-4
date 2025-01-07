@@ -150,36 +150,6 @@ export default function BoardList() {
       });
   }, [boardId]);
 
-  // Fetch salmons
-  useEffect(() => {
-    if (!initialized) {
-      fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${jwt}`,
-          'Content-Type': 'application/json',
-        },
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          if (Array.isArray(data)) {
-            setSalmons(data);
-          } else {
-            setSalmons([]);
-          }
-        })
-        .catch((error) => {
-          setMessage(`Error fetching salmons: ${error.message}`);
-          setVisible(true);
-        });
-    }
-  }, [boardId]);
-
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
     const tileImage = e.dataTransfer.getData("tileImage");

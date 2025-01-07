@@ -102,9 +102,7 @@ public class User extends BaseEntity {
         }
     }
 
-	//FALTA LISTA DE AMIGOS (List<User>)
 	@OneToOne
     @JoinColumn(name = "statistics_id")
     private Statistics statistics;
-	//FALTA IMPLEMENTAR STATISTICS
 }
