@@ -42,4 +42,6 @@ public class Board extends BaseEntity {
     private int tileCount;
 
     private boolean salmonMoved;
+
+    private boolean canRemoveTile;
 }

@@ -18,6 +18,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
+import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 import lombok.extern.slf4j.Slf4j;
@@ -130,10 +131,20 @@ public class BoardService {
     public BoardTurnos updateTurno(Board board) {
         BoardTurnos boardTurnos = new BoardTurnos();
         heronRule(board);
-
         List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
                 .subList(0, board.getMatch().getPlayers().size()));
-        board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
+        /* board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size())); */
+        Integer turnoActual = ls.indexOf(board.getTurno());
+        Integer turno = turnoActual;
+        List<Salmon> salmonList = salmonRepository.findSalmonByBoard(board);
+        while (true) {
+            turno = (turno + 1) % ls.size();
+            final Integer turno2 = turno;
+            if (salmonList.stream().anyMatch(salmon -> salmon.getPlayer().getColour().equals(ls.get(turno2)) 
+                && salmon.getX() >= 0 && salmon.getY() >= 0 && Tile.getPuntos(salmon.getX(), salmon.getY()) < 1)) {
+                break;
+            }
+        }
         board.getMatch().getPlayers().forEach(player -> player.setMovement(0));
         boardTurnos.setTurno(board.getTurno());
         boardTurnos.setTurnoTile(board.getTurnoTile());
