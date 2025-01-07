@@ -100,8 +100,8 @@ public class SalmonService {
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
         if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
-                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX))
-                    && count > 12; // Movimiento vertical
+                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)) // Movimiento vertical
+                    && count > 12; 
         } else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
             isAdjacent = (targetX == 11 && targetY == 1) && count > 12;
         } else if (salmon.getY() == 1 && salmon.getX() == 11) {
@@ -112,8 +112,8 @@ public class SalmonService {
             isAdjacent = (targetX == 11 && targetY == 2) && count > 12;
         } else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
-                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1))
-                    && count > 12; // Movimiento vertical
+                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
+                    && count > 12; 
         }
         return isAdjacent;
     }
