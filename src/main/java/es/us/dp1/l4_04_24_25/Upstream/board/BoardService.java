@@ -121,14 +121,29 @@ public class BoardService {
     }
 
     @Transactional
-    public void updateTurno(Board board) {
+    public BoardTurnos updateTurno(Board board) {
+        BoardTurnos boardTurnos = new BoardTurnos();
         List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
                 .subList(0, board.getMatch().getPlayers().size()));
         board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
         board.getMatch().getPlayers().forEach(player -> player.setMovement(0));
+        boardTurnos.setTurno(board.getTurno());
+        boardTurnos.setTurnoTile(board.getTurnoTile());
         boardRepository.save(board);
+        return boardTurnos;
     }
-
+    @Transactional
+    public BoardTurnos updateTurnoTile(Board board) {
+        BoardTurnos boardTurnos = new BoardTurnos();
+        List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
+                .subList(0, board.getMatch().getPlayers().size()));
+        board.setTurnoTile(ls.get((ls.indexOf(board.getTurnoTile()) + 1) % ls.size()));
+        board.getMatch().getPlayers().forEach(player -> player.setMovement(0));
+        boardTurnos.setTurno(board.getTurno());
+        boardTurnos.setTurnoTile(board.getTurnoTile());
+        boardRepository.save(board);
+        return boardTurnos;
+    }
     @Transactional
     public void validateTilePlacement(Integer boardId, int x, int y) {
         Board board = getBoardById(boardId)

@@ -222,7 +222,7 @@ public class SalmonService {
         
         return false;
     }
-    
+
     @Transactional
     public boolean updatePosition(Integer salmonId, Tile destinationTile) {
         Optional<Salmon> salmonOptional = salmonRepository.findById(salmonId);

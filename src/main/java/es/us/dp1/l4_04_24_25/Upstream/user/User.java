@@ -9,12 +9,14 @@ import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.statistic.Achievement;
+import es.us.dp1.l4_04_24_25.Upstream.statistics.Statistics;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -74,5 +76,8 @@ public class User extends BaseEntity {
 	}
 
 	//FALTA LISTA DE AMIGOS (List<User>)
+	@OneToOne
+    @JoinColumn(name = "statistics_id")
+    private Statistics statistics;
 	//FALTA IMPLEMENTAR STATISTICS
 }

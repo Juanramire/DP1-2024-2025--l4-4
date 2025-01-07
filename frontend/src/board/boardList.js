@@ -64,6 +64,13 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [currentTurnTile, setCurrentTurnTile] = useFetchState(
+    [],
+    `/api/v1/board/${boardId}/turnoTile`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   /*  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image); */
@@ -366,7 +373,6 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
-  console.log(salmons);
   // Polling para obtener los salmones del board
   useEffect(() => {
     const interval = setInterval(() => {
@@ -445,15 +451,17 @@ export default function BoardList() {
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to update turn");
-        }
-        setCurrentTurn((prevTurn) => (prevTurn + 1) % numberOfPlayers);
-      })
-      .catch((error) => {
+        } return response.json(); 
+      } ).then((response) => {
+        setCurrentTurn(response.turn);
+        setCurrentTurnTile(response.turnTile);
+      }).catch((error) => {
         setMessage("Error updating turn." + error);
         setVisible(true);
       });
   };
-
+  
+  console.log(board)
   return (
     <div className="board-page-container">
       {modal}
@@ -504,6 +512,7 @@ export default function BoardList() {
                 points: {players[index].points}
               </p>
               {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
+              {players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>}
             </div>
 
           ))}
