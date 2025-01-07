@@ -532,7 +532,7 @@ export default function BoardList() {
 
       <div className="text-center mt-3">
 
-        {currentTilceCount >= 13 && (
+        {currentTilceCount >= 12 && (
           <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
             Skip
           </Button>
