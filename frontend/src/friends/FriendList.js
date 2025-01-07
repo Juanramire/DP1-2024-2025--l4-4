@@ -1,77 +1,110 @@
-import { useState } from "react";
-import tokenService from "../services/token.service";
-import useFetchState from "../util/useFetchState";
-import axios from "axios";
+import { useState, useEffect } from "react";
+import tokenService from '../services/token.service';
 
 export default function FriendList() {
-    const [message, setMessage] = useState(null);
-    const [visible, setVisible] = useState(false);
-    const [friends, setFriends] = useFetchState(
-        [],
-        `/api/v1/friends`,
-        tokenService.getLocalAccessToken(),
-        setMessage,
-        setVisible
-    );
+    const [friendName, setFriendName] = useState('');
+    const [friends, setFriends] = useState([]);
+    const [message, setMessage] = useState('');
 
-    const [searchTerm, setSearchTerm] = useState("");
-    const [newFriendName, setNewFriendName] = useState("");
+    // Cargar lista de amigos al montar el componente
+    useEffect(() => {
+        const fetchFriends = async () => {
+            try {
+                const jwt = tokenService.getLocalAccessToken();
 
-    const handleSearchChange = (event) => {
-        setSearchTerm(event.target.value);
-    };
-
-    const handleNewFriendChange = (event) => {
-        setNewFriendName(event.target.value);
-    };
-
-    const handleAddFriend = async (event) => {
-        event.preventDefault();
-        try {
-            const response = await axios.post(
-                "/api/v1/friends/add",
-                { name: newFriendName },
-                {
+                const response = await fetch(`/api/users/friends`, {
+                    method: 'GET',
                     headers: {
-                        Authorization: `Bearer ${tokenService.getLocalAccessToken()}`,
+                        'Authorization': `Bearer ${jwt}`,
                     },
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    setFriends(data); // Actualiza la lista de amigos en el estado
+                } else {
+                    setMessage('Error al cargar la lista de amigos.');
                 }
-            );
-            setMessage(response.data);
-            setVisible(true);
-            setNewFriendName("");
-            // Optionally, refresh the friend list
-            setFriends([...friends, { name: newFriendName }]);
+            } catch (error) {
+                setMessage('Error al conectar con el servidor.');
+            }
+        };
+
+        fetchFriends();
+    }, []); // Ejecuta solo al montar el componente
+
+    // Función para agregar un amigo
+    const handleAddFriend = async () => {
+        if (!friendName.trim()) {
+            setMessage('Por favor, introduce el nombre del amigo.');
+            return;
+        }
+
+        try {
+            const jwt = tokenService.getLocalAccessToken();
+
+            const response = await fetch(`/api/users/friends/${friendName}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${jwt}`,
+                },
+            });
+
+            if (response.ok) {
+                const newFriend = await response.json(); // Recibe el nuevo amigo del backend
+                setFriends((prevFriends) => [...prevFriends, newFriend]); // Añade el nuevo amigo a la lista existente
+                setMessage(`Amigo ${friendName} agregado exitosamente.`);
+                setFriendName(''); // Limpia el input
+            } else {
+                const errorData = await response.json();
+                setMessage(`Error: ${errorData.message || 'No se pudo agregar el amigo.'}`);
+            }
         } catch (error) {
-            const errorMessage = error.response?.data?.message || "Error adding friend";
-            setMessage(errorMessage);
-            setVisible(true);
+            setMessage('Error al conectar con el servidor.');
         }
     };
 
-    const filteredFriends = friends.filter(friend =>
-        friend.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
     return (
-        <div>
-            <h2>Add a New Friend</h2>
-            <form onSubmit={handleAddFriend}>
-                <input
-                    type="text"
-                    placeholder="Friend's name"
-                    value={newFriendName}
-                    onChange={handleNewFriendChange}
-                />
-                <button type="submit">Add Friend</button>
-            </form>
-            {visible && <p>{message}</p>}
-            <h2>Friends</h2>
-            <ul>
-                {friends.map(friend => (
-                    <li key={friend.id}>{friend.name}</li>
-                ))}
+        <div style={{ padding: '20px', maxWidth: '400px', margin: '0 auto' }}>
+            <h1>Gestión de Amigos</h1>
+            <input
+                type="text"
+                placeholder="Nombre del amigo"
+                value={friendName}
+                onChange={(e) => setFriendName(e.target.value)}
+                style={{ width: '100%', padding: '10px', marginBottom: '10px' }}
+            />
+            <button
+                onClick={handleAddFriend}
+                style={{
+                    width: '100%',
+                    padding: '10px',
+                    backgroundColor: '#007BFF',
+                    color: 'white',
+                    border: 'none',
+                    cursor: 'pointer',
+                }}
+            >
+                Añadir Amigo
+            </button>
+            {message && <p style={{ marginTop: '10px', color: 'red' }}>{message}</p>}
+
+            <h2>Lista de Amigos</h2>
+            <ul style={{ padding: '0', listStyle: 'none' }}>
+                {friends.length > 0 ? (
+                    friends.map((friend) => (
+                        <li key={friend.id} style={{ padding: '5px 0', borderBottom: '1px solid #ccc' }}>
+                            {friend.username}
+                        </li>
+                    ))
+                ) : (
+                    <p>No tienes amigos en tu lista.</p>
+                )}
             </ul>
         </div>
     );
-}
+};
+
+
+
