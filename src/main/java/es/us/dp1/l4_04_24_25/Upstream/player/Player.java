@@ -32,8 +32,6 @@ public class Player extends BaseEntity{
     @ManyToOne
     @JsonIgnore
     private Match match;
-
-   
 }
 
 

@@ -30,6 +30,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -151,4 +152,12 @@ public class BoardController {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTurnoTile();
     }
+
+
+    @GetMapping("/{id}/winner")
+    public ResponseEntity<User> getWinner (@PathVariable("id") Integer id) {
+        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+        return new ResponseEntity<>(board.getWinner(), HttpStatus.OK);
+    }
+
 }

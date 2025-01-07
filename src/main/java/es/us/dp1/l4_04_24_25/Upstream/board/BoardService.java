@@ -1,8 +1,10 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
 import java.util.AbstractMap.SimpleEntry;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -142,6 +144,12 @@ public class BoardService {
             final Integer turno2 = turno;
             if (salmonList.stream().anyMatch(salmon -> salmon.getPlayer().getColour().equals(ls.get(turno2)) 
                 && salmon.getX() >= 0 && salmon.getY() >= 0 && Tile.getPuntos(salmon.getX(), salmon.getY()) < 1)) {
+                    board.setTurno(ls.get(turno));
+                    break;
+            }
+            if (turno.equals(turnoActual)) {
+                board.getMatch().setFinish(LocalDateTime.now());
+                board.setWinner(board.getMatch().getPlayers().stream().max(Comparator.comparing(Player::getPoints)).get().getUser());
                 break;
             }
         }
