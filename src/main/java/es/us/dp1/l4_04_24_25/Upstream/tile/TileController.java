@@ -62,27 +62,26 @@ public class TileController {
 
         boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
         
-        Tile tile = tileService.createTile(currentBoard, tileRequest);
-
-        currentBoard.setTileCount(currentBoard.getTileCount() + 1);
-
-        /*if(currentBoard.getTileCount() == 11){
-            currentBoard.setRound(1);
-        }*/
         Player currentPlayer = currentBoard.getMatch().getPlayers().stream().filter(p -> 
-        p.getUser().getId().equals(userService.findCurrentUser().getId())).findFirst().orElseThrow(()-> new AccessDeniedException("No puedes jugar en este tablero"));
-        if(currentBoard.getTileCount()>12 && currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
-                    c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) 
-                    && currentBoard.getTurnoTile().equals(currentPlayer.getColour())){    
-            if (currentBoard.getTileCount()%3 == 0) {
-                boardService.updateTurnoTile(currentBoard);
-            }
-        } else if(currentBoard.getTileCount() >= 12){
+                p.getUser().getId().equals(userService.findCurrentUser().getId())).findFirst().orElseThrow(()-> new AccessDeniedException("No puedes jugar en este tablero"));
+        currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+        if(currentBoard.getTileCount()>= 13 && currentBoard.isSalmonMoved() && currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
+                c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) 
+                && currentBoard.getTurnoTile().equals(currentPlayer.getColour())){    
+        if (currentBoard.getTileCount()%3 == 0) {
+            boardService.updateTurnoTile(currentBoard);
+            currentBoard.setSalmonMoved(false);
+        }
+        } else if(currentBoard.getTileCount() >= 13){
             throw new ErrorTile("Movimiento no permitido, no tienes la ficha de turno");
         }
         else{
             boardService.updateTurno(currentBoard);
         }
+        Tile tile = tileService.createTile(currentBoard, tileRequest);
+        /*if(currentBoard.getTileCount() == 11){
+            currentBoard.setRound(1);
+        }*/
         tileRequest.getTileStack().setUsed(true);
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);

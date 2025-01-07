@@ -405,11 +405,11 @@ export default function BoardList() {
   const handleDragStart = (e, tile, columnIndex) => {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
     console.log(tokenService.getUser().username);
-    if (player?.colour !== currentTurn) {
+    /* if (player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
-    }
+    } */
     e.dataTransfer.setData("tileImage", tile.image);
     e.dataTransfer.setData("sourceColumn", columnIndex);
   };
@@ -425,11 +425,11 @@ export default function BoardList() {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
 
     // Verifica si es el turno del jugador actual
-    if (player?.colour !== currentTurn) {
+    /* if (player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
-    }
+    } */
 
     // Verifica si el salmón pertenece al jugador actual (por color)
     if (salmon.player.colour !== player?.colour) {

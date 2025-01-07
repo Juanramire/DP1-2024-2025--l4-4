@@ -40,4 +40,6 @@ public class Board extends BaseEntity {
     @NotNull
     @Min(0)
     private int tileCount;
+
+    private boolean salmonMoved;
 }
