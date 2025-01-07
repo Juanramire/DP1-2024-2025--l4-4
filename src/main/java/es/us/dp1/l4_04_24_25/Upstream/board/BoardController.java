@@ -81,7 +81,7 @@ public class BoardController {
         Board board = new Board();
         board.setMatch(currentMatch);
         board.setTurno(Colour.GREEN);
-        
+        board.setTurnoTile(Colour.GREEN);
         Board savedBoard = boardService.save(board);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -141,9 +141,14 @@ public class BoardController {
     }
 
     @PutMapping("/{id}/nextTurn")
-    public ResponseEntity<Void> nextTurn(@PathVariable("id") Integer id) {
+    public ResponseEntity<BoardTurnos> nextTurn(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
-        boardService.updateTurno(board);
-        return ResponseEntity.noContent().build();
+        return new ResponseEntity<>(boardService.updateTurno(board), HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}/turnoTile")
+    public Colour getTurnoTileByBoardId(@PathVariable("id") Integer id) {
+        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+        return board.getTurnoTile();
     }
 }
