@@ -5,6 +5,7 @@ import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
 import { Button } from "reactstrap";
+import BotonAbandonar from "./BotonAbandonar";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -537,6 +538,11 @@ export default function BoardList() {
           </Button>
         )}
       </div>
+      
+
+        <div className="leave-game-button"><BotonAbandonar/></div>
+
+      
     </div>
   );
 }
