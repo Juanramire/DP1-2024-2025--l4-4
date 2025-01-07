@@ -72,6 +72,8 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [winner, setWinner] = useState(false);
+  console.log(winner)
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
@@ -346,6 +348,31 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/board/${boardId}/winner`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch winner");
+          }
+          return response.json();
+        })
+        .then((winner2) => {
+          setWinner(winner2);
+        })
+        .catch((error) => {
+          console.error("Error fetching winner:", error);
+        });
+    }, 1000); // Poll cada 1 segundo
+
+    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+  }, [boardId, board]);
+
   // Polling para obtener los salmones del board
   useEffect(() => {
     const interval = setInterval(() => {
@@ -436,6 +463,7 @@ export default function BoardList() {
   
   console.log(board)
   return (
+    !winner ? (
     <div className="board-page-container">
       {modal}
       <div className="board-grid">
@@ -523,5 +551,5 @@ export default function BoardList() {
 
       
     </div>
-  );
+  ): <div className="winner">  <h1>El ganador es: {winner.username}</h1> </div>);
 }
