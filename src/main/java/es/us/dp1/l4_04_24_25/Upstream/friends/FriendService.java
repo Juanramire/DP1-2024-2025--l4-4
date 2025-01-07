@@ -1,91 +1,107 @@
 package es.us.dp1.l4_04_24_25.Upstream.friends;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserRepository;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
 @Service
 public class FriendService {
 
-    @Autowired
-    private FriendRepository friendRepository;
-    @Autowired
+    
     private UserRepository userRepository;
+    private UserService userService;
+    private InvitationRepository invitationRepository;
 
-    public FriendService(FriendRepository friendRepository) {
-        this.friendRepository = friendRepository;
+    @Autowired
+    public FriendService(UserRepository userRepository, UserService userService, InvitationRepository invitationRepository) {
+        this.userRepository = userRepository;
+        this.userService = userService;
+        this.invitationRepository = invitationRepository;
     }
 
-    @Transactional(readOnly = true)
-    public List<Friend> getAllFriends() {
-        return friendRepository.findAll();
+    public Optional<User> findUserById(Integer userId) {
+        return userRepository.findById(userId);
     }
 
-    @Transactional(readOnly = true)
-    public Friend findFriendByName(String name) {
-        return friendRepository.findByName(name);
+    public User findUserByUsername(String username) {
+        return userRepository.findByUsername(username).orElseThrow(() -> new IllegalArgumentException("User not found"));
     }
 
-    public List<Friend> searchFriends(String name) {
-        List<Friend> friendsList = new ArrayList<>();
-        for (Friend friend : friendRepository.findAll()) {
-            if (friend.getName().contains(name)) {
-                friendsList.add(friend);
-            }
-        }
-        return friendsList;
-    }
-
-    @Transactional
     public void addFriend(Integer userId, Integer friendId) {
-        // Verifica que ambos usuarios existan
-        User owner = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
-        User friend = userRepository.findById(friendId)
-                .orElseThrow(() -> new IllegalArgumentException("Friend not found"));
+        Optional<User> userOpt = userRepository.findById(userId);
+        Optional<User> friendOpt = userRepository.findById(friendId);
 
-        // Verifica que no se duplique la relación
-        Optional<Friend> existingFriend = friendRepository.findByOwnerAndFriend(owner, friend);
-        if (existingFriend.isPresent()) {
-            throw new IllegalArgumentException("This friend is already added");
+        if (userOpt.isPresent() && friendOpt.isPresent()) {
+            User user = userOpt.get();
+            User friend = friendOpt.get();
+
+            user.addFriend(friend); // Relación recíproca
+            userRepository.save(user);
+            userRepository.save(friend); // Guarda ambos en la base de datos
+        } else {
+            throw new IllegalArgumentException("Usuario o amigo no encontrado");
         }
-
-        // Crea la relación de amistad
-        Friend friendship = new Friend();
-        friendship.setOwner(owner);
-        friendship.setFriend(friend);
-
-        // Guarda la relación
-        friendRepository.save(friendship);
     }
 
+    public void removeFriend(Integer friendId) {
+        User user = userService.findCurrentUser();
+        Optional<User> friendOpt = userRepository.findById(friendId);
 
-    @Transactional
-    public void delete(Integer id) {
-        friendRepository.deleteById(id);
+        if (friendOpt.isPresent()) {
+            User friend = friendOpt.get();
+            user.removeFriend(friend); // Relación recíproca
+            userRepository.save(user);
+            userRepository.save(friend); // Guarda ambos en la base de datos
+        } else {
+            throw new IllegalArgumentException("Usuario o amigo no encontrado");
+        }
     }
 
-    @Transactional(readOnly = true)
-    public List<User> getFriendsOfUser(Integer userId) {
-        User owner = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
-
-        // Obtén las relaciones de amistad y mapea solo los usuarios amigos
-        return friendRepository.findByOwner(owner).stream()
-                .map(Friend::getFriend)
-                .collect(Collectors.toList());
+    public void createRequest(String userName){
+        Invitation inv = new Invitation();
+        inv.setSendUser(userService.findCurrentUser());
+        inv.setReceiveUser(findUserByUsername(userName));
+        invitationRepository.save(inv);
     }
 
-    @Transactional(readOnly = true)
-    public Friend getFriendById(Integer id) {
-        return friendRepository.findById(id).orElse(null);
+    public Set<User> findFriends() {
+        return userService.findCurrentUser().getFriends();
     }
+
+    public List<Invitation> findInvitations() {
+        return invitationRepository.findInvitationsByUser(userService.findCurrentUser());
+    }
+
+    public void acceptInvitation(Integer invitationId) {
+        Invitation inv = invitationRepository.findById(invitationId).orElseThrow(() -> new ResourceNotFoundException("invitation", "id", invitationId));
+        User user = userService.findCurrentUser();
+        if (inv.getReceiveUser().equals(user)) {
+            user.addFriend(inv.getSendUser());
+            userRepository.save(user);
+            userRepository.save(inv.getSendUser());
+            invitationRepository.delete(inv);
+        } else {
+            throw new AccessDeniedException("No tienes permiso para aceptar esta invitación");
+        }
+    }
+
+    public void declineInvitation(Integer invitationId) {
+        Invitation inv = invitationRepository.findById(invitationId).orElseThrow(() -> new ResourceNotFoundException("invitation", "id", invitationId));
+        User user = userService.findCurrentUser();
+        if (inv.getReceiveUser().equals(user)) {
+            invitationRepository.delete(inv);
+        } else {
+            throw new AccessDeniedException("No tienes permiso para aceptar esta invitación");
+        }
+    }
+
 }

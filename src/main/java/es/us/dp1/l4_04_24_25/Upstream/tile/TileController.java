@@ -28,9 +28,9 @@ import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 @RestController
 @RequestMapping("/api/v1/tile")
 public class TileController {
-    
+
     private final TileService tileService;
-    private final BoardService  boardService;
+    private final BoardService boardService;
     private final TileStackService tileStackService;
     private final UserService userService;
 
@@ -44,33 +44,25 @@ public class TileController {
     }
 
     @GetMapping
-    public List<Tile> getAllTiles(){
+    public List<Tile> getAllTiles() {
         return tileService.getAllTile();
     }
 
     @GetMapping("/{id}")
-    public Tile getTileById(@PathVariable("id")Integer id){
+    public Tile getTileById(@PathVariable("id") Integer id) {
         Tile t = tileService.getTileById(id);
-        if(t == null)
+        if (t == null)
             throw new ResourceNotFoundException("Tile", "id", id);
         return t;
     }
-    
+
     @PostMapping("/{id}")
     public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) throws ErrorTile {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
         boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
         
-        Tile tile = new Tile();
-        tile.setTileStack(tileRequest.getTileStack());
-        tile.setCapacity(tileRequest.getCapacity());
-        tile.setImage(tileRequest.getImage());
-        tile.setType(tileRequest.getType());
-        tile.setBoard(currentBoard);
-        tile.setX(tileRequest.getX());
-        tile.setY(tileRequest.getY());
-        
+        Tile tile = tileService.createTile(currentBoard, tileRequest);
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
 
@@ -95,26 +87,23 @@ public class TileController {
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
 
-        Tile savedTile = tileService.save(tile);
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(savedTile.getId())
+                    .buildAndExpand(tile.getId())
                 .toUri();
         
-        return ResponseEntity.created(location).body(savedTile); 
+        return ResponseEntity.created(location).body(tile); 
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTile(@PathVariable("id") Integer id){
+    public ResponseEntity<Void> deleteTile(@PathVariable("id") Integer id) {
         tileService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
-   
     @GetMapping("/board/{id}")
-    public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id){
+    public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id) {
         return tileService.getTilesByBoardId(id);
     }
-    
 }

@@ -84,8 +84,13 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
       - $\color{black}{\textsf{Button – Botón de unirse a la partida}}$
 
 ### JOIN
-![image](https://github.com/user-attachments/assets/5699ec8c-c5e6-429c-87f6-3eb02ad11df7)
+![image](https://github.com/user-attachments/assets/14f96007-a41c-42f5-884f-8b7ec3e2e3ef)
 
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Auth-page-container – Contenedor del contenido de la ventana}}$
+  - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
+  - $\color{purple}{\textsf{Button – Botón de unirse a la lista de jugadores}}$
+      
 
 ### PLAYER LIST
 ![image](https://github.com/user-attachments/assets/a315d26f-6b0b-4e2b-9cb5-bb26da81bf3a)
@@ -99,12 +104,18 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 
 
 ### BOARD
-![image](https://github.com/user-attachments/assets/00c2da29-c965-4efb-995c-642e61d321cf)
+![image](https://github.com/user-attachments/assets/c492720c-bbae-4994-bda6-b41db22ad920)
 
 
-
-
-
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Board-page-container – Contenedor de los elementos del tablero}}$
+  - $\color{orange}{\textsf{Board-grid – Contenedor del conjunto de losetas}}$
+    - $\color{green}{\textsf{Board-row – Fila de losetas}}$
+    -  $\color{brown}{\textsf{Board-cell – Loseta}}$
+  - $\color{blue}{\textsf{Player-list – Jugadores que participarán en la partida}}$
+    - $\color{purple}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
+  - $\color{black}{\textsf{Tile-stack –Pila de losetas, de la cual los jugadores cogerán las fichas para colocarlas}}$
+      
 
 ## Documentación de las APIs
 Se considerará parte del documento de diseño del sistema la documentación generada para las APIs, que debe incluir como mínimo, una descripción general de las distintas APIs/tags  proporcionadas. Una descripción de los distintos endpoints y operaciones soportadas. Y la especificación de las políticas de seguridad especificadas para cada endpoint y operación. Por ejemplo: “la operación POST sobre el endpoint /api/v1/game, debe realizarse por parte de un usuario autenticado como Player”.

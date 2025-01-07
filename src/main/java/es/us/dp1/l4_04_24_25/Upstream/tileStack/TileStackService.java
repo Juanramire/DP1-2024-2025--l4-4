@@ -51,23 +51,32 @@ public class TileStackService {
 
     @Transactional
     public void actualizeTile(Integer boardId) {
-        List<TileStack> tileStack = tileStackRepository.getTileStackByBoardId(boardId);
-        if (tileStack.isEmpty()) {
-            throw new ResourceNotFoundException("TileStack", "id", boardId);
+        List<TileStack> tileStacks = tileStackRepository.getTileStackByBoardId(boardId);
+        if (tileStacks.isEmpty()) {
+            throw new ResourceNotFoundException("TileStack", "boardId", boardId);
         }
 
-        List<TileStack> unusedTileStacks = tileStack.stream()
-                .filter(ts -> !(ts.getUsed() == true))
+        List<TileStack> unusedTileStacks = tileStacks.stream()
+                .filter(ts -> !ts.getUsed())
                 .collect(Collectors.toList());
+
+        if (unusedTileStacks.isEmpty()) {
+            log.info(String.format("All TileStacks for Board ID: %s have been used.", boardId));
+            return; 
+        }
 
         Random random = new Random();
         int randomIndex = random.nextInt(unusedTileStacks.size());
+        TileStack selectedTileStack = unusedTileStacks.get(randomIndex);
 
-        Board fichaAct = boardService.getBoardById(boardId).orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
-        fichaAct.setTileStack(unusedTileStacks.get(randomIndex));
-        boardService.save(fichaAct);
+        Board board = boardService.getBoardById(boardId)
+                .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
+        board.setTileStack(selectedTileStack);
 
-        log.info(String.format("id: %s", fichaAct.getTileStack().getId()));
+        selectedTileStack.setUsed(true);
+
+        boardService.save(board);
+        tileStackRepository.save(selectedTileStack);
     }
 
     @Transactional(readOnly = true)

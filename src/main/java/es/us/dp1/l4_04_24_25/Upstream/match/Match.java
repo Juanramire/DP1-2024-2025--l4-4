@@ -3,16 +3,19 @@ package es.us.dp1.l4_04_24_25.Upstream.match;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.fasterxml.jackson.databind.deser.DataFormatReaders;
+
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.model.NamedEntity;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,6 +30,9 @@ public class Match extends NamedEntity {
     private LocalDateTime start;
     private LocalDateTime finish;
     private Integer numberOfPlayers;
+
+    @Enumerated(EnumType.STRING)
+    private MatchStatus status;
 
     @OneToMany
     @JoinColumn(name = "match_id")

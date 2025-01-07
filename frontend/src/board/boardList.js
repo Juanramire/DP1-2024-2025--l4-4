@@ -5,6 +5,7 @@ import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
 import { Button } from "reactstrap";
+import BotonAbandonar from "./BotonAbandonar";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -55,7 +56,7 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
-  /*  const [angulo, setAngulo] = useState(0); */
+  const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
@@ -73,7 +74,7 @@ export default function BoardList() {
   );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
-  /*  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image); */
+  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
   const [currentTilceCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
@@ -81,6 +82,7 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [initialized, setInitialized] = useState(false); // Estado para controlar la inicialización
 
   /*const [round, setRound] = useFetchState(
     0,
@@ -148,34 +150,34 @@ export default function BoardList() {
       });
   }, [boardId]);
 
-
-
   // Fetch salmons
   useEffect(() => {
-    fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        'Content-Type': 'application/json',
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        return response.json();
+    if (!initialized) {
+      fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+          'Content-Type': 'application/json',
+        },
       })
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setSalmons(data);
-        } else {
-          setSalmons([]);
-        }
-      })
-      .catch((error) => {
-        setMessage(`Error fetching salmons: ${error.message}`);
-        setVisible(true);
-      });
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (Array.isArray(data)) {
+            setSalmons(data);
+          } else {
+            setSalmons([]);
+          }
+        })
+        .catch((error) => {
+          setMessage(`Error fetching salmons: ${error.message}`);
+          setVisible(true);
+        });
+    }
   }, [boardId]);
 
   // Función para colocar la tile en el tablero y crearla
@@ -224,7 +226,7 @@ export default function BoardList() {
             used: tileStack.used,
             board: tileStack.board,
           },
-          /* rotation: angulo, */
+          rotation: angulo,
           capacity: players.length,
           image: tileStack.image,
           type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" :
@@ -285,6 +287,7 @@ export default function BoardList() {
 
       const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
 
+      // Llamada a la API para mover el salmón
       fetch(`/api/v1/salmon/${salmon.id}/move`, {
         method: "PUT",
         headers: {
@@ -298,26 +301,27 @@ export default function BoardList() {
       })
         .then((response) => {
           if (!response.ok) {
-            throw new Error("Failed to create salmon");
+            return response.json().then((error) => {
+              throw new Error(error.message || "Failed to move salmon");
+            });
           }
         })
         .catch((error) => {
-          console.error("Error creating salmon:", error);
-          setMessage("Error creating salmon.");
+          console.error("Error moving salmon:", error);
+          setMessage(error.message);
           setVisible(true);
         });
-
     }
   };
 
-  /* useEffect(() => {
+  useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return; // Asegúrate de que el canvas exista
     const context = canvas.getContext("2d");
     const image = new Image();
 
     image.onload = () => {
-      const radians = Math.PI/3; // Rotación de 180 grados
+      const radians = Math.PI / 3; // Rotación de 180 grados
 
       // Ajustar dimensiones del canvas para rotación
       const sin = Math.abs(Math.sin(radians));
@@ -339,10 +343,9 @@ export default function BoardList() {
       // Convertir canvas a URL y actualizar el estado
       setRotatedSrc(canvas.toDataURL());
     };
-
     image.src = tileStack.image;
-  }, [angulo,  tileStack.image]);
-   */
+  }, [angulo, tileStack.image]);
+
 
   // Polling para obtener las tiles del board
   useEffect(() => {
@@ -480,7 +483,8 @@ export default function BoardList() {
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
               >
-                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
+                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" 
+                style={{ transform: `rotate(${cell.rotation || 0}deg)` }} />}
                 <div style={{ position: "absolute", Index: 10 }}>
                   {salmons.map((salmon) => (
                     salmon.x === colIndex && salmon.y === rowIndex && (
@@ -528,21 +532,26 @@ export default function BoardList() {
           draggable
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
-        /* style={{ rotate: `${angulo}deg` }} */
+        style={{ rotate: `${angulo}deg` }}
         />
-        {/*  <div >
+        {  <div >
           <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
-        </div> */}
+        </div> }
       </div>
 
       <div className="text-center mt-3">
 
-        {currentTilceCount >= 13 && (
+        {currentTilceCount >= 12 && (
           <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
             Skip
           </Button>
         )}
       </div>
+      
+
+        <div className="leave-game-button"><BotonAbandonar/></div>
+
+      
     </div>
   );
 }
