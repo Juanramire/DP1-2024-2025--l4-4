@@ -13,7 +13,6 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
@@ -123,7 +122,7 @@ public class SalmonService {
         // Comprobación de si la loseta de destino es adyacente
         boolean isAdjacent = adyacente(salmon, destinationTile);
         boolean isBlocked = false;
-        Tile originTile = tileRepository.getTileByCoordenadas(salmon.getX(), salmon.getY()).get(); 
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId()); 
         if (destinationTile.getType() == TileType.BEAR && isAdjacent) {
             isBlocked = isBlockedByBear(destinationTile, salmon);
         }
@@ -224,7 +223,7 @@ public class SalmonService {
         }
         if(!canJump){//Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas usando para saltar un tronco
             isAdjacent = adyacente(salmon, destinationTile);
-            originTile = tileRepository.getTileByCoordenadas(salmon.getX(), salmon.getY()).get();
+            originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
             if (destinationTile.getType() == TileType.BEAR && isAdjacent) {
                 isBlocked = isBlockedByBear(destinationTile, salmon);
             }
