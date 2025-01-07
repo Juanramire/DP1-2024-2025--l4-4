@@ -1,10 +1,10 @@
 package es.us.dp1.l4_04_24_25.Upstream.friends;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,46 +17,53 @@ import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/v1/users")
 @SecurityRequirement(name = "bearerAuth")
 public class FriendController {
 
     @Autowired
     private FriendService friendService;
 
-    @PostMapping("/{userId}/friends/{friendName}")
-    public ResponseEntity<?> addFriendByName(@PathVariable Integer userId, @PathVariable String friendName) {
-        try {
-            User friend = friendService.findUserByUsername(friendName);
-            if (friend == null) {
-                return ResponseEntity.badRequest().body("Usuario no encontrado.");
-            }
-            friendService.addFriend(userId, friend.getId());
-            return ResponseEntity.ok("Amigo agregado exitosamente.");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    @PostMapping("/friendsInvitation/{friendInvitationId}")
+    public ResponseEntity<Void> addFriendInvitation(@PathVariable("friendInvitationId") Integer invitationId) {
+        friendService.acceptInvitation(invitationId);
+        return ResponseEntity.ok().build();
     }
 
-    @DeleteMapping("/{userId}/friends/{friendId}")
-    public ResponseEntity<?> removeFriend(@PathVariable Integer userId, @PathVariable Integer friendId) {
+    @DeleteMapping("/friendsInvitation/{friendInvitationId}")
+    public ResponseEntity<Void> deleteFriendInvitation(@PathVariable("friendInvitationId") Integer invitationId) {
+        friendService.declineInvitation(invitationId);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/friends/{friendId}")
+    public ResponseEntity<?> removeFriend(@PathVariable("friendId") Integer friendId) {
         try {
-            friendService.removeFriend(userId, friendId);
+            friendService.removeFriend(friendId);
             return ResponseEntity.ok("Amigo eliminado exitosamente.");
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    @GetMapping("/{userId}/friends")
-    public ResponseEntity<List<User>> getFriends(@PathVariable Integer userId) {
-        Optional<User> userOpt = friendService.findUserById(userId);
-        if (userOpt.isPresent()) {
-            User user = userOpt.get();
-            List<User> friends = new ArrayList<>(user.getFriends()); // Convierte el Set a List
-            return ResponseEntity.ok(friends);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    @GetMapping("/friends")
+    public ResponseEntity<Set<User>> getFriends() {
+        return new ResponseEntity<>(friendService.findFriends(), HttpStatus.OK);
     }
+
+    @GetMapping("/friendsInvitation")
+    public ResponseEntity<List<Invitation>> getInvitations() {
+        return new ResponseEntity<>(friendService.findInvitations(), HttpStatus.OK);
+    }
+
+    @PostMapping("/friends/{userName}")
+    public ResponseEntity<Void> createReq (@PathVariable("userName") String userName) {
+        friendService.createRequest(userName);
+        return ResponseEntity.ok().build();
+    } 
+
+
+
+
+
 }
