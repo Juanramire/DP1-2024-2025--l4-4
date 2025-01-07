@@ -25,7 +25,8 @@ public class SalmonService {
     private final PlayerService playerService;
 
     @Autowired
-    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileService tileService, PlayerService playerService) {
+    public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileService tileService,
+            PlayerService playerService) {
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
         this.tileService = tileService;
@@ -77,7 +78,7 @@ public class SalmonService {
     public boolean setJump(Salmon salmonOrigin, Tile jumpDestination) {
         if (jumpDestination == null) {
             System.out.println("Invalid jump destination.");
-            return false;  // Si la loseta de destino es inválida, no hace nada
+            return false; // Si la loseta de destino es inválida, no hace nada
         }
 
         // Actualizar la posición del salmón a la de la loseta de destino
@@ -88,8 +89,8 @@ public class SalmonService {
     }
 
     @Transactional
-    public boolean adyacente(Salmon salmon, Tile destinationTile){
-                // Comprobación de si la loseta de destino es adyacente
+    public boolean adyacente(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
 
         boolean isAdjacent = false;
         int targetX = destinationTile.getX();
@@ -115,19 +116,20 @@ public class SalmonService {
                     && count > 12; // Movimiento vertical
         }
         return isAdjacent;
-    } 
+    }
 
     @Transactional
     public boolean canSwimToTile(Salmon salmon, Tile destinationTile) {
         // Comprobación de si la loseta de destino es adyacente
         boolean isAdjacent = adyacente(salmon, destinationTile);
         boolean isBlocked = false;
-        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId()); 
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
         if (destinationTile.getType() == TileType.BEAR && isAdjacent) {
-            isBlocked = isBlockedByBear(destinationTile, salmon);
+            isBlocked = isBlockedByBear(destinationTile, salmon.getX(), salmon.getY());
         }
-        if(originTile !=null  && !isBlocked && isAdjacent){ // Si el movimiento ya no es válido no compruebo si está bloqueado
-            if(originTile.getType() == TileType.BEAR){
+        if (originTile != null && !isBlocked && isAdjacent) { // Si el movimiento ya no es válido no compruebo si está
+                                                              // bloqueado
+            if (originTile.getType() == TileType.BEAR) {
                 isBlocked = isBlockedInsedeBear(originTile, destinationTile);
             }
         }
@@ -137,41 +139,45 @@ public class SalmonService {
         return isAdjacent;
     }
 
-    private boolean isBlockedByBear(Tile bearTile, Salmon salmon) { // Comprueba si la loseta a la que me desplazo es un
-                                                                    // oso y sus troncos me impiden el paso
+    private boolean isBlockedByBear(Tile bearTile, int xSal, int ySal) { // Comprueba si la loseta a la que me desplazo
+                                                                         // es un
+        // oso y sus troncos me impiden el paso
         int bearX = bearTile.getX();
         int bearY = bearTile.getY();
-        int rotation = bearTile.getRotation(); 
+        int rotation = bearTile.getRotation();
         boolean isBlocked = false;
         if (rotation == 0) {
-            if (bearY == salmon.getY() && bearX == salmon.getX() + 1) {
+            if (bearY == ySal && bearX == xSal + 1) {
                 isBlocked = true;
-            } else if (bearX == salmon.getX() + 1 && bearY == salmon.getY() + 1 && bearY == 1) {
+            } else if (bearX == xSal + 1 && bearY == ySal + 1 && bearY == 1) {
                 isBlocked = true;
-            } else if (bearX == salmon.getX() && bearY == salmon.getY() + 1 && bearY == 2) {
+            } else if (bearX == xSal && bearY == ySal + 1 && bearY == 2) {
                 isBlocked = true;
             }
         } else if (rotation == 60) {
-            if (bearY == salmon.getY() + 1) {
+            if (bearY == ySal + 1) {
                 isBlocked = true;
             }
         } else if (rotation == 300) {
-            if (bearY == salmon.getY() - 1) {
+            if (bearY == ySal - 1) {
                 isBlocked = true;
-            }else if(bearY == salmon.getY() && bearX == salmon.getX() + 1){
+            } else if (bearY == ySal && bearX == xSal + 1) {
                 isBlocked = true;
             }
-        } else if (rotation == 240){
-            if(bearY == salmon.getY() - 1){
+        } else if (rotation == 240) {
+            if (bearY == ySal - 1) {
                 isBlocked = true;
             }
         }
         return isBlocked; // Movimiento permitido
     }
-    private boolean isBlockedInsedeBear(Tile bearTile, Tile destinationTile) { // Comprueba si la loseta desde la que me desplazo es un oso y sus troncos me impiden el paso
+
+    private boolean isBlockedInsedeBear(Tile bearTile, Tile destinationTile) { // Comprueba si la loseta desde la que me
+                                                                               // desplazo es un oso y sus troncos me
+                                                                               // impiden el paso
         int bearX = bearTile.getX();
         int bearY = bearTile.getY();
-        int rotation = bearTile.getRotation(); 
+        int rotation = bearTile.getRotation();
         boolean isBlocked = false;
         if (rotation == 60) {
             if (bearY == destinationTile.getY() + 1) {
@@ -188,15 +194,40 @@ public class SalmonService {
         } else if (rotation == 180) {
             if (bearY == destinationTile.getY() - 1) {
                 isBlocked = true;
-            }else if (bearY == destinationTile.getY()) {
+            } else if (bearY == destinationTile.getY()) {
                 isBlocked = true;
             }
-        } else if (rotation == 240){
-            if(bearY == destinationTile.getY() - 1){
+        } else if (rotation == 240) {
+            if (bearY == destinationTile.getY() - 1) {
                 isBlocked = true;
             }
         }
         return isBlocked; // Movimiento permitido
+    }
+
+    @Transactional(readOnly = true)
+    public Tile getIntermediateTile(Tile originTile, Tile destinationTile) {
+        int x1 = originTile.getX();
+        int y1 = originTile.getY();
+        int x2 = destinationTile.getX();
+        int y2 = destinationTile.getY();
+
+        // Determinar las coordenadas intermedias basadas en la disposición del tablero
+        int intermediateX;
+        int intermediateY;
+
+        // Ajustar la lógica para la fila desplazada
+        if (y1 == y2) {
+            // Si están en la misma fila, la Y no cambia
+            intermediateY = y1;
+            intermediateX = (x1 + x2) / 2;
+        } else {
+            // Si hay un salto diagonal
+            intermediateX = x2;
+            intermediateY = 1;
+        }
+        // Buscar y devolver la loseta intermedia
+        return tileService.getTileByCoordenadas(intermediateX, intermediateY, originTile.getBoard().getId());
     }
 
     public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
@@ -207,12 +238,14 @@ public class SalmonService {
         int count = salmon.getBoard().getTileCount();
         boolean isAdjacent;
         boolean isBlocked = false;
-        Tile originTile;
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
+        Tile intermediateTile = getIntermediateTile(originTile, destinationTile);
 
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
 
         boolean canJump = false;
+        isAdjacent = adyacente(salmon, destinationTile);
         if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9) {
             canJump = false;
         } else if (salmon.getY() == 1 && salmon.getX() == 10) {
@@ -223,20 +256,40 @@ public class SalmonService {
                     && movement % 5 != 4)
                     && count > 12; // Movimiento vertical
         }
-        if(!canJump){//Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas usando para saltar un tronco
-            isAdjacent = adyacente(salmon, destinationTile);
-            originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
-            if (destinationTile.getType() == TileType.BEAR && isAdjacent) {
-                isBlocked = isBlockedByBear(destinationTile, salmon);
-            }
-            if(originTile !=null  && !isBlocked && isAdjacent){ // Si el movimiento ya no es válido no compruebo si está bloqueado
-                if(originTile.getType() == TileType.BEAR){
-                    isBlocked = isBlockedInsedeBear(originTile, destinationTile);
+        if (!canJump) {// Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas
+                       // usando para saltar un tronco
+            if (destinationTile.getType() == TileType.BEAR) {
+                isBlocked = isBlockedByBear(destinationTile, salmon.getX(), salmon.getY());
+                if (originTile != null && !isBlocked) { // Si el movimiento ya no es válido no compruebo si
+                                                        // está bloqueado
+                    if (originTile.getType() == TileType.BEAR) {
+                        isBlocked = isBlockedInsedeBear(originTile, destinationTile);
+                    }
                 }
             }
-        }
-        if (isBlocked) {
-            canJump = true;
+            if(isBlocked){
+                canJump = true;
+            }
+        } else if (intermediateTile != null) {
+            if (destinationTile.getType() == TileType.BEAR) {
+                isBlocked = isBlockedByBear(destinationTile, intermediateTile.getX(), intermediateTile.getY());
+                if (originTile != null && !isBlocked) { // Si el movimiento ya no es válido no compruebo si
+                                                        // está bloqueado
+                    if (originTile.getType() == TileType.BEAR) {
+                        isBlocked = isBlockedInsedeBear(originTile, intermediateTile);
+                    }
+                }
+            }
+            if (intermediateTile.getType() == TileType.BEAR && !isBlocked) {// si ya esta bloqueado no lo compruebo
+                if (isBlockedByBear(intermediateTile, salmon.getX(), salmon.getY())) {
+                    canJump = false;
+                } else if (isBlockedInsedeBear(intermediateTile, destinationTile)) {
+                    canJump = false;
+                }
+            }
+            if(isBlocked){
+                canJump = false;
+            }
         }
 
         return canJump;
@@ -260,8 +313,8 @@ public class SalmonService {
             setSwim(salmon, destinationTile);
             player.setMovement(salmon.getPlayer().getMovement() + 1);
 
-            origen.setCapacity(origen.getCapacity()+1);
-            destino.setCapacity(destino.getCapacity()-1);
+            origen.setCapacity(origen.getCapacity() + 1);
+            destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
             if (player.getMovement() % 5 == 0) {
@@ -313,8 +366,8 @@ public class SalmonService {
             setJump(salmon, destinationTile);
             player.setMovement(salmon.getPlayer().getMovement() + 2);
 
-            origen.setCapacity(origen.getCapacity()+1);
-            destino.setCapacity(destino.getCapacity()-1);
+            origen.setCapacity(origen.getCapacity() + 1);
+            destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
 
