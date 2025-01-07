@@ -293,12 +293,14 @@ export default function BoardList() {
       })
         .then((response) => {
           if (!response.ok) {
-            throw new Error("Failed to create salmon");
+            return response.json().then((error) => {
+              throw new Error(error.message || "Failed to move salmon");
+            });
           }
         })
         .catch((error) => {
-          console.error("Error creating salmon:", error);
-          setMessage("Error creating salmon.");
+          console.error("Error moving salmon:", error);
+          setMessage(error.message);
           setVisible(true);
         });
     }
