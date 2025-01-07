@@ -173,6 +173,9 @@ public class BoardService {
             } */
             salmonRepository.save(salmon);
         }else{
+            tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId())
+            .setCapacity(tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId()).getCapacity() + 1);
+            tileService.save(tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId()));
             salmonRepository.delete(salmon);
         }
     }

@@ -101,19 +101,51 @@ public class SalmonService {
         if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
                     || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)) // Movimiento vertical
-                    && count > 12; 
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+                    if (destinationTile.getType() == TileType.ROCK) {
+                        isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                        
+                    };
         } else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
-            isAdjacent = (targetX == 11 && targetY == 1) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 1) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         } else if (salmon.getY() == 1 && salmon.getX() == 11) {
-            isAdjacent = (targetX == 11 && targetY == 0) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 0) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         } else if (salmon.getY() == 0 && salmon.getX() == 11) {
-            isAdjacent = (targetX == 12 && targetY == 1) && count > 12;
+            isAdjacent = (targetX == 12 && targetY == 1) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         } else if (salmon.getY() == 1 && salmon.getX() == 12) {
-            isAdjacent = (targetX == 11 && targetY == 2) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 2) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+            };
         } else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
                     || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
-                    && count > 12; 
+                    && count >= 12 
+                    && destinationTile.getCapacity() > 0;
+                    if (destinationTile.getType() == TileType.ROCK) {
+                        isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                        
+                    };
         }
         return isAdjacent;
     }
@@ -254,9 +286,15 @@ public class SalmonService {
             canJump = false;
         } else {
             canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY) // Movimiento horizontal
-                    || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1))
+                    || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) // Movimiento vertical
                     && movement % 5 != 4)
-                    && count > 12; // Movimiento vertical
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+                    if (destinationTile.getType() == TileType.ROCK) {
+                        isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                        
+                    };
         }
         if (!canJump) {// Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas
                        // usando para saltar un tronco
@@ -302,7 +340,6 @@ public class SalmonService {
         int targetY = destinationTile.getY();
 
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
-
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
         // Verificar si el salmón puede nadar a la loseta de destino.
@@ -342,6 +379,7 @@ public class SalmonService {
                        */
                     salmonRepository.save(salmon);
                 } else {
+                    destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
             }
@@ -355,7 +393,6 @@ public class SalmonService {
         int targetY = destinationTile.getY();
 
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
-
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
         // Verificar si el salmón puede saltar a la loseta de destino.
@@ -396,6 +433,7 @@ public class SalmonService {
                        */
                     salmonRepository.save(salmon);
                 } else {
+                    destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
             }
