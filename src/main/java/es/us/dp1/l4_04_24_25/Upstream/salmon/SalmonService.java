@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
@@ -356,6 +357,9 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
+            Board board = salmon.getBoard();
+            board.setSalmonMoved(true);
+            boardService.save(board);
             if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());
             }
@@ -409,6 +413,9 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
+            Board board = salmon.getBoard();
+            board.setSalmonMoved(true);
+            boardService.save(board);
 
             if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());

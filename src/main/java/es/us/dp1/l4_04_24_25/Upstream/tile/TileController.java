@@ -1,6 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 import java.net.URI;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +17,13 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ErrorTile;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
 @RestController
 @RequestMapping("/api/v1/tile")
@@ -26,12 +32,15 @@ public class TileController {
     private final TileService tileService;
     private final BoardService boardService;
     private final TileStackService tileStackService;
+    private final UserService userService;
+
 
     @Autowired
-    public TileController(TileService tileService, BoardService boardService, TileStackService tileStackService) {
+    public TileController(TileService tileService, BoardService boardService, TileStackService tileStackService, UserService userService){
         this.tileService = tileService;
         this.boardService = boardService;
         this.tileStackService = tileStackService;
+        this.userService = userService;
     }
 
     @GetMapping
@@ -48,28 +57,31 @@ public class TileController {
     }
 
     @PostMapping("/{id}")
-    public ResponseEntity<Tile> createTile(@PathVariable("id") Integer id, @RequestBody Tile tileRequest) {
-        Board currentBoard = boardService.getBoardById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+    public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) throws ErrorTile {
+        Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
         boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
         
-        Tile tile = tileService.createTile(currentBoard, tileRequest);
-
+        Player currentPlayer = currentBoard.getMatch().getPlayers().stream().filter(p -> 
+                p.getUser().getId().equals(userService.findCurrentUser().getId())).findFirst().orElseThrow(()-> new AccessDeniedException("No puedes jugar en este tablero"));
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
-
-        /*
-         * if(currentBoard.getTileCount() == 11){
-         * currentBoard.setRound(1);
-         * }
-         */
-        if (currentBoard.getTileCount() >= 12) {
-            if (currentBoard.getTileCount() % 3 == 0) {
-                boardService.updateTurno(currentBoard);
-            }
-        } else {
+        if(currentBoard.getTileCount()>= 13 && currentBoard.isSalmonMoved() && currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
+                c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) 
+                && currentBoard.getTurnoTile().equals(currentPlayer.getColour())){    
+        if (currentBoard.getTileCount()%3 == 0) {
+            boardService.updateTurnoTile(currentBoard);
+            currentBoard.setSalmonMoved(false);
+        }
+        } else if(currentBoard.getTileCount() >= 13){
+            throw new ErrorTile("Movimiento no permitido, no tienes la ficha de turno");
+        }
+        else{
             boardService.updateTurno(currentBoard);
         }
+        Tile tile = tileService.createTile(currentBoard, tileRequest);
+        /*if(currentBoard.getTileCount() == 11){
+            currentBoard.setRound(1);
+        }*/
         tileRequest.getTileStack().setUsed(true);
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
