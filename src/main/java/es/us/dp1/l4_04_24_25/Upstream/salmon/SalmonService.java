@@ -163,7 +163,7 @@ public class SalmonService {
                 isBlocked = true;
             } else if (bearY == ySal && bearX == xSal + 1) {
                 isBlocked = true;
-            }else if(bearY == salmon.getY() && bearX == salmon.getX() + 1){
+            }else if(bearY == ySal && bearX == xSal + 1){
                 isBlocked = true;
             }
         } else if (rotation == 240) {
