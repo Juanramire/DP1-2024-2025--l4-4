@@ -18,20 +18,26 @@ import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
+@Slf4j
 public class BoardService {
 
     private BoardRepository boardRepository;
     private SalmonRepository salmonRepository;
     private MatchService matchService;
+    private TileService tileService;
 
     @Autowired
     public BoardService(BoardRepository boardRepository,
-            PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService) {
+            PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService, TileService tileService) {
         this.boardRepository = boardRepository;
         this.salmonRepository = salmonRepository;
         this.matchService = matchService;
+        this.tileService = tileService;
     }
 
     @Transactional(readOnly = true)
@@ -122,11 +128,53 @@ public class BoardService {
 
     @Transactional
     public void updateTurno(Board board) {
+        heronRule(board);
+
         List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
                 .subList(0, board.getMatch().getPlayers().size()));
         board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size()));
         board.getMatch().getPlayers().forEach(player -> player.setMovement(0));
         boardRepository.save(board);
+    }
+
+    @Transactional
+    public void heronRule(Board board) {
+        Salmon salmon1 = null;
+        List<Salmon> salmons = salmonRepository.findSalmonByBoard(board);
+        for (Salmon salmon : salmons) {
+            Player player = salmon.getPlayer();
+            if((player.getMovement() % 5 == 0) && player.getColour().equals(board.getTurno()) 
+            && tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), board.getId()).getType().equals(TileType.HERON)){
+                if (salmon1 == null) {
+                    salmon1 = salmon;
+                    break;
+                }
+            }
+        }
+        if(salmon1 != null){
+            heronRule1(salmon1);
+        }
+    }
+
+    @Transactional
+    public void heronRule1(Salmon salmon){
+        if(salmon.isPair()){
+            salmon.setPair(false);
+            if (salmon.getPlayer().getColour().equals(Colour.RED)) {
+                salmon.setImage("/ficharoja_unico.png");
+            } else if (salmon.getPlayer().getColour().equals(Colour.GREEN)) {
+                salmon.setImage("/fichaverde_unico.png");
+            } /* else if (player.getColour().equals(Colour.PURPLE)) {
+                salmon.setImage("/fichamorada_unico.png");
+            } else if (player.getColour().equals(Colour.YELLOW)) {
+                salmon.setImage("/fichaamarilla_unico.png");
+            } else {
+                salmon.setImage("/fichaorange_unico.png");
+            } */
+            salmonRepository.save(salmon);
+        }else{
+            salmonRepository.delete(salmon);
+        }
     }
 
     @Transactional

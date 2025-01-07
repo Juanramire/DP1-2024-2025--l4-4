@@ -57,7 +57,7 @@ public class SalmonController {
     @PutMapping("/{salmonId}/move")
     public ResponseEntity<String> move(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
         Salmon salmon = salmonService.getSalmonById(salmonId);
-        Tile tile = tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY());
+        Tile tile = tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY(), salmon.getBoard().getId());
 
         if (salmonService.canSwimToTile(salmon, tile)) {
             salmonService.swim(salmon, tile);
@@ -77,6 +77,12 @@ public class SalmonController {
     public ResponseEntity<List<Salmon>> getSalmonByBoard(@PathVariable Integer board) {
         return ResponseEntity.ok(salmonService.getSalmonByBoard(board));
     }
+
+    /* @PutMapping("/{boardId}/heronRule")
+    public ResponseEntity<String> applyHeronRule(@PathVariable Integer boardId) {
+        salmonService.heronRule(boardId);
+        return ResponseEntity.ok("Heron rule applied successfully.");
+    } */
 
     /* // Endpoint para actualizar la posición del salmón en una loseta
     @PutMapping("/{salmonId}/updatePosition")

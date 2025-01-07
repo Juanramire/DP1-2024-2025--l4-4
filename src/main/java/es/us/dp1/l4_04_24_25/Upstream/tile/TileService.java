@@ -120,6 +120,20 @@ public class TileService {
         tileRepository.deleteById(id);
     }
 
+    @Transactional
+    public Tile createTile(Board currentBoard, Tile tileRequest) {
+        Tile tile = new Tile();
+        tile.setBoard(currentBoard);
+        tile.setTileStack(tileRequest.getTileStack());
+        tile.setCapacity(tileRequest.getCapacity());
+        tile.setRotation(tileRequest.getRotation());
+        tile.setImage(tileRequest.getImage());
+        tile.setType(tileRequest.getType());
+        tile.setX(tileRequest.getX());
+        tile.setY(tileRequest.getY());
+        return save(tile);
+    }
+
     /*
      * Método que mueve un salmón a una loseta se complementara con el swim y jump
      * que devuelve un booleano que indicara si puedo hacer este movimiento, a
@@ -154,8 +168,8 @@ public class TileService {
     }
 
     @Transactional
-    public Tile getTileByCoordenadas(Integer x, Integer y) {
-        Optional<Tile> t = tileRepository.getTileByCoordenadas(x, y);
+    public Tile getTileByCoordenadas(Integer x, Integer y, Integer boardId){
+        Optional<Tile> t = tileRepository.getTileByCoordenadas(x, y, boardId);
         return t.orElseThrow(() -> new ResourceNotFoundException("No se encuentra ninguna ficha en esas coordenadas"));
     }
 

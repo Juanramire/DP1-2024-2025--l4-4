@@ -57,6 +57,10 @@ public class Tile extends BaseEntity {
         this.salmons.add(salmon);
     }
 
+    public void removeSalmon(Salmon salmon) {
+        this.salmons.remove(salmon);
+    } 
+
     public static Integer getPuntos(Integer x, Integer y){
         if(x==11 && y==1){
             return 1;

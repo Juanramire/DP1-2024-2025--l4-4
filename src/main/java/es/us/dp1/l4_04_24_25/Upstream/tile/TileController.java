@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -54,16 +53,8 @@ public class TileController {
                 .orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
         boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
-
-        Tile tile = new Tile();
-        tile.setTileStack(tileRequest.getTileStack());
-        tile.setCapacity(tileRequest.getCapacity());
-        tile.setRotation(tileRequest.getRotation());
-        tile.setImage(tileRequest.getImage());
-        tile.setType(tileRequest.getType());
-        tile.setBoard(currentBoard);
-        tile.setX(tileRequest.getX());
-        tile.setY(tileRequest.getY());
+        
+        Tile tile = tileService.createTile(currentBoard, tileRequest);
 
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
 
@@ -83,14 +74,13 @@ public class TileController {
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
 
-        Tile savedTile = tileService.save(tile);
         URI location = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(savedTile.getId())
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(tile.getId())
                 .toUri();
-
-        return ResponseEntity.created(location).body(savedTile);
+        
+        return ResponseEntity.created(location).body(tile); 
     }
 
     @DeleteMapping("/{id}")
