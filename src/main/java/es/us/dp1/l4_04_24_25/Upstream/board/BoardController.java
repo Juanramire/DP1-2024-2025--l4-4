@@ -83,6 +83,8 @@ public class BoardController {
         board.setTurno(Colour.GREEN);
         board.setTurnoTile(Colour.GREEN);
         Board savedBoard = boardService.save(board);
+
+        boardService.initializeSalmones(savedBoard.getId());
         URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
