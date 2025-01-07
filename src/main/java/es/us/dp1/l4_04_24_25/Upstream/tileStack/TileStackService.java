@@ -61,7 +61,8 @@ public class TileStackService {
                 .collect(Collectors.toList());
 
         if (unusedTileStacks.isEmpty()) {
-            throw new IllegalStateException("No unused TileStacks available for Board ID: " + boardId);
+            log.info(String.format("All TileStacks for Board ID: %s have been used.", boardId));
+            return; 
         }
 
         Random random = new Random();
