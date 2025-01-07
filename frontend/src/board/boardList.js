@@ -55,7 +55,7 @@ export default function BoardList() {
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
   const [board, setBoard] = useState([]);
-  /*  const [angulo, setAngulo] = useState(0); */
+  const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
@@ -66,7 +66,7 @@ export default function BoardList() {
   );
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
-  /*  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image); */
+  const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
   const [currentTilceCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
@@ -220,7 +220,7 @@ export default function BoardList() {
             used: tileStack.used,
             board: tileStack.board,
           },
-          /* rotation: angulo, */
+          rotation: angulo,
           capacity: players.length,
           image: tileStack.image,
           type: tileStack.image === "/loseta_agua.png" ? "WATER" : tileStack.image === "/aguila.png" ? "EAGLE" :
@@ -306,14 +306,14 @@ export default function BoardList() {
     }
   };
 
-  /* useEffect(() => {
+  useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return; // Asegúrate de que el canvas exista
     const context = canvas.getContext("2d");
     const image = new Image();
 
     image.onload = () => {
-      const radians = Math.PI/3; // Rotación de 180 grados
+      const radians = Math.PI / 3; // Rotación de 180 grados
 
       // Ajustar dimensiones del canvas para rotación
       const sin = Math.abs(Math.sin(radians));
@@ -335,10 +335,9 @@ export default function BoardList() {
       // Convertir canvas a URL y actualizar el estado
       setRotatedSrc(canvas.toDataURL());
     };
-
     image.src = tileStack.image;
-  }, [angulo,  tileStack.image]);
-   */
+  }, [angulo, tileStack.image]);
+
 
   // Polling para obtener las tiles del board
   useEffect(() => {
@@ -475,7 +474,8 @@ export default function BoardList() {
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
               >
-                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" />}
+                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" 
+                style={{ transform: `rotate(${cell.rotation || 0}deg)` }} />}
                 <div style={{ position: "absolute", Index: 10 }}>
                   {salmons.map((salmon) => (
                     salmon.x === colIndex && salmon.y === rowIndex && (
@@ -522,11 +522,11 @@ export default function BoardList() {
           draggable
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
-        /* style={{ rotate: `${angulo}deg` }} */
+        style={{ rotate: `${angulo}deg` }}
         />
-        {/*  <div >
+        {  <div >
           <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
-        </div> */}
+        </div> }
       </div>
 
       <div className="text-center mt-3">
