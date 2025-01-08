@@ -197,6 +197,9 @@ public class SalmonService {
         if (destinationTile.getType() == TileType.BEAR && isAdjacent) {
             isBlocked = isBlockedByBear(destinationTile, salmon.getX(), salmon.getY());
         }
+        if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()) > 1) {
+            throw new IllegalStateException("No puedes nadar a una loseta del desove.");
+        }
         if (originTile != null && !isBlocked && isAdjacent) { // Si el movimiento ya no es válido no compruebo si está
                                                               // bloqueado
             if (originTile.getType() == TileType.BEAR) {
@@ -315,7 +318,9 @@ public class SalmonService {
         if (count < 12) {
             throw new IllegalStateException("El board debe tener al menos 12 losetas para poder mover ficha.");
         }
-
+        if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()) > 1) {
+            throw new IllegalStateException("No puedes nadar a una loseta del desove.");
+        }
         if (destinationTile.getCapacity() <= 0) {
             throw new IllegalStateException("No pueden haber más salmones en la loseta.");
         }
@@ -385,6 +390,39 @@ public class SalmonService {
         return canJump;
     }
 
+    public static record Coordenadas(Integer x, Integer y) {
+    }
+    public boolean canMoveToAnyTile(Player player) {
+        List<Salmon> salmons = salmonRepository.findSalmonByPlayer(player);
+        for (Salmon s : salmons) {
+            for (Integer x = s.getX(); x <= s.getX() + 2; x++) {
+                for (Integer y = s.getY() - 2; y <= s.getY() + 2; y++) {
+                    Tile destinationTile = null;
+                    try {
+                        destinationTile = tileService.getTileByCoordenadas(x, y, s.getBoard().getId());
+                    } catch (ResourceNotFoundException e) {
+                        continue;
+                    }
+                    try {
+                        if (canSwimToTile(s, destinationTile)) {
+                            return true;
+                        }
+                    } catch (IllegalStateException e) {
+                    }
+                    if(player.getMovement() > 1) {
+                        try {
+                            if (canJumpToTile(s, destinationTile)) {
+                                return true;
+                            }
+                        } catch (IllegalStateException e) {
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean swim(Salmon salmon, Tile destinationTile) {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
@@ -401,6 +439,7 @@ public class SalmonService {
             if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()).equals(1)) {
                 player.setPoints(player.getPoints() + (mult));
             }   
+
             playerService.save(player);
             setSwim(salmon, destinationTile);
             player.setMovement(salmon.getPlayer().getMovement() + 1);
@@ -409,12 +448,6 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
-            if (player.getMovement() % 5 == 0) {
-                boardService.updateTurno(salmon.getBoard());
-                Board board = salmon.getBoard();
-                board.setSalmonMoved(true);
-                boardService.save(board);
-            }
             if (destinationTile.getType() == TileType.EAGLE) {
                 destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
                 destinationTile.setImage("/loseta_agua.png");
@@ -424,21 +457,55 @@ public class SalmonService {
                         salmon.setImage("/ficharoja_unico.png");
                     } else if (player.getColour().equals(Colour.GREEN)) {
                         salmon.setImage("/fichaverde_unico.png");
-                    } /*
-                       * else if (player.getColour().equals(Colour.PURPLE)) {
-                       * salmon.setImage("/fichamorada_unico.png");
-                       * } else if (player.getColour().equals(Colour.YELLOW)) {
-                       * salmon.setImage("/fichaamarilla_unico.png");
-                       * } else {
-                       * salmon.setImage("/fichaorange_unico.png");
-                       * }
-                       */
+                    } else if (player.getColour().equals(Colour.PURPLE)) {
+                        salmon.setImage("/fichamorada_unico.png");
+                    } else if (player.getColour().equals(Colour.YELLOW)) {
+                        salmon.setImage("/fichaamarilla_unico.png");
+                    } else {
+                        salmon.setImage("/fichaorange_unico.png");
+                       }
+                      
                     salmonRepository.save(salmon);
                 } else {
                     destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
             }
+            Colour turno = salmon.getBoard().getTurno();
+            Colour ronda = Arrays.stream(Colour.values()).filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get();
+            if (player.getMovement() % 5 == 0 || !salmonRepository.findSalmonByPlayer(player).stream()
+                    .anyMatch(s -> s.getX() >= 0 && s.getY() >= 0 && Tile.getPuntos(s.getX(), s.getY()) < 1) || !canMoveToAnyTile(player)) {
+                boardService.updateTurno(salmon.getBoard());
+                Board board = salmon.getBoard();
+                board.setSalmonMoved(true);
+                boardService.save(board);
+                Integer i= ronda.ordinal() - salmon.getBoard().getTurno().ordinal();
+                if(salmon.getBoard().getTileCount() >= 15 && (turno.equals(board.getTurno()) || salmon.getBoard().getTurno().equals(ronda) || 
+                (salmon.getBoard().getTurno().ordinal() - turno.ordinal()) % salmon.getBoard().getMatch().getNumberOfPlayers() 
+                    > (i < 0 ? i + salmon.getBoard().getMatch().getNumberOfPlayers() : i) % salmon.getBoard().getMatch().getNumberOfPlayers())){
+                List<Tile> lstile = tileService.getTilesByBoardId(salmon.getBoard().getId());
+                Integer minX = lstile.stream().map(Tile::getX).min(Integer::compare).get();
+                for (Tile t : lstile) {
+                    if (t.getX() == minX && (t.getY() !=1 || minX == 0)) {
+                        salmonRepository.findSalmonByTile(t.getX(),t.getY(),t.getBoard()).forEach(s -> delete(s.getId()));
+                        tileService.delete(t.getId());  
+                    }
+                }
+                Tile tile = lstile.stream().filter(t -> t.getX() == minX + 1 && t.getY() == 1).findFirst().get();
+                salmonRepository.findSalmonByTile(tile.getX(),tile.getY(),tile.getBoard()).forEach(s -> delete(s.getId()));
+                tileService.delete(tile.getId());
+                List<Coordenadas> desoveCoordenadas = List.of(new Coordenadas(11, 1), new Coordenadas(11, 0), new Coordenadas(12, 1), new Coordenadas(11, 2));
+                for (Salmon s : salmonRepository.findSalmonByBoard(salmon.getBoard())) {
+                    Coordenadas c = new Coordenadas(s.getX(), s.getY());
+                    Integer index = desoveCoordenadas.indexOf(c);
+                    if (desoveCoordenadas.contains(c) && !index.equals(desoveCoordenadas.size() - 1)) {
+                        s.setX(desoveCoordenadas.get(index + 1).x());
+                        s.setY(desoveCoordenadas.get(index + 1).y());   
+                    }
+                }
+                }
+            }
+
             return true;
         }
         return false;
@@ -469,12 +536,6 @@ public class SalmonService {
 
             salmonRepository.save(salmon);
 
-            if (player.getMovement() % 5 == 0) {
-                boardService.updateTurno(salmon.getBoard());
-                Board board = salmon.getBoard();
-                board.setSalmonMoved(true);
-                boardService.save(board);
-            }
 
             // Regla para loseta de oso
             if (destinationTile.getType() == TileType.BEAR) {
@@ -484,21 +545,56 @@ public class SalmonService {
                         salmon.setImage("/ficharoja_unico.png");
                     } else if (player.getColour().equals(Colour.GREEN)) {
                         salmon.setImage("/fichaverde_unico.png");
-                    } /*
-                       * else if (player.getColour().equals(Colour.PURPLE)) {
-                       * salmon.setImage("/fichamorada_unico.png");
-                       * } else if (player.getColour().equals(Colour.YELLOW)) {
-                       * salmon.setImage("/fichaamarilla_unico.png");
-                       * } else {
-                       * salmon.setImage("/fichaorange_unico.png");
-                       * }
-                       */
+                    } 
+                    else if (player.getColour().equals(Colour.PURPLE)) {
+                        salmon.setImage("/fichamorada_unico.png");
+                    } else if (player.getColour().equals(Colour.YELLOW)) {
+                        salmon.setImage("/fichaamarilla_unico.png");
+                    } else {
+                        salmon.setImage("/fichaorange_unico.png");
+                       }
+                      
                     salmonRepository.save(salmon);
                 } else {
                     destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
             }
+            Colour turno = salmon.getBoard().getTurno();
+            Colour ronda = Arrays.stream(Colour.values()).filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get();
+            if (player.getMovement() % 5 == 0 || !salmonRepository.findSalmonByPlayer(player).stream()
+                    .anyMatch(s -> s.getX() >= 0 && s.getY() >= 0 && Tile.getPuntos(s.getX(), s.getY()) < 1) || !canMoveToAnyTile(player)) {
+                boardService.updateTurno(salmon.getBoard());
+                Board board = salmon.getBoard();
+                board.setSalmonMoved(true);
+                boardService.save(board);
+                Integer i= ronda.ordinal() - salmon.getBoard().getTurno().ordinal();
+                if(salmon.getBoard().getTileCount() >= 15 && (turno.equals(board.getTurno()) || salmon.getBoard().getTurno().equals(ronda) || 
+                (salmon.getBoard().getTurno().ordinal() - turno.ordinal()) % salmon.getBoard().getMatch().getNumberOfPlayers() 
+                    > (i < 0 ? i + salmon.getBoard().getMatch().getNumberOfPlayers() : i) % salmon.getBoard().getMatch().getNumberOfPlayers())){
+                List<Tile> lstile = tileService.getTilesByBoardId(salmon.getBoard().getId());
+                Integer minX = lstile.stream().map(Tile::getX).min(Integer::compare).get();
+                for (Tile t : lstile) {
+                    if (t.getX() == minX && (t.getY() !=1 || minX == 0)) {
+                        salmonRepository.findSalmonByTile(t.getX(),t.getY(),t.getBoard()).forEach(s -> delete(s.getId()));
+                        tileService.delete(t.getId());  
+                    }
+                }
+                Tile tile = lstile.stream().filter(t -> t.getX() == minX + 1 && t.getY() == 1).findFirst().get();
+                salmonRepository.findSalmonByTile(tile.getX(),tile.getY(),tile.getBoard()).forEach(s -> delete(s.getId()));
+                tileService.delete(tile.getId());
+                List<Coordenadas> desoveCoordenadas = List.of(new Coordenadas(11, 1), new Coordenadas(11, 0), new Coordenadas(12, 1), new Coordenadas(11, 2));
+                for (Salmon s : salmonRepository.findSalmonByBoard(salmon.getBoard())) {
+                    Coordenadas c = new Coordenadas(s.getX(), s.getY());
+                    Integer index = desoveCoordenadas.indexOf(c);
+                    if (desoveCoordenadas.contains(c) && !index.equals(desoveCoordenadas.size() - 1)) {
+                        s.setX(desoveCoordenadas.get(index + 1).x());
+                        s.setY(desoveCoordenadas.get(index + 1).y());   
+                    }
+                }
+                }
+            }
+
             return true;
         }
 
