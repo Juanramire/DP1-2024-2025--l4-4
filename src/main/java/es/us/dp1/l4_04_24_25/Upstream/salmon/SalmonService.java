@@ -1,5 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -105,7 +106,10 @@ public class SalmonService {
         if (destinationTile.getCapacity() <= 0) {
             throw new IllegalStateException("No pueden haber más salmones en la loseta.");
         }
-
+        if(salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
+        c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get()) && salmon.getBoard().getTileCount() < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
         if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
@@ -315,7 +319,10 @@ public class SalmonService {
         if (destinationTile.getCapacity() <= 0) {
             throw new IllegalStateException("No pueden haber más salmones en la loseta.");
         }
-
+        if(salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
+        c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get()) && count < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
         boolean canJump = false;
@@ -389,8 +396,11 @@ public class SalmonService {
         if (canSwimToTile(salmon, destinationTile)) {
             Player player = salmon.getPlayer();
             Integer mult = salmon.isPair() ? 2 : 1;
-            player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
-                    - mult * Tile.getPuntos(salmon.getX(), salmon.getY()));
+            player.setPoints(player.getPoints() + Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
+                    - Tile.getPuntos(salmon.getX(), salmon.getY()));
+            if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()).equals(1)) {
+                player.setPoints(player.getPoints() + (mult));
+            }   
             playerService.save(player);
             setSwim(salmon, destinationTile);
             player.setMovement(salmon.getPlayer().getMovement() + 1);
@@ -399,11 +409,11 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
-            Board board = salmon.getBoard();
-            board.setSalmonMoved(true);
-            boardService.save(board);
             if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());
+                Board board = salmon.getBoard();
+                board.setSalmonMoved(true);
+                boardService.save(board);
             }
             if (destinationTile.getType() == TileType.EAGLE) {
                 destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
@@ -458,12 +468,12 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
-            Board board = salmon.getBoard();
-            board.setSalmonMoved(true);
-            boardService.save(board);
 
             if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());
+                Board board = salmon.getBoard();
+                board.setSalmonMoved(true);
+                boardService.save(board);
             }
 
             // Regla para loseta de oso
