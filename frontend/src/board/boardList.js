@@ -550,8 +550,8 @@ export default function BoardList() {
       </div>
       
 
-        <div className="leave-game-button"><BotonAbandonar/></div>
-        <div className="chat-game-button"><Chat/></div>
+      <div className="leave-game-button" style={{ marginTop: "100px", textAlign: "center" }}> <BotonAbandonar /> </div>
+      <div className="chat-game-button"><Chat/></div>
        
 
       
