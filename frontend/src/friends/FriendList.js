@@ -9,59 +9,60 @@ export default function FriendList() {
     const [friends, setFriends] = useState([]);
     const [invitations, setInvitations] = useState([]);
     const [message, setMessage] = useState('');
-    
-    
+
     // Cargar lista de amigos al montar el componente
     useEffect(() => {
-        const fetchFriends = async () => {
-            try {
-                const response = await fetch(`/api/v1/users/friends`, {
-                    method: 'GET',
-                    headers: {
-                        'Authorization': `Bearer ${jwt}`,
-                    },
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    setFriends(data); // Actualiza la lista de amigos en el estado
-                } else if (response.status === 404) {
-                    setMessage('Usuario no encontrado.');
-                } else {
-                    setMessage('Error al cargar la lista de amigos.');
+        const interval = setInterval(() => {
+            const fetchFriends = async () => {
+                try {
+                    const response = await fetch(`/api/v1/users/friends`, {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Bearer ${jwt}`,
+                        },
+                    });
+    
+                    if (response.ok) {
+                        const data = await response.json();
+                        setFriends(data); // Actualiza la lista de amigos en el estado
+                    } else if (response.status === 404) {
+                        setMessage('Usuario no encontrado.');
+                    } else {
+                        setMessage('Error al cargar la lista de amigos.');
+                    }
+                } catch (error) {
+                    setMessage('Error al conectar con el servidor.');
                 }
-            } catch (error) {
-                setMessage('Error al conectar con el servidor.');
-            }
-        };
-        fetchFriends();
-    },[]); 
-
-    useEffect(() => {
-        const fetchInvitations = async () => {
-            try {
-                const response = await fetch(`/api/v1/users/friendsInvitation`, {
-                    method: 'GET',
-                    headers: {
-                        'Authorization': `Bearer ${jwt}`,
-                    },
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    setInvitations(data); // Actualiza la lista de amigos en el estado
-                } else if (response.status === 404) {
-                    setMessage('Usuario no encontrado.');
-                } else {
-                    setMessage('Error al cargar la lista de amigos.');
+            };
+    
+            const fetchInvitations = async () => {
+                try {
+                    const response = await fetch(`/api/v1/users/friendsInvitation`, {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Bearer ${jwt}`,
+                        },
+                    });
+    
+                    if (response.ok) {
+                        const data = await response.json();
+                        setInvitations(data); // Actualiza la lista de invitaciones en el estado
+                    } else if (response.status === 404) {
+                        setMessage('Usuario no encontrado.');
+                    } else {
+                        setMessage('Error al cargar las invitaciones.');
+                    }
+                } catch (error) {
+                    setMessage('Error al conectar con el servidor.');
                 }
-            } catch (error) {
-                setMessage('Error al conectar con el servidor.');
-            }
-        };
-
-        fetchInvitations();
-    },[]); 
+            };
+    
+            fetchFriends();
+            fetchInvitations();
+        }, 1000); // Ejecuta cada 1 segundo
+    
+        return () => clearInterval(interval); // Limpia el intervalo al desmontar
+    }, []);
 
     // Función para agregar un amigo
     const handleAddInvitation = async () => {
@@ -82,7 +83,7 @@ export default function FriendList() {
             if (response.ok) {
                 setMessage(`Amigo ${userName} agregado exitosamente.`);
                 setUserName(''); // Limpia el input
-            
+
             } else {
                 const errorData = await response.text();
                 setMessage(`Error: ${errorData}`);

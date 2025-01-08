@@ -6,6 +6,7 @@ import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
 import { Button } from "reactstrap";
 import BotonAbandonar from "./BotonAbandonar";
+import BotonChat from "./BotonChat";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -26,7 +27,7 @@ const getPlayerColor = (colour) => {
   }
 }
 
-const getSalmonImage = (playerColor) => {
+/* const getSalmonImage = (playerColor) => {
   const color = getPlayerColor(playerColor);
   // Assuming you have different images for each color
   switch (color) {
@@ -43,13 +44,13 @@ const getSalmonImage = (playerColor) => {
     default:
       return "/fichaverde.png";
   }
-}
+} */
 
 
 
 export default function BoardList() {
   const { boardId } = useParams();
-  const { playerId } = useParams();
+  /* const { playerId } = useParams(); */
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
@@ -58,6 +59,7 @@ export default function BoardList() {
   const [board, setBoard] = useState([]);
   const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
+  
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
     `/api/v1/board/${boardId}/turno`,
@@ -76,6 +78,7 @@ export default function BoardList() {
     setVisible
   );
   const [initialized, setInitialized] = useState(false); // Estado para controlar la inicialización
+  
 
   /*const [round, setRound] = useFetchState(
     0,
@@ -541,6 +544,8 @@ export default function BoardList() {
       
 
         <div className="leave-game-button"><BotonAbandonar/></div>
+        <div className="chat-game-button"><BotonChat/></div>
+       
 
       
     </div>

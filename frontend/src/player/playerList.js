@@ -15,6 +15,7 @@ export default function PlayerList() {
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
+  const [readyPlayers, setReadyPlayers] = useState({}); // Estado para jugadores listos
 
   const [players, setPlayers] = useFetchState(
     [],
@@ -24,13 +25,10 @@ export default function PlayerList() {
     setVisible
   );
 
-  /* const [matches, setMatches] = useFetchStateNo(
-    [],
-    `/api/v1/matches/${matchId}`,
-    tokenService.getLocalAccessToken(),
-    setMessage,
-    setVisible
-  ); */
+  const currentUser = tokenService.getUser();
+  const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
+
+  
 
   useEffect(() => {
     fetch(`/api/v1/matches/${matchId}`, {
@@ -50,6 +48,14 @@ export default function PlayerList() {
         setVisible(true);
       });
   }, [matchId]);
+
+  const handleReady = (playerId) => {
+    // Cambia el estado del jugador a listo
+    setReadyPlayers((prev) => ({
+      ...prev,
+      [playerId]: !prev[playerId], // Alterna el estado (true/false)
+    }));
+  };
 
   const handlePlay = (event) => {
     event.preventDefault();
