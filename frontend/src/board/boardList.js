@@ -6,7 +6,7 @@ import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
 import { Button } from "reactstrap";
 import BotonAbandonar from "./BotonAbandonar";
-import BotonChat from "./BotonChat";
+import Chat from "./Chat";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -551,7 +551,7 @@ export default function BoardList() {
       <div className="text-center mt-3">
 
         {currentTileCount >= 12 && (
-          <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
+          <Button size='lg' style={{marginBottom:110, backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
             Skip
           </Button>
         )}
@@ -559,7 +559,7 @@ export default function BoardList() {
       
 
       <div className="leave-game-button" style={{ marginTop: "100px", textAlign: "center" }}> <BotonAbandonar /> </div>
-      <div className="chat-game-button"><BotonChat/></div>
+      <div className="chat-game-button"><Chat/></div>
        
 
       

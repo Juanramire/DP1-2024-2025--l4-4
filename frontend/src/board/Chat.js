@@ -45,7 +45,7 @@ export default function BoardList() {
         e.preventDefault();
         if (!newMessage.trim()) return;
 
-        fetch(`/api/v1/board/${boardId}/chat`, {
+        fetch(`/api/v1/board/${boardId}/sendChat`, {
             method: "POST",
             headers: {
                 Authorization: `Bearer ${jwt}`,
