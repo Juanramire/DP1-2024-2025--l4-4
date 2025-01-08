@@ -1,7 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
-import java.util.AbstractMap.SimpleEntry;
 import java.time.LocalDateTime;
+import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -23,6 +23,7 @@ import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import lombok.extern.slf4j.Slf4j;
 
 @Service
@@ -33,14 +34,16 @@ public class BoardService {
     private SalmonRepository salmonRepository;
     private MatchService matchService;
     private TileService tileService;
+    private UserService userService;
 
     @Autowired
     public BoardService(BoardRepository boardRepository,
-            PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService, TileService tileService) {
+            PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService, TileService tileService, UserService userService) {
         this.boardRepository = boardRepository;
         this.salmonRepository = salmonRepository;
         this.matchService = matchService;
         this.tileService = tileService;
+        this.userService = userService;
     }
 
     @Transactional(readOnly = true)
@@ -237,5 +240,10 @@ public class BoardService {
         if (x != setIndex) {
             throw new IllegalArgumentException("Quedan posiciones por rellenar con losetas");
         }
+    }
+
+    @Transactional
+    public List<Board> getFriendsBoards(){
+        return boardRepository.findBoardsByUserFriends(userService.findCurrentUser());
     }
 }

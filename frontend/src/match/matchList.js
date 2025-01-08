@@ -17,11 +17,22 @@ export default function MatchList() {
     setVisible
   );
 
+  const [friendBoards, setFriendBoards] = useFetchState(
+    [],
+    `/api/v1/board/friendsBoard`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
+
   const currentUser = tokenService.getUser();
   const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
+  const isAdmin = currentUser ? currentUser.roles.find(r => r==='ADMIN') : null; // Verifica si el usuario es admin
 
   const matchesList = matches.map((match) => {
-    const currentPlayersCount = match.players ? match.players.length : 0; // Asegura que players no sea null
+  const currentPlayersCount = match.players ? match.players.length : 0; // Asegura que players no sea null
+
+
     return (
       <tr key={match.id}>
         <td className="text-center">{match.name}</td>
@@ -33,7 +44,7 @@ export default function MatchList() {
           <ButtonGroup>
             <>
               {/* Asegura que match.user no sea null y tenga un id */}
-              {match.user && match.user.id === currentUserId && (
+              {((match.user && match.user.id === currentUserId) || isAdmin) &&(
                 <>
                   <Button
                     size="sm"
@@ -44,7 +55,7 @@ export default function MatchList() {
                   >
                     Edit
                   </Button>
-                  <Button
+                  {<Button
                     size="sm"
                     color="danger"
                     aria-label={"eliminar-" + match.name}
@@ -74,7 +85,7 @@ export default function MatchList() {
                     }}
                   >
                     Delete
-                  </Button>
+                  </Button>}
                 </>
               )}
                <Button
@@ -85,6 +96,14 @@ export default function MatchList() {
               >
                 Join
               </Button>
+              {friendBoards.find(b => b.match.id === match.id) && <Button
+                size="sm"
+                color="info"
+                tag={Link}
+                to={`/board/${friendBoards.find(b => b.match.id === match.id).id}?spectator=true`} 
+              >
+                Spectate
+              </Button>}
             </>
           </ButtonGroup>
         </td>

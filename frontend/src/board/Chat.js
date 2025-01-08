@@ -6,7 +6,7 @@ import tokenService from "../services/token.service";
 
 const jwt = tokenService.getLocalAccessToken();
 
-export default function BoardList() {
+export default function Chat() {
     // Otros estados existentes
     const [chatMessages, setChatMessages] = useState([]); // Almacena los mensajes del chat
     const [newMessage, setNewMessage] = useState(""); // Almacena el mensaje que escribe el usuario
@@ -45,7 +45,7 @@ export default function BoardList() {
         e.preventDefault();
         if (!newMessage.trim()) return;
 
-        fetch(`/api/v1/board/${boardId}/sendChat`, {
+        fetch(`/api/v1/board/${boardId}/sendChat?message=${newMessage}`, {
             method: "POST",
             headers: {
                 Authorization: `Bearer ${jwt}`,
