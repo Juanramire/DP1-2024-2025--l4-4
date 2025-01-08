@@ -9,8 +9,10 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
 
 public interface BoardRepository extends CrudRepository<Board, Integer> {
+
     List<Board> findAll();
 
     @Query("SELECT b FROM Board b JOIN b.match m WHERE m.id = :id")
@@ -19,7 +21,7 @@ public interface BoardRepository extends CrudRepository<Board, Integer> {
     @Query("SELECT s FROM Salmon s WHERE s.board.id = :boardId")
     List<Salmon> findSalmonsByBoardId(@Param("boardId") int boardId) throws DataAccessException;
 
-    /*@Query("SELECT SUM(p.movement) FROM Player p JOIN p.match m JOIN Board b ON m = b.match WHERE b.id = :boardId")
-    Integer findSumOfMovementsByBoardId(@Param("boardId") Integer boardId);
-*/
+    @Query("SELECT b FROM Board b WHERE not exists (SELECT j FROM b.match.players j WHERE not :user member of j.user.friends)")
+    List<Board> findBoardsByUserFriends(@Param("user") User user) throws DataAccessException;
+
 }

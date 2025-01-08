@@ -18,8 +18,8 @@ public class ChatService {
         this.chatRepository = chatRepository;
     }
     
-     public Chat saveMessage(Board board, Player player, String message) {
-        Chat chat = new Chat();
+     public Message saveMessage(Board board, Player player, String message) {
+        Message chat = new Message();
         chat.setBoard(board);
         chat.setPlayer(player);
         chat.setMessage(message);
@@ -27,17 +27,17 @@ public class ChatService {
     }
 
     // Obtener mensajes por partida
-    public List<Chat> getMessagesByBoard(Board board) {
+    public List<Message> getMessagesByBoard(Board board) {
         return chatRepository.findByBoard(board);
     }
 
     // Obtener mensajes por jugador (opcional)
-    public List<Chat> getMessagesByPlayer(Player player) {
+    public List<Message> getMessagesByPlayer(Player player) {
         return chatRepository.findByPlayer(player);
     }
 
-    public Chat createChatForBoard(Board board) {
-        Chat chat = new Chat();
+    public Message createChatForBoard(Board board) {
+        Message chat = new Message();
         chat.setBoard(board);
         return chatRepository.save(chat);
     }

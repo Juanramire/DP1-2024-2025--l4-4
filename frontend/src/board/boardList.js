@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
@@ -27,30 +27,8 @@ const getPlayerColor = (colour) => {
   }
 }
 
-/* const getSalmonImage = (playerColor) => {
-  const color = getPlayerColor(playerColor);
-  // Assuming you have different images for each color
-  switch (color) {
-    case "#90ee90":
-      return "/fichaverde.png";
-    case "#ffcccb":
-      return "/ficharoja.png";
-    case "#add8e6":
-      return "/fichamorada.png";
-    case "#ffffe0":
-      return "/fichaamarilla.png";
-    case "#ffdab9":
-      return "/fichaorange.png";
-    default:
-      return "/fichaverde.png";
-  }
-} */
-
-
-
-export default function BoardList() {
+export default function BoardList({Spectator}) {
   const { boardId } = useParams();
-  /* const { playerId } = useParams(); */
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
@@ -60,6 +38,9 @@ export default function BoardList() {
   const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
   
+  const [searchParams] = useSearchParams();
+  const spectator = searchParams.get("spectator") === "true"
+
   const [currentTurn, setCurrentTurn] = useFetchState(
     [],
     `/api/v1/board/${boardId}/turno`,
@@ -472,7 +453,7 @@ export default function BoardList() {
       });
   };
   
-  console.log(board)
+  
   return (
     !winner ? (
     <div className="board-page-container">
@@ -503,6 +484,7 @@ export default function BoardList() {
                         alt={`Salmon of ${salmon.player.colour}`}
                         className="small-salmon"
                         onDragStart={(e) => arrastrarSalmon(e, salmon)}
+                        draggable = {!spectator}
                       />
                     )
                   ))}
@@ -538,7 +520,7 @@ export default function BoardList() {
           key={tileStack.id}
           src={tileStack.image}
           alt="TileStack"
-          draggable
+          draggable = {!spectator}
           onDragStart={(e) => handleDragStart(e, tileStack)}
           className="tile-image"
         style={{ rotate: `${angulo}deg` }}

@@ -23,8 +23,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import es.us.dp1.l4_04_24_25.Upstream.chat.Chat;
 import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
+import es.us.dp1.l4_04_24_25.Upstream.chat.Message;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
@@ -34,6 +35,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -48,14 +50,16 @@ public class BoardController {
     private  MatchService matchService;
     private  TileService tileService;
     private ChatService chatService;
+    private UserService userService;
    
 
     @Autowired
-    public BoardController(BoardService boardService, MatchService matchService, TileService tileService, ChatService chatService) {    
+    public BoardController(BoardService boardService, MatchService matchService, TileService tileService, ChatService chatService, UserService userService) {    
         this.boardService = boardService;
         this.matchService = matchService;
         this.tileService = tileService;
         this.chatService = chatService;
+        this.userService = userService;
     }
 
     @GetMapping
@@ -173,19 +177,18 @@ public class BoardController {
     @PostMapping("/{id}/sendChat")
     public ResponseEntity<?> sendMessageToChat(
             @PathVariable("id") Integer id,
-            @RequestParam("playerId") Integer playerId,
             @RequestParam("message") String message) {
         try {
             // Obtener el Board y el Player
             Board board = boardService.getBoardById(id)
                     .orElseThrow(() -> new ResourceNotFoundException("Board", "id",id));
             Player player = board.getMatch().getPlayers().stream()
-                    .filter(p -> p.getId().equals(playerId))
+                    .filter(p -> p.getUser().getId().equals(userService.findCurrentUser().getId()))
                     .findFirst()
-                    .orElseThrow(() -> new ResourceNotFoundException("Player", "id", playerId));
+                    .orElseThrow(() -> new AccessDeniedException("Tienes que estar en la partida para poder escribir en el chat"));
 
             // Guardar el mensaje en el chat
-            Chat chat = chatService.saveMessage(board, player, message);
+            Message chat = chatService.saveMessage(board, player, message);
             return ResponseEntity.ok(chat);
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
@@ -195,18 +198,22 @@ public class BoardController {
     }
 
     @GetMapping("/{id}/chat")
-    public ResponseEntity<List<Chat>> getChatMessages(@PathVariable("id") Integer boardId) {
+    public ResponseEntity<List<Message>> getChatMessages(@PathVariable("id") Integer boardId) {
         try {
             // Obtener el Board
             Board board = boardService.getBoardById(boardId)
                     .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
 
             // Obtener los mensajes del chat
-            List<Chat> messages = chatService.getMessagesByBoard(board);
+            List<Message> messages = chatService.getMessagesByBoard(board);
             return ResponseEntity.ok(messages);
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 
+    @GetMapping("/friendsBoard")
+    public ResponseEntity<List<Board>> getFriendsBoards() {
+        return new ResponseEntity<>(boardService.getFriendsBoards(), HttpStatus.OK);
+    }
 }
