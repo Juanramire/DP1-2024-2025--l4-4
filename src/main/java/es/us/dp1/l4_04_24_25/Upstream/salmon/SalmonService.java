@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
@@ -96,24 +97,89 @@ public class SalmonService {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
         int count = salmon.getBoard().getTileCount();
+
+        if (count < 12) {
+            throw new IllegalStateException("El board debe tener al menos 12 losetas para poder mover salmones.");
+        }
+
+        if (destinationTile.getCapacity() <= 0) {
+            throw new IllegalStateException("No pueden haber más salmones en la loseta.");
+        }
+
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
         if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
                     || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)) // Movimiento vertical
-                    && count > 12; 
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+                    if (destinationTile.getType() == TileType.ROCK) {
+                        isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                        
+                        if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                            (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                            throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                        }
+                    };
         } else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
-            isAdjacent = (targetX == 11 && targetY == 1) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 1) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            };
         } else if (salmon.getY() == 1 && salmon.getX() == 11) {
-            isAdjacent = (targetX == 11 && targetY == 0) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 0) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            };
         } else if (salmon.getY() == 0 && salmon.getX() == 11) {
-            isAdjacent = (targetX == 12 && targetY == 1) && count > 12;
+            isAdjacent = (targetX == 12 && targetY == 1) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            };
         } else if (salmon.getY() == 1 && salmon.getX() == 12) {
-            isAdjacent = (targetX == 11 && targetY == 2) && count > 12;
+            isAdjacent = (targetX == 11 && targetY == 2) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+                
+            };
         } else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
                     || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
-                    && count > 12; 
+                    && count >= 12 
+                    && destinationTile.getCapacity() > 0;
+                    if (destinationTile.getType() == TileType.ROCK) {
+                        isAdjacent = isAdjacent && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                        if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                            (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                            throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                        }
+                    };
         }
         return isAdjacent;
     }
@@ -238,25 +304,40 @@ public class SalmonService {
         int targetY = destinationTile.getY();
         int movement = salmon.getPlayer().getMovement();
         int count = salmon.getBoard().getTileCount();
-        boolean isAdjacent;
         boolean isBlocked = false;
         Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
         Tile intermediateTile = getIntermediateTile(originTile, destinationTile);
 
+        if (count < 12) {
+            throw new IllegalStateException("El board debe tener al menos 12 losetas para poder mover ficha.");
+        }
+
+        if (destinationTile.getCapacity() <= 0) {
+            throw new IllegalStateException("No pueden haber más salmones en la loseta.");
+        }
+
         // Los movimientos válidos son aquellos en los que las coordenadas
         // (x, y) de la loseta de destino son adyacentes a las del salmón.
-
         boolean canJump = false;
-        isAdjacent = adyacente(salmon, destinationTile);
         if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9) {
             canJump = false;
         } else if (salmon.getY() == 1 && salmon.getX() == 10) {
             canJump = false;
         } else {
             canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY) // Movimiento horizontal
-                    || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1))
+                    || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) // Movimiento vertical
                     && movement % 5 != 4)
-                    && count > 12; // Movimiento vertical
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+                    if (destinationTile.getType() == TileType.ROCK) {
+                        canJump = canJump && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) - 
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                        if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) - 
+                            (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                            throw new IllegalStateException("En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                        }
+                    };
         }
         if (!canJump) {// Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas
                        // usando para saltar un tronco
@@ -302,7 +383,6 @@ public class SalmonService {
         int targetY = destinationTile.getY();
 
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
-
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
         // Verificar si el salmón puede nadar a la loseta de destino.
@@ -319,6 +399,9 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
+            Board board = salmon.getBoard();
+            board.setSalmonMoved(true);
+            boardService.save(board);
             if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());
             }
@@ -342,6 +425,7 @@ public class SalmonService {
                        */
                     salmonRepository.save(salmon);
                 } else {
+                    destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
             }
@@ -355,7 +439,6 @@ public class SalmonService {
         int targetY = destinationTile.getY();
 
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
-
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
         // Verificar si el salmón puede saltar a la loseta de destino.
@@ -372,6 +455,9 @@ public class SalmonService {
             destino.setCapacity(destino.getCapacity() - 1);
 
             salmonRepository.save(salmon);
+            Board board = salmon.getBoard();
+            board.setSalmonMoved(true);
+            boardService.save(board);
 
             if (player.getMovement() % 5 == 0) {
                 boardService.updateTurno(salmon.getBoard());
@@ -396,6 +482,7 @@ public class SalmonService {
                        */
                     salmonRepository.save(salmon);
                 } else {
+                    destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
             }

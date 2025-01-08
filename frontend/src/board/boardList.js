@@ -67,6 +67,15 @@ export default function BoardList() {
     setMessage,
     setVisible
   );
+  const [currentTurnTile, setCurrentTurnTile] = useFetchState(
+    [],
+    `/api/v1/board/${boardId}/turnoTile`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
+  const [winner, setWinner] = useState(false);
+  console.log(winner)
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
@@ -144,36 +153,6 @@ export default function BoardList() {
         setMessage("Error fetching players." + error);
         setVisible(true);
       });
-  }, [boardId]);
-
-  // Fetch salmons
-  useEffect(() => {
-    if (!initialized) {
-      fetch(`/api/v1/board/${boardId}/initializeSalmones`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${jwt}`,
-          'Content-Type': 'application/json',
-        },
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          if (Array.isArray(data)) {
-            setSalmons(data);
-          } else {
-            setSalmons([]);
-          }
-        })
-        .catch((error) => {
-          setMessage(`Error fetching salmons: ${error.message}`);
-          setVisible(true);
-        });
-    }
   }, [boardId]);
 
   // Función para colocar la tile en el tablero y crearla
@@ -372,7 +351,31 @@ export default function BoardList() {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
-  console.log(salmons);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/board/${boardId}/winner`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch winner");
+          }
+          return response.json();
+        })
+        .then((winner2) => {
+          setWinner(winner2);
+        })
+        .catch((error) => {
+          console.error("Error fetching winner:", error);
+        });
+    }, 1000); // Poll cada 1 segundo
+
+    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+  }, [boardId, board]);
+
   // Polling para obtener los salmones del board
   useEffect(() => {
     const interval = setInterval(() => {
@@ -402,11 +405,11 @@ export default function BoardList() {
   const handleDragStart = (e, tile, columnIndex) => {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
     console.log(tokenService.getUser().username);
-    if (player?.colour !== currentTurn) {
+    /* if (player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
-    }
+    } */
     e.dataTransfer.setData("tileImage", tile.image);
     e.dataTransfer.setData("sourceColumn", columnIndex);
   };
@@ -422,11 +425,11 @@ export default function BoardList() {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
 
     // Verifica si es el turno del jugador actual
-    if (player?.colour !== currentTurn) {
+    /* if (player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
-    }
+    } */
 
     // Verifica si el salmón pertenece al jugador actual (por color)
     if (salmon.player.colour !== player?.colour) {
@@ -451,16 +454,19 @@ export default function BoardList() {
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to update turn");
-        }
-        setCurrentTurn((prevTurn) => (prevTurn + 1) % numberOfPlayers);
-      })
-      .catch((error) => {
+        } return response.json(); 
+      } ).then((response) => {
+        setCurrentTurn(response.turn);
+        setCurrentTurnTile(response.turnTile);
+      }).catch((error) => {
         setMessage("Error updating turn." + error);
         setVisible(true);
       });
   };
-
+  
+  console.log(board)
   return (
+    !winner ? (
     <div className="board-page-container">
       {modal}
       <div className="board-grid">
@@ -511,6 +517,7 @@ export default function BoardList() {
                 points: {players[index].points}
               </p>
               {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
+              {players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>}
             </div>
 
           ))}
@@ -535,7 +542,7 @@ export default function BoardList() {
 
       <div className="text-center mt-3">
 
-        {currentTilceCount >= 13 && (
+        {currentTilceCount >= 12 && (
           <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
             Skip
           </Button>
@@ -549,5 +556,5 @@ export default function BoardList() {
 
       
     </div>
-  );
+  ): <div className="winner">  <h1>El ganador es: {winner.username}</h1> </div>);
 }

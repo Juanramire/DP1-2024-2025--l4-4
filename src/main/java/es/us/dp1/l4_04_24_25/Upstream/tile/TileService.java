@@ -63,7 +63,7 @@ public class TileService {
         save(t4);
 
         Tile t5 = new Tile();
-        t5.setCapacity(board.getMatch().getPlayers().size());
+        t5.setCapacity(0);
         t5.setType(TileType.WATER);
         t5.setImage("/loseta_agua.png");
         t5.setX(0);
@@ -72,7 +72,7 @@ public class TileService {
         save(t5);
 
         Tile t6 = new Tile();
-        t6.setCapacity(board.getMatch().getPlayers().size());
+        t6.setCapacity(0);
         t6.setType(TileType.WATER);
         t6.setImage("/loseta_agua.png");
         t6.setX(0);
@@ -90,7 +90,7 @@ public class TileService {
         save(t7);
 
         Tile t8 = new Tile();
-        t8.setCapacity(board.getMatch().getPlayers().size());
+        t8.setCapacity(0);
         t8.setType(TileType.WATER);
         t8.setImage("/loseta_agua.png");
         t8.setX(0);
