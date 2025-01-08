@@ -65,15 +65,16 @@ public class TileController {
         Player currentPlayer = currentBoard.getMatch().getPlayers().stream().filter(p -> 
                 p.getUser().getId().equals(userService.findCurrentUser().getId())).findFirst().orElseThrow(()-> new AccessDeniedException("No puedes jugar en este tablero"));
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+        
         if(currentBoard.getTileCount()>= 13 && currentBoard.isSalmonMoved() && currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
                 c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) 
                 && currentBoard.getTurnoTile().equals(currentPlayer.getColour())){    
-        if (currentBoard.getTileCount()%3 == 0) {
-            boardService.updateTurnoTile(currentBoard);
-            currentBoard.setSalmonMoved(false);
-        }
+                if (currentBoard.getTileCount()%3 == 0) {
+                    boardService.updateTurnoTile(currentBoard);
+                    currentBoard.setSalmonMoved(false);
+                }
         } else if(currentBoard.getTileCount() >= 13){
-            throw new ErrorTile("Movimiento no permitido, no tienes la ficha de turno");
+            throw new ErrorTile("Tienes que agotar tus movimientos de salmón antes de colocar una loseta");
         }
         else{
             boardService.updateTurno(currentBoard);

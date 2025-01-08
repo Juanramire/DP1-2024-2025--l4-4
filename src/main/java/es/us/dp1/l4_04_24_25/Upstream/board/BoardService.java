@@ -140,6 +140,7 @@ public class BoardService {
     public BoardTurnos updateTurno(Board board) {
         BoardTurnos boardTurnos = new BoardTurnos();
         heronRule(board);
+        
         List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
                 .subList(0, board.getMatch().getPlayers().size()));
         /* board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size())); */

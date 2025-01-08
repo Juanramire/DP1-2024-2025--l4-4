@@ -79,7 +79,7 @@ export default function BoardList() {
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
-  const [currentTilceCount, setCurrentTileCount] = useFetchState(
+  const [currentTileCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
     tokenService.getLocalAccessToken(),
@@ -135,7 +135,7 @@ export default function BoardList() {
         setMessage("Error searching tileStack.");
         setVisible(true);
       });
-  }, [currentTilceCount, boardId]);
+  }, [currentTileCount, boardId]);
 
   // Obtiene los jugadores
   useEffect(() => {
@@ -165,7 +165,7 @@ export default function BoardList() {
     const salmon = e.dataTransfer.getData("salmon");
     console.log(salmon)
     if (!salmon) {
-      const tileCount = currentTilceCount;
+      const tileCount = currentTileCount;
       let setIndex;
       if (rowIndex !== 1) {
         setIndex = Math.floor(tileCount / 3) + 1; // Calcula el índice del conjunto permitido
@@ -213,17 +213,21 @@ export default function BoardList() {
       })
         .then((response) => {
           if (!response.ok) {
-            throw new Error("Failed to create tile");
+            return response.json().then((error) => {
+              throw new Error(error.message || "Failed to create tile");
+            });
           }
-          return response.json();
         })
         .then((data) => {
           console.log("Tile created:", data);
         })
         .catch((error) => {
           console.error("Error creating tile:", error);
-          setMessage("Error creating tile.");
+          setMessage(error.message);
           setVisible(true);
+          setTimeout(() => {
+            window.location.reload(); // Recargar la página después de un retraso
+          }, 3000); // 2000 milisegundos = 2 segundos
         });
 
       // Actualiza la tileStack como usada
@@ -405,11 +409,15 @@ export default function BoardList() {
   const handleDragStart = (e, tile, columnIndex) => {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
     console.log(tokenService.getUser().username);
-    /* if (player?.colour !== currentTurn) {
+    if (currentTileCount <= 12 && player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
-    } */
+    } else if (currentTileCount > 12 && player?.colour !== currentTurnTile) {
+      setMessage("No es tu turno");
+      setVisible(true);
+      return;
+    }
     e.dataTransfer.setData("tileImage", tile.image);
     e.dataTransfer.setData("sourceColumn", columnIndex);
   };
@@ -425,11 +433,11 @@ export default function BoardList() {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
 
     // Verifica si es el turno del jugador actual
-    /* if (player?.colour !== currentTurn) {
+    if (player?.colour !== currentTurn) {
       setMessage("No es tu turno");
       setVisible(true);
       return;
-    } */
+    }
 
     // Verifica si el salmón pertenece al jugador actual (por color)
     if (salmon.player.colour !== player?.colour) {
@@ -542,7 +550,7 @@ export default function BoardList() {
 
       <div className="text-center mt-3">
 
-        {currentTilceCount >= 12 && (
+        {currentTileCount >= 12 && (
           <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
             Skip
           </Button>
