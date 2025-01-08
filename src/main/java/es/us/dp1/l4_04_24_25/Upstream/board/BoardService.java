@@ -212,13 +212,13 @@ public class BoardService {
                 salmon.setImage("/ficharoja_unico.png");
             } else if (salmon.getPlayer().getColour().equals(Colour.GREEN)) {
                 salmon.setImage("/fichaverde_unico.png");
-            } /* else if (player.getColour().equals(Colour.PURPLE)) {
+            } else if (salmon.getPlayer().getColour().equals(Colour.PURPLE)) {
                 salmon.setImage("/fichamorada_unico.png");
-            } else if (player.getColour().equals(Colour.YELLOW)) {
+            } else if (salmon.getPlayer().getColour().equals(Colour.YELLOW)) {
                 salmon.setImage("/fichaamarilla_unico.png");
             } else {
                 salmon.setImage("/fichaorange_unico.png");
-            } */
+            }
             salmonRepository.save(salmon);
         }else{
             tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId())
