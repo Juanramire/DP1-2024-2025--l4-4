@@ -100,6 +100,9 @@ function AppNavbar() {
                 <NavItem className="d-flex">
                     <NavLink style={{ color: "black" }} id="logout" tag={Link} to="/logout">Logout</NavLink>
                 </NavItem>
+                <NavItem>
+                    
+                </NavItem>
             </>
         )
 

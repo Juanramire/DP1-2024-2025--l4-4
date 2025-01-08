@@ -166,7 +166,7 @@ public class BoardController {
         return new ResponseEntity<>(board.getWinner(), HttpStatus.OK);
     }
 
-    @PostMapping("/{id}/chat")
+    @PostMapping("/{id}/sendChat")
     public ResponseEntity<?> sendMessageToChat(
             @PathVariable("id") Integer id,
             @RequestParam("playerId") Integer playerId,

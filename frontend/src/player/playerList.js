@@ -4,7 +4,7 @@ import tokenService from "../services/token.service";
 import { Table, Card, CardBody, Button } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import useFetchState from "../util/useFetchState";
-// import useFetchStateNo from "../util/useFetchStateNo";
+import '../static/css/home/home.css';
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -15,7 +15,6 @@ export default function PlayerList() {
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
-  const [readyPlayers, setReadyPlayers] = useState({}); // Estado para jugadores listos
 
   const [players, setPlayers] = useFetchState(
     [],
@@ -48,14 +47,6 @@ export default function PlayerList() {
         setVisible(true);
       });
   }, [matchId]);
-
-  const handleReady = (playerId) => {
-    // Cambia el estado del jugador a listo
-    setReadyPlayers((prev) => ({
-      ...prev,
-      [playerId]: !prev[playerId], // Alterna el estado (true/false)
-    }));
-  };
 
   const handlePlay = (event) => {
     event.preventDefault();
