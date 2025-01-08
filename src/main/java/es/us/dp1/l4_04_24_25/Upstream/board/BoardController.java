@@ -29,6 +29,7 @@ import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
@@ -79,6 +80,9 @@ public class BoardController {
     @PostMapping("/{id}")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
         Match currentMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
+        currentMatch.setStatus(MatchStatus.PLAYING);
+        matchService.save(currentMatch);
+        
         // Asignar colores a los jugadores
         List<Colour> ls = new ArrayList<>(Arrays.asList(COLOURS).subList(0, currentMatch.getPlayers().size()));
         Random number = new Random(System.nanoTime());

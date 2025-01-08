@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
@@ -160,6 +161,7 @@ public class BoardService {
             }
             if (turno.equals(turnoActual)) {
                 board.getMatch().setFinish(LocalDateTime.now());
+                board.getMatch().setStatus(MatchStatus.FINISHED);
                 board.setWinner(board.getMatch().getPlayers().stream().max(Comparator.comparing(Player::getPoints)).get().getUser());
                 break;
             }

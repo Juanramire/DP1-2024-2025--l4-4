@@ -90,7 +90,7 @@ public class MatchController {
         Match mToUpdate = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
         
         // Asegurarse de copiar el número de jugadores en el objeto a actualizar
-        BeanUtils.copyProperties(m, mToUpdate, "id", "players", "user", "code", "finish", "numberOfPlayers", "name");
+        BeanUtils.copyProperties(m, mToUpdate, "id", "players", "user", "code", "finish", "numberOfPlayers", "name", "status");
         matchService.save(mToUpdate);
         return ResponseEntity.noContent().build();
     }
@@ -137,6 +137,17 @@ public class MatchController {
     //Para unirse a un juego:
     @PostMapping("/{matchId}/join")
     public ResponseEntity<String> joinMatch(@PathVariable("matchId") Integer id) {
+        Match match = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
+
+        if(match.getFinish() != null) {
+            throw new IllegalStateException("Partida ya terminada.");
+        } else if(match.getStart() != null) {
+            throw new IllegalStateException("Partida ya empezada.");
+        }
+
+        match.setStatus(MatchStatus.WAITING);
+        matchService.save(match);
+
         User currentUser = userService.findCurrentUser();
         int playerIndex = matchService.findPlayersByMatchId(id).size(); // Obtener el índice del jugador basado en el número de jugadores actuales
         matchService.addPlayerToMatch(id, currentUser, playerIndex); 

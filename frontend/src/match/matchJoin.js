@@ -58,13 +58,14 @@ export default function JoinMatch() {
         if (response.ok) {
           navigate(`/matches/${matchId}/players`);
         } else {
-          setMessage("Invalid! Please check and try again.");
-          setVisible(true);
+          return response.json().then((error) => {
+            throw new Error(error.message || "Failed to Join");
+          });
         }
       })
       .catch((error) => {
         console.error("Error joining match:", error);
-        setMessage("There was an error joining the match.");
+        setMessage(error.message);
         setVisible(true);
       });
   };
