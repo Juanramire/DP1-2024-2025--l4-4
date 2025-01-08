@@ -19,16 +19,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import es.us.dp1.l4_04_24_25.Upstream.chat.Chat;
+import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
-import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -41,16 +43,18 @@ import jakarta.validation.Valid;
 @SecurityRequirement(name = "bearerAuth")
 public class BoardController {
 
-    private final BoardService boardService;
-    private final MatchService matchService;
-    private final TileService tileService;
+    private  BoardService boardService;
+    private  MatchService matchService;
+    private  TileService tileService;
+    private ChatService chatService;
    
 
     @Autowired
-    public BoardController(BoardService boardService, MatchService matchService, TileService tileService) {    
+    public BoardController(BoardService boardService, MatchService matchService, TileService tileService, ChatService chatService) {    
         this.boardService = boardService;
         this.matchService = matchService;
         this.tileService = tileService;
+        this.chatService = chatService;
     }
 
     @GetMapping
@@ -160,6 +164,45 @@ public class BoardController {
     public ResponseEntity<User> getWinner (@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return new ResponseEntity<>(board.getWinner(), HttpStatus.OK);
+    }
+
+    @PostMapping("/{id}/chat")
+    public ResponseEntity<?> sendMessageToChat(
+            @PathVariable("id") Integer id,
+            @RequestParam("playerId") Integer playerId,
+            @RequestParam("message") String message) {
+        try {
+            // Obtener el Board y el Player
+            Board board = boardService.getBoardById(id)
+                    .orElseThrow(() -> new ResourceNotFoundException("Board", "id",id));
+            Player player = board.getMatch().getPlayers().stream()
+                    .filter(p -> p.getId().equals(playerId))
+                    .findFirst()
+                    .orElseThrow(() -> new ResourceNotFoundException("Player", "id", playerId));
+
+            // Guardar el mensaje en el chat
+            Chat chat = chatService.saveMessage(board, player, message);
+            return ResponseEntity.ok(chat);
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error sending message.");
+        }
+    }
+
+    @GetMapping("/{id}/chat")
+    public ResponseEntity<List<Chat>> getChatMessages(@PathVariable("id") Integer boardId) {
+        try {
+            // Obtener el Board
+            Board board = boardService.getBoardById(boardId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Board", "id", boardId));
+
+            // Obtener los mensajes del chat
+            List<Chat> messages = chatService.getMessagesByBoard(board);
+            return ResponseEntity.ok(messages);
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
     }
 
 }
