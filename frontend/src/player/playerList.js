@@ -27,8 +27,6 @@ export default function PlayerList() {
   const currentUser = tokenService.getUser();
   const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
 
-  
-
   useEffect(() => {
     fetch(`/api/v1/matches/${matchId}`, {
       headers: {

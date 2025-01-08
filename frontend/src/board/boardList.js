@@ -227,7 +227,7 @@ export default function BoardList() {
           setVisible(true);
           setTimeout(() => {
             window.location.reload(); // Recargar la página después de un retraso
-          }, 3000); // 2000 milisegundos = 2 segundos
+          }, 3000); // 3000 milisegundos = 3 segundos
         });
 
       // Actualiza la tileStack como usada
