@@ -445,8 +445,11 @@ public class SalmonService {
         if (canJumpToTile(salmon, destinationTile)) {
             Player player = salmon.getPlayer();
             Integer mult = salmon.isPair() ? 2 : 1;
-            player.setPoints(player.getPoints() + mult * Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
-                    - mult * Tile.getPuntos(salmon.getX(), salmon.getY()));
+            player.setPoints(player.getPoints() + Tile.getPuntos(destinationTile.getX(), destinationTile.getY())
+                    - Tile.getPuntos(salmon.getX(), salmon.getY()));
+            if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()).equals(1)) {
+                player.setPoints(player.getPoints() + (mult));
+            }
             playerService.save(player);
             setJump(salmon, destinationTile);
             player.setMovement(salmon.getPlayer().getMovement() + 2);
