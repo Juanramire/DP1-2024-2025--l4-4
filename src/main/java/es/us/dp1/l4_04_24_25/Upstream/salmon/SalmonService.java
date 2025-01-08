@@ -107,7 +107,7 @@ public class SalmonService {
             throw new IllegalStateException("No pueden haber más salmones en la loseta.");
         }
         if(salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
-        c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get())) {
+        c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get()) && salmon.getBoard().getTileCount() < 29) {
             throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
         }
         // Los movimientos válidos son aquellos en los que las coordenadas
@@ -320,7 +320,7 @@ public class SalmonService {
             throw new IllegalStateException("No pueden haber más salmones en la loseta.");
         }
         if(salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
-        c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get())) {
+        c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get()) && count < 29) {
             throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
         }
         // Los movimientos válidos son aquellos en los que las coordenadas
