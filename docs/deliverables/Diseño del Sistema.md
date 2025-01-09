@@ -647,8 +647,7 @@ Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findA
 Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
 
 ### Refactorización 3: 
-En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
-
+En esta refactorización la función comprueba si la loseta destino es adyacente a la que actualmente se encuentra el salmón. También afecta a las refactorizaciones 4 y 5.
 #### Estado inicial del código
 ```  
 @Transactional
@@ -801,13 +800,11 @@ En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a o
     }
 ```
 #### Problema que nos hizo realizar la refactorización
-Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+Repetición de código y legibilidad.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
-Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
-
+Mayor claridad y cohesión.
 ### Refactorización 4: 
-En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
-
+En esta refactorización la función comprueba que un salmón pueda nadar a una loseta.
 #### Estado inicial del código
 ```
 @Transactional
