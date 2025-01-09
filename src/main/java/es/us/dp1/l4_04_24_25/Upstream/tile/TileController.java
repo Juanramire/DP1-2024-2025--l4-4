@@ -66,8 +66,8 @@ public class TileController {
                 p.getUser().getId().equals(userService.findCurrentUser().getId())).findFirst().orElseThrow(()-> new AccessDeniedException("No puedes jugar en este tablero"));
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
         
-        if(currentBoard.getTileCount()>= 13 && currentBoard.isSalmonMoved() && currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
-                c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) 
+        if(currentBoard.getTileCount()>= 13 && currentBoard.getTileCount() <30 && currentBoard.isSalmonMoved() && (currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
+                c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) || currentBoard.getRoundPass()) 
                 && currentBoard.getTurnoTile().equals(currentPlayer.getColour())){    
                 if (currentBoard.getTileCount()%3 == 0) {
                     boardService.updateTurnoTile(currentBoard);

@@ -50,4 +50,8 @@ public class Board extends BaseEntity {
 
     @ManyToOne
     private User winner;
+
+    Boolean roundPass = false;
+
+
 }
