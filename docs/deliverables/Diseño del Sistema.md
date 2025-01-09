@@ -646,4 +646,468 @@ Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findA
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
 Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
 
-    
+### Refactorización 3: 
+En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
+
+#### Estado inicial del código
+```  
+@Transactional
+    public boolean adyacente(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
+
+        boolean isAdjacent = false;
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+        int count = salmon.getBoard().getTileCount();
+
+        if (count < 12) {
+            throw new IllegalStateException("El board debe tener al menos 12 losetas para poder mover salmones.");
+        }
+
+        if (destinationTile.getCapacity() <= 0) {
+            throw new IllegalStateException("No pueden haber más salmones en la loseta.");
+        }
+        if (salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
+                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get())
+                && count < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
+        // Los movimientos válidos son aquellos en los que las coordenadas
+        // (x, y) de la loseta de destino son adyacentes a las del salmón.
+        if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
+                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)) // Movimiento vertical
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+            ;
+        } else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
+            isAdjacent = (targetX == 11 && targetY == 1) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+            ;
+        } else if (salmon.getY() == 1 && salmon.getX() == 11) {
+            isAdjacent = (targetX == 11 && targetY == 0) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+            ;
+        } else if (salmon.getY() == 0 && salmon.getX() == 11) {
+            isAdjacent = (targetX == 12 && targetY == 1) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+            ;
+        } else if (salmon.getY() == 1 && salmon.getX() == 12) {
+            isAdjacent = (targetX == 11 && targetY == 2) && count >= 12 && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+
+        } else {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
+                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                isAdjacent = isAdjacent
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+            
+        }
+        return isAdjacent;
+    }
+```
+#### Estado del código refactorizado
+##### SalmonService
+```
+ @Transactional
+    public boolean adyacente(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
+
+        boolean isAdjacent = false;
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+        // Los movimientos válidos son aquellos en los que las coordenadas
+        // (x, y) de la loseta de destino son adyacentes a las del salmón.
+        if (salmon.getY() == 1 && salmon.getX() != 11 && salmon.getX() != 12) {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
+                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() == targetX)); // Movimiento vertical
+        } else if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 10) {
+            isAdjacent = (targetX == 11 && targetY == 1);
+        } else if (salmon.getY() == 1 && salmon.getX() == 11) {
+            isAdjacent = (targetX == 11 && targetY == 0);
+        } else if (salmon.getY() == 0 && salmon.getX() == 11) {
+            isAdjacent = (targetX == 12 && targetY == 1);
+        } else if (salmon.getY() == 1 && salmon.getX() == 12) {
+            isAdjacent = (targetX == 11 && targetY == 2);
+
+        } else {
+            isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
+                    || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)); // Movimiento
+                                                                                                   // vertical
+
+        }
+        return isAdjacent;
+    }
+```
+#### Problema que nos hizo realizar la refactorización
+Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+#### Ventajas que presenta la nueva versión del código respecto de la versión original
+Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
+
+### Refactorización 4: 
+En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
+
+#### Estado inicial del código
+```
+@Transactional
+    public boolean canSwimToTile(Salmon salmon, Tile destinationTile) {
+        Integer count = salmon.getBoard().getTileCount();
+        // Comprobación de si la loseta de destino es adyacente
+        boolean isAdjacent = adyacente(salmon, destinationTile);
+        boolean isBlocked = false;
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
+        if ((destinationTile.getType() == TileType.BEAR && isAdjacent) || destinationTile.getType() == TileType.WATERFALL) {
+            isBlocked = isBlockedByTrunk(destinationTile, salmon.getX(), salmon.getY());
+        }
+        if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()) > 1) {
+            throw new IllegalStateException("No puedes nadar a una loseta del desove.");
+        }
+        if (originTile != null && !isBlocked && isAdjacent) { // Si el movimiento ya no es válido no compruebo si está
+                                                              // bloqueado
+            if (originTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL) {
+                isBlocked = isBlockedInsedeTrunk(originTile, destinationTile);
+            }
+        }
+        if (isBlocked) {
+            isAdjacent = false;
+        }
+        if ((salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
+                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get() )|| salmon.getBoard().getRoundPass())
+                && count < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
+        
+        return isAdjacent;
+    }
+```
+#### Estado del código refactorizado
+##### SalmonService
+```
+ @Transactional
+    public boolean isCapacitable(Tile destinationTile, Salmon salmon) {
+        int capacity = destinationTile.getCapacity();
+        boolean res = true;
+        if (capacity <= 0) {
+            throw new IllegalStateException("No pueden haber más salmones en la loseta.");
+        }
+        if (destinationTile.getType() == TileType.ROCK) {
+            res = capacity > (salmon.getBoard().getMatch().getPlayers().size()) -
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+            if (capacity <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                    (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                throw new IllegalStateException(
+                        "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+            }
+        }
+        return res;
+    }
+
+    @Transactional
+    public void losetasSinColocar(Salmon salmon) {
+        Integer count = salmon.getBoard().getTileCount();
+        if ((salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
+                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get())
+                || salmon.getBoard().getRoundPass())
+                && count < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
+    }
+
+    @Transactional
+    public void conteoMasQueDoce(int count) {
+        if (count < 12) {
+            throw new IllegalStateException("El board debe tener al menos 12 losetas para poder mover salmones.");
+        }
+    }
+
+    @Transactional
+    public boolean canSwimToTile(Salmon salmon, Tile destinationTile) {
+        Integer count = salmon.getBoard().getTileCount();
+        // Comprobación de si la loseta de destino es adyacente
+        boolean isAdjacent = adyacente(salmon, destinationTile);
+        boolean isBlocked = false;
+        losetasSinColocar(salmon);// Compruebo si se han colocado las losetas
+        conteoMasQueDoce(count);// Compruebo si hay más de 12 losetas
+        if (!isCapacitable(destinationTile, salmon)) { // Si la capacidad no es válida no puede nadar
+            isAdjacent = false;
+        }
+
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
+        if ((destinationTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL)
+                && isAdjacent) {
+            isBlocked = isBlockedByTrunk(destinationTile, salmon.getX(), salmon.getY());
+        }
+        if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()) > 1) {
+            throw new IllegalStateException("No puedes nadar a una loseta del desove.");
+        }
+        if (originTile != null && !isBlocked && isAdjacent) { // Si el movimiento ya no es válido no compruebo si está
+                                                              // bloqueado
+            if (originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL) {
+                isBlocked = isBlockedInsedeTrunk(originTile, destinationTile);
+            }
+        }
+        if (isBlocked) {
+            isAdjacent = false;
+        }
+
+        return isAdjacent;
+    }
+```
+#### Problema que nos hizo realizar la refactorización
+Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+#### Ventajas que presenta la nueva versión del código respecto de la versión original
+Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
+
+### Refactorización 5: 
+En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
+
+#### Estado inicial del código
+```
+@Transactional
+public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+        int movement = salmon.getPlayer().getMovement();
+        int count = salmon.getBoard().getTileCount();
+        boolean isBlocked = false;
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
+        Tile intermediateTile = getIntermediateTile(originTile, destinationTile);
+
+        if (count < 12) {
+            throw new IllegalStateException("El board debe tener al menos 12 losetas para poder mover ficha.");
+        }
+        if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()) > 1) {
+            throw new IllegalStateException("No puedes nadar a una loseta del desove.");
+        }
+        if (destinationTile.getCapacity() <= 0) {
+            throw new IllegalStateException("No pueden haber más salmones en la loseta.");
+        }
+        if ((salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
+                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get() )|| salmon.getBoard().getRoundPass())
+                && count < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
+        // Los movimientos válidos son aquellos en los que las coordenadas
+        // (x, y) de la loseta de destino son adyacentes a las del salmón.
+        boolean canJump = false;
+        if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9) {
+            canJump = false;
+        } else if (salmon.getY() == 1 && salmon.getX() == 10) {
+            canJump = false;
+        } else {
+            canJump = (((salmon.getX() - targetX == -2 && salmon.getY() == targetY) // Movimiento horizontal
+                    || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)) // Movimiento vertical
+                    && movement % 5 != 4)
+                    && count >= 12
+                    && destinationTile.getCapacity() > 0;
+            if (destinationTile.getType() == TileType.ROCK) {
+                canJump = canJump
+                        && destinationTile.getCapacity() > (salmon.getBoard().getMatch().getPlayers().size()) -
+                                (salmon.getBoard().getMatch().getPlayers().size() - 1);
+
+                if (destinationTile.getCapacity() <= (salmon.getBoard().getMatch().getPlayers().size()) -
+                        (salmon.getBoard().getMatch().getPlayers().size() - 1)) {
+                    throw new IllegalStateException(
+                            "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
+                }
+            }
+            ;
+        }
+        if (!canJump) {// Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas
+                       // usando para saltar un tronco, en ese caso tienes que poder saltar
+            if (destinationTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL) {
+                isBlocked = isBlockedByTrunk(destinationTile, salmon.getX(), salmon.getY());
+                if (originTile != null && !isBlocked) { // Si el movimiento ya no es válido no compruebo si
+                                                        // está bloqueado
+                    if (originTile.getType() == TileType.BEAR) {
+                        isBlocked = isBlockedInsedeTrunk(originTile, destinationTile);
+                    }
+                }
+            }
+            if (isBlocked) {
+                canJump = true;
+            }
+        } else if (intermediateTile != null) { // Compruebo que en el salto no haya una loseta intermedia en la que sus
+                                               // troncos me impidan el paso
+            if (destinationTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL) {
+                isBlocked = isBlockedByTrunk(destinationTile, intermediateTile.getX(), intermediateTile.getY());
+                if (originTile != null && !isBlocked) { // Si el movimiento ya no es válido no compruebo si
+                                                        // está bloqueado
+                    if (originTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL) {
+                        isBlocked = isBlockedInsedeTrunk(originTile, intermediateTile);
+                    }
+                }
+            }
+            if ((intermediateTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL)
+                    && !isBlocked) {// si ya esta bloqueado no lo compruebo
+                if (isBlockedByTrunk(intermediateTile, salmon.getX(), salmon.getY())) {
+                    canJump = false;
+                } else if (isBlockedInsedeTrunk(intermediateTile, destinationTile)) {
+                    canJump = false;
+                }
+            }
+            if (isBlocked) {
+                canJump = false;
+            }
+        }
+
+        return canJump;
+    }
+```
+#### Estado del código refactorizado
+##### SalmonService
+```
+ @Transactional
+    public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
+        // Comprobación de si la loseta de destino es adyacente
+        int targetX = destinationTile.getX();
+        int targetY = destinationTile.getY();
+        int movement = salmon.getPlayer().getMovement();
+        int count = salmon.getBoard().getTileCount();
+        boolean isBlockedDestination = false;
+        boolean isBlockedOrigin = false;
+        Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
+        Tile intermediateTile = getIntermediateTile(originTile, destinationTile);
+        boolean distanciaValida = false;
+        boolean canJump = true;
+        boolean isAdjacent;
+        if (!isCapacitable(destinationTile, salmon)) { // Si la capacidad no es válida no puede saltar
+            canJump = false;
+        }
+        losetasSinColocar(salmon);// Compruebo si se han colocado las losetas
+        conteoMasQueDoce(count);// Compruebo si hay más de 12 losetas
+        isAdjacent = adyacente(salmon, destinationTile);
+        if (movement % 5 == 4) {
+            throw new IllegalStateException("No tienes suficientes movimientos para saltar");
+        }
+
+        if (Tile.getPuntos(destinationTile.getX(), destinationTile.getY()) > 1) {
+            throw new IllegalStateException("No puedes nadar a una loseta del desove.");
+        }
+
+        // Los movimientos válidos son aquellos en los que las coordenadas
+        // (x, y) de la loseta de destino son adyacentes a las del salmón.
+        // Movimiento vertical
+
+        if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9) {
+            canJump = false;
+        } else if (salmon.getY() == 1 && salmon.getX() == 10) {
+            canJump = false;
+        } else {
+            distanciaValida = ((salmon.getX() - targetX == -2 && salmon.getY() == targetY) // Movimiento horizontal
+                    || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)); // Movimiento
+                                                                                                   // vertical
+        }
+
+        if (isAdjacent) {// Comprobamos si no estas usando el salto para desplazar dos, si no si lo estas
+                         // usando para saltar un tronco, en ese caso tienes que poder saltar
+            if (destinationTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL) {
+                isBlockedDestination = isBlockedByTrunk(destinationTile, salmon.getX(), salmon.getY());
+            }
+            if (originTile != null) { // Si el movimiento ya no es válido no compruebo si
+                                                    // está bloqueado
+                if (originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL) {
+                    isBlockedOrigin = isBlockedInsedeTrunk(originTile, destinationTile);
+                }
+            }
+
+            if (!(isBlockedDestination && isBlockedOrigin) && (isBlockedDestination || isBlockedOrigin)) {
+                distanciaValida = true;
+            }
+        } else if (intermediateTile != null && canJump) { // Compruebo que en el salto no haya una loseta intermedia en
+                                                          // la que sus
+            // troncos me impidan el paso
+            if (destinationTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL) {
+                if (isBlockedByTrunk(destinationTile, intermediateTile.getX(), intermediateTile.getY())) {
+                    canJump = false;
+                }
+                if (originTile != null && !canJump) { // Si el movimiento ya no es válido no compruebo si
+                                                        // está bloqueado
+                    if (originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL) {
+                        if (isBlockedInsedeTrunk(originTile, intermediateTile)) {
+                            canJump = false;
+                        }
+                    }
+                }
+            }
+            if ((intermediateTile.getType() == TileType.BEAR || intermediateTile.getType() == TileType.WATERFALL)
+                    && canJump) {// si ya esta bloqueado no lo compruebo
+                if (isBlockedByTrunk(intermediateTile, salmon.getX(), salmon.getY())) {// Compruebo si la loseta
+                                                                                       // intermedia me bloquea
+                    canJump = false;
+                } else if (isBlockedInsedeTrunk(intermediateTile, destinationTile)) {
+                    canJump = false;
+                }
+            }
+        }
+        return canJump && distanciaValida; // canJump comprueba que no haya ninguna regla de negocio que te impida el
+                                           // salto y distanciaValida que la distancia sea la correcta
+    }
+```
+#### Problema que nos hizo realizar la refactorización
+Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+#### Ventajas que presenta la nueva versión del código respecto de la versión original
+Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
