@@ -101,7 +101,8 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 *- Mockup de la interfaz de usuario H5*
 
 
-![image](https://github.com/user-attachments/assets/ef5e8b78-4747-416d-99c3-dc0f8c337136)
+![image](https://github.com/user-attachments/assets/c348bd05-aad6-4f58-bb94-1933272b9b6c)
+
 
 
 
