@@ -593,8 +593,11 @@ public class SalmonService {
                                     desoveCoordenadas.get(index).y(), s.getBoard().getId());
                             Tile desove2 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index + 1).x(),
                                     desoveCoordenadas.get(index + 1).y(), s.getBoard().getId());
+                            s.getPlayer().setPoints(s.getPlayer().getPoints() + Tile.getPuntos(desove2.getX(), desove2.getY())
+                            - Tile.getPuntos(desove1.getX(), desove1.getY()));
                             desove1.getSalmons().remove(s);
                             desove2.getSalmons().add(s);
+                            playerService.save(s.getPlayer());
                             tileService.save(desove1);
                             tileService.save(desove2);
                             s.setX(desoveCoordenadas.get(index + 1).x());
@@ -697,8 +700,12 @@ public class SalmonService {
                                     desoveCoordenadas.get(index).y(), s.getBoard().getId());
                             Tile desove2 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index + 1).x(),
                                     desoveCoordenadas.get(index + 1).y(), s.getBoard().getId());
+                            
+                            s.getPlayer().setPoints(s.getPlayer().getPoints() + Tile.getPuntos(desove2.getX(), desove2.getY())
+                            - Tile.getPuntos(desove1.getX(), desove1.getY()));
                             desove1.getSalmons().remove(s);
                             desove2.getSalmons().add(s);
+                            playerService.save(s.getPlayer());
                             tileService.save(desove1);
                             tileService.save(desove2);
                             s.setX(desoveCoordenadas.get(index + 1).x());
