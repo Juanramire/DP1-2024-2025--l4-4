@@ -15,7 +15,7 @@ export default function PlayerList() {
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
-
+  const [userName, setUserName] = useState('');
   const [players, setPlayers] = useFetchState(
     [],
     `/api/v1/matches/${matchId}/players`,
@@ -48,7 +48,7 @@ export default function PlayerList() {
 
   const handlePlay = (event) => {
     event.preventDefault();
-    
+
     // Crear el board en la base de datos a partir del matchId de la URL (createBoard del BoardController) asociandole un color random a cada player
     fetch(`/api/v1/board/${matchId}`, {
       method: "POST",
@@ -113,7 +113,7 @@ export default function PlayerList() {
           .catch((error) => {
             setMessage("Error updating match." + error);
             setVisible(true);
-          });     
+          });
       })
       .catch((error) => {
         setMessage("Error creating board." + error);
@@ -130,7 +130,7 @@ export default function PlayerList() {
           Authorization: `Bearer ${jwt}`,
         },
       })
-        .then((response) => response.json()) 
+        .then((response) => response.json())
         .then((status) => {
           if (status) {  // Aquí `status` es directamente el valor true o false
             // Si el estado es true, detiene el polling
@@ -143,10 +143,10 @@ export default function PlayerList() {
             })
               .then((response) => {
                 if (!response.ok) {
-                  
+
                   throw new Error("Failed to fetch board by match ID");
                 }
-                return response.json(); 
+                return response.json();
               })
               .then((board) => {
                 const storedBoardId = board.id; // Obtiene el ID del tablero
@@ -169,7 +169,34 @@ export default function PlayerList() {
     // Limpia el intervalo cuando el componente se desmonte
     return () => clearInterval(interval);
   }, [matchId, navigate]); // Dependencias del useEffect: se ejecuta cuando matchId o navigate cambian
-  
+
+  const handleAddInvitation = async () => {
+    if (!userName.trim()) {
+        setMessage('Por favor, introduce el nombre del amigo.');
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/v1/users/matchInvitation/${userName}/${matchId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${jwt}`,
+            },
+        });
+
+        if (response.ok) {
+            setMessage(`Amigo ${userName} agregado exitosamente.`);
+            setUserName(''); // Limpia el input
+
+        } else {
+            const errorData = await response.text();
+            setMessage(`Error: ${errorData}`);
+        }
+    } catch (error) {
+        setMessage('Error al conectar con el servidor.');
+    }
+};
 
   return (
     <div className="matchList-page-container">
@@ -192,11 +219,25 @@ export default function PlayerList() {
           </CardBody>
         </Card>
         <div className="text-center mt-3">
-{/*           {players.length === matches.numberOfPlayers && (
- */}            <Button size= 'lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handlePlay}>
+          {/*           {players.length === matches.numberOfPlayers && (
+ */}           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+            <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handlePlay}>
               Play
             </Button>
-{/*           )}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <Button size='lg' style={{ backgroundColor: 'purple', borderColor: 'purple' }} onClick={handleAddInvitation}>
+                Invite Friends
+              </Button>
+              <input
+                type="text"
+                placeholder="Nombre del amigo"
+                onChange={(e) => setUserName(e.target.value)}
+                value={userName}
+                style={{ width: '100%', borderRadius: '5px', padding: '5px' }}
+              />
+            </div>
+          </div>
+          {/*           )}
  */}    </div>
       </div>
     </div>

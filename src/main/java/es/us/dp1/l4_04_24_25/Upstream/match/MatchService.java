@@ -55,7 +55,7 @@ public class MatchService {
 
 
     @Transactional
-    public void addPlayerToMatch(Integer matchId, User user, int playerIndex) {
+    public void addPlayerToMatch(Integer matchId, User user, Integer playerIndex) {
         Match match = matchRepository.findById(matchId)
             .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
 

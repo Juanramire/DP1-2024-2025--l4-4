@@ -56,12 +56,36 @@ public class FriendController {
         return new ResponseEntity<>(friendService.findInvitations(), HttpStatus.OK);
     }
 
+    @GetMapping("/matchInvitation")
+    public ResponseEntity<List<MatchInvitation>> getMatchInvitations() {
+        return new ResponseEntity<>(friendService.findMatchInvitations(), HttpStatus.OK);
+    }
+
     @PostMapping("/friends/{userName}")
     public ResponseEntity<Void> createReq (@PathVariable("userName") String userName) {
         friendService.createRequest(userName);
         return ResponseEntity.ok().build();
     } 
 
+    @PostMapping("/matchInvitation/{userName}/{matchId}")
+    public ResponseEntity<Void> createMatchReq (@PathVariable("userName") String userName, @PathVariable("matchId") Integer matchId) {
+        friendService.createMatchRequest(userName, matchId);
+        return ResponseEntity.ok().build();
+    } 
+
+    @PostMapping("/matchInvitation/{matchInvitationId}")
+    public ResponseEntity<Void> addMatchInvitation(@PathVariable("matchInvitationId") Integer invitationId) {
+        friendService.acceptMatchInvitation(invitationId);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/matchInvitation/{matchInvitationId}")
+    public ResponseEntity<Void> deleteMatchInvitation(@PathVariable("matchInvitationId") Integer invitationId) {
+        friendService.declineMatchInvitation(invitationId);
+        return ResponseEntity.ok().build();
+    }
+
+    
 
 
 
