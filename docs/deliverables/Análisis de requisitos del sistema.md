@@ -216,7 +216,7 @@ Como jugador quiero ver el nombre de los jugadores con los que jugaré la partid
 Como creador de la partida quiero que me aparezca un botón de play para iniciar la partida cuando quiera.
 
 
-*- Mockup de la interfaz de usuario H18, H19, H20, H21*
+*- Mockup de la interfaz de usuario H18, H19*
 
 
 ![image](https://github.com/user-attachments/assets/74912709-b09c-4765-b53d-96b4d02ba2b7)
