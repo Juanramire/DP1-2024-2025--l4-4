@@ -95,8 +95,7 @@ public class SalmonService {
 
     @Transactional
     public boolean adyacente(Salmon salmon, Tile destinationTile) {
-        // Comprobación de si la loseta de destino es adyacente y todo lo necesario para
-        // nadar
+        // Comprobación de si la loseta de destino es adyacente
 
         boolean isAdjacent = false;
         int targetX = destinationTile.getX();
