@@ -48,6 +48,16 @@ export default function BoardList({Spectator}) {
     setMessage,
     setVisible
   );
+
+  const player = players.find(player => player.user.username === tokenService.getUser().username);
+  const [movimientos, setMovimientos] = useFetchState(
+    [],
+    player ? `/api/v1/players/${player.id}/movement` : null,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
+
   const [currentTurnTile, setCurrentTurnTile] = useFetchState(
     [],
     `/api/v1/board/${boardId}/turnoTile`,
@@ -458,6 +468,13 @@ export default function BoardList({Spectator}) {
     !winner ? (
     <div className="board-page-container">
       {modal}
+
+      <div className="chat-game-button"><Chat/></div>
+
+      <div className="movimientos-window">
+        <ul className="movimientos-list">Movimientos: {movimientos}</ul>
+      </div>
+
       <div className="board-grid">
         {board.map((row, rowIndex) => (
           <div key={rowIndex} className="board-row">
@@ -493,6 +510,28 @@ export default function BoardList({Spectator}) {
             ))}
           </div>
         ))}
+      </div>
+
+      <div className="tile-stack">
+        <div className="leave-game-button"><BotonAbandonar/></div>
+  
+        <canvas ref={ref} style={{ display: "none" }}></canvas>
+        <img
+          key={tileStack.id}
+          src={tileStack.image}
+          alt="TileStack"
+          draggable = {!spectator}
+          onDragStart={(e) => handleDragStart(e, tileStack)}
+          className="tile-stack-image"
+        style={{ rotate: `${angulo}deg` }}
+        />
+        <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
+
+        {currentTileCount >= 12 && (
+          <button className="Skip-button" onClick={handleupdateTurn}>
+            Skip
+          </button>
+        )}
 
         {/* Renderizamos los jugadores con los colores*/}
         <div className="player-list">
@@ -513,38 +552,6 @@ export default function BoardList({Spectator}) {
           ))}
         </div>
       </div>
-
-      <div className="tile-stack">
-        <canvas ref={ref} style={{ display: "none" }}></canvas>
-        <img
-          key={tileStack.id}
-          src={tileStack.image}
-          alt="TileStack"
-          draggable = {!spectator}
-          onDragStart={(e) => handleDragStart(e, tileStack)}
-          className="tile-image"
-        style={{ rotate: `${angulo}deg` }}
-        />
-        {  <div >
-          <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
-        </div> }
-      </div>
-
-      <div className="text-center mt-3">
-
-        {currentTileCount >= 12 && (
-          <Button size='lg' style={{marginBottom:110, backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handleupdateTurn}>
-            Skip
-          </Button>
-        )}
-      </div>
-      <div className="leave-game-button" style={{ marginTop: "100px", marginRight: "100px",textAlign: "center" }}> <BotonAbandonar /> </div>
-
-      
-      <div className="chat-game-button"><Chat/></div>
-       
-
-      
     </div>
   ): <div className="winner">  <h1>El ganador es: {winner.username}</h1> </div>);
 }

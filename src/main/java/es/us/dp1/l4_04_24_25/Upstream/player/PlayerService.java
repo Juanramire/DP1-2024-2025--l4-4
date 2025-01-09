@@ -1,7 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.player;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,5 +37,10 @@ public class PlayerService {
     @Transactional(readOnly = true)
     public Player getPlayerById(Integer id){
         return playerRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("player", "id", id));
+    }
+
+    @Transactional(readOnly = true)
+    public int getMovementByPlayerId(Integer id){
+        return playerRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("player", "id", id)).getMovement();
     }
 }

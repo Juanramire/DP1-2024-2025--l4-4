@@ -10,24 +10,24 @@
   background-size: cover;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 10px;
   overflow: auto; /* Permite scroll si el tablero es más grande */
   width: 100%;
   height: 100%;
 }
 
 .board-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  display: block; /*Obliga a que se vea el tablero entero sin cortes*/
-  gap: 1px;
-  margin: 0 auto;
-  max-width: 100%; /* Limita el tamaño para que no desborde */
-  overflow: auto; /* Permite scroll horizontal si es necesario */
-  padding: 0;
-  transform: scale(1); /* Escalado opcional */
-  transform-origin: top left;
+  position: absolute; /* Posición absoluta para mayor control */
+  left: 0; /* Alineado al borde izquierdo */
+  width: 80%; /* Ocupa el 80% del ancho de la pantalla */
+  display: block; /* Activa flexbox para organizar el contenido */
+  flex-direction: column; /* Organización vertical */
+  align-items: center; /* Centrado horizontal de los elementos internos */
+  justify-content: center; /* Centrado vertical de los elementos internos */
+  gap: 1px; /* Espaciado entre elementos */
+  overflow: auto; /* Permite desplazamiento si el contenido excede */
+  padding: 10px; /* Añade un margen interno */
+  margin-bottom: 20px; /* Margen adicional en la parte inferior */
 }
 
 .board-row {
@@ -59,10 +59,13 @@
 
 .player-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* Mantiene los elementos en una sola fila */
   gap: 10px;
-  margin-top: 30px;
-  justify-content: center;
+  position: absolute; /* Posiciona el contenedor de manera absoluta */
+  bottom: 20px; /* Ubica el contenedor cerca de la parte inferior */
+  left: 10;
+  right: 5%;
+  justify-content: center; /* Centra los elementos horizontalmente */
 }
 
 .player-card {
@@ -143,21 +146,88 @@
   background-repeat: no-repeat;
 }
 
+.leave-game-button {
+  width: 150px;
+  height: 70px;
+  background-color: #ff0000; /* Color rojo */
+  color: white; /* Color del texto */
+  border: none; /* Sin bordes */
+  border-radius: 5px; /* Bordes redondeados */
+  text-align: center; /* Centra el texto horizontalmente */
+  font-size: 16px; /* Ajusta el tamaño de la fuente */
+  line-height: 1; /* Asegura que el texto no se salga verticalmente */
+  padding: 0; /* Elimina márgenes internos */
+  display: flex; /* Cambia a modelo flexbox */
+  align-items: center; /* Alinea el contenido verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  font-weight: bold; /* Hace el texto más llamativo */
+}
+
+.tile-stack-image {
+  width: 140px;
+  height: 150px;
+  object-fit: cover;
+}
+
 .tile-stack-button {
   width: 150px;
   height: 50px;
-  margin-top: 50px;
-  
+  background-color: #007bff; /* Color de fondo */
+  color: white; /* Color del texto */
+  border: none; /* Sin bordes */
+  border-radius: 5px; /* Bordes redondeados */
+  text-align: center; /* Centra el texto */
+  line-height: 50px; /* Alinea verticalmente el texto */
+  font-weight: bold; /* Hace el texto más llamativo */
 }
 
-.leave-game-button {
+.Skip-button {
   width: 150px;
   height: 50px;
-  margin-bottom: 600px;
-  margin-left: 60px;  
+  background-color: #28a745; /* Color verde */
+  color: white; /* Color del texto */
+  border: none; /* Sin bordes */
+  border-radius: 5px; /* Bordes redondeados */
+  text-align: center; /* Centra el texto */
+  line-height: 50px; /* Alinea verticalmente el texto */
+  font-weight: bold; /* Hace el texto más llamativo */
 }
 
-.tile-stack{
-  margin-left: 30px;
+.tile-stack {
+  position: absolute; /* Posición absoluta para ubicar en la pantalla */
+  top: 0;
+  right: 0; /* Alineado al borde derecho */
+  width: 300px; /* Ancho fijo */
+  height: 100%; /* Ocupa toda la altura de la pantalla */
+  display: flex; /* Activa flexbox */
+  flex-direction: column; /* Organización vertical */
+  align-items: center; /* Centrado horizontal */
+  justify-content: center; /* Centrado vertical */
+  padding: 10px; /* Espaciado interno */
+  gap: 20px; /* Espaciado entre elementos */
 }
+
+
+.movimientos-window {
+  position: absolute;
+  top: 80px;
+  right: 20px;
+  width: 250px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f3f4f6, #ffffff);
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  font-family: 'Arial', sans-serif;
+  z-index: 1000;
+}
+
+.movimientos-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
 

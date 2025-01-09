@@ -1,22 +1,21 @@
 import '../static/css/board/chat.css';
-import { useState } from 'react';
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 
 const jwt = tokenService.getLocalAccessToken();
 
 export default function Chat() {
-    // Otros estados existentes
-    const [chatMessages, setChatMessages] = useState([]); // Almacena los mensajes del chat
-    const [newMessage, setNewMessage] = useState(""); // Almacena el mensaje que escribe el usuario
-    const { boardId } = useParams(); // Obtiene el ID del tablero de la URL
-    const { playerId } = useParams();
-    const [message, setMessage] = useState(null);
-    const [visible, setVisible] = useState(false);
+    const [chatVisible, setChatVisible] = useState(false);
+    const [chatMessages, setChatMessages] = useState([]);
+    const [newMessage, setNewMessage] = useState(""); 
+    const { boardId } = useParams(); 
+    const { playerId } = useParams(); 
 
     // Polling para obtener los mensajes del chat
     useEffect(() => {
+        if (!chatVisible) return; // Solo realiza el polling si el chat está visible
+
         const interval = setInterval(() => {
             fetch(`/api/v1/board/${boardId}/chat`, {
                 headers: {
@@ -35,10 +34,10 @@ export default function Chat() {
                 .catch((error) => {
                     console.error("Error fetching chat messages:", error);
                 });
-        }, 1000); // Poll cada 1 segundo
+        }, 1000); // Poll cada 3 segundos
 
-        return () => clearInterval(interval); // Limpia el intervalo cuando el componente se desmonte
-    }, [boardId]);
+        return () => clearInterval(interval); // Limpia el intervalo al desmontar o ocultar el chat
+    }, [boardId, chatVisible]);
 
     // Función para enviar un mensaje al chat
     const sendMessage = (e) => {
@@ -60,45 +59,64 @@ export default function Chat() {
                 return response.json();
             })
             .then((message) => {
-                setChatMessages((prevMessages) => [...prevMessages, message]); // Añade el mensaje enviado al estado
-                setNewMessage(""); // Limpia el campo de entrada
+                setChatMessages((prevMessages) => [...prevMessages, message]);
+                setNewMessage("");
             })
             .catch((error) => {
                 console.error("Error sending message:", error);
-                setMessage("Error sending message.");
-                setVisible(true);
             });
     };
 
     return (
-        <div className="board-page-container">
-            {/* Otros componentes */}
+        <div>
+            {/* Botón para abrir/cerrar el chat */}
+            <button
+                className="chat-toggle-button"
+                onClick={() => setChatVisible(!chatVisible)}
+            >
+                {chatVisible ? "Cerrar Chat" : "Abrir Chat"}
+            </button>
 
-            {/* Chat Section */}
-            <div className="chat-container">
-                <div className="chat-messages">
-                    {chatMessages.map((msg, index) => (
-                        <div key={index} className="chat-message">
-                            <strong>{msg.player.user.username}: </strong>
-                            <span>{msg.message}</span>
-                        </div>
-                    ))}
+            {/* Ventana de chat */}
+            {chatVisible && (
+                <div className="chat-container">
+                    <div className="chat-header">
+                        <h4>💬 Chat</h4>
+                        <button
+                            className="close-chat-button"
+                            onClick={() => setChatVisible(false)}
+                        >
+                            ✖
+                        </button>
+                    </div>
+                    <div className="chat-messages">
+                        {chatMessages.length > 0 ? (
+                            chatMessages.map((msg, index) => (
+                                <div key={index} className="chat-message">
+                                    <strong>{msg.player.user.username}: </strong>
+                                    <span>{msg.message}</span>
+                                </div>
+                            ))
+                        ) : (
+                            <p className="chat-empty">
+                                No hay mensajes aún. ¡Sé el primero en escribir!
+                            </p>
+                        )}
+                    </div>
+                    <form className="chat-input-form" onSubmit={sendMessage}>
+                        <input
+                            type="text"
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            placeholder="Escribe tu mensaje..."
+                            className="chat-input"
+                        />
+                        <button type="submit" className="chat-send-button">
+                            Enviar
+                        </button>
+                    </form>
                 </div>
-                <form className="chat-input-form" onSubmit={sendMessage}>
-                    <input
-                        type="text"
-                        value={newMessage}
-                        onChange={(e) => setNewMessage(e.target.value)}
-                        placeholder="Escribe tu mensaje..."
-                        className="chat-input"
-                    />
-                    <button type="submit" className="chat-send-button">
-                        Enviar
-                    </button>
-                </form>
-            </div>
-
-            {/* Otros componentes */}
+            )}
         </div>
     );
 }
