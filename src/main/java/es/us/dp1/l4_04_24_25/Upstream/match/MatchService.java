@@ -1,10 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.match;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardRepository;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerRepository;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
@@ -59,7 +55,7 @@ public class MatchService {
 
 
     @Transactional
-    public void addPlayerToMatch(Integer matchId, User user, int playerIndex) {
+    public void addPlayerToMatch(Integer matchId, User user, Integer playerIndex) {
         Match match = matchRepository.findById(matchId)
             .orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId));
 
