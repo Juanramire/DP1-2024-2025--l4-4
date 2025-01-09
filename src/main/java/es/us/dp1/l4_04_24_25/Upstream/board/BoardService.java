@@ -154,13 +154,13 @@ public class BoardService {
         while (true) {
             turno = (turno + 1) % ls.size();
             final Integer turno2 = turno;
+            if (board.getTileCount() > 12 && turno.equals(12%board.getMatch().getPlayers().size())) {
+                board.setRoundPass(true);
+                
+            }
             if (salmonList.stream().anyMatch(salmon -> salmon.getPlayer().getColour().equals(ls.get(turno2)) 
                 && salmon.getX() >= 0 && salmon.getY() >= 0 && Tile.getPuntos(salmon.getX(), salmon.getY()) < 1)) {
                     board.setTurno(ls.get(turno));
-                    if (board.getTileCount() > 12 && turno.equals(12%board.getMatch().getPlayers().size())) {
-                        board.setRoundPass(true);
-                        
-                    }
                     break;
             }
             if (turno.equals(turnoActual)) {

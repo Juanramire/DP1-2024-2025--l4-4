@@ -577,7 +577,7 @@ public class SalmonService {
             origen.setCapacity(origen.getCapacity() + 1);
             destino.setCapacity(destino.getCapacity() - 1);
 
-            salmonRepository.save(salmon);
+            updatePosition(salmon.getId(), destino);
             if (destinationTile.getType() == TileType.EAGLE) {
                 destinationTile.setType(TileType.WATER); // Voltear la loseta a agua
                 destinationTile.setImage("/loseta_agua.png");
@@ -637,8 +637,17 @@ public class SalmonService {
                         Coordenadas c = new Coordenadas(s.getX(), s.getY());
                         Integer index = desoveCoordenadas.indexOf(c);
                         if (desoveCoordenadas.contains(c) && !index.equals(desoveCoordenadas.size() - 1)) {
+                            Tile desove1 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index).x(),
+                                    desoveCoordenadas.get(index).y(), s.getBoard().getId());
+                            Tile desove2 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index + 1).x(),
+                                    desoveCoordenadas.get(index + 1).y(), s.getBoard().getId());
+                            desove1.getSalmons().remove(s);
+                            desove2.getSalmons().add(s);
+                            tileService.save(desove1);
+                            tileService.save(desove2);
                             s.setX(desoveCoordenadas.get(index + 1).x());
                             s.setY(desoveCoordenadas.get(index + 1).y());
+                            salmonRepository.save(s);
                         }
                     }
                 }
@@ -672,7 +681,7 @@ public class SalmonService {
             origen.setCapacity(origen.getCapacity() + 1);
             destino.setCapacity(destino.getCapacity() - 1);
 
-            salmonRepository.save(salmon);
+            updatePosition(salmon.getId(), destino);
 
             // Regla para loseta de oso
             if (destinationTile.getType() == TileType.BEAR) {
@@ -732,8 +741,17 @@ public class SalmonService {
                         Coordenadas c = new Coordenadas(s.getX(), s.getY());
                         Integer index = desoveCoordenadas.indexOf(c);
                         if (desoveCoordenadas.contains(c) && !index.equals(desoveCoordenadas.size() - 1)) {
+                            Tile desove1 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index).x(),
+                                    desoveCoordenadas.get(index).y(), s.getBoard().getId());
+                            Tile desove2 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index + 1).x(),
+                                    desoveCoordenadas.get(index + 1).y(), s.getBoard().getId());
+                            desove1.getSalmons().remove(s);
+                            desove2.getSalmons().add(s);
+                            tileService.save(desove1);
+                            tileService.save(desove2);
                             s.setX(desoveCoordenadas.get(index + 1).x());
                             s.setY(desoveCoordenadas.get(index + 1).y());
+                            salmonRepository.save(s);
                         }
                     }
                 }

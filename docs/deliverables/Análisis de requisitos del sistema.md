@@ -51,25 +51,24 @@ Administrador:  Usuario encargado de supervisar y controlar el funcionamiento de
 A continuación se definen  todas las historias de usuario a implementar:
 
 
-### H1-(ISSUE#21): Crear una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/21]) 
+### H1-(ISSUE#21): Registrar un usuario ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/21]) 
 Como jugador quiero que el sistema me permita crear una nueva cuenta para poder guardar mi progreso y que me puedan identificar mediante un nombre.
 
 
 *- Mockup de la interfaz de usuario H1*
 
 
-![image](https://github.com/user-attachments/assets/2170da61-d563-4238-8593-f15d9917638e)
+![image](https://github.com/user-attachments/assets/22daf726-93fb-44c1-8aa2-27fefee75a3a)
 
 
 
 ### H2-(ISSUE#24): Eliminar una cuenta ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/24]) 
-Como jugador o administrador quiero que el sistema me permita eliminar mi cuenta para poder borrar mis datos de la base de datos.  
+Como administrador quiero que el sistema me permita eliminar cuentas que estén inactivas para borrar sus datos de la base de datos.  
 
 
 *- Mockup de la interfaz de usuario H2*
 
-
-![image](https://github.com/user-attachments/assets/414b4ef3-705a-440c-89bd-30a8dbb2af5b)
+![image](https://github.com/user-attachments/assets/21953364-2c90-4091-92c2-631f6bd5585f)
 
 
 
@@ -80,7 +79,7 @@ Como jugador o administrador quiero que el sistema me permita editar la cuenta p
 *- Mockup de la  interfaz de usuario H3*
 
 
-![image](https://github.com/user-attachments/assets/069eb5d9-7bb6-47cc-a71b-6faa144db7cb)
+![image](https://github.com/user-attachments/assets/a2c5ffca-36f8-4c74-aaa6-44b7590fd941)
 
 
 
@@ -91,7 +90,7 @@ Como jugador o administrador quiero que el sistema me permita iniciar sesión co
 *- Mockup de la interfaz de usuario H4*
 
 
-![image](https://github.com/user-attachments/assets/7004b767-ef9f-466f-aba2-1f4c65881d9b)
+![image](https://github.com/user-attachments/assets/27a1c3fa-5eea-411c-882c-97329921125a)
 
 
 
@@ -102,7 +101,7 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 *- Mockup de la interfaz de usuario H5*
 
 
-![image](https://github.com/user-attachments/assets/9252f1c7-4fc4-4fb1-9253-17e58a9ecbc3)
+![image](https://github.com/user-attachments/assets/ef5e8b78-4747-416d-99c3-dc0f8c337136)
 
 
 
@@ -113,7 +112,8 @@ Como jugador quiero que el sistema me permita editar una partida que he creado.
 *- Mockup de la interfaz de usuario H6*
 
 
-![image](https://github.com/user-attachments/assets/1f4e05b5-5d1f-474c-9990-efedbaabb619)
+![image](https://github.com/user-attachments/assets/22dc9861-a748-4ae0-909c-645e7527a79b)
+
 
 
 
@@ -127,7 +127,8 @@ Como jugador quiero que el sistema me permita unirme a una partida en la cual es
 *- Mockup de las interfaces de usuario H7 y H8*
 
 
-![image](https://github.com/user-attachments/assets/1b3a8f0b-3b1e-414e-ba8f-db0b3ffa4d68)
+![image](https://github.com/user-attachments/assets/0c17268c-2693-4efb-a26a-117c692123a9)
+
 
 
 
@@ -138,18 +139,7 @@ Como jugador quiero que el sistema me deje invitar a los amigos que desee (un m�
 *- Mockup de la interfaz de usuario H9*
 
 
-![image](https://github.com/user-attachments/assets/72a0eb9f-5450-495c-8768-f472a9915089)
-
-
-
-### H10-(ISSUE#31): Abandonar partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/31]) 
-Como jugador quiero que el sistema me permita abandonar la partida que estoy jugando para poder jugar otra, o en el caso de que pierda todos mis salmones, no tener que esperar hasta que el resto de los jugadores acaben la partida. 
-
-
-*- Mockup de la interfaz de usuario H10*
-
-
-![image](https://github.com/user-attachments/assets/a5226fc1-0962-4b25-8a40-e45ee282fbb4)
+![image](https://github.com/user-attachments/assets/65e148a1-b3b4-4985-89af-fef4e3867c11)
 
 
 
@@ -163,10 +153,11 @@ Como jugador quiero que el sistema me permita mover una ficha durante una partid
 Como jugador quiero que el sistema me permita tener una lista con los amigos que tengo para poder invitarlos e interaccionar con ellos (por ejemplo, un apartado de mensajería).
 
 
-*- Mockup de la interfaz de usuario H12 y H14*
+*- Mockup de la interfaz de usuario H12, H14, H13*
 
 
-![image](https://github.com/user-attachments/assets/562dff28-269a-47c1-ab5b-b6510f976579)
+![image](https://github.com/user-attachments/assets/8f73284d-2833-4fe9-a812-39651b01c76e)
+
 
 
 
@@ -174,26 +165,8 @@ Como jugador quiero que el sistema me permita tener una lista con los amigos que
 Como jugador quiero que el sistema me permita añadir personas a mi lista de amigos para luego poder invitarlos en partidas o unirme a ellos. 
 
 
-*- Mockup de la interfaz de usuario H13*
-
-
-![image](https://github.com/user-attachments/assets/a1012a05-f63b-4b94-9437-fcd2efa87f85)
-
-
-
 ### H14-(ISSUE#35): Eliminar amigos ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/35]) 
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos. 
-
-
-### H15-(ISSUE#36): Listo para jugar ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/36]) 
-Como jugador quiero que el sistema me permita cambiar mi estado a "listo para jugar". Una vez todos los jugadores tengan este mismo estado comenzará la regla de negocio R1 (Iniciar partida). 
-
-
-*- Mockup de la interfaz de usuario H15*
-
-
-![image](https://github.com/user-attachments/assets/07662276-e098-448e-862b-1300094cb93c)
-
 
 
 ### H16-(ISSUE#38): Consultar datos de los desarrolladores del proyecto ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/38])
@@ -203,43 +176,49 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 *- Mockup de la interfaz de usuario H16*
 
 
-![image](https://github.com/user-attachments/assets/052a675d-a32e-46a0-9b2b-75d6b5d3148c)
+![image](https://github.com/user-attachments/assets/cfb48498-d5ce-4055-ba18-dcfa87a902b1)
+
 
 
 
 ### H17-(ISSUE#39): Gestión de logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/39])
-Como jugador quiero poder ver los logros disponibles. Y como administrador (desarrollador) quiero poder verlos, crearlos, editarlos o eliminarlos.
+Como jugador y administrador quiero poder ver los logros disponibles.
 
 Para administradores:
 
-*- Mockup de la interfaz de usuario H16.1*
+*- Mockup de la interfaz de usuario H16.1 y 18*
 
-![image](https://github.com/user-attachments/assets/2a6e3d36-8bf7-4905-b31a-82615a2ac93a)
+![image](https://github.com/user-attachments/assets/64e634a1-1a69-4445-9947-b1577f218eff)
+
 
 Para jugadores:
 
 *- Mockup de la interfaz de usuario H16.2*
 
-![image](https://github.com/user-attachments/assets/2448d61e-e97c-4d81-beae-37b83e221e78)
+![image](https://github.com/user-attachments/assets/2d9607b6-2941-4670-9f93-411ca65e35a4)
+
 
 
 ### H18-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
 Como administrador quiero que el sistema me permita crear/modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
 
-*- Mockup de la interfaz de usuario H18*
 
-![image](https://github.com/user-attachments/assets/733b3119-db88-47f0-9cbd-cbbe51a32c6c)
-
-### H19-(ISSUE#100): Ver número de jugadores actuales ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
+### H19-(ISSUE#100): Ver número de jugadores en la partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
 Como jugador quiero ver el número de jugadores actuales en la player list esperando a comenzar la partida.
 
 *- Mockup de la interfaz de usuario H19*
 
-![image](https://github.com/user-attachments/assets/5cb09198-55e3-4f42-a7b8-3f1db8947f88)
+
+![image](https://github.com/user-attachments/assets/46952179-616a-4b6c-adc3-65ed1c42dcb5)
+
 
 
 ### H20-(ISSUE#101): Ver la lista de jugadores que participarán en la partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/101])
 Como jugador quiero ver el nombre de los jugadores con los que jugaré la partida, una vez metidos en la player list.
+
+
+![image](https://github.com/user-attachments/assets/75787c91-201a-4ea9-84a2-35d969e52f52)
+
 
 
 ### H21-(ISSUE#102): Visualización del botón play([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/102])
@@ -248,7 +227,7 @@ Como creador de la partida quiero que me aparezca un botón de play para iniciar
 
 *- Mockup de la interfaz de usuario H20, H21*
 
-![image](https://github.com/user-attachments/assets/f1e0c1ab-b314-4e44-a17a-baaf7ab3db63)
+![image](https://github.com/user-attachments/assets/74912709-b09c-4765-b53d-96b4d02ba2b7)
 
 
 
@@ -281,9 +260,13 @@ Como jugador quiero ver cuando me toca mover ficha para que la partida lleve un 
 Como jugador quiero colocar una loseta cada vez que sea mi turno a la hora de montar el tablero para empezar a jugar.
 
 
+ABRIR CHAT, ROTAR LOSETA, MODO ESPECTADOR, VER MOVIMIENTOS
+
+
 ## Diagrama conceptual del sistema
 
 ![image](https://github.com/user-attachments/assets/15b333b4-7d7e-4dcf-bb58-8caae954efbd)
+
 
 ## Reglas de Negocio
 
