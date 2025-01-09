@@ -328,6 +328,13 @@ export default function BoardList({ Spectator }) {
         })
         .then((tiles) => {
           const newBoard = [...board];
+          // Limpiar el tablero antes de actualizarlo
+          newBoard.forEach((row, y) => {
+            row.forEach((_, x) => {
+              newBoard[y][x] = null;
+            });
+          });
+          // Actualizar el tablero con las nuevas tiles
           tiles.forEach((tile) => {
             newBoard[tile.y][tile.x] = tile;
           });
