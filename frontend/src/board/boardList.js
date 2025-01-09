@@ -49,6 +49,16 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
+
+  const player = players.find(player => player.user.username === tokenService.getUser().username);
+  const [movimientos, setMovimientos] = useFetchState(
+    [],
+    player ? `/api/v1/players/${player.id}/movement` : null,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
+
   const [currentTurnTile, setCurrentTurnTile] = useFetchState(
     [],
     `/api/v1/board/${boardId}/turnoTile`,
@@ -457,43 +467,72 @@ export default function BoardList({ Spectator }) {
 
   return (
     !winner ? (
-      <div className="board-page-container">
-        {modal}
-        <div className="board-grid">
-          {board.map((row, rowIndex) => (
-            <div key={rowIndex} className="board-row">
-              {row.map((cell, colIndex) => (
-                <div
-                  key={colIndex}
-                  className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}
+    <div className="board-page-container">
+      {modal}
+
+      <div className="chat-game-button"><Chat/></div>
+
+      <div className="movimientos-window">
+        <ul className="movimientos-list">Movimientos: {movimientos}</ul>
+      </div>
+
+      <div className="board-grid">
+        {board.map((row, rowIndex) => (
+          <div key={rowIndex} className="board-row">
+            {row.map((cell, colIndex) => (
+              <div
+                key={colIndex}
+                className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}
                 ${(colIndex === 11 && rowIndex === 1) ? 'desove-abajo' :
                       (colIndex === 11 && rowIndex === 0) ? 'desove-izquierda' :
                         (colIndex === 11 && rowIndex === 2) ? 'desove-derecha' :
                           (colIndex === 12 && rowIndex === 1) ? 'desove-arriba' : ``}`}
 
-                  onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
-                  onDragOver={handleDragOver}
-                >
-                  {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image"
-                    style={{ transform: `rotate(${cell.rotation || 0}deg)` }} />}
-                  <div style={{ position: "absolute", Index: 10 }}>
-                    {salmons.map((salmon) => (
-                      salmon.x === colIndex && salmon.y === rowIndex && (
-                        <img
-                          key={salmon.id}
-                          src={salmon.image}
-                          alt={`Salmon of ${salmon.player.colour}`}
-                          className="small-salmon"
-                          onDragStart={(e) => arrastrarSalmon(e, salmon)}
-                          draggable={!spectator}
-                        />
-                      )
-                    ))}
-                  </div>
+                onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
+                onDragOver={handleDragOver}
+              >
+                {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" 
+                style={{ transform: `rotate(${cell.rotation || 0}deg)` }} />}
+                <div style={{ position: "absolute", Index: 10 }}>
+                  {salmons.map((salmon) => (
+                    salmon.x === colIndex && salmon.y === rowIndex && (
+                      <img
+                        key={salmon.id}
+                        src={salmon.image}
+                        alt={`Salmon of ${salmon.player.colour}`}
+                        className="small-salmon"
+                        onDragStart={(e) => arrastrarSalmon(e, salmon)}
+                        draggable = {!spectator}
+                      />
+                    )
+                  ))}
                 </div>
-              ))}
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div className="tile-stack">
+        <div className="leave-game-button"><BotonAbandonar/></div>
+  
+        <canvas ref={ref} style={{ display: "none" }}></canvas>
+        <img
+          key={tileStack.id}
+          src={tileStack.image}
+          alt="TileStack"
+          draggable = {!spectator}
+          onDragStart={(e) => handleDragStart(e, tileStack)}
+          className="tile-stack-image"
+        style={{ rotate: `${angulo}deg` }}
+        />
+        <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
+
+        {currentTileCount >= 12 && (
+          <button className="Skip-button" onClick={handleupdateTurn}>
+            Skip
+          </button>
+        )}
 
           {/* Renderizamos los jugadores con los colores*/}
           <div className="player-list">
@@ -511,45 +550,9 @@ export default function BoardList({ Spectator }) {
                 {players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>}
               </div>
 
-            ))}
-          </div>
+          ))}
         </div>
-
-        <div className="tile-stack">
-          <canvas ref={ref} style={{ display: "none" }}></canvas>
-          <img
-            key={tileStack.id}
-            src={tileStack.image}
-            alt="TileStack"
-            draggable={!spectator}
-            onDragStart={(e) => handleDragStart(e, tileStack)}
-            className="tile-image"
-            style={{ rotate: `${angulo}deg` }}
-          />
-          {<div >
-            <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
-          </div>}
-        </div>
-
-        
-
-          <div className="skipturn">
-            {currentTileCount >= 12 && (
-              <Button size='lg' style={{ marginBottom:115, backgroundColor: 'darkblue', borderColor: 'darkblue', width: 200 }} onClick={handleupdateTurn}>
-                Skip Turn
-              </Button>
-            )}
-          </div>
-
-          <div className="leave-game-button" style={{ marginTop: "100px", textAlign: "center", width: 800 }}> <BotonAbandonar /> </div>
-
-          <div className="chat-game-button"><Chat/></div>
-        </div>
-      
-    ) : (
-      <div className="winner">
-        <h1>El ganador es: {winner.username}</h1>
       </div>
-    )
-  );
+    </div>
+  ): <div className="winner">  <h1>El ganador es: {winner.username}</h1> </div>);
 }

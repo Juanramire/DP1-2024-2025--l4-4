@@ -13,6 +13,7 @@ import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -34,7 +35,7 @@ public class Match extends NamedEntity {
     @Enumerated(EnumType.STRING)
     private MatchStatus status;
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "match_id")
     private List<Player> players; 
 

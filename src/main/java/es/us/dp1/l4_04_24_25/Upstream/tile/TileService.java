@@ -27,7 +27,7 @@ public class TileService {
     @Transactional
     public void initializeTile(Board board) {
         Tile t1 = new Tile();
-        t1.setCapacity(board.getMatch().getPlayers().size());
+        t1.setCapacity(Integer.MAX_VALUE);
         t1.setType(TileType.DESOVE);
         t1.setImage("/desoveizquierda.png");
         t1.setX(11);
@@ -36,7 +36,7 @@ public class TileService {
         save(t1);
 
         Tile t2 = new Tile();
-        t2.setCapacity(board.getMatch().getPlayers().size());
+        t2.setCapacity(Integer.MAX_VALUE);
         t2.setType(TileType.DESOVE);
         t2.setImage("/desoveabajo.png");
         t2.setX(11);
@@ -45,7 +45,7 @@ public class TileService {
         save(t2);
 
         Tile t3 = new Tile();
-        t3.setCapacity(board.getMatch().getPlayers().size());
+        t3.setCapacity(Integer.MAX_VALUE);
         t3.setType(TileType.DESOVE);
         t3.setImage("/desovederecha.png");
         t3.setX(11);
@@ -54,7 +54,7 @@ public class TileService {
         save(t3);
 
         Tile t4 = new Tile();
-        t4.setCapacity(board.getMatch().getPlayers().size());
+        t4.setCapacity(Integer.MAX_VALUE);
         t4.setType(TileType.DESOVE);
         t4.setImage("/desovearriba.png");
         t4.setX(12);

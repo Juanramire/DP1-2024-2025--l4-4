@@ -20,8 +20,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
+import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
@@ -46,8 +46,10 @@ public class MatchController {
     private final TileService tileService;
     private final TileStackService tileStackService;
     private final SalmonService salmonService;
+    private final ChatService chatService;
 
-    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService, TileService tileService, TileStackService tileStackService, SalmonService salmonService) {
+    public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService, 
+    TileService tileService, TileStackService tileStackService, SalmonService salmonService, ChatService chatService) {
         this.matchService = matchService;
         this.userService = userService;
         this.boardService = boardService;
@@ -55,6 +57,7 @@ public class MatchController {
         this.tileService = tileService;
         this.tileStackService = tileStackService;
         this.salmonService = salmonService;
+        this.chatService = chatService;
     }
 
     @GetMapping
@@ -90,6 +93,16 @@ public class MatchController {
         Match mToUpdate = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
         
         // Asegurarse de copiar el número de jugadores en el objeto a actualizar
+        BeanUtils.copyProperties(m, mToUpdate, "id", "players", "user", "finish", "start", "status");
+        matchService.save(mToUpdate);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping(value="/{id}/start")
+    public ResponseEntity<Void> updateMatchStartDate(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
+        Match mToUpdate = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
+        
+        // Asegurarse de copiar el número de jugadores en el objeto a actualizar
         BeanUtils.copyProperties(m, mToUpdate, "id", "players", "user", "code", "finish", "numberOfPlayers", "name", "status");
         matchService.save(mToUpdate);
         return ResponseEntity.noContent().build();
@@ -122,6 +135,11 @@ public class MatchController {
                         tileStackService.delete(ts.getId());
                     });
 
+                chatService.getMessagesByBoard(b).stream()
+                    .forEach(m -> {
+                        chatService.delete(m.getId());
+                    });
+                    
                 boardService.delete(b.getId());
             }
 

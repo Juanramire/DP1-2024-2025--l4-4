@@ -135,7 +135,7 @@ export default function MatchEdit() {
               value={match.numberOfPlayers || ""}
               onChange={handleChange}
               className="custom-input"
-              min="1" 
+              min="2" 
               max="5"
             />
           </div>

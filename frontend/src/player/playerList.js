@@ -91,7 +91,7 @@ export default function PlayerList() {
           });
 
         // Actualizar la fecha de inicio del match
-        fetch(`/api/v1/matches/${matchId}`, {
+        fetch(`/api/v1/matches/${matchId}/start`, {
           method: "PUT",
           headers: {
             Authorization: `Bearer ${jwt}`,
