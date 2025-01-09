@@ -20,10 +20,12 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import lombok.extern.slf4j.Slf4j;
 
@@ -166,8 +168,59 @@ public class BoardService {
             if (turno.equals(turnoActual)) {
                 board.getMatch().setFinish(LocalDateTime.now());
                 board.getMatch().setStatus(MatchStatus.FINISHED);
-                board.setWinner(board.getMatch().getPlayers().stream().max(Comparator.comparing(Player::getPoints)).get().getUser());
-                break;
+                Integer maxPoints = board.getMatch().getPlayers().stream()
+                        .max(Comparator.comparing(Player::getPoints))
+                        .map(Player::getPoints)
+                        .orElse(0);
+                List<Player> lsGanadores = board.getMatch().getPlayers().stream()
+                        .filter(player -> player.getPoints() == maxPoints)
+                        .toList();
+                if (lsGanadores.size() == 1) {
+                    board.setWinner(lsGanadores.get(0).getUser());
+                    break;
+                }
+                Integer maxSalmons = lsGanadores.stream()
+                        .mapToInt(p->salmonList.stream().filter(salmon -> salmon.getPlayer().
+                        equals(p)).mapToInt(salmon-> salmon.isPair() ? 2 : 1).sum()).max().orElse(0);
+                lsGanadores = lsGanadores.stream()
+                        .filter(player -> salmonList.stream().filter(salmon -> salmon.getPlayer().
+                        equals(player)).mapToInt(salmon-> salmon.isPair() ? 2 : 1).sum() == maxSalmons)
+                        .toList();
+                if (lsGanadores.size() == 1) {
+                    board.setWinner(lsGanadores.get(0).getUser());
+                    break;
+                }
+                Integer maxFichasSalmons = lsGanadores.stream()
+                        .mapToInt(p->salmonList.stream().filter(salmon -> salmon.getPlayer().
+                        equals(p)).mapToInt(salmon-> 1).sum()).max().orElse(0);
+                lsGanadores = lsGanadores.stream()
+                        .filter(player -> salmonList.stream().filter(salmon -> salmon.getPlayer().
+                        equals(player)).mapToInt(salmon-> 1).sum() == maxFichasSalmons)
+                        .toList();
+                if (lsGanadores.size() == 1) {
+                    board.setWinner(lsGanadores.get(0).getUser());
+                    break;
+                }
+                User winner = lsGanadores.get(0).getUser();
+                List<Coordenadas> desoveCoordenadas = List.of(new Coordenadas(11, 1), new Coordenadas(11, 0),
+                            new Coordenadas(12, 1), new Coordenadas(11, 2));
+                for (int y = desoveCoordenadas.size() - 1; y >= 0; y -- ) {
+                    final int y2 = y;
+                    Integer maxFichaAdelantada = lsGanadores.stream() 
+                        .mapToInt(p->salmonList.stream().filter(salmon -> salmon.getPlayer().
+                        equals(p) && salmon.getX() == desoveCoordenadas.get(y2).x() && salmon.getY() == desoveCoordenadas.get(y2).y()).mapToInt(salmon-> 1).sum()).max().orElse(0);
+                        lsGanadores = lsGanadores.stream()
+                        .filter(player -> salmonList.stream().filter(salmon -> salmon.getPlayer().
+                        equals(player) && salmon.getX() == desoveCoordenadas.get(y2).x() && salmon.getY() == desoveCoordenadas.get(y2).y()).mapToInt(salmon-> 1).sum() == maxFichaAdelantada)
+                        .toList();
+                    if (lsGanadores.size() == 1) {
+                        winner = lsGanadores.get(0).getUser();                      
+                        break;
+                    }
+                }
+                board.setWinner(winner);
+                boardRepository.save(board);
+                    break; 
             }
         }
         board.getMatch().getPlayers().forEach(player -> player.setMovement(0));
