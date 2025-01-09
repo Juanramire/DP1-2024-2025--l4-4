@@ -207,26 +207,16 @@ Como administrador quiero que el sistema me permita crear/modificar logros con l
 ### H18 Ver número de jugadores en la partida 
 Como jugador quiero ver el número de jugadores actuales en la player list esperando a comenzar la partida.
 
-*- Mockup de la interfaz de usuario H19*
-
-
-![image](https://github.com/user-attachments/assets/46952179-616a-4b6c-adc3-65ed1c42dcb5)
-
-
 
 ### H18 Ver la lista de jugadores que participarán en la partida 
 Como jugador quiero ver el nombre de los jugadores con los que jugaré la partida, una vez metidos en la player list.
-
-
-![image](https://github.com/user-attachments/assets/75787c91-201a-4ea9-84a2-35d969e52f52)
-
 
 
 ### H19 Visualización del botón play
 Como creador de la partida quiero que me aparezca un botón de play para iniciar la partida cuando quiera.
 
 
-*- Mockup de la interfaz de usuario H20, H21*
+*- Mockup de la interfaz de usuario H18, H19, H20, H21*
 
 
 ![image](https://github.com/user-attachments/assets/74912709-b09c-4765-b53d-96b4d02ba2b7)
