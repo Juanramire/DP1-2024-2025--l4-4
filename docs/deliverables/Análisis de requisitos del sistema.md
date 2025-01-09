@@ -201,9 +201,13 @@ Para jugadores:
 
 
 
-### H18-(ISSUE#46): Crear/Modificar logros ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
+### H18-(ISSUE#46): Crear ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/46])
 Como administrador quiero que el sistema me permita crear/modificar logros con la finalidad de cambiar el nombre, método de obtención o añadir nuevos.
 
+
+![image](https://github.com/user-attachments/assets/4bb698a2-b57d-4a6f-8811-9d91c6fa575c)
+
+### H18-(ISSUE#46) Mofificar logros
 
 ### H19-(ISSUE#100): Ver número de jugadores en la partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/100])
 Como jugador quiero ver el número de jugadores actuales en la player list esperando a comenzar la partida.
@@ -214,13 +218,11 @@ Como jugador quiero ver el número de jugadores actuales en la player list esper
 ![image](https://github.com/user-attachments/assets/46952179-616a-4b6c-adc3-65ed1c42dcb5)
 
 
-
 ### H20-(ISSUE#101): Ver la lista de jugadores que participarán en la partida ([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/101])
 Como jugador quiero ver el nombre de los jugadores con los que jugaré la partida, una vez metidos en la player list.
 
 
 ![image](https://github.com/user-attachments/assets/75787c91-201a-4ea9-84a2-35d969e52f52)
-
 
 
 ### H21-(ISSUE#102): Visualización del botón play([https://github.com/gii-is-DP1/DP1-2024-2025--l4-4/issues/102])
