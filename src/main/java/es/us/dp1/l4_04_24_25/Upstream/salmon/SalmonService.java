@@ -186,9 +186,8 @@ public class SalmonService {
                     throw new IllegalStateException(
                             "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
                 }
-
             }
-            ;
+
         } else {
             isAdjacent = ((salmon.getX() - targetX == -1 && salmon.getY() == targetY) // Movimiento horizontal
                     || (Math.abs(salmon.getY() - targetY) == 1 && salmon.getX() - targetX == -1)) // Movimiento vertical
@@ -205,13 +204,14 @@ public class SalmonService {
                             "En una loseta de tipo ROCK el número de salmones no puede ser mayor o igual que el de jugadores.");
                 }
             }
-            ;
+            
         }
         return isAdjacent;
     }
 
     @Transactional
     public boolean canSwimToTile(Salmon salmon, Tile destinationTile) {
+        Integer count = salmon.getBoard().getTileCount();
         // Comprobación de si la loseta de destino es adyacente
         boolean isAdjacent = adyacente(salmon, destinationTile);
         boolean isBlocked = false;
@@ -231,6 +231,12 @@ public class SalmonService {
         if (isBlocked) {
             isAdjacent = false;
         }
+        if ((salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
+                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get() )|| salmon.getBoard().getRoundPass())
+                && count < 29) {
+            throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
+        }
+        
         return isAdjacent;
     }
 
@@ -443,8 +449,8 @@ public class SalmonService {
         if (destinationTile.getCapacity() <= 0) {
             throw new IllegalStateException("No pueden haber más salmones en la loseta.");
         }
-        if (salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
-                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get())
+        if ((salmon.getBoard().isSalmonMoved() && salmon.getBoard().getTurno().equals(Arrays.stream(Colour.values())
+                .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst().get() )|| salmon.getBoard().getRoundPass())
                 && count < 29) {
             throw new IllegalStateException("Tienes que colocar las 3 losetas antes de mover un salmón.");
         }
