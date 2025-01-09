@@ -249,12 +249,6 @@ export default function BoardList({Spectator}) {
         });
 
     } else {
-      /*if (round === 0) {
-        setMessage("El tablero no está completo.");
-        setVisible(true);
-        return;
-      }*/
-
       const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
 
       // Llamada a la API para mover el salmón
