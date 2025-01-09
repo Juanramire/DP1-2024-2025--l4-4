@@ -79,7 +79,7 @@ Como jugador o administrador quiero que el sistema me permita editar la cuenta p
 *- Mockup de la  interfaz de usuario H3*
 
 
-![image](https://github.com/user-attachments/assets/a2c5ffca-36f8-4c74-aaa6-44b7590fd941)
+FALTA PONER EDITAR LA CUENTA
 
 
 
