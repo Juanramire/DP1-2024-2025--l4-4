@@ -1,16 +1,19 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function BotonAbandonar() {
-    const navigate = useNavigate(); // Hook para navegar
+const BotonAbandonar = () => {
+  const navigate = useNavigate();
 
-    const handleClick = () => {
-        navigate('/matches'); // Navegar a la ruta /matches
-    };
+  const handleAbandonar = () => {
+    // Lógica para abandonar la partida
+    navigate('/'); // Redirigir a la página principal o a la página deseada
+  };
 
-    return (
-        <button className="btn btn-danger" onClick={handleClick}>
-            Abandonar partida
-        </button>
-    );
-}
+  return (
+    <button className="leave-game-button" onClick={handleAbandonar}>
+      Abandonar Partida
+    </button>
+  );
+};
+
+export default BotonAbandonar;

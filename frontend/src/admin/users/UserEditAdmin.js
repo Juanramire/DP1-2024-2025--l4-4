@@ -6,7 +6,7 @@ import "../../static/css/admin/adminPage.css";
 import getErrorModal from "../../util/getErrorModal";
 import getIdFromUrl from "../../util/getIdFromUrl";
 import useFetchData from "../../util/useFetchData";
-import useFetchState from "../../util/useFetchState";
+import useFetchStateNo from "../../util/useFetchStateNo";
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -20,7 +20,7 @@ export default function UserEditAdmin() {
   const id = getIdFromUrl(2);
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
-  const [user, setUser] = useFetchState(
+  const [user, setUser] = useFetchStateNo(
     emptyItem,
     `/api/v1/users/${id}`,
     jwt,

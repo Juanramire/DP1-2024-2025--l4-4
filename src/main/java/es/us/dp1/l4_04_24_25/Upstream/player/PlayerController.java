@@ -1,14 +1,12 @@
 package es.us.dp1.l4_04_24_25.Upstream.player;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -31,9 +29,13 @@ public class PlayerController {
     
     }
 
-     @GetMapping("/{id}")
+    @GetMapping("/{id}")
     public Player getPlayerById(@PathVariable("id")Integer id){
         return playerService.getPlayerById(id);
     }
     
+    @GetMapping("/{id}/movement")
+    public int getMovementByPlayerId(@PathVariable("id")Integer id){
+        return playerService.getMovementByPlayerId(id);
+    }
 }
