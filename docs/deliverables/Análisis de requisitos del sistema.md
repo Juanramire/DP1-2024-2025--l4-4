@@ -196,7 +196,8 @@ Para jugadores:
 
 *- Mockup de la interfaz de usuario H16.2*
 
-![image](https://github.com/user-attachments/assets/2d9607b6-2941-4670-9f93-411ca65e35a4)
+![image](https://github.com/user-attachments/assets/3c0d1b9e-e9a7-4281-b3a5-c017069e0894)
+
 
 
 
