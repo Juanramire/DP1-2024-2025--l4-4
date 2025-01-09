@@ -72,6 +72,7 @@ public class TileController {
                 if (currentBoard.getTileCount()%3 == 0) {
                     boardService.updateTurnoTile(currentBoard);
                     currentBoard.setSalmonMoved(false);
+                    currentBoard.setRoundPass(false);
                 }
         } else if(currentBoard.getTileCount() >= 13){
             throw new ErrorTile("Tienes que agotar tus movimientos de salmón antes de colocar una loseta");

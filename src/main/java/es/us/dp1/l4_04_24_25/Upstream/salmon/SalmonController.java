@@ -58,12 +58,10 @@ public class SalmonController {
         Tile tile = tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY(), salmon.getBoard().getId());
 
         if (salmonService.canSwimToTile(salmon, tile)) {
-            salmonService.swim(salmon, tile);
-            boolean success = salmonService.updatePosition(salmonId, tile);
+            boolean success = salmonService.swim(salmon, tile);
             return ResponseEntity.ok("El salmón se ha movido a una nueva loseta." + success);
         } else if(salmonService.canJumpToTile(salmon, tile)) {
-            salmonService.jump(salmon, tile);
-            boolean success = salmonService.updatePosition(salmonId, tile);
+            boolean success = salmonService.jump(salmon, tile);
             return ResponseEntity.ok("El salmón se ha movido a una nueva loseta." + success);
         } else {
             throw new IllegalStateException("Movimiento no permitido.");
