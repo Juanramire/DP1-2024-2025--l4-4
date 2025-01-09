@@ -1,11 +1,12 @@
 package es.us.dp1.l4_04_24_25.Upstream.tileStack;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -16,10 +17,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
-
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 
 @SpringBootTest
 public class TileStackServiceTest {
@@ -113,6 +113,43 @@ public class TileStackServiceTest {
         TileStack result = tileStackService.getTileStackByBoardId(1);
 
         assertNotNull(result);
+        verify(boardService, times(1)).getBoardById(1);
+    }
+
+    @Test
+    public void testActualizeTileWithNoTileStacks() {
+        when(tileStackRepository.getTileStackByBoardId(1)).thenReturn(Arrays.asList());
+
+        assertThrows(ResourceNotFoundException.class, () -> {
+            tileStackService.actualizeTile(1);
+        });
+
+        verify(tileStackRepository, times(1)).getTileStackByBoardId(1);
+    }
+
+    @Test
+    public void testActualizeTileWithAllUsedTileStacks() {
+        TileStack tileStack1 = new TileStack();
+        tileStack1.setUsed(true);
+        TileStack tileStack2 = new TileStack();
+        tileStack2.setUsed(true);
+        List<TileStack> tileStacks = Arrays.asList(tileStack1, tileStack2);
+
+        when(tileStackRepository.getTileStackByBoardId(1)).thenReturn(tileStacks);
+
+        tileStackService.actualizeTile(1);
+
+        verify(tileStackRepository, times(1)).getTileStackByBoardId(1);
+    }
+
+    @Test
+    public void testGetTileStackByBoardIdWithNonExistentBoard() {
+        when(boardService.getBoardById(1)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> {
+            tileStackService.getTileStackByBoardId(1);
+        });
+
         verify(boardService, times(1)).getBoardById(1);
     }
 }

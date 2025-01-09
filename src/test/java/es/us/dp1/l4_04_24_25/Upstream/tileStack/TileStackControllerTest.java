@@ -1,7 +1,8 @@
 package es.us.dp1.l4_04_24_25.Upstream.tileStack;
 
 import java.util.Optional;
-
+import java.util.List;
+import java.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -9,17 +10,17 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+
 
 @ExtendWith(MockitoExtension.class)
 public class TileStackControllerTest {
@@ -121,10 +122,38 @@ public class TileStackControllerTest {
         verify(tileStackService).getTileStackById(1);
     }
 
-     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTileStack(@PathVariable("id") Integer id){
-        tileStackService.delete(id);
-        return ResponseEntity.noContent().build();
+    @Test
+    void testGetAllTileStacks() {
+        TileStack tileStack1 = new TileStack();
+        TileStack tileStack2 = new TileStack();
+        List<TileStack> tileStacks = Arrays.asList(tileStack1, tileStack2);
+
+        when(tileStackService.getAllTileStacks()).thenReturn(tileStacks);
+
+        List<TileStack> result = tileStackController.getAllTileStacks();
+
+        verify(tileStackService).getAllTileStacks();
+        assert(result.size() == 2);
     }
-   
+
+    @Test
+    void testCreateTileStack_BoardNotFound() {
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
+
+        try {
+            tileStackController.createTileStack(1);
+        } catch (ResourceNotFoundException e) {
+            assert(e.getMessage().contains("Board"));
+        }
+
+        verify(boardService).getBoardById(1);
+    }
+
+    @Test
+    void testDeleteTileStack_Success() {
+        ResponseEntity<Void> response = tileStackController.deleteTileStack(1);
+
+        verify(tileStackService).delete(1);
+        assert(response.getStatusCode() == HttpStatus.NO_CONTENT);
+    }
 }

@@ -250,12 +250,6 @@ export default function BoardList({ Spectator }) {
         });
 
     } else {
-      /*if (round === 0) {
-        setMessage("El tablero no está completo.");
-        setVisible(true);
-        return;
-      }*/
-
       const salmon = JSON.parse(e.dataTransfer.getData("salmon"));
 
       // Llamada a la API para mover el salmón
@@ -334,6 +328,13 @@ export default function BoardList({ Spectator }) {
         })
         .then((tiles) => {
           const newBoard = [...board];
+          // Limpiar el tablero antes de actualizarlo
+          newBoard.forEach((row, y) => {
+            row.forEach((_, x) => {
+              newBoard[y][x] = null;
+            });
+          });
+          // Actualizar el tablero con las nuevas tiles
           tiles.forEach((tile) => {
             newBoard[tile.y][tile.x] = tile;
           });
