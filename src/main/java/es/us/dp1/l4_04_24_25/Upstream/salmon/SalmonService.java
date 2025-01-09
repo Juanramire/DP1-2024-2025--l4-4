@@ -15,6 +15,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
@@ -25,14 +26,16 @@ public class SalmonService {
     private final BoardService boardService;
     private final TileService tileService;
     private final PlayerService playerService;
+    private final TileRepository tileRepository;
 
     @Autowired
     public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileService tileService,
-            PlayerService playerService) {
+            PlayerService playerService, TileRepository tileRepository) {
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
         this.tileService = tileService;
         this.playerService = playerService;
+        this.tileRepository = tileRepository;
     }
 
     @Transactional(readOnly = true)
@@ -418,7 +421,7 @@ public class SalmonService {
             intermediateY = 1;
         }
         // Buscar y devolver la loseta intermedia
-        return tileService.getTileByCoordenadas(intermediateX, intermediateY, originTile.getBoard().getId());
+        return tileRepository.getTileByCoordenadas(intermediateX, intermediateY, originTile.getBoard().getId()).orElseThrow(() -> new ResourceNotFoundException("No se encuentra ninguna ficha en esas coordenadas."));
     }
 
     public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
@@ -520,24 +523,22 @@ public class SalmonService {
         for (Salmon s : salmons) {
             for (Integer x = s.getX(); x <= s.getX() + 2; x++) {
                 for (Integer y = s.getY() - 2; y <= s.getY() + 2; y++) {
-                    Tile destinationTile = null;
-                    try {
-                        destinationTile = tileService.getTileByCoordenadas(x, y, s.getBoard().getId());
-                    } catch (ResourceNotFoundException e) {
+                    Tile destinationTile = tileRepository.getTileByCoordenadas(x, y, s.getBoard().getId()).orElse(null);
+                    if (destinationTile == null) {
                         continue;
                     }
                     try {
                         if (canSwimToTile(s, destinationTile)) {
                             return true;
                         }
-                    } catch (IllegalStateException e) {
+                    } catch (IllegalStateException | ResourceNotFoundException e) {
                     }
                     if (player.getMovement() > 1) {
                         try {
                             if (canJumpToTile(s, destinationTile)) {
                                 return true;
                             }
-                        } catch (IllegalStateException e) {
+                        } catch (IllegalStateException | ResourceNotFoundException e) {
                         }
                     }
                 }
