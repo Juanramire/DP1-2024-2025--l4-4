@@ -8,6 +8,7 @@ import { Button } from "reactstrap";
 import BotonAbandonar from "./BotonAbandonar";
 import Chat from "./Chat";
 
+
 const jwt = tokenService.getLocalAccessToken();
 
 const getPlayerColor = (colour) => {
@@ -27,7 +28,7 @@ const getPlayerColor = (colour) => {
   }
 }
 
-export default function BoardList({Spectator}) {
+export default function BoardList({ Spectator }) {
   const { boardId } = useParams();
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
@@ -37,7 +38,7 @@ export default function BoardList({Spectator}) {
   const [board, setBoard] = useState([]);
   const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
-  
+
   const [searchParams] = useSearchParams();
   const spectator = searchParams.get("spectator") === "true"
 
@@ -78,7 +79,7 @@ export default function BoardList({Spectator}) {
     setVisible
   );
   const [initialized, setInitialized] = useState(false); // Estado para controlar la inicialización
-  
+
 
   /*const [round, setRound] = useFetchState(
     0,
@@ -447,8 +448,8 @@ export default function BoardList({Spectator}) {
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to update turn");
-        } return response.json(); 
-      } ).then((response) => {
+        } return response.json();
+      }).then((response) => {
         setCurrentTurn(response.turn);
         setCurrentTurnTile(response.turnTile);
       }).catch((error) => {
@@ -456,8 +457,8 @@ export default function BoardList({Spectator}) {
         setVisible(true);
       });
   };
-  
-  
+
+
   return (
     !winner ? (
     <div className="board-page-container">
@@ -477,9 +478,9 @@ export default function BoardList({Spectator}) {
                 key={colIndex}
                 className={`board-cell ${(colIndex === 0) || (colIndex === 1 && rowIndex === 1) ? 'water-tile' : ''}
                 ${(colIndex === 11 && rowIndex === 1) ? 'desove-abajo' :
-                    (colIndex === 11 && rowIndex === 0) ? 'desove-izquierda' :
-                      (colIndex === 11 && rowIndex === 2) ? 'desove-derecha' :
-                        (colIndex === 12 && rowIndex === 1) ? 'desove-arriba' : ``}`}
+                      (colIndex === 11 && rowIndex === 0) ? 'desove-izquierda' :
+                        (colIndex === 11 && rowIndex === 2) ? 'desove-derecha' :
+                          (colIndex === 12 && rowIndex === 1) ? 'desove-arriba' : ``}`}
 
                 onDrop={(e) => handleCellDrop(e, rowIndex, colIndex)}
                 onDragOver={handleDragOver}
@@ -527,21 +528,21 @@ export default function BoardList({Spectator}) {
           </button>
         )}
 
-        {/* Renderizamos los jugadores con los colores*/}
-        <div className="player-list">
-          {Array.from({ length: numberOfPlayers }).map((_, index) => (
-            <div
-              key={index}
-              className={`player-card ${players[index].colour === currentTurn ? 'current-turn' : ''}`}
-              style={{ backgroundColor: getPlayerColor(players[index].colour) }}
-            >
-              {players[index].user ? players[index].user.username : "No Username"}
-              <p>
-                points: {players[index].points}
-              </p>
-              {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
-              {players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>}
-            </div>
+          {/* Renderizamos los jugadores con los colores*/}
+          <div className="player-list">
+            {Array.from({ length: numberOfPlayers }).map((_, index) => (
+              <div
+                key={index}
+                className={`player-card ${players[index].colour === currentTurn ? 'current-turn' : ''}`}
+                style={{ backgroundColor: getPlayerColor(players[index].colour) }}
+              >
+                {players[index].user ? players[index].user.username : "No Username"}
+                <p>
+                  points: {players[index].points}
+                </p>
+                {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
+                {players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>}
+              </div>
 
           ))}
         </div>

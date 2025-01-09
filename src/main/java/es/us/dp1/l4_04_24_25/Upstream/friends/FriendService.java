@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserRepository;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
@@ -20,12 +21,17 @@ public class FriendService {
     private UserRepository userRepository;
     private UserService userService;
     private InvitationRepository invitationRepository;
+    private MatchInvitationRepository matchInvitationRepository;
+    private MatchService matchService;
 
     @Autowired
-    public FriendService(UserRepository userRepository, UserService userService, InvitationRepository invitationRepository) {
+    public FriendService(UserRepository userRepository, UserService userService, InvitationRepository invitationRepository, 
+    MatchInvitationRepository matchInvitationRepository, MatchService matchService) {
         this.userRepository = userRepository;
         this.userService = userService;
         this.invitationRepository = invitationRepository;
+        this.matchInvitationRepository = matchInvitationRepository;
+        this.matchService = matchService;
     }
 
     public Optional<User> findUserById(Integer userId) {
@@ -102,6 +108,39 @@ public class FriendService {
         } else {
             throw new AccessDeniedException("No tienes permiso para aceptar esta invitación");
         }
+    }
+
+    public List<MatchInvitation> findMatchInvitations() {
+        return matchInvitationRepository.findMatchInvitationsByUser(userService.findCurrentUser());
+    }
+
+    public void acceptMatchInvitation(Integer invitationId) {
+        MatchInvitation inv = matchInvitationRepository.findById(invitationId).orElseThrow(() -> new ResourceNotFoundException("invitation", "id", invitationId));
+        User user = userService.findCurrentUser();
+        if (inv.getReceiveUser().equals(user)) {
+            matchService.addPlayerToMatch(inv.getMatch().getId(), user, inv.getId());
+            matchInvitationRepository.delete(inv);
+        } else {
+            throw new AccessDeniedException("No tienes permiso para aceptar esta invitación");
+        }
+    }
+
+    public void declineMatchInvitation(Integer invitationId) {
+        MatchInvitation inv = matchInvitationRepository.findById(invitationId).orElseThrow(() -> new ResourceNotFoundException("invitation", "id", invitationId));
+        User user = userService.findCurrentUser();
+        if (inv.getReceiveUser().equals(user)) {
+            matchInvitationRepository.delete(inv);
+        } else {
+            throw new AccessDeniedException("No tienes permiso para aceptar esta invitación");
+        }
+    }
+
+    public void createMatchRequest(String userName, Integer matchId){
+        MatchInvitation inv = new MatchInvitation();
+        inv.setSendUser(userService.findCurrentUser());
+        inv.setReceiveUser(findUserByUsername(userName));
+        inv.setMatch(matchService.getMatchById(matchId).orElseThrow(() -> new ResourceNotFoundException("Match", "id", matchId)));
+        matchInvitationRepository.save(inv);
     }
 
 }
