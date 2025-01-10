@@ -3,9 +3,10 @@ import { useParams, useSearchParams } from "react-router-dom";
 import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
+import '../static/css/board/rules.css';
 import useFetchState from "../util/useFetchState";
-import { Button } from "reactstrap";
 import Chat from "./Chat";
+import Rules from "./Rules";
 
 
 const jwt = tokenService.getLocalAccessToken();
@@ -470,7 +471,10 @@ export default function BoardList({ Spectator }) {
     <div className="board-page-container">
       {modal}
 
-      <div className="chat-game-button"><Chat/></div>
+      
+        <Rules />
+        <Chat />
+      
 
       <div className="movimientos-window">
         <ul className="movimientos-list">Movimientos: {movimientos}</ul>
