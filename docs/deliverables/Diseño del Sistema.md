@@ -109,17 +109,24 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 
 
 ### BOARD
-![image](https://github.com/user-attachments/assets/c492720c-bbae-4994-bda6-b41db22ad920)
+![image](https://github.com/user-attachments/assets/0b0e7071-a38b-4ef4-a36a-881b25eeeb65)
+
+
 
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
-- $\color{red}{\textsf{Board-page-container – Contenedor de los elementos del tablero}}$
+- $\color{pink}{\textsf{Movimientos-window – Contenedor del contador de movimiento de los salmones}}$
+- $\color{red}{\textsf{Board-grid – Contenedor del conjunto de losetas}}$
   - $\color{orange}{\textsf{Board-grid – Contenedor del conjunto de losetas}}$
-    - $\color{green}{\textsf{Board-row – Fila de losetas}}$
-    -  $\color{brown}{\textsf{Board-cell – Loseta}}$
-  - $\color{blue}{\textsf{Player-list – Jugadores que participarán en la partida}}$
-    - $\color{purple}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
-  - $\color{black}{\textsf{Tile-stack –Pila de losetas, de la cual los jugadores cogerán las fichas para colocarlas}}$
+    - $\color{gray}{\textsf{Board-row – Fila de losetas}}$
+    -  $\color{green}{\textsf{Board-cell – Loseta}}$
+  - $\color{blue}{\textsf{Tile-stack – Contenedor de la pila de losetas y sus opciones}}$
+    - $\color{lightblue}{\textsf{Tile-stack-button – Botón de rotar las losetas del tileStack}}$
+    - $\color{darkblue}{\textsf{Img – Imágen de la loseta que toca colocar en el tablero}}$
+  - $\color{brown}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
+  - $\color{ligthred}{\textsf{Chat – Botón que abre una ventana emergente donde aparece el chat de los jugadores}}$
+  - $\color{purple}{\textsf{Rules – Botón que abre una ventana emergente donde aparece el conjunto de reglas del juego}}$
+
       
 
 ## Documentación de las APIs
