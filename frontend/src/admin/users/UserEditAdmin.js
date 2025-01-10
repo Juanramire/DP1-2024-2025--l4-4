@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { Button, Form, Input, Label } from "reactstrap";
 import tokenService from "../../services/token.service";
@@ -7,8 +7,19 @@ import getErrorModal from "../../util/getErrorModal";
 import getIdFromUrl from "../../util/getIdFromUrl";
 import useFetchData from "../../util/useFetchData";
 import useFetchStateNo from "../../util/useFetchStateNo";
+import jwt_decode from "jwt-decode";
 
 const jwt = tokenService.getLocalAccessToken();
+
+function sendLogoutRequest() {
+  const jwt = window.localStorage.getItem("jwt");
+  if (jwt || typeof jwt === "undefined") {
+    tokenService.removeUser();
+    window.location.href = "/";
+  } else {
+    alert("There is no user logged in");
+  }
+}
 
 export default function UserEditAdmin() {
   const emptyItem = {
@@ -17,17 +28,38 @@ export default function UserEditAdmin() {
     password: "",
     authority: null,
   };
-  const id = getIdFromUrl(2);
+
+  const idOrUsername = getIdFromUrl(2);
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
+
+  // Function to determine if idOrUsername is an integer
+  const isInteger = (value) => {
+    return /^\d+$/.test(value);
+  };
+
+  const url = isInteger(idOrUsername)
+    ? `/api/v1/users/${idOrUsername}`
+    : idOrUsername === "new"
+    ? null
+    : `/api/v1/users/username/${idOrUsername}`;
+
   const [user, setUser] = useFetchStateNo(
     emptyItem,
-    `/api/v1/users/${id}`,
+    url,
     jwt,
     setMessage,
-    setVisible,
-    id
+    setVisible
   );
+
+  const [user1, setUser1] = useFetchStateNo(
+    emptyItem,
+    url,
+    jwt,
+    setMessage,
+    setVisible
+  );
+
   const auths = useFetchData(`/api/v1/users/authorities`, jwt);
 
   function handleChange(event) {
@@ -43,7 +75,7 @@ export default function UserEditAdmin() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    fetch("/api/v1/users" + (user.id ? "/" + user.id : ""), {
+    fetch(`/api/v1/users${user.id ? `/${user.id}` : ""}`, {
       method: user.id ? "PUT" : "POST",
       headers: {
         Authorization: `Bearer ${jwt}`,
@@ -52,14 +84,28 @@ export default function UserEditAdmin() {
       },
       body: JSON.stringify(user),
     })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.text().then((text) => (text ? JSON.parse(text) : {}));
+      })
       .then((json) => {
         if (json.message) {
           setMessage(json.message);
           setVisible(true);
-        } else window.location.href = "/users";
+        } else {
+          if(jwt_decode(jwt).sub !== user1.username) {
+            window.location.href = "/users";
+          }else{
+            sendLogoutRequest();
+          }
+        }
       })
-      .catch((message) => alert(message));
+      .catch((error) => {
+        setMessage(error.message);
+        setVisible(true);
+      });
   }
 
   const modal = getErrorModal(setVisible, visible, message);
@@ -68,6 +114,7 @@ export default function UserEditAdmin() {
       {auth.authority}
     </option>
   ));
+
 
   return (
     <div className="auth-page-container">
@@ -137,7 +184,7 @@ export default function UserEditAdmin() {
           </div>
           <div className="custom-button-row">
             <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Save</Button>
-            <Link to={`/users`}>
+            <Link to={`/matches`}>
               <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }}>Cancel</Button>
             </Link>
           </div>

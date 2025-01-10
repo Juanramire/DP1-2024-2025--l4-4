@@ -4,7 +4,6 @@ import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
-import { Button } from "reactstrap";
 import Chat from "./Chat";
 
 
@@ -78,15 +77,6 @@ export default function BoardList({ Spectator }) {
     setVisible
   );
   const [initialized, setInitialized] = useState(false); // Estado para controlar la inicialización
-
-
-  /*const [round, setRound] = useFetchState(
-    0,
-    `/api/v1/board/${boardId}/round`,
-    tokenService.getLocalAccessToken(),
-    setMessage,
-    setVisible
-  );*/
 
   // Obtiene el tablero
   useEffect(() => {
