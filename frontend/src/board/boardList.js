@@ -7,6 +7,7 @@ import '../static/css/board/rules.css';
 import useFetchState from "../util/useFetchState";
 import Chat from "./Chat";
 import Rules from "./Rules";
+import EndGame from "./endGame";
 
 
 const jwt = tokenService.getLocalAccessToken();
@@ -556,5 +557,5 @@ export default function BoardList({ Spectator }) {
         </div>
       </div>
     </div>
-  ): <div className="winner">  <h1>El ganador es: {winner.username}</h1> </div>);
+  ): <EndGame/>);
 }
