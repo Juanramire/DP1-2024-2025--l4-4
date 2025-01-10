@@ -109,7 +109,7 @@ Como jugador o administrador quiero que el sistema me permita borrar una partida
 ### H9 Crear partida  
 Como jugador o administrador quiero que el sistema me permita crear una partida para jugar.  
 
-*- Mockup de la historia de usuario H9 (1ª forma)
+*- Mockup de la historia de usuario H9 (1ª forma)*
 
 ![image](https://github.com/user-attachments/assets/aa903243-9ddd-41bc-814f-6d10bc87e709)
 
@@ -121,7 +121,7 @@ Como jugador o administrador quiero que el sistema me permita ver las partidas c
 ### H11 Ver número de jugadores en la partida 
 Como jugador o administrador quiero ver el número de jugadores actuales en la PlayerList esperando a comenzar la partida para saber si puedo unirme o esta llena la sala, así como su capacidad.
 
-*- Mockup de la historia de usuario H6, H7, H8  H9 (2ª forma), H10, H11
+*- Mockup de la historia de usuario H6, H7, H8  H9 (2ª forma), H10, H11*
 
 ![image](https://github.com/user-attachments/assets/dc0099ee-a12f-4ef7-bb2c-05567d2dee2b)
 
@@ -137,7 +137,7 @@ Como jugador o administrador quiero que el sistema me deje invitar a los amigos 
 ### H14 Visualización del botón play
 Como jugador o administrador de la partida quiero que una vez unidas todas las personas a la partida me aparezca un botón de play para iniciar la partida.
 
-*- Mockup de las historias de usuario H12, H13, H14
+*- Mockup de las historias de usuario H12, H13, H14*
 
 ![image](https://github.com/user-attachments/assets/ec80cf9f-ae6c-41aa-b51e-a45804952523)
 
@@ -145,7 +145,7 @@ Como jugador o administrador de la partida quiero que una vez unidas todas las p
 ### H15 Modo espectador
 Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
 
-*-Mockup de la historia de usuario H15
+*-Mockup de la historia de usuario H15*
 
 ![image](https://github.com/user-attachments/assets/6104331b-10a3-4239-9d81-e18fd017e305)
 
@@ -165,7 +165,7 @@ Como jugador o administrador quiero que el sistema me permita añadir personas a
 ### H19 Eliminar amigos 
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos, o rechazar una solicitud de amistad. 
 
-*-Mockup de las hitorias de usuario H16, H17, H18, H19
+*-Mockup de las hitorias de usuario H16, H17, H18, H19*
 
 ![image](https://github.com/user-attachments/assets/0a934e38-4685-489c-a1c8-978150ac068f)
 
@@ -173,7 +173,7 @@ Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de 
 ### H20 Consultar datos de los desarrolladores del proyecto 
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto para saber quien lo ha desarrollado.
 
-*-Mockup de la historia de usuario H20
+*-Mockup de la historia de usuario H20*
 
 ![image](https://github.com/user-attachments/assets/d51f0bdc-1998-4ca7-b03c-aa35af5bdd05)
 
@@ -181,7 +181,7 @@ Como jugador quiero que el sistema me permita ver los desarrolladores del proyec
 ### H21 Gestión de logros 
 Como jugador o administrador quiero poder ver los logros disponibles y como se obtienen para poder conseguirlos.
 
-*-Mockup de la historia de usuario H21
+*-Mockup de la historia de usuario H21*
 Para administradores:
 
 ![image](https://github.com/user-attachments/assets/20145ec3-fc46-4141-b71b-1a4a71dd6944)
@@ -195,7 +195,7 @@ Para jugadores:
 ### H22 Crear logros
 Como administrador quiero que el sistema me permita crear logros para crear nuevas metas a los jugadores.
 
-*-Mockup de la historia de usuario H22
+*-Mockup de la historia de usuario H22*
 
 ![image](https://github.com/user-attachments/assets/e632f74a-5317-44c4-9377-2f56ec2d26fa)
 
@@ -203,7 +203,7 @@ Como administrador quiero que el sistema me permita crear logros para crear nuev
 ### H23 Mofificar logros
 Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, descripción, método de obtención o imágen.
 
-*-Mockup de la historia de usuario H23
+*-Mockup de la historia de usuario H23*
 
 ![image](https://github.com/user-attachments/assets/162a7acd-ab53-41d2-aa7b-061e560be4c7)
 
@@ -242,21 +242,24 @@ Como jugador o administrador quiero poder rotar la loseta del TileStack que me c
 ### H31 Ver movimientos
 Como jugador o administrador quiero ver los movimientos de salmon que me quedan para decidir mis estrategias. 
 
-*-Mockups de las historias de usuario H24, H25, H26, H27, H28, H29, H30, H31
+*-Mockups de las historias de usuario H24, H25, H26, H27, H28, H29, H30, H31*
+
 ![image](https://github.com/user-attachments/assets/be180b7a-768d-4433-b0a1-1e782843b4be)
 
 
 ### H32 Abrir chat
 Como jugador o administrador quiero poder abrir el chat para comunicarme con el resto de jugadores.
 
-*-Mockup de la historia de usuario H32  
+*-Mockup de la historia de usuario H32*
+
 ![image](https://github.com/user-attachments/assets/1388b3ea-a6a7-4915-9ee0-4dc426108d4c)
 
 
 ### H33 Mirar reglas del juego
 Como jugador o administrador quiero poder mirar las reglas del juego dentro de una partida para recordarlas o informarme sobre como jugar.
 
-*-Mockup de la historia de usuario H33
+*-Mockup de la historia de usuario H33*
+
 ![image](https://github.com/user-attachments/assets/6c362a89-a83a-4bc6-947d-12baeea58e72)
 
 
