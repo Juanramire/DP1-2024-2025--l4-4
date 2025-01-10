@@ -51,7 +51,7 @@ Administrador:  Usuario encargado de supervisar y controlar el funcionamiento de
 A continuación se definen  todas las historias de usuario a implementar:
 
 
-### H1 Registrar un usuario
+### H1 Registrar una cuenta
 Como jugador o administrador quiero que el sistema me permita registrar una nueva cuenta para poder guardar mi progreso y ser identificado con mis datos asociados a la cuenta por los demás jugadores.
 
 
@@ -100,6 +100,8 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 ![image](https://github.com/user-attachments/assets/c348bd05-aad6-4f58-bb94-1933272b9b6c)
 
 
+### H8 Unirse a una partida 
+Como jugador o administrador quiero que el sistema me permita unirme a una partida en la cual esté invitado, sepa el código de unión o dicha partida sea abierta. 
 
 ### H6 Editar partida 
 Como jugador o administrador quiero que el sistema me permita editar una partida que he creado para cambiarle el nombre, ampliar la capacidad de la misma o hacerla privada. 
@@ -108,23 +110,39 @@ Como jugador o administrador quiero que el sistema me permita editar una partida
 *- Mockup de la interfaz de usuario H6*
 
 
-![image](https://github.com/user-attachments/assets/22dc9861-a748-4ae0-909c-645e7527a79b)
-
 ### Borrar partida
 Como jugador o administrador quiero que el sistema me permita borrar una partida para quitar aquellas que tengan el estado FINISHED, o borrarlas en el caso que me arrepienta de crearla.
+
 
 ### H7 Crear partida  
 Como jugador o administrador quiero que el sistema me permita crear una partida para jugar.  
 
-### H8 Unirse a una partida 
-Como jugador o administrador quiero que el sistema me permita unirme a una partida en la cual esté invitado, sepa el código de unión o dicha partida sea abierta. 
+
+## Ver la lista de partidas disponibles
+Como jugador o administrador quiero que el sistema me permita ver las partidas creadas para unirme a ellas.
 
 
-*- Mockup de las interfaces de usuario H7 y H8*
+### H18 Ver número de jugadores en la partida 
+Como jugador o administrador quiero ver el número de jugadores actuales en la PlayerList esperando a comenzar la partida para saber si puedo unirme o esta llena la sala, así como su capacidad.
 
 
-![image](https://github.com/user-attachments/assets/0c17268c-2693-4efb-a26a-117c692123a9)
+### H19 Ver la lista de jugadores que participarán en la partida 
+Como jugador o administrador quiero ver el nombre de los jugadores, una vez metidos en la PlayerList, con los que jugaré la partida para identificar a las personas con las que voy a jugar (para posteriormente añadirlas como amigos por ejemplo).
 
+
+### H9 Invitar amigos a mi partida
+Como jugador o administrador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
+
+*- Mockup de la interfaz de usuario H19, H20*
+
+
+![image](https://github.com/user-attachments/assets/74912709-b09c-4765-b53d-96b4d02ba2b7)
+
+### H27 Modo espectador
+Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
+
+### H20 Visualización del botón play
+Como jugador o administrador de la partida quiero que una vez unidas todas las personas a la partida me aparezca un botón de play para iniciar la partida.
 
 
 ### H10 Mover ficha 
@@ -150,22 +168,8 @@ Como jugador o administrador quiero que el sistema me permita añadir personas a
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos, o rechazar una solicitud de amistad. 
 
 
-*- Mockup de la interfaz de usuario H11, H12, H13*
-
-
-![image](https://github.com/user-attachments/assets/8f73284d-2833-4fe9-a812-39651b01c76e)
-
-
-
 ### H14 Consultar datos de los desarrolladores del proyecto 
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto para saber quien lo ha desarrollado.
-
-
-*- Mockup de la interfaz de usuario H14*
-
-
-![image](https://github.com/user-attachments/assets/cfb48498-d5ce-4055-ba18-dcfa87a902b1)
-
 
 
 ### H15 Gestión de logros 
@@ -175,24 +179,10 @@ Como jugador o administrador quiero poder ver los logros disponibles y como se o
 Para administradores:
 
 
-*- Mockup de la interfaz de usuario H16.1 y 18*
-
-
-![image](https://github.com/user-attachments/assets/64e634a1-1a69-4445-9947-b1577f218eff)
-
-
-
 Para jugadores:
 
 
-*- Mockup de la interfaz de usuario H16.2*
-
-
-![image](https://github.com/user-attachments/assets/3c0d1b9e-e9a7-4281-b3a5-c017069e0894)
-
-
-
-### H16 Crear
+### H16 Crear logros
 Como administrador quiero que el sistema me permita crear logros para crear nuevas metas a los jugadores.
 
 
@@ -204,71 +194,36 @@ Como administrador quiero que el sistema me permita crear logros para crear nuev
 Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, descripción, método de obtención o imágen.
 
 
-### H18 Ver número de jugadores en la partida 
-Como jugador o administrador quiero ver el número de jugadores actuales en la PlayerList esperando a comenzar la partida para saber si puedo unirme o esta llena la sala, así como su capacidad.
-
-
-### H19 Ver la lista de jugadores que participarán en la partida 
-Como jugador o administrador quiero ver el nombre de los jugadores, una vez metidos en la PlayerList, con los que jugaré la partida para identificar a las personas con las que voy a jugar (para posteriormente añadirlas como amigos por ejemplo).
-
-
-### H20 Visualización del botón play
-Como jugador o administrador de la partida quiero que una vez unidas todas las personas a la partida me aparezca un botón de play para iniciar la partida.
-
-
-### H9 Invitar amigos a mi partida
-Como jugador o administrador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
-
-*- Mockup de la interfaz de usuario H19, H20*
-
-
-![image](https://github.com/user-attachments/assets/74912709-b09c-4765-b53d-96b4d02ba2b7)
-
-
-
 ### H20 Visualización de player en el tablero
 Como jugador o administrador quiero ver un icono de cada participante de la partida para poder identificarlos con sus respectivas fichas.
+
 
 ### H21 Visualización de las fichas en el tablero 
 Como jugador o administrador quiero ver mis fichas en el tablero para poder planear una estrategia dependiendo del desarrollo de la partida.
 
+
 ### H22 Establecimiento de color de jugador 
 Como jugador o administrador quiero ver el color que se me otorga en cada partida para distinguir mis fichas de los demás.
-
-
-*- Mockup de la interfaz de usuario H22, H23, H24*
-
-![image](https://github.com/user-attachments/assets/62181db8-4179-4913-81e2-50732195fd97)
-
 
 
 ### H23 Establecimiento de turno de jugador 
 Como jugador o administrador quiero ver cuando me toca mover mis salmones o colocar losetas para que la partida lleve un orden lógico de turnos.
 
 
-*- Mockup de la interfaz de usuario H25*
-
-![image](https://github.com/user-attachments/assets/f280a7db-3e4a-4305-b356-4059c568da95)
-
-
 ### H24 Colocar loseta
 Como jugador o administrador quiero colocar una loseta cada vez que sea mi turno a la hora de montar el tablero para empezar a jugar, además de colocarlas en el transcurso del juego (de 3 en 3) una vez se esté jugando la partida.
-
-
-### H25 Abrir chat
-Como jugador o administrador quiero poder abrir el chat para comunicarme con el resto de jugadores.
 
 
 ### H26 Rotar loseta
 Como jugador o administrador quiero poder rotar la loseta del TileStack que me corresponda para montar el rio con la orientación que elija dependiendo de mi estrategia.
 
 
-### H27 Modo espectador
-Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
-
-
 ### H28 Ver movimientos
 Como jugador o administrador quiero ver los movimientos de salmon que me quedan para decidir mis estrategias. 
+
+
+### H25 Abrir chat
+Como jugador o administrador quiero poder abrir el chat para comunicarme con el resto de jugadores.
 
 
 ## Diagrama conceptual del sistema
