@@ -647,7 +647,7 @@ Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findA
 Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
 
 ### Refactorización 3: 
-En esta refactorización la función comprueba si la loseta destino es adyacente a la que actualmente se encuentra el salmón. También afecta a las refactorizaciones 4 y 5.
+En esta refactorización se simplifican las validaciones al eliminar condiciones redundantes de la función, que comprueba si la loseta destino es adyacente a la que actualmente se encuentra el salmón. También afecta a las refactorizaciones 4 y 5.
 #### Estado inicial del código
 ```  
 @Transactional
@@ -800,11 +800,11 @@ En esta refactorización la función comprueba si la loseta destino es adyacente
     }
 ```
 #### Problema que nos hizo realizar la refactorización
-Repetición de código y legibilidad.
+El principal problema que llevó a la refactorización de la función fue su complejidad innecesaria y redundancia en las condiciones, lo que dificultaba la comprensión y legibilidad del código.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
-Mayor claridad y cohesión.
+Mayor claridad y legibilidad.
 ### Refactorización 4: 
-En esta refactorización la función comprueba que un salmón pueda nadar a una loseta.
+La refactorización separó responsabilidades en métodos específicos (isCapacitable, losetasSinColocar, conteoMasQueDoce) para validar condiciones, mejorando la claridad y reutilización del código. Esto simplificó la función canSwimToTile, que cumpruba si una ficha de salmón puede nadar a una loseta. También afecta a la función "adyacente" mencionada en la refactorización 3 y a la función canJumpToTile mencionada en la refactorización 5
 #### Estado inicial del código
 ```
 @Transactional
@@ -913,13 +913,12 @@ En esta refactorización la función comprueba que un salmón pueda nadar a una 
     }
 ```
 #### Problema que nos hizo realizar la refactorización
-Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+canSwimToTile tenía una lógica compleja y extensa que combinaba múltiples responsabilidades, como verificar adyacencia, capacidad de la loseta, colocación de losetas y bloqueos, lo que dificultaba la comprensión y reutilización del código.
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
-Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
+Dividir el código en métodos más pequeños para que puedan ser reutilizados.
 
 ### Refactorización 5: 
-En esta refactorización el metodo cambia la ficha salmon de una loseta Tile a otra, para ello tenía que buscar si ya estaba en alguna loseta para quitarlo, la busqueda al principio se hacía en el metodo directamente y se ha cambiado a hacerla atraves del service sin cargar todas las losetas.
-
+La refactorización divide la lógica de la función canJumpToTile en funciones más pequeñas y específicas como isCapacitable, losetasSinColocar, y conteoMasQueDoce, para mejorar la legibilidad y reutilización. Estas últimas funciones también aparecen en la refactorización 4.
 #### Estado inicial del código
 ```
 @Transactional
@@ -1105,6 +1104,6 @@ public boolean canJumpToTile(Salmon salmon, Tile destinationTile) {
     }
 ```
 #### Problema que nos hizo realizar la refactorización
-Al hacer la busqueda cargando todas las Tile en memoria con tileRepository.findAll() para luego filtrar era muy ineficiente y más complejo.
+El problema que motivó la refactorización fue la complejidad y falta de claridad en el código original
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
-Al crear un método en el repositorio que busque directamente el Tile con el salmonId, evita cargar y filtrar toda la lista de Tile innecesariamente, mejorando el rendimiento.
+Mayor facilidad a la hora de identificar errores y legibilidad
