@@ -81,7 +81,7 @@ public class UserService {
 	@Transactional
 	public User updateUser(@Valid User user, Integer idToUpdate) {
 		User toUpdate = findUser(idToUpdate);
-		BeanUtils.copyProperties(user, toUpdate, "id");
+		BeanUtils.copyProperties(user, toUpdate, "id", "authority", "players", "matches", "achievements", "friends", "statistics");
 		userRepository.save(toUpdate);
 
 		return toUpdate;
