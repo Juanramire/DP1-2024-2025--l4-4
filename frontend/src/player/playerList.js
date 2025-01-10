@@ -4,6 +4,7 @@ import tokenService from "../services/token.service";
 import { Table, Card, CardBody, Button } from "reactstrap";
 import getErrorModal from "../util/getErrorModal";
 import useFetchState from "../util/useFetchState";
+import useFetchStateNo from "../util/useFetchStateNo";
 import '../static/css/home/home.css';
 
 const jwt = tokenService.getLocalAccessToken();
@@ -19,6 +20,13 @@ export default function PlayerList() {
   const [players, setPlayers] = useFetchState(
     [],
     `/api/v1/matches/${matchId}/players`,
+    tokenService.getLocalAccessToken(),
+    setMessage,
+    setVisible
+  );
+  const [matches, setMatches] = useFetchStateNo(
+    [],
+    `/api/v1/matches/${matchId}`,
     tokenService.getLocalAccessToken(),
     setMessage,
     setVisible
@@ -219,26 +227,26 @@ export default function PlayerList() {
           </CardBody>
         </Card>
         <div className="text-center mt-3">
-          {/*           {players.length === matches.numberOfPlayers && (
- */}           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+          {players.length === matches.numberOfPlayers && (
             <Button size='lg' style={{ backgroundColor: 'darkblue', borderColor: 'darkblue' }} onClick={handlePlay}>
               Play
-            </Button>
+            </Button> )}
+
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <Button size='lg' style={{ backgroundColor: 'purple', borderColor: 'purple' }} onClick={handleAddInvitation}>
-                Invite Friends
-              </Button>
-              <input
-                type="text"
-                placeholder="Nombre del amigo"
-                onChange={(e) => setUserName(e.target.value)}
-                value={userName}
-                style={{ width: '100%', borderRadius: '5px', padding: '5px' }}
-              />
-            </div>
+            <Button size='lg' style={{ backgroundColor: 'purple', borderColor: 'purple' }} onClick={handleAddInvitation}>
+              Invite Friends
+            </Button>
+            <input
+              type="text"
+              placeholder="Nombre del amigo"
+              onChange={(e) => setUserName(e.target.value)}
+              value={userName}
+              style={{ width: '100%', borderRadius: '5px', padding: '5px' }}
+            />
           </div>
-          {/*           )}
- */}    </div>
+          </div>
+        </div>
       </div>
     </div>
   );

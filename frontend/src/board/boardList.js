@@ -5,7 +5,6 @@ import getErrorModal from "../util/getErrorModal";
 import '../static/css/board/board.css';
 import useFetchState from "../util/useFetchState";
 import { Button } from "reactstrap";
-import BotonAbandonar from "./BotonAbandonar";
 import Chat from "./Chat";
 
 
@@ -515,8 +514,6 @@ export default function BoardList({ Spectator }) {
       </div>
 
       <div className="tile-stack">
-        <div className="leave-game-button"><BotonAbandonar/></div>
-  
         <canvas ref={ref} style={{ display: "none" }}></canvas>
         <img
           key={tileStack.id}
