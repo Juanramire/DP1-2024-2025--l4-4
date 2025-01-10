@@ -166,6 +166,7 @@ Como jugador o administrador quiero que el sistema me permita añadir personas a
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos, o rechazar una solicitud de amistad. 
 
 *-Mockup de las hitorias de usuario H16, H17, H18, H19
+
 ![image](https://github.com/user-attachments/assets/0a934e38-4685-489c-a1c8-978150ac068f)
 
 
