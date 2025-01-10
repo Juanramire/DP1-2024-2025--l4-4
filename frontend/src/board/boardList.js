@@ -136,7 +136,7 @@ export default function BoardList({ Spectator }) {
         setMessage("Error fetching players." + error);
         setVisible(true);
       });
-  }, [boardId]);
+  }, [boardId, salmons, board]);
 
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
@@ -386,31 +386,6 @@ export default function BoardList({ Spectator }) {
         });
     }, 1000); // Poll cada 1 segundo
 
-    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
-  }, [boardId, board]);
-
-  // Polling para obtener los puntos del board
-  useEffect(() => {
-    const interval = setInterval(() => {
-      fetch(`/api/v1/points/${boardId}`, {
-        headers: {
-          Authorization: `Bearer ${jwt}`,
-        },
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Failed to fetch points");
-          }
-          return response.json();
-        })
-        .then((points) => {
-          setPoints(points);
-        })
-        .catch((error) => {
-          console.error("Error fetching points:", error);
-        });
-    }, 1000); // Poll cada 1 segundos
-  
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
