@@ -93,7 +93,8 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
       
 
 ### PLAYER LIST
-![image](https://github.com/user-attachments/assets/a315d26f-6b0b-4e2b-9cb5-bb26da81bf3a)
+![image](https://github.com/user-attachments/assets/ee1b7b11-97ed-4463-a5ae-a0385e5b12c2)
+
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
