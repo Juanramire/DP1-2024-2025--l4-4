@@ -804,7 +804,7 @@ El principal problema que llevó a la refactorización de la función fue su com
 #### Ventajas que presenta la nueva versión del código respecto de la versión original
 Mayor claridad y legibilidad.
 ### Refactorización 4: 
-La refactorización separó responsabilidades en métodos específicos (isCapacitable, losetasSinColocar, conteoMasQueDoce) para validar condiciones, mejorando la claridad y reutilización del código. Esto simplificó la función canSwimToTile, que cumpruba si una ficha de salmón puede nadar a una loseta. También afecta a la función "adyacente" mencionada en la refactorización 3
+La refactorización separó responsabilidades en métodos específicos (isCapacitable, losetasSinColocar, conteoMasQueDoce) para validar condiciones, mejorando la claridad y reutilización del código. Esto simplificó la función canSwimToTile, que cumpruba si una ficha de salmón puede nadar a una loseta. También afecta a la función "adyacente" mencionada en la refactorización 3 y a la función canJumpToTile mencionada en la refactorización 5
 #### Estado inicial del código
 ```
 @Transactional
