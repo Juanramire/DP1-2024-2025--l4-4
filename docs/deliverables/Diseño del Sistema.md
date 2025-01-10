@@ -93,15 +93,19 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
       
 
 ### PLAYER LIST
-![image](https://github.com/user-attachments/assets/ee1b7b11-97ed-4463-a5ae-a0385e5b12c2)
+![image](https://github.com/user-attachments/assets/53c9b869-ad6f-477e-86b0-a0aa42048c1b)
+
+
 
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
   - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
   - $\color{green}{\textsf{Card – Contenedor donde iran cada uno de los jugadores}}$
-    - $\color{blue}{\textsf{Card-body – Fila del contenedor con el nombre del jugador}}$
-  - $\color{purple}{\textsf{Button – Botón de play}}$
+  - $\color{blue}{\textsf{Card – Contenedor donde iran cada uno de los jugadores}}$
+    - $\color{purple}{\textsf{Button – Botón de invitar amigos}}$
+    - $\color{pink}{\textsf{Input – Formulario para añadir el nombre del Player que queramos invitar}}$
+    - $\color{brown}{\textsf{Button – Botón de play}}$
 
 
 ### BOARD
