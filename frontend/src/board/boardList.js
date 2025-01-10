@@ -36,6 +36,7 @@ export default function BoardList({ Spectator }) {
   const modal = getErrorModal(setVisible, visible, message);
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
+  const [points, setPoints] = useState([]);
   const [board, setBoard] = useState([]);
   const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
@@ -50,7 +51,6 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
-
   const player = players.find(player => player.user.username === tokenService.getUser().username);
   const [movimientos, setMovimientos] = useFetchState(
     [],
@@ -68,7 +68,6 @@ export default function BoardList({ Spectator }) {
     setVisible
   );
   const [winner, setWinner] = useState(false);
-  console.log(winner)
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
@@ -399,6 +398,31 @@ export default function BoardList({ Spectator }) {
     return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
   }, [boardId, board]);
 
+  // Polling para obtener los puntos del board
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/points/${boardId}`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch points");
+          }
+          return response.json();
+        })
+        .then((points) => {
+          setPoints(points);
+        })
+        .catch((error) => {
+          console.error("Error fetching points:", error);
+        });
+    }, 1000); // Poll cada 1 segundos
+  
+    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+  }, [boardId, board]);
+
   // Función para permitir el drag de la tile (desde la tileStack)
   const handleDragStart = (e, tile, columnIndex) => {
     const player = players.find(player => player.user.username === tokenService.getUser().username);
@@ -557,5 +581,7 @@ export default function BoardList({ Spectator }) {
         </div>
       </div>
     </div>
-  ): <EndGame/>);
+  ): <EndGame winner={winner} />
+    );
+  
 }
