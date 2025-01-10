@@ -95,134 +95,149 @@ Como jugador o administrador quiero que el sistema me permita cerrar mi sesión 
 
 
 *- Mockup de la interfaz de usuario H5*
-
-
 ![image](https://github.com/user-attachments/assets/c348bd05-aad6-4f58-bb94-1933272b9b6c)
 
 
-### H8 Unirse a una partida 
+### H6 Unirse a una partida 
 Como jugador o administrador quiero que el sistema me permita unirme a una partida en la cual esté invitado, sepa el código de unión o dicha partida sea abierta. 
 
-### H6 Editar partida 
-Como jugador o administrador quiero que el sistema me permita editar una partida que he creado para cambiarle el nombre, ampliar la capacidad de la misma o hacerla privada. 
+
+### H7 Editar partida 
+Como jugador o administrador quiero que el sistema me permita editar una partida que he creado para cambiarle el nombre, ampliar la capacidad de la misma o hacerla privada.
 
 
-*- Mockup de la interfaz de usuario H6*
+### H8 Borrar partida
+Como jugador o administrador quiero que el sistema me permita borrar una partida que he creado para quitar aquellas que tengan el estado FINISHED, o borrarlas en el caso que me arrepienta de crearla.
 
 
-### Borrar partida
-Como jugador o administrador quiero que el sistema me permita borrar una partida para quitar aquellas que tengan el estado FINISHED, o borrarlas en el caso que me arrepienta de crearla.
-
-
-### H7 Crear partida  
+### H9 Crear partida  
 Como jugador o administrador quiero que el sistema me permita crear una partida para jugar.  
 
+*- Mockup de la historia de usuario H9 (1ª forma)
+![image](https://github.com/user-attachments/assets/aa903243-9ddd-41bc-814f-6d10bc87e709)
 
-## Ver la lista de partidas disponibles
+
+### H10 Ver la lista de partidas disponibles
 Como jugador o administrador quiero que el sistema me permita ver las partidas creadas para unirme a ellas.
 
 
-### H18 Ver número de jugadores en la partida 
+### H11 Ver número de jugadores en la partida 
 Como jugador o administrador quiero ver el número de jugadores actuales en la PlayerList esperando a comenzar la partida para saber si puedo unirme o esta llena la sala, así como su capacidad.
 
+*- Mockup de la historia de usuario H6, H7, H8  H9 (2ª forma), H10, H11
+![image](https://github.com/user-attachments/assets/dc0099ee-a12f-4ef7-bb2c-05567d2dee2b)
 
-### H19 Ver la lista de jugadores que participarán en la partida 
+
+### H12 Ver la lista de jugadores que participarán en la partida 
 Como jugador o administrador quiero ver el nombre de los jugadores, una vez metidos en la PlayerList, con los que jugaré la partida para identificar a las personas con las que voy a jugar (para posteriormente añadirlas como amigos por ejemplo).
 
 
-### H9 Invitar amigos a mi partida
+### H13 Invitar amigos a mi partida
 Como jugador o administrador quiero que el sistema me deje invitar a los amigos que desee (un máximo de 5) a mi partida para poder jugar con ellos.  
 
-*- Mockup de la interfaz de usuario H19, H20*
 
-
-![image](https://github.com/user-attachments/assets/74912709-b09c-4765-b53d-96b4d02ba2b7)
-
-### H27 Modo espectador
-Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
-
-### H20 Visualización del botón play
+### H14 Visualización del botón play
 Como jugador o administrador de la partida quiero que una vez unidas todas las personas a la partida me aparezca un botón de play para iniciar la partida.
 
-
-### H10 Mover ficha 
-Como jugador o administrador quiero que el sistema me permita mover una ficha durante una partida para seguir el transcurso del juego. Podemos mover ficha de dos formas distintas: 
-
-- Moverse de una loseta a otra sin obstáculos entre medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. 
-- Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta (no se puede cambiar de dirección durante el salto). 
+*- Mockup de las historias de usuario H12, H13, H14
+![image](https://github.com/user-attachments/assets/ec80cf9f-ae6c-41aa-b51e-a45804952523)
 
 
-### H11 Lista de amigos 
+### H15 Modo espectador
+Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
+
+*-Mockup de la historia de usuario H15
+![image](https://github.com/user-attachments/assets/6104331b-10a3-4239-9d81-e18fd017e305)
+
+
+### H16 Lista de amigos 
 Como jugador o administrador quiero que el sistema me permita tener una lista con los amigos para poder visualizar todas mis amistades.
 
 
-### Lista de invitaciones a partida
+### H17 Lista de invitaciones a partida
 Como jugador o administrador quiero que el sistema me permita tener una lista con todas las invitaciones a partidas que reciba para poder unirme a la que quiera.
 
 
-### H12 Añadir amigos  
+### H18 Añadir amigos  
 Como jugador o administrador quiero que el sistema me permita añadir personas a mi lista de amigos para que aparezcan en mi lista de amigos. 
 
 
-### H13 Eliminar amigos 
+### H19 Eliminar amigos 
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos, o rechazar una solicitud de amistad. 
 
+*-Mockup de las hitorias de usuario H16, H17, H18, H19
+![image](https://github.com/user-attachments/assets/0a934e38-4685-489c-a1c8-978150ac068f)
 
-### H14 Consultar datos de los desarrolladores del proyecto 
+
+### H20 Consultar datos de los desarrolladores del proyecto 
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto para saber quien lo ha desarrollado.
 
+*-Mockup de la historia de usuario H20
+![image](https://github.com/user-attachments/assets/d51f0bdc-1998-4ca7-b03c-aa35af5bdd05)
 
-### H15 Gestión de logros 
+
+### H21 Gestión de logros 
 Como jugador o administrador quiero poder ver los logros disponibles y como se obtienen para poder conseguirlos.
 
-
+*-Mockup de la historia de usuario H21
 Para administradores:
+![image](https://github.com/user-attachments/assets/20145ec3-fc46-4141-b71b-1a4a71dd6944)
 
 
 Para jugadores:
+![image](https://github.com/user-attachments/assets/5fbeaea3-8e99-47fc-8a33-6aa77563a5f3)
 
 
-### H16 Crear logros
+### H22 Crear logros
 Como administrador quiero que el sistema me permita crear logros para crear nuevas metas a los jugadores.
 
+*-Mockup de la historia de usuario H22
+![image](https://github.com/user-attachments/assets/e632f74a-5317-44c4-9377-2f56ec2d26fa)
 
-![image](https://github.com/user-attachments/assets/4bb698a2-b57d-4a6f-8811-9d91c6fa575c)
 
-
-
-### H17 Mofificar logros
+### H23 Mofificar logros
 Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, descripción, método de obtención o imágen.
 
+*-Mockup de la historia de usuario H23
+![image](https://github.com/user-attachments/assets/162a7acd-ab53-41d2-aa7b-061e560be4c7)
 
-### H20 Visualización de player en el tablero
+
+### H24 Mover ficha 
+Como jugador o administrador quiero que el sistema me permita mover una ficha durante una partida para seguir el transcurso del juego. Podemos mover ficha de dos formas distintas: 
+
+- Moverse de una loseta a otra sin obstáculos entre medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. 
+- Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta (no se puede cambiar de dirección durante el salto).
+  
+
+### H25 Visualización de player en el tablero
 Como jugador o administrador quiero ver un icono de cada participante de la partida para poder identificarlos con sus respectivas fichas.
 
 
-### H21 Visualización de las fichas en el tablero 
+### H26 Visualización de las fichas en el tablero 
 Como jugador o administrador quiero ver mis fichas en el tablero para poder planear una estrategia dependiendo del desarrollo de la partida.
 
 
-### H22 Establecimiento de color de jugador 
+### H27 Establecimiento de color de jugador 
 Como jugador o administrador quiero ver el color que se me otorga en cada partida para distinguir mis fichas de los demás.
 
 
-### H23 Establecimiento de turno de jugador 
+### H28 Establecimiento de turno de jugador 
 Como jugador o administrador quiero ver cuando me toca mover mis salmones o colocar losetas para que la partida lleve un orden lógico de turnos.
 
 
-### H24 Colocar loseta
+### H29 Colocar loseta
 Como jugador o administrador quiero colocar una loseta cada vez que sea mi turno a la hora de montar el tablero para empezar a jugar, además de colocarlas en el transcurso del juego (de 3 en 3) una vez se esté jugando la partida.
 
 
-### H26 Rotar loseta
+### H30 Rotar loseta
 Como jugador o administrador quiero poder rotar la loseta del TileStack que me corresponda para montar el rio con la orientación que elija dependiendo de mi estrategia.
 
 
-### H28 Ver movimientos
+### H31 Ver movimientos
 Como jugador o administrador quiero ver los movimientos de salmon que me quedan para decidir mis estrategias. 
 
 
-### H25 Abrir chat
+### H32 Abrir chat
 Como jugador o administrador quiero poder abrir el chat para comunicarme con el resto de jugadores.
 
 
