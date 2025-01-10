@@ -26,7 +26,7 @@ Durante la primera ronda de juego, no se retiran losetas, sólo se colocan 3 nue
 
 Se podrá mover de dos formas distintas:
 -	Nadar: Moverse de una loseta a otra sin obstáculos en medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. Si una loseta está llena (capacidad = tantas fichas como jugadores), las fichas de salmón no pueden cruzarla nadando ni pararse en ella.
--	Saltar: Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta, no se puede cambiar de dirección durante el salto
+-	Saltar: Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta, no se puede cambiar de dirección durante el salto.
 
 Cuando se vayan a colocar las últimas dos losetas de río, éstas deben colocarse a los lados, para poner las de desove en el centro, al final del río. Cuando una ficha llegue a la primera loseta de desove debe detenerse y ya no podrán gastarse puntos de movimiento con esa ficha. Al final de cada ronda se sigue eliminando la fila inferior del río, pero no se colocan nuevas losetas. En lugar de eso se mueven todas las fichas en el lago del desove a la casilla siguiente.
 
@@ -54,11 +54,9 @@ A continuación se definen  todas las historias de usuario a implementar:
 ### H1 Registrar una cuenta
 Como jugador o administrador quiero que el sistema me permita registrar una nueva cuenta para poder guardar mi progreso y ser identificado con mis datos asociados a la cuenta por los demás jugadores.
 
-
 *- Mockup de la interfaz de usuario H1*
 
 ![image](https://github.com/user-attachments/assets/22daf726-93fb-44c1-8aa2-27fefee75a3a)
-
 
 
 ### H2 Eliminar una cuenta
@@ -82,9 +80,7 @@ Como jugador o administrador quiero que el sistema me permita editar la cuenta p
 ### H4 Inicio de sesión
 Como jugador o administrador quiero que el sistema me permita iniciar sesión con mis credenciales asociadas a una cuenta para poder jugar. 
 
-
 *- Mockup de la interfaz de usuario H4*
-
 
 ![image](https://github.com/user-attachments/assets/27a1c3fa-5eea-411c-882c-97329921125a)
 
@@ -93,8 +89,8 @@ Como jugador o administrador quiero que el sistema me permita iniciar sesión co
 ### H5 Cerrar sesión
 Como jugador o administrador quiero que el sistema me permita cerrar mi sesión para poder iniciar sesión con otras cuentas.  
 
-
 *- Mockup de la interfaz de usuario H5*
+
 ![image](https://github.com/user-attachments/assets/c348bd05-aad6-4f58-bb94-1933272b9b6c)
 
 
@@ -114,6 +110,7 @@ Como jugador o administrador quiero que el sistema me permita borrar una partida
 Como jugador o administrador quiero que el sistema me permita crear una partida para jugar.  
 
 *- Mockup de la historia de usuario H9 (1ª forma)
+
 ![image](https://github.com/user-attachments/assets/aa903243-9ddd-41bc-814f-6d10bc87e709)
 
 
@@ -125,6 +122,7 @@ Como jugador o administrador quiero que el sistema me permita ver las partidas c
 Como jugador o administrador quiero ver el número de jugadores actuales en la PlayerList esperando a comenzar la partida para saber si puedo unirme o esta llena la sala, así como su capacidad.
 
 *- Mockup de la historia de usuario H6, H7, H8  H9 (2ª forma), H10, H11
+
 ![image](https://github.com/user-attachments/assets/dc0099ee-a12f-4ef7-bb2c-05567d2dee2b)
 
 
@@ -140,6 +138,7 @@ Como jugador o administrador quiero que el sistema me deje invitar a los amigos 
 Como jugador o administrador de la partida quiero que una vez unidas todas las personas a la partida me aparezca un botón de play para iniciar la partida.
 
 *- Mockup de las historias de usuario H12, H13, H14
+
 ![image](https://github.com/user-attachments/assets/ec80cf9f-ae6c-41aa-b51e-a45804952523)
 
 
@@ -147,6 +146,7 @@ Como jugador o administrador de la partida quiero que una vez unidas todas las p
 Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
 
 *-Mockup de la historia de usuario H15
+
 ![image](https://github.com/user-attachments/assets/6104331b-10a3-4239-9d81-e18fd017e305)
 
 
@@ -174,6 +174,7 @@ Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de 
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto para saber quien lo ha desarrollado.
 
 *-Mockup de la historia de usuario H20
+
 ![image](https://github.com/user-attachments/assets/d51f0bdc-1998-4ca7-b03c-aa35af5bdd05)
 
 
@@ -182,10 +183,12 @@ Como jugador o administrador quiero poder ver los logros disponibles y como se o
 
 *-Mockup de la historia de usuario H21
 Para administradores:
+
 ![image](https://github.com/user-attachments/assets/20145ec3-fc46-4141-b71b-1a4a71dd6944)
 
 
 Para jugadores:
+
 ![image](https://github.com/user-attachments/assets/5fbeaea3-8e99-47fc-8a33-6aa77563a5f3)
 
 
@@ -193,6 +196,7 @@ Para jugadores:
 Como administrador quiero que el sistema me permita crear logros para crear nuevas metas a los jugadores.
 
 *-Mockup de la historia de usuario H22
+
 ![image](https://github.com/user-attachments/assets/e632f74a-5317-44c4-9377-2f56ec2d26fa)
 
 
@@ -200,6 +204,7 @@ Como administrador quiero que el sistema me permita crear logros para crear nuev
 Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, descripción, método de obtención o imágen.
 
 *-Mockup de la historia de usuario H23
+
 ![image](https://github.com/user-attachments/assets/162a7acd-ab53-41d2-aa7b-061e560be4c7)
 
 
@@ -300,9 +305,8 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
 
-  - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos. 
-
-  - Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta (esta loseta pertenece a una expansión con el fin de aumentar el nivel de dificultad de la partida).
+  - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.
+    
     
 ### R11- Fichas 
 
