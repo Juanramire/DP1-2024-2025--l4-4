@@ -242,9 +242,22 @@ Como jugador o administrador quiero poder rotar la loseta del TileStack que me c
 ### H31 Ver movimientos
 Como jugador o administrador quiero ver los movimientos de salmon que me quedan para decidir mis estrategias. 
 
+*-Mockups de las historias de usuario H24, H25, H26, H27, H28, H29, H30, H31
+![image](https://github.com/user-attachments/assets/be180b7a-768d-4433-b0a1-1e782843b4be)
+
 
 ### H32 Abrir chat
 Como jugador o administrador quiero poder abrir el chat para comunicarme con el resto de jugadores.
+
+*-Mockup de la historia de usuario H32  
+![image](https://github.com/user-attachments/assets/1388b3ea-a6a7-4915-9ee0-4dc426108d4c)
+
+
+### H33 Mirar reglas del juego
+Como jugador o administrador quiero poder mirar las reglas del juego dentro de una partida para recordarlas o informarme sobre como jugar.
+
+*-Mockup de la historia de usuario H33
+![image](https://github.com/user-attachments/assets/6c362a89-a83a-4bc6-947d-12baeea58e72)
 
 
 ## Diagrama conceptual del sistema
