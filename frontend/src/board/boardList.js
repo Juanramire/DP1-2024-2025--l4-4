@@ -38,6 +38,7 @@ export default function BoardList({ Spectator }) {
   const modal = getErrorModal(setVisible, visible, message);
   const [numberOfPlayers, setNumberOfPlayers] = useState([]);
   const [players, setPlayers] = useState([]);
+  const [points, setPoints] = useState([]);
   const [board, setBoard] = useState([]);
   const [angulo, setAngulo] = useState(0);
   const ref = useRef(null);
@@ -52,7 +53,6 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
-
   const player = players.find(player => player.user.username === tokenService.getUser().username);
   const [movimientos, setMovimientos] = useFetchState(
     [],
@@ -70,7 +70,6 @@ export default function BoardList({ Spectator }) {
     setVisible
   );
   const [winner, setWinner] = useState(false);
-  console.log(winner)
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
@@ -138,7 +137,7 @@ export default function BoardList({ Spectator }) {
         setMessage("Error fetching players." + error);
         setVisible(true);
       });
-  }, [boardId]);
+  }, [boardId, salmons, board]);
 
   // Función para colocar la tile en el tablero y crearla
   const handleCellDrop = (e, rowIndex, colIndex) => {
@@ -549,5 +548,7 @@ export default function BoardList({ Spectator }) {
         </div>
       </div>
     </div>
-  ): <EndGame/>);
+  ): <EndGame winner={winner} />
+    );
+  
 }

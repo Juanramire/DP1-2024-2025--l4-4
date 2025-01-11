@@ -23,7 +23,6 @@ import FriendsList from "./friends/FriendList";
 import PlayerList from "./player/playerList";
 import BoardList from "./board/boardList";
 
-
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
     <div role="alert">
@@ -90,6 +89,7 @@ function App() {
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/friends" element={<FriendsList/>} />
+        <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
       </>
     );
   }

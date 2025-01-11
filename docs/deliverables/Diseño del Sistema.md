@@ -93,28 +93,40 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
       
 
 ### PLAYER LIST
-![image](https://github.com/user-attachments/assets/a315d26f-6b0b-4e2b-9cb5-bb26da81bf3a)
+![image](https://github.com/user-attachments/assets/53c9b869-ad6f-477e-86b0-a0aa42048c1b)
+
+
+
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
   - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
   - $\color{green}{\textsf{Card – Contenedor donde iran cada uno de los jugadores}}$
-    - $\color{blue}{\textsf{Card-body – Fila del contenedor con el nombre del jugador}}$
-  - $\color{purple}{\textsf{Button – Botón de play}}$
+  - $\color{blue}{\textsf{Card – Contenedor donde iran cada uno de los jugadores}}$
+    - $\color{purple}{\textsf{Button – Botón de invitar amigos}}$
+    - $\color{pink}{\textsf{Input – Formulario para añadir el nombre del Player que queramos invitar}}$
+    - $\color{brown}{\textsf{Button – Botón de play}}$
 
 
 ### BOARD
-![image](https://github.com/user-attachments/assets/c492720c-bbae-4994-bda6-b41db22ad920)
+![image](https://github.com/user-attachments/assets/0b0e7071-a38b-4ef4-a36a-881b25eeeb65)
+
+
 
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
-- $\color{red}{\textsf{Board-page-container – Contenedor de los elementos del tablero}}$
+- $\color{pink}{\textsf{Movimientos-window – Contenedor del contador de movimiento de los salmones}}$
+- $\color{red}{\textsf{Board-grid – Contenedor del conjunto de losetas}}$
   - $\color{orange}{\textsf{Board-grid – Contenedor del conjunto de losetas}}$
-    - $\color{green}{\textsf{Board-row – Fila de losetas}}$
-    -  $\color{brown}{\textsf{Board-cell – Loseta}}$
-  - $\color{blue}{\textsf{Player-list – Jugadores que participarán en la partida}}$
-    - $\color{purple}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
-  - $\color{black}{\textsf{Tile-stack –Pila de losetas, de la cual los jugadores cogerán las fichas para colocarlas}}$
+    - $\color{gray}{\textsf{Board-row – Fila de losetas}}$
+    -  $\color{green}{\textsf{Board-cell – Loseta}}$
+  - $\color{blue}{\textsf{Tile-stack – Contenedor de la pila de losetas y sus opciones}}$
+    - $\color{lightblue}{\textsf{Tile-stack-button – Botón de rotar las losetas del tileStack}}$
+    - $\color{darkblue}{\textsf{Img – Imágen de la loseta que toca colocar en el tablero}}$
+  - $\color{brown}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
+  - $\color{ligthred}{\textsf{Chat – Botón que abre una ventana emergente donde aparece el chat de los jugadores}}$
+  - $\color{purple}{\textsf{Rules – Botón que abre una ventana emergente donde aparece el conjunto de reglas del juego}}$
+
       
 
 ## Documentación de las APIs

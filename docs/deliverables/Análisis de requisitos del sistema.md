@@ -26,7 +26,7 @@ Durante la primera ronda de juego, no se retiran losetas, sólo se colocan 3 nue
 
 Se podrá mover de dos formas distintas:
 -	Nadar: Moverse de una loseta a otra sin obstáculos en medio se considera nadar. Nadar cuesta 1 punto por loseta a la que se desplace la ficha. Si una loseta está llena (capacidad = tantas fichas como jugadores), las fichas de salmón no pueden cruzarla nadando ni pararse en ella.
--	Saltar: Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta, no se puede cambiar de dirección durante el salto
+-	Saltar: Moverse de una loseta a otra ignorando todos los obstáculos se considera saltar. Cuesta 1 punto de movimiento, más 1 punto por cada loseta saltada. Sólo se puede saltar en línea recta, no se puede cambiar de dirección durante el salto.
 
 Cuando se vayan a colocar las últimas dos losetas de río, éstas deben colocarse a los lados, para poner las de desove en el centro, al final del río. Cuando una ficha llegue a la primera loseta de desove debe detenerse y ya no podrán gastarse puntos de movimiento con esa ficha. Al final de cada ronda se sigue eliminando la fila inferior del río, pero no se colocan nuevas losetas. En lugar de eso se mueven todas las fichas en el lago del desove a la casilla siguiente.
 
@@ -54,11 +54,9 @@ A continuación se definen  todas las historias de usuario a implementar:
 ### H1 Registrar una cuenta
 Como jugador o administrador quiero que el sistema me permita registrar una nueva cuenta para poder guardar mi progreso y ser identificado con mis datos asociados a la cuenta por los demás jugadores.
 
-
 *- Mockup de la interfaz de usuario H1*
 
 ![image](https://github.com/user-attachments/assets/22daf726-93fb-44c1-8aa2-27fefee75a3a)
-
 
 
 ### H2 Eliminar una cuenta
@@ -77,14 +75,14 @@ Como jugador o administrador quiero que el sistema me permita editar la cuenta p
 
 *- Mockup de la  interfaz de usuario H3*
 
+![image](https://github.com/user-attachments/assets/f72e4614-abe3-45a8-bf6d-b74be73bd2d5)
+
 
 
 ### H4 Inicio de sesión
 Como jugador o administrador quiero que el sistema me permita iniciar sesión con mis credenciales asociadas a una cuenta para poder jugar. 
 
-
 *- Mockup de la interfaz de usuario H4*
-
 
 ![image](https://github.com/user-attachments/assets/27a1c3fa-5eea-411c-882c-97329921125a)
 
@@ -93,8 +91,8 @@ Como jugador o administrador quiero que el sistema me permita iniciar sesión co
 ### H5 Cerrar sesión
 Como jugador o administrador quiero que el sistema me permita cerrar mi sesión para poder iniciar sesión con otras cuentas.  
 
-
 *- Mockup de la interfaz de usuario H5*
+
 ![image](https://github.com/user-attachments/assets/c348bd05-aad6-4f58-bb94-1933272b9b6c)
 
 
@@ -113,7 +111,8 @@ Como jugador o administrador quiero que el sistema me permita borrar una partida
 ### H9 Crear partida  
 Como jugador o administrador quiero que el sistema me permita crear una partida para jugar.  
 
-*- Mockup de la historia de usuario H9 (1ª forma)
+*- Mockup de la historia de usuario H9 (1ª forma)*
+
 ![image](https://github.com/user-attachments/assets/aa903243-9ddd-41bc-814f-6d10bc87e709)
 
 
@@ -124,7 +123,8 @@ Como jugador o administrador quiero que el sistema me permita ver las partidas c
 ### H11 Ver número de jugadores en la partida 
 Como jugador o administrador quiero ver el número de jugadores actuales en la PlayerList esperando a comenzar la partida para saber si puedo unirme o esta llena la sala, así como su capacidad.
 
-*- Mockup de la historia de usuario H6, H7, H8  H9 (2ª forma), H10, H11
+*- Mockup de la historia de usuario H6, H7, H8  H9 (2ª forma), H10, H11*
+
 ![image](https://github.com/user-attachments/assets/dc0099ee-a12f-4ef7-bb2c-05567d2dee2b)
 
 
@@ -139,14 +139,16 @@ Como jugador o administrador quiero que el sistema me deje invitar a los amigos 
 ### H14 Visualización del botón play
 Como jugador o administrador de la partida quiero que una vez unidas todas las personas a la partida me aparezca un botón de play para iniciar la partida.
 
-*- Mockup de las historias de usuario H12, H13, H14
+*- Mockup de las historias de usuario H12, H13, H14*
+
 ![image](https://github.com/user-attachments/assets/ec80cf9f-ae6c-41aa-b51e-a45804952523)
 
 
 ### H15 Modo espectador
 Como jugador o administrador quiero poder unirme a partidas, en las cuales participen jugadores de mi lista de amigos, para ver el transcurso de la partida de forma espectante.
 
-*-Mockup de la historia de usuario H15
+*-Mockup de la historia de usuario H15*
+
 ![image](https://github.com/user-attachments/assets/6104331b-10a3-4239-9d81-e18fd017e305)
 
 
@@ -165,7 +167,7 @@ Como jugador o administrador quiero que el sistema me permita añadir personas a
 ### H19 Eliminar amigos 
 Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de mi lista de amigos para poder modificar mi lista de amigos, o rechazar una solicitud de amistad. 
 
-*-Mockup de las hitorias de usuario H16, H17, H18, H19
+*-Mockup de las hitorias de usuario H16, H17, H18, H19*
 
 ![image](https://github.com/user-attachments/assets/0a934e38-4685-489c-a1c8-978150ac068f)
 
@@ -173,33 +175,38 @@ Como jugador quiero que el sistema me permita eliminar a uno o varios amigos de 
 ### H20 Consultar datos de los desarrolladores del proyecto 
 Como jugador quiero que el sistema me permita ver los desarrolladores del proyecto para saber quien lo ha desarrollado.
 
-*-Mockup de la historia de usuario H20
+*-Mockup de la historia de usuario H20*
+
 ![image](https://github.com/user-attachments/assets/d51f0bdc-1998-4ca7-b03c-aa35af5bdd05)
 
 
 ### H21 Gestión de logros 
 Como jugador o administrador quiero poder ver los logros disponibles y como se obtienen para poder conseguirlos.
 
-*-Mockup de la historia de usuario H21
+*-Mockup de la historia de usuario H21*
 Para administradores:
+
 ![image](https://github.com/user-attachments/assets/20145ec3-fc46-4141-b71b-1a4a71dd6944)
 
 
 Para jugadores:
+
 ![image](https://github.com/user-attachments/assets/5fbeaea3-8e99-47fc-8a33-6aa77563a5f3)
 
 
 ### H22 Crear logros
 Como administrador quiero que el sistema me permita crear logros para crear nuevas metas a los jugadores.
 
-*-Mockup de la historia de usuario H22
+*-Mockup de la historia de usuario H22*
+
 ![image](https://github.com/user-attachments/assets/e632f74a-5317-44c4-9377-2f56ec2d26fa)
 
 
 ### H23 Mofificar logros
 Como administrador quiero que el sistema me permita modificar logros con la finalidad de cambiar el nombre, descripción, método de obtención o imágen.
 
-*-Mockup de la historia de usuario H23
+*-Mockup de la historia de usuario H23*
+
 ![image](https://github.com/user-attachments/assets/162a7acd-ab53-41d2-aa7b-061e560be4c7)
 
 
@@ -237,9 +244,25 @@ Como jugador o administrador quiero poder rotar la loseta del TileStack que me c
 ### H31 Ver movimientos
 Como jugador o administrador quiero ver los movimientos de salmon que me quedan para decidir mis estrategias. 
 
+*-Mockups de las historias de usuario H24, H25, H26, H27, H28, H29, H30, H31*
+
+![image](https://github.com/user-attachments/assets/be180b7a-768d-4433-b0a1-1e782843b4be)
+
 
 ### H32 Abrir chat
 Como jugador o administrador quiero poder abrir el chat para comunicarme con el resto de jugadores.
+
+*-Mockup de la historia de usuario H32*
+
+![image](https://github.com/user-attachments/assets/1388b3ea-a6a7-4915-9ee0-4dc426108d4c)
+
+
+### H33 Mirar reglas del juego
+Como jugador o administrador quiero poder mirar las reglas del juego dentro de una partida para recordarlas o informarme sobre como jugar.
+
+*-Mockup de la historia de usuario H33*
+
+![image](https://github.com/user-attachments/assets/6c362a89-a83a-4bc6-947d-12baeea58e72)
 
 
 ## Diagrama conceptual del sistema
@@ -268,21 +291,21 @@ Una persona menor de 8 años no podrá registrarse para jugar.
 
 ### R5- Número de jugadores 
 
-De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas (uso de la variante remolino en las losetas de roca). Además de que no podré participar en una partida donde ya estén jugando 5 jugadores.
+De 2-5 jugadores. Además, no se podrá participar en una partida donde ya estén jugando 5 jugadores.
 
-### R6- Reparto de ficha inicial 
+### R6- Reparto de las fichas iniciales 
 
-Una vez montado el tablero de juego se le otorga la ficha inicial al jugador que le correspondería poner la siguiente loseta en el tablero. 
+Una vez montado el tablero de juego se le otorga la ficha negra al jugador que le correspondería poner la siguiente loseta en el tablero, y cuando entre todos los jugadores se ponga las 12 primeras fichas del tablero, esta ficha indicará el orden de juego de los jugadores. Aparte de esta, se asocia otra ficha de turno de color blanco que se tendrá en cuenta una vez colocadas las 12 primeras fichas y que indicará los turnos de colocación de las 3 nuevas losetas una vez acabada la ronda. 
 
-### R8- Colocar loseta en lugar incorrecto 
+### R7- Colocar loseta en lugar incorrecto 
 
 Las losetas siempre se deberán colocar completando primero la columna correspondiente (teniendo en cuenta que jugamos en horizontal). 
 
-### R9- No gastar más puntos de movimientos de los disponibles 
+### R8- No gastar más puntos de movimientos de los disponibles 
 
 En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre sus salmones, una vez agotados comenzará el turno del siguiente jugador. 
 
-### R10- Losetas 
+### R9- Losetas 
 
 Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
 
@@ -292,7 +315,7 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.  
 
-  - Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
+  - Oso: Si una ficha de salmón salta hacia aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
     
   - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
 
@@ -300,30 +323,26 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
 
-  - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos. 
-
-  - Rápidos: Los salmones se mueven sin usar puntos de movimiento en la dirección que indica la flecha que aparece dibujada en la loseta (esta loseta pertenece a una expansión con el fin de aumentar el nivel de dificultad de la partida).
+  - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.
     
-### R11- Fichas 
+    
+### R10- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
+  - Fichas de loseta: aquellas "fichas" que forman el tablero donde jugaremos.
+
   - Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
 
-  - Fichas de Color: Cada jugador tendrá una ficha de color diferente correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
+  - Fichas de Color: Cada jugador tendrá una ficha de color diferente (siendo en nuestro caso el rectángulo donde se encuentra cada jugador) correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
 
-  - Fichas de Roca: Puedes poner las fichas de roca sobre las losetas de roca para recordar su efecto. 
+  - Fichas de Movimiento: Respecto a la ficha de turno negra, cada vez que un jugador gaste los puntos de movimiento o coloce una loseta de las 12 primeras se entrega esta ficha al siguiente jugador, y respecto a la ficha de turno blanco cada vez que un jugador coloque las 3 nuevas losetas se entregará al siguiente jugador para ser entonces aquel que ponga las 3 nuevas losetas al final de la siguiente ronda.
 
-  - Fichas de Remolino: Sirven para tapar las rocas al jugar con la variante remolino, estas fichas nos permiten jugar con losetas de roca en partidas de 2 
-  jugadores. 
-
-  - Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
-
-### R12- Movimiento de fichas de salmón en turnos ajenos 
+### R11- Movimiento de fichas de salmón en turnos ajenos 
 
 Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento en posesión para moverla. 
 
-### R13- Movimiento de fichas de salmón ajenas 
+### R12- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
