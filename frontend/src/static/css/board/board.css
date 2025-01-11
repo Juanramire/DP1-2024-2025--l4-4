@@ -214,7 +214,7 @@
   right: 20px;
   width: 250px;
   max-height: 400px;
-  overflow-y: auto;
+  overflow-y: hidden;
   background: linear-gradient(135deg, #f3f4f6, #ffffff);
   border: 1px solid #dcdcdc;
   border-radius: 12px;
