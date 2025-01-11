@@ -330,7 +330,7 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
-  - Fichas de loseta: aquellas "fichas" que forman el tablero donde jugaremos.
+  - Fichas de loseta: Aquellas "fichas" que forman el tablero donde jugaremos.
 
   - Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
 
@@ -340,9 +340,13 @@ Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del jueg
 
 ### R11- Movimiento de fichas de salmón en turnos ajenos 
 
-Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento en posesión para moverla. 
+Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento negra en posesión para moverla.  
 
-### R12- Movimiento de fichas de salmón ajenas 
+### R12- Movimiento de fichas de loseta en turnos ajenos
+
+Un jugador que no esté en su turno no puede mover ninguna de las fichas de loseta del montón, tendrá que esperar a tener la ficha de movimiento blanca en posesión para moverla y que sea el final de la ronda. 
+
+### R13- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
