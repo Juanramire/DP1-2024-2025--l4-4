@@ -265,6 +265,34 @@ Puede ser innecesariamente compleja para juegos simples con un número fijo de j
 
 Se ha optado por implementar la alternativa 4.b, usando la lista de colores y la propiedad color para la gestión de los turnos debido a que cada jugador tiene asignado un color específico, lo que facilita su identificación tanto en la interfaz como en la lógica del juego, la lista permite gestionar el cambio de turno de manera cíclica, garantizando que cada jugador tenga su oportunidad de jugar de forma ordenada y esta selección aleatoria de los colores al inicio del juego asegura que ningún jugador tenga una ventaja predefinida.
 
+### Decisión 5: Gestión de la colocación de las 3 losetas al final de cada ronda
+#### Descripción del problema:
+
+Se requería un sistema eficiente para manejar la colocación de 3 losetas al final de cada ronda, asegurando que el jugador correspondiente realizara esta acción después de que todos los jugadores hubieran gastado sus puntos de movimiento. El objetivo era garantizar un flujo ordenado y estratégico, respetando las mecánicas del juego y añadiendo una fase clara al cierre de cada ronda.
+
+#### Alternativas de solución evaluadas
+#### Alternativa 5.a: Colocación automática por el sistema
+
+Ventajas: Totalmente automatizada, reduce el tiempo de juego y elimina la necesidad de que los jugadores intervengan. Ideal para simplificar la mecánica si el objetivo es la rapidez en el desarrollo del juego.
+
+Inconvenientes: Limita la estrategia, ya que los jugadores no tienen control sobre dónde se colocan las losetas. Puede ser percibida como menos interactiva y menos satisfactoria para los jugadores.
+
+#### Alternativa 5.b: Colocación por parte del jugador con turno al final de la ronda
+
+Ventajas: Aumenta la implicación del jugador en el cierre de la ronda, añadiendo un elemento estratégico. Es intuitiva, ya que después de los movimientos, el turno de colocación pasa al jugador correspondiente. Permite una planificación estratégica sobre dónde colocar las losetas para afectar la próxima ronda de forma ventajosa.
+
+Inconvenientes: Puede ralentizar el cierre de la ronda si el jugador no está seguro de dónde colocar las losetas.
+
+#### Alternativa 5.c: Colocación consensuada entre todos los jugadores
+
+Ventajas: Fomenta la interacción y el trabajo en equipo entre los jugadores. Puede generar dinámicas interesantes al negociar las posiciones de las losetas.
+
+Inconvenientes: Incrementa significativamente el tiempo de la fase de cierre de ronda, especialmente si hay desacuerdos. Menos adecuada para juegos competitivos, ya que puede crear conflictos entre los jugadores.
+
+#### Justificación de la solución adoptada
+
+Se ha optado por implementar la Alternativa 5.b: Colocación por parte del jugador con turno al final de la ronda, ya que ofrece un equilibrio ideal entre dinamismo, interacción y estrategia. Esta solución asegura que al final de cada ronda, un jugador tenga la responsabilidad de colocar las 3 losetas, lo que añade un elemento táctico al cierre de la ronda y prepara el tablero para la próxima fase del juego.
+
 
 
 
