@@ -75,6 +75,8 @@ Como jugador o administrador quiero que el sistema me permita editar la cuenta p
 
 *- Mockup de la  interfaz de usuario H3*
 
+![image](https://github.com/user-attachments/assets/f72e4614-abe3-45a8-bf6d-b74be73bd2d5)
+
 
 
 ### H4 Inicio de sesión
