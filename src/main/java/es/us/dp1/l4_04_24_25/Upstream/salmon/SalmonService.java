@@ -546,6 +546,7 @@ public class SalmonService {
                     destino.setCapacity(destino.getCapacity() + 1);
                     delete(salmon.getId());
                 }
+                tileService.save(destinationTile);
             }
             Colour turno = salmon.getBoard().getTurno();
             Colour ronda = Arrays.stream(Colour.values())
