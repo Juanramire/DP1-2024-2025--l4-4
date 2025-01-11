@@ -293,19 +293,19 @@ Una persona menor de 8 años no podrá registrarse para jugar.
 
 De 2-5 jugadores. Además, no se podrá participar en una partida donde ya estén jugando 5 jugadores.
 
-### R6- Reparto de ficha inicial 
+### R6- Reparto de las fichas iniciales 
 
-Una vez montado el tablero de juego se le otorga la ficha inicial al jugador que le correspondería poner la siguiente loseta en el tablero. 
+Una vez montado el tablero de juego se le otorga la ficha negra al jugador que le correspondería poner la siguiente loseta en el tablero, y cuando entre todos los jugadores se ponga las 12 primeras fichas del tablero, esta ficha indicará el orden de juego de los jugadores. Aparte de esta, se asocia otra ficha de turno de color blanco que se tendrá en cuenta una vez colocadas las 12 primeras fichas y que indicará los turnos de colocación de las 3 nuevas losetas una vez acabada la ronda. 
 
-### R8- Colocar loseta en lugar incorrecto 
+### R7- Colocar loseta en lugar incorrecto 
 
 Las losetas siempre se deberán colocar completando primero la columna correspondiente (teniendo en cuenta que jugamos en horizontal). 
 
-### R9- No gastar más puntos de movimientos de los disponibles 
+### R8- No gastar más puntos de movimientos de los disponibles 
 
 En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre sus salmones, una vez agotados comenzará el turno del siguiente jugador. 
 
-### R10- Losetas 
+### R9- Losetas 
 
 Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
 
@@ -326,7 +326,7 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
   - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.
     
     
-### R11- Fichas 
+### R10- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
@@ -341,11 +341,11 @@ Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del jueg
 
   - Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
 
-### R12- Movimiento de fichas de salmón en turnos ajenos 
+### R11- Movimiento de fichas de salmón en turnos ajenos 
 
 Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento en posesión para moverla. 
 
-### R13- Movimiento de fichas de salmón ajenas 
+### R12- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
