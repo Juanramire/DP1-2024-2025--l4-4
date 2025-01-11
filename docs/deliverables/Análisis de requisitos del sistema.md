@@ -291,7 +291,7 @@ Una persona menor de 8 años no podrá registrarse para jugar.
 
 ### R5- Número de jugadores 
 
-De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas (uso de la variante remolino en las losetas de roca). Además de que no podré participar en una partida donde ya estén jugando 5 jugadores.
+De 2-5 jugadores. Además, no se podrá participar en una partida donde ya estén jugando 5 jugadores.
 
 ### R6- Reparto de ficha inicial 
 
