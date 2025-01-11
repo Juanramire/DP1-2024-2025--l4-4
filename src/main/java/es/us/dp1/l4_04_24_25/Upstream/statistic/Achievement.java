@@ -23,7 +23,7 @@ public class Achievement extends NamedEntity {
     private String description;
     private String badgeImage;
     @Min(0)
-    private double threshold;
+    private Integer threshold;
     
     @Enumerated(EnumType.STRING)
     @NotNull

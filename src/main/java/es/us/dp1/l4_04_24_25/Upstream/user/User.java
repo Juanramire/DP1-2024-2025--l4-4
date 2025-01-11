@@ -102,7 +102,4 @@ public class User extends BaseEntity {
         }
     }
 
-	@OneToOne
-    @JoinColumn(name = "statistics_id")
-    private Statistics statistics;
 }

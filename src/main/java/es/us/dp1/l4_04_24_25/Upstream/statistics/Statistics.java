@@ -18,18 +18,16 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @Setter
 @Entity
 public class Statistics extends NamedEntity {
-    @NotBlank
-    private String description;
-    @NotBlank
-    private Integer matchesPlayed;
-    @NotBlank
-    private Integer matchesWon;
-    @NotBlank
-    private Integer matchesLost;
-    @NotBlank
-    private Integer points;
+    
+    private Integer matchesPlayed = 0;
+    
+    private Integer matchesWon = 0;
+    
+    private Integer matchesLost = 0;
+    
+    private Integer points = 0;
 
     @JsonIgnore
-    @OneToOne(mappedBy = "statistics")
+    @OneToOne
     private User user;
 }

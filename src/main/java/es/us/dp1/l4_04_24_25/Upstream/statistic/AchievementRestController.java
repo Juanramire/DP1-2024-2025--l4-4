@@ -78,4 +78,9 @@ public class AchievementRestController {
 		achievementService.deleteAchievementById(id);
 		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 	}
+
+	@GetMapping("/progress")
+	public ResponseEntity<List<AchievementStatus>> getAchievementsProgress(){
+		return new ResponseEntity<>(achievementService.achivementsProgress(), HttpStatus.OK);
+	}
 }
