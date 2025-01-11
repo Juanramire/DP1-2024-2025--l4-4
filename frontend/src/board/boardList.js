@@ -21,10 +21,10 @@ const getPlayerColor = (colour) => {
     case "RED":
       return "#ffcccb"; // Light red
     case "PURPLE":
-      return "#add8e6"; // Light blue
+      return "#d8bfd8"; // Light blue
     case "YELLOW":
       return "#ffffe0"; // Light yellow
-    case "WHITE":
+    case "ORANGE":
       return "#ffdab9"; // Light orange
     default:
       return "black";
@@ -488,7 +488,7 @@ export default function BoardList({ Spectator }) {
               >
                 {cell && <img src={cell.image} alt={`Tile ${cell.id}`} className="tile-image" 
                 style={{ transform: `rotate(${cell.rotation || 0}deg)` }} />}
-                <div style={{ position: "absolute", Index: 10 }}>
+                <div className="salmon-container">
                   {salmons.map((salmon) => (
                     salmon.x === colIndex && salmon.y === rowIndex && (
                       <img
