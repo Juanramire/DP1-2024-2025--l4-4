@@ -74,7 +74,7 @@ export default function Chat() {
                 className="chat-toggle-button"
                 onClick={() => setChatVisible(!chatVisible)}
             >
-                {chatVisible ? "Cerrar Chat" : "Abrir Chat"}
+                {chatVisible ? "Close chat" : "Open chat"}
             </button>
 
             {/* Ventana de chat */}

@@ -52,7 +52,7 @@ public class Tile extends BaseEntity {
 
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "tile_id")
-    private List<Salmon> salmons;
+    private List<Salmon> salmons = new ArrayList<>();
 
     public void addSalmon(Salmon salmon){
         this.salmons.add(salmon);
@@ -80,4 +80,4 @@ public class Tile extends BaseEntity {
     @Max(360)
     @Min(0)
     private Integer rotation;
-} 
+}

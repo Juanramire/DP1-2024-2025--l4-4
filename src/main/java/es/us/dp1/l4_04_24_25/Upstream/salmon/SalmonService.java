@@ -169,9 +169,7 @@ public class SalmonService {
         boolean isBlocked = false;
         losetasSinColocar(salmon);// Compruebo si se han colocado las losetas
         conteoMasQueDoce(count);// Compruebo si hay más de 12 losetas
-        if (!isCapacitable(destinationTile, salmon)) { // Si la capacidad no es válida no puede nadar
-            isAdjacent = false;
-        }
+        isCapacitable(destinationTile, salmon); // Si la capacidad no es válida no puede nadar
 
         Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
         if ((destinationTile.getType() == TileType.BEAR || destinationTile.getType() == TileType.WATERFALL)
@@ -195,7 +193,7 @@ public class SalmonService {
     }
 
     @Transactional
-    private boolean isBlockedByBear(Tile bearTile, int xSal, int ySal) { // Comprueba si la loseta a la que me desplazo
+    public boolean isBlockedByBear(Tile bearTile, int xSal, int ySal) { // Comprueba si la loseta a la que me desplazo
                                                                          // es un
         // oso y sus troncos me impiden el paso
         int bearX = bearTile.getX();
@@ -219,8 +217,6 @@ public class SalmonService {
                 isBlocked = true;
             } else if (bearY == ySal && bearX == xSal + 1) {
                 isBlocked = true;
-            } else if (bearY == ySal && bearX == xSal + 1) {
-                isBlocked = true;
             }
         } else if (rotation == 240) {
             if (bearY == ySal - 1) {
@@ -231,10 +227,9 @@ public class SalmonService {
     }
 
     @Transactional
-    private boolean isBlockedInsedeBear(Tile bearTile, Tile destinationTile) { // Comprueba si la loseta desde la que me
+    public boolean isBlockedInsedeBear(Tile bearTile, Tile destinationTile) { // Comprueba si la loseta desde la que me
                                                                                // desplazo es un oso y sus troncos me
                                                                                // impiden el paso
-        int bearX = bearTile.getX();
         int bearY = bearTile.getY();
         int rotation = bearTile.getRotation();
         boolean isBlocked = false;
@@ -245,9 +240,7 @@ public class SalmonService {
         } else if (rotation == 120) {
             if (bearY == destinationTile.getY()) {
                 isBlocked = true;
-            } else if (bearX == destinationTile.getX() && bearY == destinationTile.getY() + 1 && bearY == 1) {
-                isBlocked = true;
-            } else if (bearX == destinationTile.getX() - 1 && bearY == destinationTile.getY() - 1 && bearY == 2) {
+            } else if (bearY == destinationTile.getY() + 1) {
                 isBlocked = true;
             }
         } else if (rotation == 180) {
@@ -394,17 +387,18 @@ public class SalmonService {
         int count = salmon.getBoard().getTileCount();
         boolean isBlockedDestination = false;
         boolean isBlockedOrigin = false;
+        Tile intermediateTile = null;
         Tile originTile = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
-        Tile intermediateTile = getIntermediateTile(originTile, destinationTile);
         boolean distanciaValida = false;
         boolean canJump = true;
         boolean isAdjacent;
-        if (!isCapacitable(destinationTile, salmon)) { // Si la capacidad no es válida no puede saltar
-            canJump = false;
-        }
+        isCapacitable(destinationTile, salmon);// Si la capacidad no es válida no puede saltar
         losetasSinColocar(salmon);// Compruebo si se han colocado las losetas
         conteoMasQueDoce(count);// Compruebo si hay más de 12 losetas
         isAdjacent = adyacente(salmon, destinationTile);
+        if(!isAdjacent){
+            intermediateTile = getIntermediateTile(originTile, destinationTile);
+        }
         if (movement % 5 == 4) {
             throw new IllegalStateException("No tienes suficientes movimientos para saltar");
         }
@@ -420,7 +414,7 @@ public class SalmonService {
         if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9) {
             canJump = false;
         } else if (salmon.getY() == 1 && salmon.getX() == 10) {
-            canJump = false;
+            distanciaValida = false;
         } else {
             distanciaValida = ((salmon.getX() - targetX == -2 && salmon.getY() == targetY) // Movimiento horizontal
                     || (Math.abs(salmon.getY() - targetY) == 2 && salmon.getX() - targetX == -1)); // Movimiento

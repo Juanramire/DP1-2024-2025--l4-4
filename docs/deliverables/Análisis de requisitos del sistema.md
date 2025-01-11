@@ -75,6 +75,8 @@ Como jugador o administrador quiero que el sistema me permita editar la cuenta p
 
 *- Mockup de la  interfaz de usuario H3*
 
+![image](https://github.com/user-attachments/assets/f72e4614-abe3-45a8-bf6d-b74be73bd2d5)
+
 
 
 ### H4 Inicio de sesión
@@ -289,21 +291,21 @@ Una persona menor de 8 años no podrá registrarse para jugar.
 
 ### R5- Número de jugadores 
 
-De 2-5 jugadores, en el caso que solo participen 2 jugadores se jugarán con reglas distintas (uso de la variante remolino en las losetas de roca). Además de que no podré participar en una partida donde ya estén jugando 5 jugadores.
+De 2-5 jugadores. Además, no se podrá participar en una partida donde ya estén jugando 5 jugadores.
 
-### R6- Reparto de ficha inicial 
+### R6- Reparto de las fichas iniciales 
 
-Una vez montado el tablero de juego se le otorga la ficha inicial al jugador que le correspondería poner la siguiente loseta en el tablero. 
+Una vez montado el tablero de juego se le otorga la ficha negra al jugador que le correspondería poner la siguiente loseta en el tablero, y cuando entre todos los jugadores se ponga las 12 primeras fichas del tablero, esta ficha indicará el orden de juego de los jugadores. Aparte de esta, se asocia otra ficha de turno de color blanco que se tendrá en cuenta una vez colocadas las 12 primeras fichas y que indicará los turnos de colocación de las 3 nuevas losetas una vez acabada la ronda. 
 
-### R8- Colocar loseta en lugar incorrecto 
+### R7- Colocar loseta en lugar incorrecto 
 
 Las losetas siempre se deberán colocar completando primero la columna correspondiente (teniendo en cuenta que jugamos en horizontal). 
 
-### R9- No gastar más puntos de movimientos de los disponibles 
+### R8- No gastar más puntos de movimientos de los disponibles 
 
 En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre sus salmones, una vez agotados comenzará el turno del siguiente jugador. 
 
-### R10- Losetas 
+### R9- Losetas 
 
 Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
 
@@ -313,7 +315,7 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.  
 
-  - Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
+  - Oso: Si una ficha de salmón salta hacia aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
     
   - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
 
@@ -324,24 +326,25 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
   - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.
     
     
-### R11- Fichas 
+### R10- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
+  - Fichas de loseta: Aquellas "fichas" que forman el tablero donde jugaremos.
+
   - Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
 
-  - Fichas de Color: Cada jugador tendrá una ficha de color diferente correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
+  - Fichas de Color: Cada jugador tendrá una ficha de color diferente (siendo en nuestro caso el rectángulo donde se encuentra cada jugador) correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
 
-  - Fichas de Roca: Puedes poner las fichas de roca sobre las losetas de roca para recordar su efecto. 
+  - Fichas de Movimiento: Respecto a la ficha de turno negra, cada vez que un jugador gaste los puntos de movimiento o coloce una loseta de las 12 primeras se entrega esta ficha al siguiente jugador, y respecto a la ficha de turno blanco cada vez que un jugador coloque las 3 nuevas losetas se entregará al siguiente jugador para ser entonces aquel que ponga las 3 nuevas losetas al final de la siguiente ronda.
 
-  - Fichas de Remolino: Sirven para tapar las rocas al jugar con la variante remolino, estas fichas nos permiten jugar con losetas de roca en partidas de 2 
-  jugadores. 
+### R11- Movimiento de fichas de salmón en turnos ajenos 
 
-  - Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
+Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento negra en posesión para moverla.  
 
-### R12- Movimiento de fichas de salmón en turnos ajenos 
+### R12- Movimiento de fichas de loseta en turnos ajenos
 
-Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento en posesión para moverla. 
+Un jugador que no esté en su turno no puede mover ninguna de las fichas de loseta del montón, tendrá que esperar a tener la ficha de movimiento blanca en posesión para moverla y que sea el final de la ronda. 
 
 ### R13- Movimiento de fichas de salmón ajenas 
 
@@ -468,6 +471,54 @@ Se optó por la alternativa 5.b, permitiendo que solo el creador tenga acceso al
 
 
 
+### Decisión 6: Implementación del chat mediante una ventana emergente
+#### Descripción del problema:
 
+Se requería integrar un sistema de chat en la partida para permitir la comunicación entre jugadores, sin que este ocupase espacio en la interfaz principal o interfiriera en la jugabilidad. La solución debía ser accesible y discreta, de forma que los jugadores pudieran interactuar con el chat solo cuando lo necesitaran.
+
+#### Alternativas de solución evaluadas
+#### Alternativa 6.a: Chat integrado en la interfaz principal del juego
+
+Ventajas: Siempre visible, lo que facilita el acceso inmediato a los mensajes. Puede fomentar una comunicación más activa y constante entre los jugadores.
+
+Inconvenientes: Ocupa espacio en la pantalla, lo que puede interferir con la jugabilidad, especialmente en dispositivos con pantallas pequeñas. Puede resultar molesto o innecesario para los jugadores que prefieran concentrarse exclusivamente en el juego.
+
+#### Alternativa 6.b: Chat mediante una ventana emergente
+
+Ventajas: No ocupa espacio en la interfaz principal, permitiendo que los jugadores se concentren en la partida. Es accesible en cualquier momento, pero solo cuando el jugador decida interactuar con él. Facilita la integración de funcionalidades adicionales, como minimizar o cerrar el chat sin perder mensajes.
+
+Inconvenientes: Requiere que los jugadores abran la ventana para acceder al chat. Puede ser menos visible en situaciones en las que los mensajes sean urgentes o requieran una respuesta inmediata.
+
+#### Justificación de la solución adoptada
+Se optó por implementar la Alternativa 6.b: Chat mediante una ventana emergente, ya que proporciona una solución equilibrada entre discreción y funcionalidad. Esta decisión asegura que el chat no interfiera con la jugabilidad, mientras sigue siendo accesible en cualquier momento según las necesidades del jugador.
+
+
+
+### Decisión 7: Implementación de un botón "How to Play" para mostrar las reglas del juego
+#### Descripción del problema:
+
+Se identificó la necesidad de proporcionar un acceso rápido y sencillo a las reglas del juego dentro de la interfaz. Esto era crucial para garantizar que los jugadores, especialmente los nuevos, pudieran consultar las normas en cualquier momento de la partida sin interrumpir la experiencia de juego.
+
+#### Alternativas de solución evaluadas
+#### Alternativa 7.a: Botón dedicado "How to Play" en la interfaz principal
+
+Ventajas: Proporciona un acceso claro y constante a las reglas durante toda la partida. No ocupa mucho espacio y es ideal para consultas rápidas, permitiendo a los jugadores resolver dudas sin pausar el juego.
+
+Inconvenientes: Los jugadores podrían no notar el botón si no está bien ubicado o resaltado.
+
+#### Alternativa 7.b: Mostrar las reglas al inicio de la partida
+
+Ventajas: Garantiza que todos los jugadores vean las reglas antes de comenzar a jugar. Evita la necesidad de buscar las reglas durante la partida.
+
+Inconvenientes: Puede ser molesto para jugadores experimentados que no necesitan ver las reglas nuevamente. No permite consultas rápidas durante el juego, lo que puede generar confusión en situaciones específicas.
+
+#### Alternativa 7.c: Mostrar las reglas en un documento externo o enlace
+
+Ventajas: Ideal para reglas extensas o con gráficos detallados.
+
+Inconvenientes: Obliga a los jugadores a salir de la interfaz del juego, lo que interrumpe la experiencia inmersiva.
+
+#### Justificación de la solución adoptada
+Se optó por implementar la Alternativa 7.a: Botón dedicado "How to Play" en la interfaz principal, ya que proporciona un acceso rápido, intuitivo y constante a las reglas del juego sin interferir en la jugabilidad. Esta solución permite a los jugadores consultar las normas en cualquier momento de forma discreta, asegurando una experiencia fluida y accesible para todos.
 
 

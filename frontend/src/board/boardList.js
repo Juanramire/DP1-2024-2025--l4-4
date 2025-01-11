@@ -10,6 +10,8 @@ import Rules from "./Rules";
 import EndGame from "./endGame";
 
 
+
+
 const jwt = tokenService.getLocalAccessToken();
 
 const getPlayerColor = (colour) => {
@@ -78,8 +80,6 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
-  const [initialized, setInitialized] = useState(false); // Estado para controlar la inicialización
-
   // Obtiene el tablero
   useEffect(() => {
     const initialBoard = [
@@ -468,7 +468,7 @@ export default function BoardList({ Spectator }) {
       
 
       <div className="movimientos-window">
-        <ul className="movimientos-list">Movimientos: {movimientos}</ul>
+        <ul className="movimientos-list">Movements: {movimientos}</ul>
       </div>
 
       <div className="board-grid">
