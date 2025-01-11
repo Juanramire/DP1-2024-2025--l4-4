@@ -14,7 +14,7 @@ export default function Rules() {
             <Button className="rules-button" onClick={toggleRules}>¿How to play?</Button>
             {isRulesVisible && (
                 <div className="rules-tab">
-                    <h2>Reglas del Juego</h2>
+                    <h2>Game rules</h2>
                     <div className="rules-content">
                         <p>1. A la hora de montar el tablero, aparecerá un punto encima del jugador al que le toque colocar una loseta en el río.</p>
                         <p>2. Una vez colocadas las 12 primeras losetas, sin contar las de inicio, todos los jugadores deberán mover sus salmones, gastando un total de 5 puntos de movimiento, en su turno.</p>
@@ -39,7 +39,7 @@ export default function Rules() {
                             <p>Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. </p>
                             <p>Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.</p>
                     </div>
-                    <Button onClick={toggleRules}>Cerrar</Button>
+                    <Button onClick={toggleRules}>Close</Button>
                 </div>
             )}
         </div>
