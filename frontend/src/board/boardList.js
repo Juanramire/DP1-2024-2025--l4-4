@@ -80,7 +80,6 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
-  
   // Obtiene el tablero
   useEffect(() => {
     const initialBoard = [
