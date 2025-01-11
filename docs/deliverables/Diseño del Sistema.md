@@ -297,7 +297,7 @@ Se ha optado por implementar la Alternativa 5.b: Colocación por parte del jugad
 ### Decisión 6: Implementación de un chat para la comunicación entre jugadores
 #### Descripción del problema:
 
-Se identificó la necesidad de habilitar un sistema que permitiera a los jugadores de una partida comunicarse entre ellos en tiempo real. Esto era crucial para fomentar la interacción social, mejorar la experiencia colaborativa y permitir discusiones estratégicas, especialmente en juegos que requieren trabajo en equipo o negociación.
+Se identificó la necesidad de habilitar un sistema que permitiera a los jugadores de una partida comunicarse entre ellos en tiempo real. Esto era crucial para fomentar la interacción social y mejorar la experiencia del juego.
 
 #### Alternativas de solución evaluadas
 
