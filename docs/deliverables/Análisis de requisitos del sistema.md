@@ -471,6 +471,54 @@ Se optó por la alternativa 5.b, permitiendo que solo el creador tenga acceso al
 
 
 
+### Decisión 6: Implementación del chat mediante una ventana emergente
+#### Descripción del problema:
 
+Se requería integrar un sistema de chat en la partida para permitir la comunicación entre jugadores, sin que este ocupase espacio en la interfaz principal o interfiriera en la jugabilidad. La solución debía ser accesible y discreta, de forma que los jugadores pudieran interactuar con el chat solo cuando lo necesitaran.
+
+#### Alternativas de solución evaluadas
+#### Alternativa 6.a: Chat integrado en la interfaz principal del juego
+
+Ventajas: Siempre visible, lo que facilita el acceso inmediato a los mensajes. Puede fomentar una comunicación más activa y constante entre los jugadores.
+
+Inconvenientes: Ocupa espacio en la pantalla, lo que puede interferir con la jugabilidad, especialmente en dispositivos con pantallas pequeñas. Puede resultar molesto o innecesario para los jugadores que prefieran concentrarse exclusivamente en el juego.
+
+#### Alternativa 6.b: Chat mediante una ventana emergente
+
+Ventajas: No ocupa espacio en la interfaz principal, permitiendo que los jugadores se concentren en la partida. Es accesible en cualquier momento, pero solo cuando el jugador decida interactuar con él. Facilita la integración de funcionalidades adicionales, como minimizar o cerrar el chat sin perder mensajes.
+
+Inconvenientes: Requiere que los jugadores abran la ventana para acceder al chat. Puede ser menos visible en situaciones en las que los mensajes sean urgentes o requieran una respuesta inmediata.
+
+#### Justificación de la solución adoptada
+Se optó por implementar la Alternativa 6.b: Chat mediante una ventana emergente, ya que proporciona una solución equilibrada entre discreción y funcionalidad. Esta decisión asegura que el chat no interfiera con la jugabilidad, mientras sigue siendo accesible en cualquier momento según las necesidades del jugador.
+
+
+
+### Decisión 7: Implementación de un botón "How to Play" para mostrar las reglas del juego
+#### Descripción del problema:
+
+Se identificó la necesidad de proporcionar un acceso rápido y sencillo a las reglas del juego dentro de la interfaz. Esto era crucial para garantizar que los jugadores, especialmente los nuevos, pudieran consultar las normas en cualquier momento de la partida sin interrumpir la experiencia de juego.
+
+#### Alternativas de solución evaluadas
+#### Alternativa 7.a: Botón dedicado "How to Play" en la interfaz principal
+
+Ventajas: Proporciona un acceso claro y constante a las reglas durante toda la partida. No ocupa mucho espacio y es ideal para consultas rápidas, permitiendo a los jugadores resolver dudas sin pausar el juego.
+
+Inconvenientes: Los jugadores podrían no notar el botón si no está bien ubicado o resaltado.
+
+#### Alternativa 7.b: Mostrar las reglas al inicio de la partida
+
+Ventajas: Garantiza que todos los jugadores vean las reglas antes de comenzar a jugar. Evita la necesidad de buscar las reglas durante la partida.
+
+Inconvenientes: Puede ser molesto para jugadores experimentados que no necesitan ver las reglas nuevamente. No permite consultas rápidas durante el juego, lo que puede generar confusión en situaciones específicas.
+
+#### Alternativa 7.c: Mostrar las reglas en un documento externo o enlace
+
+Ventajas: Ideal para reglas extensas o con gráficos detallados.
+
+Inconvenientes: Obliga a los jugadores a salir de la interfaz del juego, lo que interrumpe la experiencia inmersiva.
+
+#### Justificación de la solución adoptada
+Se optó por implementar la Alternativa 7.a: Botón dedicado "How to Play" en la interfaz principal, ya que proporciona un acceso rápido, intuitivo y constante a las reglas del juego sin interferir en la jugabilidad. Esta solución permite a los jugadores consultar las normas en cualquier momento de forma discreta, asegurando una experiencia fluida y accesible para todos.
 
 
