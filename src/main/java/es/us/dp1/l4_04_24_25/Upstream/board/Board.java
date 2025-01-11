@@ -12,7 +12,6 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -34,7 +33,6 @@ public class Board extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     private Colour turnoTile;
-    //private int round;
 
     @JsonIgnore
     @OneToOne
@@ -52,6 +50,5 @@ public class Board extends BaseEntity {
     private User winner;
 
     Boolean roundPass = false;
-
 
 }

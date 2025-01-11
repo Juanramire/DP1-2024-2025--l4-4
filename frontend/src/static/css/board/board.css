@@ -116,11 +116,6 @@
   display: inline-block;
   margin-top: 5px;
 }
-.small-salmon {
-  width: 50px;
-  height: 50px;
-  z-index: 10;
-}
 
 .desove-arriba {
   background-image: url('frontend/public/desovearriba.png');
@@ -230,4 +225,20 @@
   margin: 0;
 }
 
+.salmon-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 150px; /* Ajusta el tamaño según sea necesario */
+  height: 150px; /* Ajusta el tamaño según sea necesario */
+  justify-content: center;
+  align-items: center;
+  position: absolute; /* Cambiado de absolute a relative */
+  margin: auto; /* Centrar el contenedor */
+}
 
+.small-salmon {
+  width: 50px; /* Ajusta el tamaño según sea necesario */
+  height: 50px; /* Ajusta el tamaño según sea necesario */
+  object-fit: contain;
+}

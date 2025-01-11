@@ -3,11 +3,7 @@ package es.us.dp1.l4_04_24_25.Upstream.match;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.fasterxml.jackson.databind.deser.DataFormatReaders;
-
-import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.model.NamedEntity;
-import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import jakarta.persistence.Entity;
