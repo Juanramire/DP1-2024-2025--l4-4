@@ -30,28 +30,6 @@ public class SalmonController {
         this.tileService = tileService;
     }
 
-   /*  // Endpoint para nadar
-    @PutMapping("/{salmonId}/swim")
-    public ResponseEntity<String> swim(@PathVariable Integer salmonId, @RequestBody Tile destinationTile) {
-        boolean success = salmonService.swim(salmonId, destinationTile);
-        if (success) {
-            return ResponseEntity.ok("El salmón ha nadado a la nueva loseta.");
-        } else {
-            return ResponseEntity.badRequest().body("Movimiento de nado no permitido.");
-        }
-    }
-    // Endpoint para saltar
-    @PutMapping("/{salmonId}/jump")
-    public ResponseEntity<String> jump(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
-        
-        boolean success = salmonService.jump(salmonId, destinationTile);
-        if (success) {
-            return ResponseEntity.ok("El salmón ha saltado a una nueva loseta.");
-        } else {
-            return ResponseEntity.badRequest().body("Salto no permitido.");
-        }
-    } */
-
     @PutMapping("/{salmonId}/move")
     public ResponseEntity<String> move(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
         Salmon salmon = salmonService.getSalmonById(salmonId);

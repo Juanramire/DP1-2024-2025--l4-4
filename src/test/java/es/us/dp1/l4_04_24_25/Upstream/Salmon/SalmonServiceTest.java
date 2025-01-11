@@ -13,6 +13,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import static org.mockito.Mockito.never;
@@ -390,6 +392,30 @@ public class SalmonServiceTest {
         verify(salmonRepository, never()).save(salmon);
     }
 
+    @Test
+    void SwimToEagle(){
+        adjacentTile.setType(TileType.EAGLE);
+        boolean result = salmonService.swim(salmon, adjacentTile);
+        assertTrue(result);
+        assertEquals(1, salmon.getX());
+        assertEquals(0, salmon.getY());
+        assertFalse(salmon.isPair());
+        assertEquals(TileType.WATER, adjacentTile.getType());
+        assertEquals("/loseta_agua.png", adjacentTile.getImage());
+        verify(salmonRepository, times(2)).save(salmon);
+    }
+
+    @Test
+    void testSalmonMovesToEagleTileNotPair() {
+        adjacentTile.setType(TileType.EAGLE);
+        salmon.setPair(false); // Aseguramos que el salmón no es par
+        boolean result = salmonService.swim(salmon, adjacentTile);
+        assertTrue(result);
+        assertEquals(TileType.WATER, adjacentTile.getType());
+        assertEquals("/loseta_agua.png", adjacentTile.getImage());
+        verify(salmonRepository, times(1)).deleteById(salmon.getId());
+    }
+
     // TEST JUMP
     @Test
     void testJumpValidMove() {
@@ -483,6 +509,15 @@ public class SalmonServiceTest {
         verify(salmonRepository, never()).save(salmon);
     }
 
+    @Test
+    void testJumpInvalidByCapacity() {
+        distantTile.setCapacity(0);
+        assertThrows(IllegalStateException.class, () -> {
+            salmonService.jump(salmon, distantTile);
+        });
+        verify(salmonRepository, never()).save(salmon);
+    }
+
     // TEST CAN JUMP TO TILE
 
     @Test
@@ -502,13 +537,16 @@ public class SalmonServiceTest {
     }
 
     @Test
-    void testJumpInvalidByCapacity() {
-        distantTile.setCapacity(0);
+    void testCanJumpToTileInvalidByMovement() {
+        player.setMovement(4);
         assertThrows(IllegalStateException.class, () -> {
-            salmonService.jump(salmon, distantTile);
+            salmonService.canJumpToTile(salmon, distantTile);
         });
         verify(salmonRepository, never()).save(salmon);
     }
+
+
+   
 
     // TEST INTERMEDIATE TILE
     @Test
@@ -645,6 +683,115 @@ public class SalmonServiceTest {
         assertTrue(salmonService.isBlockedInsedeBear(bearTile, destinationTile));
         destinationTile.setY(0);
         assertFalse(salmonService.isBlockedInsedeBear(bearTile, destinationTile));
+    }
+
+    @Test
+    void testIsBlockedByWaterWaterfall() {
+        Tile waterfallTile = new Tile();
+        waterfallTile.setX(1);
+        waterfallTile.setY(0);
+        waterfallTile.setType(TileType.WATERFALL);
+        waterfallTile.setCapacity(1);
+        waterfallTile.setBoard(board);
+
+        // Test rotation 60
+        waterfallTile.setRotation(60);
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 1, 1));
+        assertFalse(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 0));
+
+        // Test rotation 120
+        waterfallTile.setRotation(120);
+        waterfallTile.setY(1);
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 1));
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 2));
+        assertFalse(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 0));
+
+        // Test rotation 180
+        waterfallTile.setRotation(180);
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 1));
+        // Test rotation 240
+        waterfallTile.setRotation(240);
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 0));
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 1));
+        assertFalse(salmonService.isBlockedByWaterWaterfall(waterfallTile, 1, 2));
+
+        // Test rotation 300
+        waterfallTile.setRotation(300);
+        assertTrue(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 0));
+        assertFalse(salmonService.isBlockedByWaterWaterfall(waterfallTile, 0, 1));
+    }
+
+    @Test
+    void testIsBlockedInsedeWaterfall() {
+        Tile waterfallTile = new Tile();
+        waterfallTile.setX(0);
+        waterfallTile.setY(1);
+        waterfallTile.setType(TileType.WATERFALL);
+        waterfallTile.setCapacity(1);
+        waterfallTile.setBoard(board);
+
+        Tile destinationTile = new Tile();
+        destinationTile.setX(1);
+        destinationTile.setY(1);
+        destinationTile.setType(TileType.WATER);
+        destinationTile.setCapacity(1);
+        destinationTile.setBoard(board);
+
+        // Test rotation 0
+        waterfallTile.setRotation(0);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+
+        // Test rotation 60
+        waterfallTile.setRotation(60);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+        destinationTile.setY(2);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+        destinationTile.setY(0);
+        assertFalse(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+
+        // Test rotation 120
+        waterfallTile.setRotation(120);
+        destinationTile.setY(2);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+        destinationTile.setY(0);
+        assertFalse(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+
+        // Test rotation 240
+        waterfallTile.setRotation(240);
+        destinationTile.setY(0);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+        destinationTile.setY(1);
+        assertFalse(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+
+        // Test rotation 300
+        waterfallTile.setRotation(300);
+        destinationTile.setY(0);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+        destinationTile.setY(1);
+        assertTrue(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+        destinationTile.setY(2);
+        assertFalse(salmonService.isBlockedInsedeWaterfall(waterfallTile, destinationTile));
+    }
+
+
+    // TEST CAN MOVE TO ANY TILE
+
+    @Test
+    void testCanMoveToAnyTile() {
+        // Configurar mocks para el test
+        lenient().when(salmonRepository.findSalmonByPlayer(player)).thenReturn(salmons);
+        lenient().when(tileRepository.getTileByCoordenadas(1, 0, board.getId())).thenReturn(Optional.of(adjacentTile));
+        lenient().when(tileRepository.getTileByCoordenadas(2, 0, board.getId())).thenReturn(Optional.of(distantTile));
+        lenient().when(tileRepository.getTileByCoordenadas(0, 0, board.getId())).thenReturn(Optional.of(originTile));
+        lenient().when(tileRepository.getTileByCoordenadas(1, -1, board.getId())).thenReturn(Optional.empty());
+
+
+        boolean result = salmonService.canMoveToAnyTile(player);
+        assertTrue(result);
+
+        salmon.setX(7);
+        result = salmonService.canMoveToAnyTile(player);
+        assertFalse(result);
     }
 }
 
