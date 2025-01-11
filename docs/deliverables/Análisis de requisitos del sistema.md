@@ -315,7 +315,7 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.  
 
-  - Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
+  - Oso: Si una ficha de salmón salta hacia aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
     
   - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
 
@@ -330,16 +330,13 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
+  - Fichas de loseta: aquellas "fichas" que forman el tablero donde jugaremos.
+
   - Fichas de Salmón: Por un lado muestran 2 salmones y por el otro un único salmón. Cada jugador contará con 4 fichas. 
 
-  - Fichas de Color: Cada jugador tendrá una ficha de color diferente correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
+  - Fichas de Color: Cada jugador tendrá una ficha de color diferente (siendo en nuestro caso el rectángulo donde se encuentra cada jugador) correspondiente con el color de las fichas de salmón para que no se les olvide su color. 
 
-  - Fichas de Roca: Puedes poner las fichas de roca sobre las losetas de roca para recordar su efecto. 
-
-  - Fichas de Remolino: Sirven para tapar las rocas al jugar con la variante remolino, estas fichas nos permiten jugar con losetas de roca en partidas de 2 
-  jugadores. 
-
-  - Fichas de Movimiento: Cada vez que un jugador gaste un punto de movimiento se entrega esta ficha al siguiente jugador. 
+  - Fichas de Movimiento: Respecto a la ficha de turno negra, cada vez que un jugador gaste los puntos de movimiento o coloce una loseta de las 12 primeras se entrega esta ficha al siguiente jugador, y respecto a la ficha de turno blanco cada vez que un jugador coloque las 3 nuevas losetas se entregará al siguiente jugador para ser entonces aquel que ponga las 3 nuevas losetas al final de la siguiente ronda.
 
 ### R11- Movimiento de fichas de salmón en turnos ajenos 
 
