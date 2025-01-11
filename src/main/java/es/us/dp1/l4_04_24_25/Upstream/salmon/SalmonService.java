@@ -412,7 +412,7 @@ public class SalmonService {
         // Movimiento vertical
 
         if ((salmon.getY() == 0 || salmon.getY() == 2) && salmon.getX() == 9) {
-            canJump = false;
+            distanciaValida = false;
         } else if (salmon.getY() == 1 && salmon.getX() == 10) {
             distanciaValida = false;
         } else {
