@@ -21,6 +21,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService.Coordenadas;
+import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
@@ -38,15 +39,17 @@ public class BoardService {
     private MatchService matchService;
     private TileService tileService;
     private UserService userService;
+    private StatisticsService statisticsService;
 
     @Autowired
     public BoardService(BoardRepository boardRepository,
-            PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService, TileService tileService, UserService userService) {
+            PlayerService playerService, SalmonRepository salmonRepository, MatchService matchService, TileService tileService, UserService userService, StatisticsService statisticsService) {
         this.boardRepository = boardRepository;
         this.salmonRepository = salmonRepository;
         this.matchService = matchService;
         this.tileService = tileService;
         this.userService = userService;
+        this.statisticsService = statisticsService;
     }
 
     @Transactional(readOnly = true)
@@ -227,6 +230,9 @@ public class BoardService {
         boardTurnos.setTurno(board.getTurno());
         boardTurnos.setTurnoTile(board.getTurnoTile());
         boardRepository.save(board);
+        if (board.getWinner() != null) {
+            statisticsService.updateStatistics(board);
+        }
         return boardTurnos;
     }
     @Transactional
