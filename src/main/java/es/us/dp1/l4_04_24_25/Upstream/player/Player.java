@@ -19,6 +19,7 @@ import lombok.Setter;
 @Entity
 @EqualsAndHashCode(of = "id")
 public class Player extends BaseEntity{
+    
     @Enumerated(EnumType.STRING)
     private Colour colour;
     

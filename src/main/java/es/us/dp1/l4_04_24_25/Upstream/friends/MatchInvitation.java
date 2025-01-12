@@ -5,6 +5,7 @@ import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,6 +13,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
+@EqualsAndHashCode(of = "id")
 public class MatchInvitation extends BaseEntity {
 
     @ManyToOne

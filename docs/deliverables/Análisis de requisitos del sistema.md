@@ -267,7 +267,7 @@ Como jugador o administrador quiero poder mirar las reglas del juego dentro de u
 
 ## Diagrama conceptual del sistema
 
-![image](https://github.com/user-attachments/assets/15b333b4-7d7e-4dcf-bb58-8caae954efbd)
+![image](https://github.com/user-attachments/assets/c43f9ed4-c95a-4ee1-a240-b12d7cb061c4)
 
 
 ## Reglas de Negocio

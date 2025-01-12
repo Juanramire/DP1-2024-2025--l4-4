@@ -1,6 +1,5 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
-import java.beans.Transient;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,12 +19,14 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 @Entity
+@EqualsAndHashCode(of = "id")
 public class Tile extends BaseEntity {
 
     @OneToOne
