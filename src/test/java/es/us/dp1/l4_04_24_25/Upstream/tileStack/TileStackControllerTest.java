@@ -1,28 +1,22 @@
 package es.us.dp1.l4_04_24_25.Upstream.tileStack;
 
-import java.util.Optional;
-import java.util.List;
-import java.util.Arrays;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
-
-@ExtendWith(MockitoExtension.class)
 public class TileStackControllerTest {
 
     @Mock
@@ -38,11 +32,43 @@ public class TileStackControllerTest {
 
     @BeforeEach
     void setUp() {
+        MockitoAnnotations.openMocks(this);
         tileStack = new TileStack();
-        tileStack.setId(1);
-        tileStack.setImage("/test_image.png");
-        tileStack.setType(TileType.WATER);
-        tileStack.setUsed(false);
+    }
+
+    @Test
+    void testGetAllTileStacks() {
+        TileStack tileStack1 = new TileStack();
+        TileStack tileStack2 = new TileStack();
+        List<TileStack> tileStacks = Arrays.asList(tileStack1, tileStack2);
+
+        when(tileStackService.getAllTileStacks()).thenReturn(tileStacks);
+
+        List<TileStack> result = tileStackController.getAllTileStacks();
+
+        verify(tileStackService).getAllTileStacks();
+        assert(result.size() == 2);
+    }
+
+    @Test
+    void testCreateTileStack_BoardNotFound() {
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
+
+        try {
+            tileStackController.createTileStack(1);
+        } catch (ResourceNotFoundException e) {
+            assert(e.getMessage().contains("Board"));
+        }
+
+        verify(boardService).getBoardById(1);
+    }
+
+    @Test
+    void testDeleteTileStack_Success() {
+        ResponseEntity<Void> response = tileStackController.deleteTileStack(1);
+
+        verify(tileStackService).delete(1);
+        assert(response.getStatusCode() == HttpStatus.NO_CONTENT);
     }
 
     @Test
@@ -120,40 +146,5 @@ public class TileStackControllerTest {
         }
 
         verify(tileStackService).getTileStackById(1);
-    }
-
-    @Test
-    void testGetAllTileStacks() {
-        TileStack tileStack1 = new TileStack();
-        TileStack tileStack2 = new TileStack();
-        List<TileStack> tileStacks = Arrays.asList(tileStack1, tileStack2);
-
-        when(tileStackService.getAllTileStacks()).thenReturn(tileStacks);
-
-        List<TileStack> result = tileStackController.getAllTileStacks();
-
-        verify(tileStackService).getAllTileStacks();
-        assert(result.size() == 2);
-    }
-
-    @Test
-    void testCreateTileStack_BoardNotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
-
-        try {
-            tileStackController.createTileStack(1);
-        } catch (ResourceNotFoundException e) {
-            assert(e.getMessage().contains("Board"));
-        }
-
-        verify(boardService).getBoardById(1);
-    }
-
-    @Test
-    void testDeleteTileStack_Success() {
-        ResponseEntity<Void> response = tileStackController.deleteTileStack(1);
-
-        verify(tileStackService).delete(1);
-        assert(response.getStatusCode() == HttpStatus.NO_CONTENT);
     }
 }

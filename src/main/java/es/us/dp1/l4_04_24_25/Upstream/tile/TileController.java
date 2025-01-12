@@ -82,14 +82,11 @@ public class TileController {
                 }
         } else if(currentBoard.getTileCount() >= 13){
             throw new ErrorTile("Tienes que agotar tus movimientos de salmón antes de colocar una loseta");
-        }
-        else{
+        } else{
             boardService.updateTurno(currentBoard);
         }
+
         Tile tile = tileService.createTile(currentBoard, tileRequest);
-        /*if(currentBoard.getTileCount() == 11){
-            currentBoard.setRound(1);
-        }*/
         tileRequest.getTileStack().setUsed(true);
         tileStackService.actualizeTile(id);
         boardService.save(currentBoard);
