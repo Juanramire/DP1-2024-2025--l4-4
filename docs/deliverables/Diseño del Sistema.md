@@ -300,7 +300,6 @@ Se ha optado por implementar la Alternativa 5.b: Colocación por parte del jugad
 Se identificó la necesidad de habilitar un sistema que permitiera a los jugadores de una partida comunicarse entre ellos en tiempo real. Esto era crucial para fomentar la interacción social y mejorar la experiencia del juego.
 
 #### Alternativas de solución evaluadas
-
 #### Alternativa 6.a: Chat de texto libre integrado en la interfaz del juego
 
 Ventajas: Permite una comunicación completamente personalizada, adecuada para cualquier tipo de interacción entre los jugadores. Mejora la experiencia del usuario al proporcionar un medio de comunicación directo y en tiempo real.
@@ -321,6 +320,36 @@ Inconvenientes: Puede romper la inmersión del juego al obligar a los jugadores 
 
 #### Justificación de la solución adoptada
 Se ha optado por implementar la Alternativa 6.a: Chat de texto libre integrado en la interfaz del juego, ya que ofrece una solución equilibrada entre flexibilidad, personalización y experiencia de usuario. Esta decisión asegura que los jugadores puedan comunicarse de manera efectiva y sin limitaciones, manteniéndose dentro del entorno del juego para garantizar una experiencia inmersiva.
+
+
+
+### Decisión 7: Ubicación del botón para invitar amigos y recuadro para ingresar el nombre del usuario
+#### Descripción del problema:
+
+Se identificó la necesidad de permitir a los jugadores invitar a sus amigos a unirse a una partida ya creada. Esto fomentaría la participación de más jugadores y mejoraría la experiencia social del juego. Además, se decidió incluir un campo donde los jugadores puedan especificar el nombre del usuario a invitar, simplificando el proceso de invitación.
+
+#### Alternativas de solución evaluadas:
+#### Alternativa 7.a: Ubicación en la pantalla de espera de los jugadores, con un recuadro para el nombre del usuario:
+
+Ventajas: Aprovecha un momento lógico para invitar a otros, ya que los jugadores suelen esperar antes de comenzar. El recuadro para ingresar el nombre permite que la invitación sea más específica y dirigida, y facilita el acceso a esta funcionalidad sin interrumpir la jugabilidad.
+
+Inconvenientes: Puede generar confusión si el diseño no deja claro que la invitación es para la partida en curso o si no se explica adecuadamente cómo usar el recuadro.
+
+#### Alternativa 7.b: Ubicación en un menú principal o en la interfaz general, con un campo de búsqueda:
+
+Ventajas: Permite invitar amigos en cualquier momento, incluso antes de entrar a una partida.
+
+Inconvenientes: No dejaba claro a qué partida específica se unirán los amigos invitados.
+
+#### Alternativa 7.c: Ubicación en una notificación emergente durante el juego:
+
+Ventajas: Permite invitar amigos incluso después de inicir la partida.
+
+Inconvenientes: Puede distraer a los jugadores durante la partida y el proceso de ingreso del nombre podría ser confuso en un contexto emergente.
+
+#### Justificación de la solución adoptada:
+Se eligió la Alternativa 7.a: Ubicación en la pantalla de espera de los jugadores, con un recuadro para el nombre del usuario, ya que los jugadores pueden invitar a amigos de manera clara y dirigida, aprovechando el tiempo de espera antes de comenzar la partida. Esta solución asegura una experiencia fluida y mejora la interacción social.
+
 
 
 ## Refactorizaciones
