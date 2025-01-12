@@ -1,187 +1,295 @@
 package es.us.dp1.l4_04_24_25.Upstream.user;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-import java.util.Collection;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.transaction.annotation.Transactional;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.user.AuthoritiesService;
-import es.us.dp1.l4_04_24_25.Upstream.user.User;
-import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
+import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 
-//@DataJpaTest(includeFilters = @ComponentScan.Filter(Service.class))
-@SpringBootTest
-@AutoConfigureTestDatabase
-class UserServiceTests {
+class UserServiceTest {
 
-	@Autowired
-	private UserService userService;
+    @Mock
+    private UserRepository userRepository;
 
-	@Autowired
-	private AuthoritiesService authService;
+    @Mock
+    private SecurityContext securityContext;
 
+    @Mock
+    private Authentication authentication;
 
-	@Test
-	@WithMockUser(username = "player1", password = "0wn3r")
-	void shouldFindCurrentUser() {
-		User user = this.userService.findCurrentUser();
-		assertEquals("player1", user.getUsername());
-	}
+    @InjectMocks
+    private UserService userService;
+    private User user;
 
-	@Test
-	@WithMockUser(username = "prueba")
-	void shouldNotFindCorrectCurrentUser() {
-		assertThrows(ResourceNotFoundException.class, () -> this.userService.findCurrentUser());
-	}
+    @BeforeEach
+    void setUp1() {
+        user = new User();
+    }
 
-	@Test
-	void shouldNotFindAuthenticated() {
-		assertThrows(ResourceNotFoundException.class, () -> this.userService.findCurrentUser());
-	}
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
 
-	@Test
-	void shouldFindAllUsers() {
-		List<User> users = (List<User>) this.userService.findAll();
-		assertEquals(11, users.size());
-	}
+    @Test
+    void testSaveUser() {
+        // Arrange
+        User user = new User();
+        when(userRepository.save(user)).thenReturn(user);
 
-	@Test
-	void shouldFindUsersByUsername() {
-		User user = this.userService.findUser("player1");
-		assertEquals("player1", user.getUsername());
-	}
+        // Act
+        User savedUser = userService.saveUser(user);
 
-	@Test
-	void shouldFindUsersByAuthority() {
-		List<User> owners = (List<User>) this.userService.findAllByAuthority("PLAYER");
-		assertEquals(10, owners.size());
+        // Assert
+        assertEquals(user, savedUser);
+        verify(userRepository, times(1)).save(user);
+    }
 
-		List<User> admins = (List<User>) this.userService.findAllByAuthority("ADMIN");
-		assertEquals(1, admins.size());
-		
-		List<User> vets = (List<User>) this.userService.findAllByAuthority("VET");
-		assertEquals(0, vets.size());
-	}
+    @Test
+    void testFindUserByUsername_Success() {
+        // Arrange
+        String username = "testUser";
+        User user = new User();
+        user.setUsername(username);
+        when(userRepository.findByUsername(username)).thenReturn(Optional.of(user));
 
-	@Test
-	void shouldNotFindUserByIncorrectUsername() {
-		assertThrows(ResourceNotFoundException.class, () -> this.userService.findUser("usernotexists"));
-	}		
+        // Act
+        User foundUser = userService.findUser(username);
 
-	@Test
-	void shouldFindSingleUser() {
-		User user = this.userService.findUser(4);
-		assertEquals("player1", user.getUsername());
-	}
+        // Assert
+        assertEquals(username, foundUser.getUsername());
+        verify(userRepository, times(1)).findByUsername(username);
+    }
 
-	@Test
-	void shouldNotFindSingleUserWithBadID() {
-		assertThrows(ResourceNotFoundException.class, () -> this.userService.findUser(100));
-	}
+    @Test
+    void testFindUserByUsername_NotFound() {
+        // Arrange
+        String username = "nonExistentUser";
+        when(userRepository.findByUsername(username)).thenReturn(Optional.empty());
 
-	@Test
-	void shouldExistUser() {
-		assertEquals(true, this.userService.existsUser("player1"));
-	}
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> userService.findUser(username));
+        verify(userRepository, times(1)).findByUsername(username);
+    }
 
-	@Test
-	void shouldNotExistUser() {
-		assertEquals(false, this.userService.existsUser("player10000"));
-	}
+    @Test
+    void testFindUserById_Success() {
+        // Arrange
+        Integer id = 1;
+        User user = new User();
+        user.setId(id);
+        when(userRepository.findById(id)).thenReturn(Optional.of(user));
 
-	@Test
-	@Transactional
-	void shouldUpdateUser() {
-		int idToUpdate = 1;
-		String newName="Change";
-		User user = this.userService.findUser(idToUpdate);
-		user.setUsername(newName);
-		userService.updateUser(user, idToUpdate);
-		user = this.userService.findUser(idToUpdate);
-		assertEquals(newName, user.getUsername());
-	}
+        // Act
+        User foundUser = userService.findUser(id);
 
-	@Test
-	@Transactional
-	void shouldInsertUser() {
-		int count = ((Collection<User>) this.userService.findAll()).size();
+        // Assert
+        assertEquals(id, foundUser.getId());
+        verify(userRepository, times(1)).findById(id);
+    }
 
-		User user = new User();
-		user.setUsername("Sam");
-		user.setPassword("password");
-		user.setAuthority(authService.findByAuthority("ADMIN"));
+    @Test
+    void testFindUserById_NotFound() {
+        // Arrange
+        Integer id = 1;
+        when(userRepository.findById(id)).thenReturn(Optional.empty());
 
-		this.userService.saveUser(user);
-		assertNotEquals(0, user.getId().longValue());
-		assertNotNull(user.getId());
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> userService.findUser(id));
+        verify(userRepository, times(1)).findById(id);
+    }
 
-		int finalCount = ((Collection<User>) this.userService.findAll()).size();
-		assertEquals(count + 1, finalCount);
-	}
-		
+    @Test
+    void testFindCurrentUser_Success() {
+        // Arrange
+        String username = "authenticatedUser";
+        User user = new User();
+        user.setUsername(username);
 
-//	@Test
-//	@Transactional
-//	void shouldDeleteUserWithOwner() {
-//		Integer firstCount = ((Collection<User>) userService.findAll()).size();
-//		User user = new User();
-//		user.setUsername("Sam");
-//		user.setPassword("password");
-//		Authorities auth = authService.findByAuthority("OWNER");
-//		user.setAuthority(auth);
-//		Owner owner = new Owner();
-//		owner.setAddress("Test");
-//		owner.setFirstName("Test");
-//		owner.setLastName("Test");
-//		owner.setPlan(PricingPlan.BASIC);
-//		owner.setTelephone("999999999");
-//		owner.setUser(user);
-//		owner.setCity("Test");
-//		this.ownerService.saveOwner(owner);
-//
-//		Integer secondCount = ((Collection<User>) userService.findAll()).size();
-//		assertEquals(firstCount + 1, secondCount);
-//		userService.deleteUser(user.getId());
-//		Integer lastCount = ((Collection<User>) userService.findAll()).size();
-//		assertEquals(firstCount, lastCount);
-//	}
+        when(securityContext.getAuthentication()).thenReturn(authentication);
+        when(authentication.getName()).thenReturn(username);
+        SecurityContextHolder.setContext(securityContext);
 
-	
+        when(userRepository.findByUsername(username)).thenReturn(Optional.of(user));
 
-//	@Test
-//	@Transactional
-//	void shouldDeleteUserWithVet() {
-//		Integer firstCount = ((Collection<User>) userService.findAll()).size();
-//		User user = new User();
-//		user.setUsername("Sam");
-//		user.setPassword("password");
-//		Authorities auth = authService.findByAuthority("VET");
-//		user.setAuthority(auth);
-//		userService.saveUser(user);
-//		Vet vet = new Vet();
-//		vet.setFirstName("Test");
-//		vet.setLastName("Test");
-//		vet.setUser(user);
-//		vet.setCity("Test");
-//		this.vetService.saveVet(vet);
-//
-//		Integer secondCount = ((Collection<User>) userService.findAll()).size();
-//		assertEquals(firstCount + 1, secondCount);
-//		userService.deleteUser(user.getId());
-//		Integer lastCount = ((Collection<User>) userService.findAll()).size();
-//		assertEquals(firstCount, lastCount);
-//	}
+        // Act
+        User currentUser = userService.findCurrentUser();
 
+        // Assert
+        assertEquals(username, currentUser.getUsername());
+        verify(userRepository, times(1)).findByUsername(username);
+    }
+
+    @Test
+    void testFindCurrentUser_NotAuthenticated() {
+        // Arrange
+        when(securityContext.getAuthentication()).thenReturn(null);
+        SecurityContextHolder.setContext(securityContext);
+
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> userService.findCurrentUser());
+    }
+
+    @Test
+    void testExistsUser() {
+        // Arrange
+        String username = "testUser";
+        when(userRepository.existsByUsername(username)).thenReturn(true);
+
+        // Act
+        Boolean exists = userService.existsUser(username);
+
+        // Assert
+        assertTrue(exists);
+        verify(userRepository, times(1)).existsByUsername(username);
+    }
+
+    @Test
+    void testFindAll() {
+        // Act
+        userService.findAll();
+
+        // Assert
+        verify(userRepository, times(1)).findAll();
+    }
+
+    @Test
+    void testUpdateUser() {
+        // Arrange
+        Integer idToUpdate = 1;
+        User existingUser = new User();
+        existingUser.setId(idToUpdate);
+
+        User updatedUser = new User();
+        updatedUser.setUsername("updatedUsername");
+
+        when(userRepository.findById(idToUpdate)).thenReturn(Optional.of(existingUser));
+        when(userRepository.save(existingUser)).thenReturn(existingUser);
+
+        // Act
+        User result = userService.updateUser(updatedUser, idToUpdate);
+
+        // Assert
+        assertEquals("updatedUsername", result.getUsername());
+        verify(userRepository, times(1)).save(existingUser);
+    }
+
+    @Test
+    void testDeleteUser() {
+        // Arrange
+        Integer id = 1;
+        User user = new User();
+        user.setId(id);
+        when(userRepository.findById(id)).thenReturn(Optional.of(user));
+
+        // Act
+        userService.deleteUser(id);
+
+        // Assert
+        verify(userRepository, times(1)).delete(user);
+    }
+    @Test
+    void testHasAuthority() {
+        // Arrange
+        Authorities authority = new Authorities();
+        authority.setAuthority("ROLE_ADMIN");
+        user.setAuthority(authority);
+
+        // Act & Assert
+        assertTrue(user.hasAuthority("ROLE_ADMIN"));
+        assertFalse(user.hasAuthority("ROLE_USER"));
+    }
+
+    @Test
+    void testHasAnyAuthority() {
+        // Arrange
+        Authorities authority = new Authorities();
+        authority.setAuthority("ROLE_USER");
+        user.setAuthority(authority);
+
+        // Act & Assert
+        assertTrue(user.hasAnyAuthority("ROLE_ADMIN", "ROLE_USER"));
+        assertFalse(user.hasAnyAuthority("ROLE_GUEST", "ROLE_MANAGER"));
+
+        // Additional Test Cases
+        assertFalse(user.hasAnyAuthority()); // No authorities provided
+        assertTrue(user.hasAnyAuthority("ROLE_USER")); // Single valid authority
+    }
+
+    @Test
+    void testAddMatch() {
+        // Arrange
+        Match match = new Match();
+        List<Match> matches = new ArrayList<>();
+        user.setMatches(matches);
+
+        // Act
+        user.addMatch(match);
+
+        // Assert
+        assertEquals(1, user.getMatches().size());
+        assertEquals(user, match.getUser());
+    }
+
+    @Test
+    void testRemoveMatch() {
+        // Arrange
+        Match match = new Match();
+        List<Match> matches = new ArrayList<>();
+        matches.add(match);
+        user.setMatches(matches);
+
+        // Act
+        user.removeMatch(match);
+
+        // Assert
+        assertEquals(0, user.getMatches().size());
+    }
+
+    @Test
+    void testAddFriend() {
+        // Arrange
+        User friend = new User();
+        Set<User> friends = new HashSet<>();
+        user.setFriends(friends);
+
+        // Act
+        user.addFriend(friend);
+
+        // Assert
+        assertTrue(user.getFriends().contains(friend));
+        assertTrue(friend.getFriends().contains(user));
+    }
+
+    @Test
+    void testRemoveFriend() {
+        // Arrange
+        User friend = new User();
+        Set<User> friends = new HashSet<>();
+        friends.add(friend);
+        user.setFriends(friends);
+        friend.setFriends(new HashSet<>(Set.of(user)));
+
+        // Act
+        user.removeFriend(friend);
+
+        // Assert
+        assertFalse(user.getFriends().contains(friend));
+        assertFalse(friend.getFriends().contains(user));
+    }
 }
