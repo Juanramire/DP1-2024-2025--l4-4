@@ -537,7 +537,9 @@ export default function BoardList({ Spectator }) {
                   points: {players[index].points}
                 </p>
                 {players[index].colour === currentTurn && <div className="turn-indicator"></div>}
-                {players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>}
+                {currentTileCount >= 12 && (
+                  players[index].colour === currentTurnTile && <div className="turn-indicator2"></div>
+                )}
               </div>
 
           ))}
