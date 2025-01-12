@@ -6,6 +6,7 @@ import deleteFromList from "./../util/deleteFromList";
 import { useState } from "react";
 import getErrorModal from "./../util/getErrorModal";
 import jwt_decode from "jwt-decode";
+import '../static/css/achievement/achievement.css';
 
 const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
 const jwt = tokenService.getLocalAccessToken();
@@ -22,11 +23,14 @@ export default function AchievementList() {
   const [message, setMessage] = useState('');
   const [visible, setVisible] = useState(false);
   const [alerts, setAlerts] = useState([]);
-  const [achievements, setAchievements] = useFetchState([], `/api/v1/achievements`, jwt);
+  const [achievements, setAchievements] = useFetchState([], `/api/v1/achievements/progress`, jwt);
 
   const achievementList = achievements.map((a) => {
+    
+    const isCompleted = a.actualValue >= a.threshold;
+    
     return (
-      <tr key={a.id}>
+      <tr key={a.id} className={isCompleted ? "achievement-completed" : ""}>
         <td className="text-center">{a.name}</td>
         <td className="text-center">{a.description}</td>
         <td className="text-center">
@@ -68,7 +72,7 @@ export default function AchievementList() {
         <h1 className="text-center">Achievements</h1>
         {modal}
         <div>
-          <Table aria-label="achievements" className="mt-4">
+          <table aria-label="achievements" className="mt-4">
             <thead>
               <tr>
                 <th className="text-center">Name</th>
@@ -85,7 +89,7 @@ export default function AchievementList() {
               </tr>
             </thead>
             <tbody>{achievementList}</tbody>
-          </Table>
+          </table>
 
           {/*Mostrar el botón de crear solo si el usuario es ADMIN*/}      
           {role[0] === "ADMIN" && (

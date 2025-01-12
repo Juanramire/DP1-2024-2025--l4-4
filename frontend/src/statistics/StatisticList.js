@@ -5,8 +5,8 @@ import tokenService from "../services/token.service";
 import getErrorModal from "../util/getErrorModal";
 
 const jwt = tokenService.getLocalAccessToken();
-/* const currentUser = tokenService.getCurrentUser();
-const currentUserId = currentUser ? currentUser.id : null;  */
+const currentUser = tokenService.getUser();
+const currentUserId = currentUser ? currentUser.id : null; 
 
 export default function StatisticsList() {
   const [message, setMessage] = useState(null);
@@ -20,13 +20,14 @@ export default function StatisticsList() {
   );
 
   // Filtrar estadísticas por usuario actual
-/*   const filteredStatistics = statistics.filter(
-    (s) => s.user.id === currentUserId
-  ); */
+  const filteredStatistics = statistics.filter(
+    (s) => s.user?.id === currentUserId
+  ); 
 
-  const statisticsList = statistics.map((s) => (
+  // Renderizar las estadísticas filtradas
+  const statisticsList = filteredStatistics.map((s) => (
     <tr key={s.id}>
-      <td className="text-center">{s.matchesPlayed|| 0}</td>
+      <td className="text-center">{s.matchesPlayed || 0}</td>
       <td className="text-center">{s.matchesWon || 0}</td>
       <td className="text-center">{s.matchesLost || 0}</td>
       <td className="text-center">{s.points || 0}</td>
@@ -38,7 +39,7 @@ export default function StatisticsList() {
   return (
     <div>
       <div className="admin-page-container">
-        <h1 className="text-center">Statistics</h1>
+        <h1 className="text-center">My Statistics</h1>
         {modal}
 
         <div>
