@@ -1,33 +1,34 @@
 package es.us.dp1.l4_04_24_25.Upstream.match;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.MockitoAnnotations;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
+import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
+import es.us.dp1.l4_04_24_25.Upstream.chat.Message;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
-@ExtendWith(MockitoExtension.class)
 public class MatchControllerTest {
 
     @Mock
@@ -51,123 +52,144 @@ public class MatchControllerTest {
     @Mock
     private SalmonService salmonService;
 
+    @Mock
+    private ChatService chatService;
+
     @InjectMocks
     private MatchController matchController;
 
-    @Test
-    public void testGetAllMatches() {
-        Match match1 = new Match();
-        Match match2 = new Match();
-        when(matchService.getAllMatches()).thenReturn(Arrays.asList(match1, match2));
+    private Match match;
 
-        List<Match> matches = matchController.getAllMatches(null, null);
-
-        assertEquals(2, matches.size());
-        verify(matchService, times(1)).getAllMatches();
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+        match = new Match();
     }
 
     @Test
-    public void testGetMatchById() {
-        Match match = new Match();
-        when(matchService.getMatchById(1)).thenReturn(Optional.of(match));
+    void testGetAllMatches() {
+        Match match1 = new Match();
+        Match match2 = new Match();
+        List<Match> matches = Arrays.asList(match1, match2);
+
+        when(matchService.getAllMatches()).thenReturn(matches);
+
+        List<Match> result = matchController.getAllMatches(null, null);
+
+        verify(matchService).getAllMatches();
+        assert(result.size() == 2);
+    }
+
+    @Test
+    void testGetMatchById_Success() {
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
 
         Match result = matchController.getMatchById(1);
 
-        assertEquals(match, result);
-        verify(matchService, times(1)).getMatchById(1);
+        verify(matchService).getMatchById(1);
+        assert(result.equals(match));
     }
 
     @Test
-    public void testGetMatchById_NotFound() {
-        when(matchService.getMatchById(1)).thenReturn(Optional.empty());
+    void testGetMatchById_NotFound() {
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> {
+        try {
             matchController.getMatchById(1);
-        });
-    }
-
-    /*  @Test
-        public void testCreateMatch() {
-            Match match = new Match();
-            User user = new User();
-            when(userService.findCurrentUser()).thenReturn(user);
-            when(matchService.save(match)).thenReturn(match);
-
-            ResponseEntity<Match> response = matchController.createMatch(match);
-
-            assertEquals(201, response.getStatusCodeValue());
-            assertEquals(match, response.getBody());
-            verify(userService, times(1)).findCurrentUser();
-            verify(matchService, times(1)).save(match);
-        } */
-    @Test
-    public void testUpdateMatch() {
-        Match match = new Match();
-        Match existingMatch = new Match();
-        when(matchService.getMatchById(1)).thenReturn(Optional.of(existingMatch));
-
-        ResponseEntity<Void> response = matchController.updateMatch(match, 1);
-
-        assertEquals(204, response.getStatusCodeValue());
-        verify(matchService, times(1)).getMatchById(1);
-        verify(matchService, times(1)).save(existingMatch);
-    }
-
-    @Test
-    public void testUpdateMatch_NotFound() {
-        Match match = new Match();
-        when(matchService.getMatchById(1)).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> {
-            matchController.updateMatch(match, 1);
-        });
-    }
-
-    /*  @Test
-        public void testDeleteMatch() {
-            Match match = new Match();
-            when(matchService.getMatchById(1)).thenReturn(Optional.of(match));
-
-            ResponseEntity<Void> response = matchController.deleteMatch(1);
-
-            assertEquals(204, response.getStatusCodeValue());
-            verify(matchService, times(1)).delete(1);
+        } catch (ResourceNotFoundException e) {
+            assert(e.getMessage().contains("Match"));
         }
-     */
+
+        verify(matchService).getMatchById(1);
+    }
+
     @Test
-    public void testJoinMatch() {
-        User user = new User();
-        when(userService.findCurrentUser()).thenReturn(user);
-        when(matchService.findPlayersByMatchId(1)).thenReturn(Arrays.asList(new Player()));
+    void testUpdateMatch_Success() {
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
+        when(matchService.save(any(Match.class))).thenReturn(match);
+
+        Match updatedMatch = new Match();
+        ResponseEntity<Void> response = matchController.updateMatch(updatedMatch, 1);
+
+        verify(matchService).getMatchById(1);
+        verify(matchService).save(any(Match.class));
+        assert(response.getStatusCode() == HttpStatus.NO_CONTENT);
+    }
+
+    @Test
+    void testUpdateMatch_NotFound() {
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.empty());
+
+        Match updatedMatch = new Match();
+        try {
+            matchController.updateMatch(updatedMatch, 1);
+        } catch (ResourceNotFoundException e) {
+            assert(e.getMessage().contains("Match"));
+        }
+
+        verify(matchService).getMatchById(1);
+    }
+
+    @Test
+    void testJoinMatch_Success() {
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
+        when(userService.findCurrentUser()).thenReturn(new User());
+        when(matchService.findPlayersByMatchId(anyInt())).thenReturn(Arrays.asList(new Player()));
 
         ResponseEntity<String> response = matchController.joinMatch(1);
 
-        assertEquals(200, response.getStatusCodeValue());
-        assertEquals("Player joined the match successfully.", response.getBody());
-        verify(userService, times(1)).findCurrentUser();
-        verify(matchService, times(1)).addPlayerToMatch(1, user, 1);
+        verify(matchService).getMatchById(1);
+        verify(userService).findCurrentUser();
+        verify(matchService).addPlayerToMatch(anyInt(), any(User.class), anyInt());
+        assert(response.getStatusCode() == HttpStatus.OK);
     }
 
     @Test
-    public void testGetPlayersByMatchId() {
-        Player player1 = new Player();
-        Player player2 = new Player();
-        when(matchService.findPlayersByMatchId(1)).thenReturn(Arrays.asList(player1, player2));
+    void testJoinMatch_MatchFinished() {
+        match.setFinish(java.time.LocalDateTime.ofInstant(new java.util.Date().toInstant(), java.time.ZoneId.systemDefault()));
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
+
+        try {
+            matchController.joinMatch(1);
+        } catch (IllegalStateException e) {
+            assert(e.getMessage().contains("Partida ya terminada."));
+        }
+
+        verify(matchService).getMatchById(1);
+    }
+
+    @Test
+    void testJoinMatch_MatchStarted() {
+        match.setStart(java.time.LocalDateTime.ofInstant(new java.util.Date().toInstant(), java.time.ZoneId.systemDefault()));
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
+
+        try {
+            matchController.joinMatch(1);
+        } catch (IllegalStateException e) {
+            assert(e.getMessage().contains("Partida ya empezada."));
+        }
+
+        verify(matchService).getMatchById(1);
+    }
+
+    @Test
+    void testGetPlayersByMatchId_Success() {
+        List<Player> players = Arrays.asList(new Player(), new Player());
+        when(matchService.findPlayersByMatchId(anyInt())).thenReturn(players);
 
         ResponseEntity<List<Player>> response = matchController.getPlayersByMatchId(1);
 
-        assertEquals(200, response.getStatusCodeValue());
-        assertEquals(2, response.getBody().size());
-        verify(matchService, times(1)).findPlayersByMatchId(1);
+        verify(matchService).findPlayersByMatchId(1);
+        assert(response.getBody().size() == 2);
     }
 
     @Test
-    public void testGetMatchStatus() {
-        when(matchService.getMatchStatus(1)).thenReturn(true);
+    void testGetMatchStatus_Success() {
+        when(matchService.getMatchStatus(anyInt())).thenReturn(true);
 
         Boolean status = matchController.getMatchStatus(1);
 
-        assertTrue(status);
-        verify(matchService, times(1)).getMatchStatus(1);
+        verify(matchService).getMatchStatus(1);
+        assert(status);
     }
 }

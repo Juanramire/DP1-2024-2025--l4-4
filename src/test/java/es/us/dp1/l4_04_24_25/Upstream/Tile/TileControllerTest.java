@@ -17,9 +17,12 @@ import org.mockito.*;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
@@ -54,6 +57,8 @@ class TileControllerTest {
 
     private MockMvc mockMvc;
 
+    private ObjectMapper objectMapper = new ObjectMapper();
+
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
@@ -78,47 +83,6 @@ class TileControllerTest {
 
         mockMvc.perform(get("/api/v1/tile/{id}", id))
             .andExpect(status().isNotFound());  // Esperamos un error 404 si no se encuentra la loseta
-    }
-
-    @Test
-    void testCreateTile() throws Exception {
-        Integer boardId = 1;
-
-        // Mock de Tile
-        Tile tileRequest = mock(Tile.class);
-
-        // Mock de TileStack
-        TileStack tileStack = mock(TileStack.class);
-        tileStack.setUsed(false); // Inicialmente no está usada
-        when(tileRequest.getTileStack()).thenReturn(tileStack);
-
-        // Configuración del Board y Match
-        Board board = mock(Board.class);
-        Match match = mock(Match.class);
-        when(board.getMatch()).thenReturn(match);
-
-        // Configuración del jugador y usuario actual
-        Player player = new Player();
-        User currentUser = new User();
-        currentUser.setId(1); // ID del usuario actual
-        player.setUser(currentUser);
-        when(match.getPlayers()).thenReturn(Arrays.asList(player));
-        when(userService.findCurrentUser()).thenReturn(currentUser);
-
-        // Configuración de servicios
-        when(boardService.getBoardById(boardId)).thenReturn(Optional.of(board));
-        when(tileService.createTile(board, tileRequest)).thenReturn(tileRequest);
-        doNothing().when(tileStackService).actualizeTile(boardId);
-
-        // Simulación del endpoint POST
-        mockMvc.perform(post("/api/v1/tile/{id}", boardId)
-                .contentType("application/json")
-                .content("{\"x\": 5, \"y\": 6}")) // Contenido del body de la solicitud
-            .andExpect(status().isCreated())
-            .andExpect(header().string("Location", containsString("/api/v1/tile/"))); // Verifica la cabecera "Location"
-
-        // Verifica que el método setUsed(true) fue llamado en el TileStack
-        verify(tileStack).setUsed(true);
     }
 
     @Test
@@ -154,4 +118,47 @@ class TileControllerTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(2));  // Comprobamos que se devuelven 2 losetas
     }
+
+    @Test
+    void testCreateTile_Success() throws Exception {
+        Integer boardId = 1;
+        Tile tileRequest = new Tile();
+        tileRequest.setX(1);
+        tileRequest.setY(1);
+        tileRequest.setTileStack(new TileStack());
+        Tile createdTile = new Tile();
+        createdTile.setId(1);
+
+        Board board = new Board();
+        board.setId(boardId);
+        board.setTileCount(12);
+        board.setSalmonMoved(true);
+        board.setTurno(Colour.RED);
+        board.setTurnoTile(Colour.RED);
+        board.setRoundPass(true);
+
+        Match match = new Match();
+        match.setNumberOfPlayers(4);
+        Player player = new Player();
+        player.setColour(Colour.RED);
+        User user = new User();
+        user.setId(1);
+        player.setUser(user);
+        match.setPlayers(Arrays.asList(player));
+        board.setMatch(match);
+
+        when(boardService.getBoardById(boardId)).thenReturn(Optional.of(board));
+        doNothing().when(boardService).validateTilePlacement(boardId, tileRequest.getX(), tileRequest.getY());
+        when(userService.findCurrentUser()).thenReturn(user);
+        when(tileService.createTile(board, tileRequest)).thenReturn(createdTile);
+        doNothing().when(tileStackService).actualizeTile(boardId);
+
+        mockMvc.perform(post("/api/v1/tile/{id}", boardId)
+                .contentType("application/json")
+                .content(objectMapper.writeValueAsString(tileRequest)))
+            .andExpect(status().isCreated())
+            .andExpect(header().string("Location", containsString("/api/v1/tile/1")));
+    }
+
+
 }
