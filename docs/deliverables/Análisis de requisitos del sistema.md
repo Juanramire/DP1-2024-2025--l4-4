@@ -358,16 +358,19 @@ Uno de los requerimientos de usabilidad identificados durante el desarrollo de l
 #### Alternativa 1.a: No mostrar ninguna opción de visibilidad de contraseña, dejando la entrada oculta por defecto.
 
 Ventajas: Se mantiene la entrada de la contraseña completamente privada y evita posibles exposiciones de la misma en situaciones públicas.
+
 Inconvenientes: Podría generar frustración en los usuarios debido a errores al escribir la contraseña sin poder visualizarla.
 
 #### Alternativa 1.b: Implementar un icono de “ojo” para permitir al usuario alternar entre ver y ocultar la contraseña.
 
 Ventajas: Mejora la experiencia del usuario al permitirle verificar visualmente la contraseña si lo desea. Esto ayuda a reducir errores de tecleo y posibles fricciones en el proceso de inicio de sesión.
+
 Inconvenientes: Existe un pequeño riesgo de que otros puedan ver la contraseña si el usuario elige mostrarla en un entorno inseguro.
 
 #### Alternativa 1.c: Activar la visibilidad de la contraseña de manera automática durante un periodo breve después de que el usuario la escribe, desactivándose automáticamente luego de unos segundos.
 
 Ventajas: Proporciona un equilibrio entre facilidad de uso y seguridad, al mostrar la contraseña solo brevemente.
+
 Inconvenientes: Puede confundir a los usuarios si no comprenden cuándo o por qué la contraseña se oculta automáticamente. Además, requiere implementar una lógica de temporización adicional, lo que añade complejidad.
 
 #### Justificación de la solución adoptada
@@ -383,16 +386,19 @@ Durante el desarrollo de creación de partidas en la aplicación, se planteó la
 #### Alternativa 2.a: Permitir que todos los participantes puedan editar la partida.
 
 Ventajas: Da flexibilidad a los usuarios, especialmente en partidas de equipo, permitiendo a cualquiera hacer ajustes rápidamente.
+
 Inconvenientes: Puede dar lugar a inconsistencias si varios jugadores realizan ediciones sin coordinación. También existe el riesgo de que un usuario no autorizado modifique detalles críticos de la partida.
 
 #### Alternativa 2.b: Solo el creador de la partida tiene acceso a la opción de edición, y los demás jugadores no pueden ver esta funcionalidad en su interfaz.
 
 Ventajas: Garantiza que los cambios sean realizados solo por la persona responsable de la partida, manteniendo la consistencia de los datos. Además, oculta la opción de edición para los demás usuarios, evitando confusiones y reduciendo la interfaz a las opciones necesarias para cada rol.
+
 Inconvenientes: Limita la capacidad de otros jugadores de realizar ajustes si el creador no está disponible, lo que podría afectar en partidas a largo plazo.
 
 #### Alternativa 2.c: Permitir la edición solo al creador, pero agregar una función de "solicitud de edición" para que los demás participantes puedan proponer cambios, que el creador podrá aprobar o rechazar.
 
 Ventajas: Proporciona una opción intermedia en la que solo el creador edita, pero los demás jugadores pueden sugerir modificaciones, lo que mejora la colaboración en la partida.
+
 Inconvenientes: Agrega complejidad al diseño de la aplicación y podría resultar confuso para los usuarios. Además, requeriría notificaciones y manejo adicional de solicitudes, aumentando la carga de trabajo para el creador.
 
 #### Justificación de la solución adoptada: 
@@ -407,16 +413,19 @@ Para gestionar el acceso a las partidas en la aplicación, surgió la necesidad 
 #### Alternativa 3.a: Hacer que todas las partidas sean privadas y siempre requieran una contraseña.
 
 Ventajas: Mayor control sobre quién puede unirse a las partidas, lo que aumenta la privacidad para todos los usuarios y elimina la posibilidad de que alguien acceda sin permiso.
+
 Inconvenientes: Obliga a los usuarios a establecer una contraseña cada vez, lo cual puede ser inconveniente y añadir pasos innecesarios en el caso de partidas que quieren ser públicas.
 
 #### Alternativa 3.b: Implementar una opción de "Privacidad" en el formulario de creación de partida, donde el usuario elige explícitamente entre "pública" o "privada", y solo en el caso de ser privada se solicita una contraseña.
 
 Ventajas: Da claridad al usuario al permitirle decidir directamente si la partida es pública o privada, y solo requiere una contraseña en el segundo caso.
+
 Inconvenientes: Añade un paso adicional en el formulario y se puede alargar el proceso de creación para los usuarios que solo quieren jugar rápidamente.
 
 #### Alternativa 3.c: Crear partidas públicas por defecto si no se introduce una contraseña en el campo correspondiente. Si el usuario introduce una contraseña, la partida se configura automáticamente como privada.
 
 Ventajas: Simplifica el flujo de creación de partidas al no requerir pasos adicionales. Al mismo tiempo, permite al usuario controlar la privacidad de la partida con solo añadir o no una contraseña, haciendo que el proceso sea más rápido e intuitivo.
+
 Inconvenientes: Podría generar confusión en usuarios que no estén seguros de si una partida es pública o privada hasta después de crearla, aunque este riesgo se minimiza con mensajes claros en la interfaz.
 
 #### Justificación de la solución adoptada: 
@@ -433,11 +442,13 @@ Para mejorar la experiencia de usuario al unirse a partidas, era necesario imple
 #### Alternativa 4.a: Crear pantallas diferenciadas para partidas públicas y privadas; la primera solo con un botón de "Join" y la segunda con el botón y un campo para ingresar la contraseña.
 
 Ventajas: Mejora la experiencia de usuario al hacer el flujo de acceso claro y adaptado a cada tipo de partida, reduciendo errores y confusión.
+
 Inconvenientes: Requiere el desarrollo de dos pantallas, lo que implica un esfuerzo adicional de diseño y programación.
 
 #### Alternativa 4.b: Crear una pantalla genérica de acceso a partidas, donde el usuario ingrese una contraseña opcionalmente (sin diferenciar entre pública o privada).
 
 Ventajas: Simplifica el desarrollo al usar una sola pantalla de acceso para todas las partidas.
+
 Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuándo la contraseña es necesaria y cuándo no. 
 
 #### Justificación de la solución adoptada: 
@@ -453,11 +464,13 @@ Para garantizar que las partidas comiencen únicamente cuando haya un número su
 #### Alternativa 5.a: Restringir el botón de "Play" exclusivamente al creador de la partida, como se hacía previamente.
 
 Ventajas: Mejora la organización, ya que el creador tiene el control exclusivo para coordinar el inicio.
+
 Inconvenientes: Depende únicamente de la disponibilidad del creador, lo que podría retrasar el inicio si este no está preparado.
 
 #### Alternativa 5.b: Permitir que cualquier jugador pueda presionar el botón de "Play" una vez que se cumpla el número mínimo de jugadores.
 
 Ventajas: Ofrece mayor flexibilidad, ya que no depende exclusivamente del creador para iniciar la partida. Promueve la colaboración y participación de todos los jugadores.
+
 Inconvenientes: Podría haber algún desajuste si varios jugadores intentan iniciar la partida al mismo tiempo, aunque esto se puede mitigar con un control adecuado.
 
 #### Justificación de la solución adoptada:
@@ -473,11 +486,13 @@ Se requería integrar un sistema de chat en la partida para permitir la comunica
 #### Alternativa 6.a: Chat integrado en la interfaz principal del juego
 
 Ventajas: Siempre visible, lo que facilita el acceso inmediato a los mensajes. Puede fomentar una comunicación más activa y constante entre los jugadores.
+
 Inconvenientes: Ocupa espacio en la pantalla, lo que puede interferir con la jugabilidad, especialmente en dispositivos con pantallas pequeñas. Puede resultar molesto o innecesario para los jugadores que prefieran concentrarse exclusivamente en el juego.
 
 #### Alternativa 6.b: Chat mediante una ventana emergente
 
 Ventajas: No ocupa espacio en la interfaz principal, permitiendo que los jugadores se concentren en la partida. Es accesible en cualquier momento, pero solo cuando el jugador decida interactuar con él. Facilita la integración de funcionalidades adicionales, como minimizar o cerrar el chat sin perder mensajes.
+
 Inconvenientes: Requiere que los jugadores abran la ventana para acceder al chat. Puede ser menos visible en situaciones en las que los mensajes sean urgentes o requieran una respuesta inmediata.
 
 #### Justificación de la solución adoptada
@@ -494,16 +509,19 @@ Se identificó la necesidad de proporcionar un acceso rápido y sencillo a las r
 #### Alternativa 7.a: Botón dedicado "How to Play" en la interfaz principal
 
 Ventajas: Proporciona un acceso claro y constante a las reglas durante toda la partida. No ocupa mucho espacio y es ideal para consultas rápidas, permitiendo a los jugadores resolver dudas sin pausar el juego.
+
 Inconvenientes: Los jugadores podrían no notar el botón si no está bien ubicado o resaltado.
 
 #### Alternativa 7.b: Mostrar las reglas al inicio de la partida
 
 Ventajas: Garantiza que todos los jugadores vean las reglas antes de comenzar a jugar. Evita la necesidad de buscar las reglas durante la partida.
+
 Inconvenientes: Puede ser molesto para jugadores experimentados que no necesitan ver las reglas nuevamente. No permite consultas rápidas durante el juego, lo que puede generar confusión en situaciones específicas.
 
 #### Alternativa 7.c: Mostrar las reglas en un documento externo o enlace
 
 Ventajas: Ideal para reglas extensas o con gráficos detallados.
+
 Inconvenientes: Obliga a los jugadores a salir de la interfaz del juego, lo que interrumpe la experiencia inmersiva.
 
 #### Justificación de la solución adoptada
