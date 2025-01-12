@@ -31,6 +31,8 @@ public class AchievementRestController {
     
     private final AchievementService achievementService;
 
+	
+
     @Autowired
 	public AchievementRestController(AchievementService achievementService) {
 		this.achievementService = achievementService;
@@ -90,4 +92,6 @@ public class AchievementRestController {
 	public ResponseEntity<List<AchievementStatus>> getAchievementsProgress(){
 		return new ResponseEntity<>(achievementService.achivementsProgress(), HttpStatus.OK);
 	}
+
+
 }

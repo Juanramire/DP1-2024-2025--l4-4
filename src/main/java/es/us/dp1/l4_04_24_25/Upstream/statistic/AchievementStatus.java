@@ -13,9 +13,13 @@ public class AchievementStatus {
     private String badgeImage;
     private Integer threshold;
     private Integer actualValue;
+    private Metric metric;
+    private Integer id;
 
     public AchievementStatus(Achievement achievement, Statistics statistic) {
         name = achievement.getName();
+        metric = achievement.getMetric();
+        id = achievement.getId();
         description = achievement.getActualDescription();
         badgeImage = achievement.getBadgeImage();
         threshold = achievement.getThreshold();
