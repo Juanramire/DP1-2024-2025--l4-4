@@ -90,13 +90,9 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 - $\color{red}{\textsf{Auth-page-container – Contenedor del contenido de la ventana}}$
   - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
   - $\color{purple}{\textsf{Button – Botón de unirse a la lista de jugadores}}$
-      
-
+    
 ### PLAYER LIST
 ![image](https://github.com/user-attachments/assets/53c9b869-ad6f-477e-86b0-a0aa42048c1b)
-
-
-
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
@@ -107,12 +103,8 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
     - $\color{pink}{\textsf{Input – Formulario para añadir el nombre del Player que queramos invitar}}$
     - $\color{brown}{\textsf{Button – Botón de play}}$
 
-
 ### BOARD
 ![image](https://github.com/user-attachments/assets/0b0e7071-a38b-4ef4-a36a-881b25eeeb65)
-
-
-
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{pink}{\textsf{Movimientos-window – Contenedor del contador de movimiento de los salmones}}$
@@ -126,6 +118,17 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
   - $\color{brown}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
   - $\color{ligthred}{\textsf{Chat – Botón que abre una ventana emergente donde aparece el chat de los jugadores}}$
   - $\color{purple}{\textsf{Rules – Botón que abre una ventana emergente donde aparece el conjunto de reglas del juego}}$
+
+### FINAL DE PARTIDA
+![image](https://github.com/user-attachments/assets/606d7482-5f77-4232-9292-9b929b67c61e)
+
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Div – Contenedor del contenido del final de partida}}$
+  - $\color{orange}{\textsf{Div – Contenedor del anuncio del ganador}}$
+    - $\color{bule}{\textsf{H1 – Anuncio del ganador}}$
+    - $\color{green}{\textsf{Div – Nombre del ganador}}$
+  - $\color{purple}{\textsf{Button – Botón de volver a la lista de partidas}}$   
+
 
       
 
