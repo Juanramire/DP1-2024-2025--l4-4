@@ -275,7 +275,7 @@ Como jugador o administrador quiero poder mirar las reglas del juego dentro de u
 
 ### R1- Inicio de partida
 
-Cuando todos los jugadores estén preparados para jugar el sistema iniciará la partida. 
+Cuando todos los jugadores estén preparados para jugar, se podrá iniciar la partida. 
 
 ### R2- Fin de partida 
 
