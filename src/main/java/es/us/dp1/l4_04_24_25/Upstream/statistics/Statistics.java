@@ -7,8 +7,6 @@ import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 @Getter
 @Setter
 @Entity
@@ -22,7 +20,7 @@ public class Statistics extends NamedEntity {
     
     private Integer points = 0;
 
-    @JsonIgnore
+   
     @OneToOne
     private User user;
 }

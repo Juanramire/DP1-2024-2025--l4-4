@@ -22,6 +22,7 @@ import MatchJoin from "./match/matchJoin"; // Importa el componente
 import FriendsList from "./friends/FriendList";
 import PlayerList from "./player/playerList";
 import BoardList from "./board/boardList";
+import StatisticsList from "./statistics/StatisticList";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -58,6 +59,8 @@ function App() {
           <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
           <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit /></PrivateRoute>} />
+          <Route path="/statistics" element={<StatisticsList/>} />
+
         </>
       );
     }
@@ -90,6 +93,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/friends" element={<FriendsList/>} />
         <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
+        <Route path="/statistics" element={<StatisticsList/>} />
       </>
     );
   }
