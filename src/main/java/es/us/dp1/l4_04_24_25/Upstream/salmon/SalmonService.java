@@ -234,23 +234,23 @@ public class SalmonService {
         int rotation = bearTile.getRotation();
         boolean isBlocked = false;
         if (rotation == 60) {
-            if (bearY == destinationTile.getY() + 1) {
+            if (bearY == destinationTile.getY() + 1 || bearY == destinationTile.getY() + 2) {
                 isBlocked = true;
             }
         } else if (rotation == 120) {
             if (bearY == destinationTile.getY()) {
                 isBlocked = true;
-            } else if (bearY == destinationTile.getY() + 1) {
+            } else if (bearY == destinationTile.getY() + 1 || bearY == destinationTile.getY() + 2) {
                 isBlocked = true;
             }
         } else if (rotation == 180) {
-            if (bearY == destinationTile.getY() - 1) {
+            if (bearY == destinationTile.getY() - 1 || bearY == destinationTile.getY() - 2) {
                 isBlocked = true;
             } else if (bearY == destinationTile.getY()) {
                 isBlocked = true;
             }
         } else if (rotation == 240) {
-            if (bearY == destinationTile.getY() - 1) {
+            if (bearY == destinationTile.getY() - 1 || bearY == destinationTile.getY() - 2) {
                 isBlocked = true;
             }
         }
@@ -309,7 +309,7 @@ public class SalmonService {
                 isBlocked = true;
             }
         } else if (rotation == 120) {
-            if (targetY == waterfallY + 1) {
+            if (targetY == waterfallY + 1 || targetY == waterfallY + 2) {
                 isBlocked = true;
             }
         } else if (rotation == 240) {
@@ -449,6 +449,12 @@ public class SalmonService {
                         if (isBlockedInsedeTrunk(originTile, intermediateTile)) {
                             canJump = false;
                         }
+                    }
+                }
+            }else {
+                if(originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL){
+                    if(isBlockedInsedeTrunk(originTile, destinationTile)){
+                        distanciaValida = false;
                     }
                 }
             }
