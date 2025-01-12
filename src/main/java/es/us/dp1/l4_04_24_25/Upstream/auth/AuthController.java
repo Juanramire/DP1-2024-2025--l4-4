@@ -25,6 +25,7 @@ import es.us.dp1.l4_04_24_25.Upstream.auth.payload.response.MessageResponse;
 import es.us.dp1.l4_04_24_25.Upstream.configuration.jwt.JwtUtils;
 import es.us.dp1.l4_04_24_25.Upstream.configuration.services.UserDetailsImpl;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import org.springframework.security.authentication.BadCredentialsException;
@@ -50,6 +51,7 @@ public class AuthController {
 	}
 
 	@PostMapping("/signin")
+	@Operation(summary = "Autenticar a un usuario", description = "Autenticar a un usuario basado en nombre de usuario y contraseña")
 	public ResponseEntity authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
 		try{
 			Authentication authentication = authenticationManager.authenticate(
@@ -69,6 +71,7 @@ public class AuthController {
 	}
 
 	@GetMapping("/validate")
+	@Operation(summary = "Validar un token", description = "Validar un token JWT")
 	public ResponseEntity<Boolean> validateToken(@RequestParam String token) {
 		Boolean isValid = jwtUtils.validateJwtToken(token);
 		return ResponseEntity.ok(isValid);
@@ -76,6 +79,7 @@ public class AuthController {
 
 	
 	@PostMapping("/signup")	
+	@Operation(summary = "Registrar un usuario", description = "Registrar un usuario basado en nombre de usuario y contraseña")
 	public ResponseEntity<MessageResponse> registerUser(@Valid @RequestBody SignupRequest signUpRequest) {
 		if (userService.existsUser(signUpRequest.getUsername()).equals(true)) {
 			return ResponseEntity.badRequest().body(new MessageResponse("Error: Username is already taken!"));

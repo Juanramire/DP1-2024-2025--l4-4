@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 
@@ -33,6 +34,7 @@ public class SalmonController {
     }
 
     @PutMapping("/{salmonId}/move")
+    @Operation(summary = "Mueve un Salmon a una Tile", description = "Mueve un Salmon a una Tile basado en unas coordenadas.")
     public ResponseEntity<String> move(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
         Salmon salmon = salmonService.getSalmonById(salmonId);
         Tile tile = tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY(), salmon.getBoard().getId());
@@ -49,6 +51,7 @@ public class SalmonController {
     }
 
     @GetMapping("/{board}")
+    @Operation(summary = "Obtiene todos los Salmones de un Board", description = "Recupera todos los salmones de un Board.")
     public ResponseEntity<List<Salmon>> getSalmonByBoard(@PathVariable Integer board) {
         return ResponseEntity.ok(salmonService.getSalmonByBoard(board));
     }

@@ -24,6 +24,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
@@ -46,11 +47,13 @@ public class TileController {
     }
 
     @GetMapping
+    @Operation(summary = "Obtiene todas las losetas", description = "Recupera todas las losetas.")
     public List<Tile> getAllTiles() {
         return tileService.getAllTile();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Obtiene una loseta por su id", description = "Recupera una loseta basada en su id.")
     public Tile getTileById(@PathVariable("id") Integer id) {
         Tile t = tileService.getTileById(id);
         if (t == null)
@@ -59,6 +62,7 @@ public class TileController {
     }
 
     @PostMapping("/{id}")
+    @Operation(summary = "Crea una loseta en un Board", description = "Crea una loseta en un Board basado en su id.")
     public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) throws ErrorTile {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
@@ -100,12 +104,14 @@ public class TileController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Elimina una loseta", description = "Elimina una loseta basada en su id.")
     public ResponseEntity<Void> deleteTile(@PathVariable("id") Integer id) {
         tileService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/board/{id}")
+    @Operation(summary = "Obtiene las losetas de un Board", description = "Recupera las losetas de un Board según su id.")
     public List<Tile> getTilesByBoardId(@PathVariable("id") Integer id) {
         return tileService.getTilesByBoardId(id);
     }

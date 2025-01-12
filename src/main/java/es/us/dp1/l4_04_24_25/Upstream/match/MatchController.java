@@ -29,6 +29,7 @@ import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -61,11 +62,13 @@ public class MatchController {
     }
 
     @GetMapping
+    @Operation(summary = "Obtiene todos los partidos", description = "Obtiene todos los partidos.")
     public List<Match> getAllMatches(@ParameterObject() @RequestParam(value="name",required = false) String name, @ParameterObject @RequestParam(value="status",required = false) MatchStatus status){
         return matchService.getAllMatches();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Obtiene un partido por un ID", description = "Obtiene un partidos por un ID.")
     public Match getMatchById(@PathVariable("id")Integer id){
         Optional<Match> m = matchService.getMatchById(id);
         if(!m.isPresent())
@@ -74,6 +77,7 @@ public class MatchController {
     }
 
     @PostMapping()
+    @Operation(summary = "Crear un nuevo partido", description = "Crea un nuevo partido.")
     public ResponseEntity<Match> createMatch(@Valid @RequestBody Match m){
         User currentUser = userService.findCurrentUser();
         m.setUser(currentUser);
@@ -89,6 +93,7 @@ public class MatchController {
     }
 
     @PutMapping(value="/{id}")
+    @Operation(summary = "Actualiza un partido", description = "Actualiza un partido.")
     public ResponseEntity<Void> updateMatch(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
         Match mToUpdate = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
         
@@ -99,6 +104,7 @@ public class MatchController {
     }
 
     @PutMapping(value="/{id}/start")
+    @Operation(summary = "Actualiza la fecha de inicio de un partido", description = "Actualiza la fecha de inicio de un partido.")
     public ResponseEntity<Void> updateMatchStartDate(@Valid @RequestBody Match m,@PathVariable("id")Integer id){
         Match mToUpdate = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
         
@@ -109,6 +115,7 @@ public class MatchController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Elimina un partido", description = "Elimina un partido.")
     public ResponseEntity<Void> deleteMatch(@PathVariable("id") Integer id) {
         if (getMatchById(id) != null) {
 
@@ -154,6 +161,7 @@ public class MatchController {
 
     //Para unirse a un juego:
     @PostMapping("/{matchId}/join")
+    @Operation(summary = "Unirse a un partido", description = "Unirse a un partido.")
     public ResponseEntity<String> joinMatch(@PathVariable("matchId") Integer id) {
         Match match = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
 
@@ -173,12 +181,14 @@ public class MatchController {
     } 
 
     @GetMapping("/{matchId}/players")
+    @Operation(summary = "Obtiene los jugadores de un Partido", description = "Obtiene los jugadores de un Partido por un ID.")
     public ResponseEntity<List<Player>> getPlayersByMatchId(@PathVariable("matchId") Integer id) {
         List<Player> players = matchService.findPlayersByMatchId(id);
         return ResponseEntity.ok(players);
     }
 
     @GetMapping("/{matchId}/status")
+    @Operation(summary = "Obtiene el status de un partido", description = "Obtiene el status de un partido que se pone a true cuando se crea un partido.")
     public Boolean getMatchStatus(@PathVariable("matchId") Integer id) {
         Boolean status = matchService.getMatchStatus(id); 
         return status;

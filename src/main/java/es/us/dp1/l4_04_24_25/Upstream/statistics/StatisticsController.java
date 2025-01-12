@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
@@ -24,6 +25,7 @@ public class StatisticsController {
     }
 
     @GetMapping
+    @Operation(summary = "Obtiene todas las estadísticas", description = "Recupera todas las estadísticas.")
     public List<Statistics> getAllGames(@ParameterObject() @RequestParam(value="name",required = false) String name){
         return statisticsService.getStatistics();
     }
