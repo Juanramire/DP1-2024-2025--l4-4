@@ -279,7 +279,7 @@ Cuando todos los jugadores estén preparados para jugar, se podrá iniciar la pa
 
 ### R2- Fin de partida 
 
-Cuando todos los salmones estén en la zona de desove la partida acabará automáticamente y cada jugador recibirá sus puntos. 
+Cuando todos los salmones estén en la zona de desove la partida acabará automáticamente. 
 
 ### R3- Puntuación 
 
