@@ -12,7 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/v1/players")
-@Tag(name = "Players", description = "API for the management of Matches")
+@Tag(name = "Players", description = "API for the management of Players")
 @SecurityRequirement(name = "bearerAuth")
 public class PlayerController {
     
