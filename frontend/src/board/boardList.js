@@ -9,9 +9,6 @@ import Chat from "./Chat";
 import Rules from "./Rules";
 import EndGame from "./endGame";
 
-
-
-
 const jwt = tokenService.getLocalAccessToken();
 
 const getPlayerColor = (colour) => {
