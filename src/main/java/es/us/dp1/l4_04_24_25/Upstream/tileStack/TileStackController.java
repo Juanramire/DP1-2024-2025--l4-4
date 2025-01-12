@@ -20,10 +20,12 @@ import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/tileStack")
+@Tag(name = "TileStack", description = "API for the management of TileStack")
 public class TileStackController {
 
     private final TileStackService tileStackService;

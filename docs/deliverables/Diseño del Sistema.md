@@ -90,13 +90,9 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 - $\color{red}{\textsf{Auth-page-container – Contenedor del contenido de la ventana}}$
   - $\color{orange}{\textsf{Text-center – Contenedor del título de la partida}}$
   - $\color{purple}{\textsf{Button – Botón de unirse a la lista de jugadores}}$
-      
-
+    
 ### PLAYER LIST
 ![image](https://github.com/user-attachments/assets/53c9b869-ad6f-477e-86b0-a0aa42048c1b)
-
-
-
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{red}{\textsf{Match-list-box – Contenedor de las ventana de jugadores}}$
@@ -107,12 +103,8 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
     - $\color{pink}{\textsf{Input – Formulario para añadir el nombre del Player que queramos invitar}}$
     - $\color{brown}{\textsf{Button – Botón de play}}$
 
-
 ### BOARD
 ![image](https://github.com/user-attachments/assets/0b0e7071-a38b-4ef4-a36a-881b25eeeb65)
-
-
-
 
 - $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 - $\color{pink}{\textsf{Movimientos-window – Contenedor del contador de movimiento de los salmones}}$
@@ -126,6 +118,17 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
   - $\color{brown}{\textsf{Player-card – Carta de cada jugador (indica el color y el turno)}}$
   - $\color{ligthred}{\textsf{Chat – Botón que abre una ventana emergente donde aparece el chat de los jugadores}}$
   - $\color{purple}{\textsf{Rules – Botón que abre una ventana emergente donde aparece el conjunto de reglas del juego}}$
+
+### FINAL DE PARTIDA
+![image](https://github.com/user-attachments/assets/606d7482-5f77-4232-9292-9b929b67c61e)
+
+- $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
+- $\color{red}{\textsf{Div – Contenedor del contenido del final de partida}}$
+  - $\color{orange}{\textsf{Div – Contenedor del anuncio del ganador}}$
+    - $\color{bule}{\textsf{H1 – Anuncio del ganador}}$
+    - $\color{green}{\textsf{Div – Nombre del ganador}}$
+  - $\color{purple}{\textsf{Button – Botón de volver a la lista de partidas}}$   
+
 
       
 
@@ -300,7 +303,6 @@ Se ha optado por implementar la Alternativa 5.b: Colocación por parte del jugad
 Se identificó la necesidad de habilitar un sistema que permitiera a los jugadores de una partida comunicarse entre ellos en tiempo real. Esto era crucial para fomentar la interacción social y mejorar la experiencia del juego.
 
 #### Alternativas de solución evaluadas
-
 #### Alternativa 6.a: Chat de texto libre integrado en la interfaz del juego
 
 Ventajas: Permite una comunicación completamente personalizada, adecuada para cualquier tipo de interacción entre los jugadores. Mejora la experiencia del usuario al proporcionar un medio de comunicación directo y en tiempo real.
@@ -321,6 +323,36 @@ Inconvenientes: Puede romper la inmersión del juego al obligar a los jugadores 
 
 #### Justificación de la solución adoptada
 Se ha optado por implementar la Alternativa 6.a: Chat de texto libre integrado en la interfaz del juego, ya que ofrece una solución equilibrada entre flexibilidad, personalización y experiencia de usuario. Esta decisión asegura que los jugadores puedan comunicarse de manera efectiva y sin limitaciones, manteniéndose dentro del entorno del juego para garantizar una experiencia inmersiva.
+
+
+
+### Decisión 7: Ubicación del botón para invitar amigos y recuadro para ingresar el nombre del usuario
+#### Descripción del problema:
+
+Se identificó la necesidad de permitir a los jugadores invitar a sus amigos a unirse a una partida ya creada. Esto fomentaría la participación de más jugadores y mejoraría la experiencia social del juego. Además, se decidió incluir un campo donde los jugadores puedan especificar el nombre del usuario a invitar, simplificando el proceso de invitación.
+
+#### Alternativas de solución evaluadas:
+#### Alternativa 7.a: Ubicación en la pantalla de espera de los jugadores, con un recuadro para el nombre del usuario:
+
+Ventajas: Aprovecha un momento lógico para invitar a otros, ya que los jugadores suelen esperar antes de comenzar. El recuadro para ingresar el nombre permite que la invitación sea más específica y dirigida, y facilita el acceso a esta funcionalidad sin interrumpir la jugabilidad.
+
+Inconvenientes: Puede generar confusión si el diseño no deja claro que la invitación es para la partida en curso o si no se explica adecuadamente cómo usar el recuadro.
+
+#### Alternativa 7.b: Ubicación en un menú principal o en la interfaz general, con un campo de búsqueda:
+
+Ventajas: Permite invitar amigos en cualquier momento, incluso antes de entrar a una partida.
+
+Inconvenientes: No dejaba claro a qué partida específica se unirán los amigos invitados.
+
+#### Alternativa 7.c: Ubicación en una notificación emergente durante el juego:
+
+Ventajas: Permite invitar amigos incluso después de inicir la partida.
+
+Inconvenientes: Puede distraer a los jugadores durante la partida y el proceso de ingreso del nombre podría ser confuso en un contexto emergente.
+
+#### Justificación de la solución adoptada:
+Se eligió la Alternativa 7.a: Ubicación en la pantalla de espera de los jugadores, con un recuadro para el nombre del usuario, ya que los jugadores pueden invitar a amigos de manera clara y dirigida, aprovechando el tiempo de espera antes de comenzar la partida. Esta solución asegura una experiencia fluida y mejora la interacción social.
+
 
 
 ## Refactorizaciones

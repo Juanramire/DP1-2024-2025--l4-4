@@ -37,9 +37,11 @@ import es.us.dp1.l4_04_24_25.Upstream.auth.payload.response.MessageResponse;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
 import es.us.dp1.l4_04_24_25.Upstream.util.RestPreconditions;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/v1/users")
+@Tag(name = "Users", description = "API for the management of Users")
 @SecurityRequirement(name = "bearerAuth")
 class UserRestController {
 

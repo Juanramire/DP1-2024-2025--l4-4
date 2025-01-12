@@ -14,10 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 
 @RestController
 @RequestMapping("/api/v1/salmon")
+@Tag(name = "Salmons", description = "API for the management of Salmons")
 public class SalmonController {
 
 
@@ -50,22 +52,4 @@ public class SalmonController {
     public ResponseEntity<List<Salmon>> getSalmonByBoard(@PathVariable Integer board) {
         return ResponseEntity.ok(salmonService.getSalmonByBoard(board));
     }
-
-    /* @PutMapping("/{boardId}/heronRule")
-    public ResponseEntity<String> applyHeronRule(@PathVariable Integer boardId) {
-        salmonService.heronRule(boardId);
-        return ResponseEntity.ok("Heron rule applied successfully.");
-    } */
-
-    /* // Endpoint para actualizar la posición del salmón en una loseta
-    @PutMapping("/{salmonId}/updatePosition")
-    public ResponseEntity<String> updatePosition(@PathVariable Integer salmonId, @RequestBody Coordenadas destinationTile) {
-        Tile tile = salmonService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY());
-        boolean success = salmonService.updatePosition(salmonId, tile);
-        if (success) {
-            return ResponseEntity.ok("La posición del salmón ha sido actualizada.");
-        } else {
-            return ResponseEntity.badRequest().body("Actualización de posición no permitida.");
-        }
-    } */
 }
