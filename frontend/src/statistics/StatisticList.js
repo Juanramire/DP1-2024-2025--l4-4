@@ -6,7 +6,7 @@ import getErrorModal from "../util/getErrorModal";
 
 const jwt = tokenService.getLocalAccessToken();
 const currentUser = tokenService.getCurrentUser();
-const currentUserId = currentUser ? currentUser.id : null;
+const currentUserId = currentUser ? currentUser.id : null; 
 
 export default function StatisticsList() {
   const [message, setMessage] = useState(null);
@@ -20,13 +20,13 @@ export default function StatisticsList() {
   );
 
   // Filtrar estadísticas por usuario actual
-  const filteredStatistics = statistics.filter(
+ /*  const filteredStatistics = statistics.filter(
     (s) => s.userId === currentUserId
   );
-
-  const statisticsList = filteredStatistics.map((s) => (
+ */
+  const statisticsList = statistics.map((s) => (
     <tr key={s.id}>
-      <td className="text-center">{s.matchesPlayed || 0}</td>
+      <td className="text-center">{s.matchesPlayed|| 0}</td>
       <td className="text-center">{s.matchesWon || 0}</td>
       <td className="text-center">{s.matchesLost || 0}</td>
       <td className="text-center">{s.points || 0}</td>

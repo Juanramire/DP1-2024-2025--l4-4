@@ -66,6 +66,7 @@ public class SecurityConfiguration {
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/users/friendsInvitation/**")).authenticated()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/users/matchInvitation/**")).authenticated()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/users/friends/**")).authenticated()
+			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/users/statistics/**")).authenticated()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/users/**")).authenticated()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/matches/**")).authenticated()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).permitAll()
