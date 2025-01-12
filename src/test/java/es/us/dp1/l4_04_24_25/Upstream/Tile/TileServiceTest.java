@@ -1,6 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import java.util.Arrays;
 import java.util.List;
@@ -29,6 +30,12 @@ public class TileServiceTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
+    }
+    private Tile tile;
+
+    @BeforeEach
+    void setUp1() {
+        tile = new Tile();
     }
 
     @Test
@@ -122,5 +129,49 @@ public class TileServiceTest {
         when(tileRepository.getTilesByBoardId(1)).thenReturn(tiles);
         List<Tile> result = tileService.getTilesByBoardId(1);
         assertEquals(2, result.size());
+    }
+
+    @Test
+    void testAddSalmon() {
+        // Preparación
+        Salmon salmon = new Salmon();
+        
+        // Ejecución
+        tile.addSalmon(salmon);
+
+        // Verificación
+        List<Salmon> salmons = tile.getSalmons();
+        assertNotNull(salmons, "La lista de salmones no debe ser nula");
+        assertEquals(1, salmons.size(), "Debe haber exactamente 1 salmón en la lista");
+        assertTrue(salmons.contains(salmon), "El salmón agregado debe estar presente en la lista");
+    }
+
+    @Test
+    void testRemoveSalmon() {
+        // Preparación
+        Salmon salmon = new Salmon();
+        tile.addSalmon(salmon);
+
+        // Ejecución
+        tile.removeSalmon(salmon);
+
+        // Verificación
+        List<Salmon> salmons = tile.getSalmons();
+        assertNotNull(salmons, "La lista de salmones no debe ser nula");
+        assertEquals(0, salmons.size(), "La lista de salmones debe estar vacía después de eliminar el salmón");
+        assertFalse(salmons.contains(salmon), "El salmón eliminado no debe estar presente en la lista");
+    }
+
+    @Test
+    void testGetPuntos() {
+        // Casos específicos con resultados esperados
+        assertEquals(1, Tile.getPuntos(11, 1), "Los puntos para (11, 1) deben ser 1");
+        assertEquals(2, Tile.getPuntos(11, 0), "Los puntos para (11, 0) deben ser 2");
+        assertEquals(3, Tile.getPuntos(12, 1), "Los puntos para (12, 1) deben ser 3");
+        assertEquals(9, Tile.getPuntos(11, 2), "Los puntos para (11, 2) deben ser 9");
+
+        // Caso por defecto (no coincide con ninguna condición)
+        assertEquals(0, Tile.getPuntos(10, 10), "Los puntos para (10, 10) deben ser 0");
+        assertEquals(0, Tile.getPuntos(0, 0), "Los puntos para (0, 0) deben ser 0");
     }
 }
