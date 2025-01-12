@@ -285,27 +285,23 @@ Cuando todos los salmones estén en la zona de desove la partida acabará autom�
 
 El sistema calculará los puntos de manera que por cada salmón que tenga en la zona de desove obtendrá un punto, y por cada ficha de salmón que tenga, 1 punto por cada huevo que haya en la casilla de desove en la que se encuentra. 
 
-### R4- Edad mínima jugador 
-
-Una persona menor de 8 años no podrá registrarse para jugar. 
-
-### R5- Número de jugadores 
+### R4- Número de jugadores 
 
 De 2-5 jugadores. Además, no se podrá participar en una partida donde ya estén jugando 5 jugadores.
 
-### R6- Reparto de las fichas iniciales 
+### R5- Reparto de las fichas iniciales 
 
 Una vez montado el tablero de juego se le otorga la ficha negra al jugador que le correspondería poner la siguiente loseta en el tablero, y cuando entre todos los jugadores se ponga las 12 primeras fichas del tablero, esta ficha indicará el orden de juego de los jugadores. Aparte de esta, se asocia otra ficha de turno de color blanco que se tendrá en cuenta una vez colocadas las 12 primeras fichas y que indicará los turnos de colocación de las 3 nuevas losetas una vez acabada la ronda. 
 
-### R7- Colocar loseta en lugar incorrecto 
+### R6- Colocar loseta en lugar incorrecto 
 
 Las losetas siempre se deberán colocar completando primero la columna correspondiente (teniendo en cuenta que jugamos en horizontal). 
 
-### R8- No gastar más puntos de movimientos de los disponibles 
+### R7- No gastar más puntos de movimientos de los disponibles 
 
 En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre sus salmones, una vez agotados comenzará el turno del siguiente jugador. 
 
-### R9- Losetas 
+### R8- Losetas 
 
 Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
 
@@ -317,16 +313,15 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Oso: Si una ficha de salmón salta hacia aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
     
-  - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
+  - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta, pasando a ser de tipo agua. 
 
-  - Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas, en cambio, si tienes 2 fichas de salmón en losetas de garza diferentes perderás 2 salmones en vez de 1. 
+  - Garza: Al final del turno, pierdes un salmón de una de las fichas que tengas en esta loseta. Si tienes 2 fichas de salmón en losetas de garza solo perderás un salmón de una de esas 2 fichas.
 
-  - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
+  - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas. 
 
   - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.
     
-    
-### R10- Fichas 
+### R9- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
@@ -338,15 +333,15 @@ Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del jueg
 
   - Fichas de Movimiento: Respecto a la ficha de turno negra, cada vez que un jugador gaste los puntos de movimiento o coloce una loseta de las 12 primeras se entrega esta ficha al siguiente jugador, y respecto a la ficha de turno blanco cada vez que un jugador coloque las 3 nuevas losetas se entregará al siguiente jugador para ser entonces aquel que ponga las 3 nuevas losetas al final de la siguiente ronda.
 
-### R11- Movimiento de fichas de salmón en turnos ajenos 
+### R10- Movimiento de fichas de salmón en turnos ajenos 
 
 Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento negra en posesión para moverla.  
 
-### R12- Movimiento de fichas de loseta en turnos ajenos
+### R11- Movimiento de fichas de loseta en turnos ajenos
 
-Un jugador que no esté en su turno no puede mover ninguna de las fichas de loseta del montón, tendrá que esperar a tener la ficha de movimiento blanca en posesión para moverla y que sea el final de la ronda. 
+Un jugador que no esté en su turno no puede mover ninguna de las fichas de loseta del montón, tendrá que esperar a tener la ficha de movimiento blanca o negra en posesión para moverla y que sea el final de la ronda. 
 
-### R13- Movimiento de fichas de salmón ajenas 
+### R12- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
