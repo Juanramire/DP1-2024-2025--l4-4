@@ -444,26 +444,24 @@ Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuán
 Se seleccionó la alternativa 4.a, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
 
 
-### Decisión 5: Control Exclusivo del Comienzo de la Partida por el Creador
+### Decisión 5: Control del Comienzo de la Partida Basado en el Número de Jugadores
 #### Descripción del problema:
 
-Para evitar problemas de sincronización y control en el inicio de la partida, era necesario establecer un mecanismo en el que solo el creador tuviera el permiso de comenzar la partida. Esto asegura que los jugadores tengan tiempo suficiente para unirse y prepararse antes de que la partida comience, y evita que cualquier otro jugador inicie el juego accidentalmente o sin coordinación.
+Para garantizar que las partidas comiencen únicamente cuando haya un número suficiente de jugadores preparados, se estableció un mecanismo que verifica este requisito antes de permitir que se inicie el juego. Además, se decidió dar la posibilidad a cualquier jugador de iniciar la partida una vez que se cumpla esta condición, reduciendo la dependencia de un único jugador (el creador).
 
 #### Alternativas de solución evaluadas:
+#### Alternativa 5.a: Restringir el botón de "Play" exclusivamente al creador de la partida, como se hacía previamente.
 
-#### Alternativa 5.a: Permitir que cualquier jugador pueda iniciar la partida cuando esté listo.
+Ventajas: Mejora la organización, ya que el creador tiene el control exclusivo para coordinar el inicio.
+Inconvenientes: Depende únicamente de la disponibilidad del creador, lo que podría retrasar el inicio si este no está preparado.
 
-Ventajas: Proporciona flexibilidad a los jugadores y permite que cualquier participante pueda comenzar si el creador no está disponible.
-Inconvenientes: Puede generar caos y problemas de coordinación, ya que la partida podría comenzar sin que todos los jugadores estén preparados.
+#### Alternativa 5.b: Permitir que cualquier jugador pueda presionar el botón de "Play" una vez que se cumpla el número mínimo de jugadores.
 
-#### Alternativa 5.b: Restringir el botón de "Play" exclusivamente al creador de la partida, de modo que solo él tenga la capacidad de comenzar el juego.
+Ventajas: Ofrece mayor flexibilidad, ya que no depende exclusivamente del creador para iniciar la partida. Promueve la colaboración y participación de todos los jugadores.
+Inconvenientes: Podría haber algún desajuste si varios jugadores intentan iniciar la partida al mismo tiempo, aunque esto se puede mitigar con un control adecuado.
 
-Ventajas: Mejora la organización y la experiencia de juego al asegurar que todos los jugadores estén preparados y coordinados antes de iniciar.
-Inconvenientes: Depende exclusivamente de la disponibilidad del creador para iniciar la partida, lo que podría ocasionar retrasos si el creador no está listo. 
-
-#### Justificación de la solución adoptada: 
-Se optó por la alternativa 5.b, permitiendo que solo el creador tenga acceso al botón de "Play" para iniciar la partida. Esta decisión garantiza un mejor control y coordinación, ya que el creador tiene la autoridad para iniciar el juego cuando todos los jugadores estén listos. Además, mejora la experiencia general al evitar inicios no planificados.
-
+#### Justificación de la solución adoptada:
+Se optó por la alternativa 5.b, en la que el botón de "Play" se habilita únicamente cuando el número de jugadores es el requerido y puede ser presionado por cualquier participante. Esta solución garantiza que la partida solo comience cuando las condiciones sean las adecuadas. Además, elimina la dependencia exclusiva del creador y reduce posibles retrasos, mejorando la experiencia de los jugadores.
 
 
 ### Decisión 6: Implementación del chat mediante una ventana emergente
@@ -475,13 +473,11 @@ Se requería integrar un sistema de chat en la partida para permitir la comunica
 #### Alternativa 6.a: Chat integrado en la interfaz principal del juego
 
 Ventajas: Siempre visible, lo que facilita el acceso inmediato a los mensajes. Puede fomentar una comunicación más activa y constante entre los jugadores.
-
 Inconvenientes: Ocupa espacio en la pantalla, lo que puede interferir con la jugabilidad, especialmente en dispositivos con pantallas pequeñas. Puede resultar molesto o innecesario para los jugadores que prefieran concentrarse exclusivamente en el juego.
 
 #### Alternativa 6.b: Chat mediante una ventana emergente
 
 Ventajas: No ocupa espacio en la interfaz principal, permitiendo que los jugadores se concentren en la partida. Es accesible en cualquier momento, pero solo cuando el jugador decida interactuar con él. Facilita la integración de funcionalidades adicionales, como minimizar o cerrar el chat sin perder mensajes.
-
 Inconvenientes: Requiere que los jugadores abran la ventana para acceder al chat. Puede ser menos visible en situaciones en las que los mensajes sean urgentes o requieran una respuesta inmediata.
 
 #### Justificación de la solución adoptada
@@ -498,19 +494,16 @@ Se identificó la necesidad de proporcionar un acceso rápido y sencillo a las r
 #### Alternativa 7.a: Botón dedicado "How to Play" en la interfaz principal
 
 Ventajas: Proporciona un acceso claro y constante a las reglas durante toda la partida. No ocupa mucho espacio y es ideal para consultas rápidas, permitiendo a los jugadores resolver dudas sin pausar el juego.
-
 Inconvenientes: Los jugadores podrían no notar el botón si no está bien ubicado o resaltado.
 
 #### Alternativa 7.b: Mostrar las reglas al inicio de la partida
 
 Ventajas: Garantiza que todos los jugadores vean las reglas antes de comenzar a jugar. Evita la necesidad de buscar las reglas durante la partida.
-
 Inconvenientes: Puede ser molesto para jugadores experimentados que no necesitan ver las reglas nuevamente. No permite consultas rápidas durante el juego, lo que puede generar confusión en situaciones específicas.
 
 #### Alternativa 7.c: Mostrar las reglas en un documento externo o enlace
 
 Ventajas: Ideal para reglas extensas o con gráficos detallados.
-
 Inconvenientes: Obliga a los jugadores a salir de la interfaz del juego, lo que interrumpe la experiencia inmersiva.
 
 #### Justificación de la solución adoptada
