@@ -16,7 +16,7 @@ export default function Rules() {
                 <div className="rules-tab">
                     <h2>Game rules</h2>
                     <div className="rules-content">
-                        <p>1. A la hora de montar el tablero, aparecerá un punto encima del jugador al que le toque colocar una loseta en el río.</p>
+                        <p>1. A la hora de montar el tablero, aparecerá un punto negro encima del jugador al que le toque colocar una loseta en el río.</p>
                         <p>2. Una vez colocadas las 12 primeras losetas, sin contar las de inicio, todos los jugadores deberán mover sus salmones, gastando un total de 5 puntos de movimiento, en su turno.</p>
                         <p>3. Cuando todos los jugadores hayan movido sus salmones, el punto blanco indicará al jugador que le toque colocar una columna de losetas en el tablero. Una vez colocadas las 3 losetas
                             se volverá a repetir los pasos anteriores, el punto negro indicará el turno para el movimiento de los salmones y el blanco cambiará al siguiente jugador cuando todos los jugadores hayan gastado sus 

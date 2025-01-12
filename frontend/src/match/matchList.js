@@ -127,12 +127,12 @@ export default function MatchList() {
           <Table aria-label="matches" className="mt-4">
             <thead>
               <tr>
-                <th width="15%" className="text-center">Nombre</th>
-                <th width="15%" className="text-center">Tipo</th>
-                <th width="15%" className="text-center">Inicio</th>
-                <th width="15%" className="text-center">Fin</th>
-                <th width="15%" className="text-center">Jugadores</th> {/* Nueva cabecera */}
-                <th width="30%" className="text-center">Acciones</th>
+                <th width="15%" className="text-center">Name</th>
+                <th width="15%" className="text-center">Type</th>
+                <th width="15%" className="text-center">Start</th>
+                <th width="15%" className="text-center">End</th>
+                <th width="15%" className="text-center">Players</th> {/* Nueva cabecera */}
+                <th width="30%" className="text-center">Actions</th>
               </tr>
             </thead>
             <tbody>{matchesList}</tbody>

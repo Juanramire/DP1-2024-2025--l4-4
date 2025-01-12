@@ -1,5 +1,8 @@
+
+import BackButton from "./BackButton";
+
 export default function EndGame({ winner }) {
-  // Manejo de validaciones
+  
   if (!winner || !winner.username) {
     return (
       <div
@@ -27,7 +30,7 @@ export default function EndGame({ winner }) {
     );
   }
 
-  // Renderizado principal
+  
   return (
     <div
       style={{
@@ -36,7 +39,7 @@ export default function EndGame({ winner }) {
         justifyContent: 'center',
         alignItems: 'center',
         height: '100vh',
-        backgroundColor: '#f0f0f0', // Fondo de pantalla gris claro
+        backgroundColor: '#f0f0f0', 
       }}
     >
       <h1
@@ -71,6 +74,9 @@ export default function EndGame({ winner }) {
         >
           {winner.username}
         </h1>
+      </div>
+      <div>
+        <BackButton />
       </div>
     </div>
   );
