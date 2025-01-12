@@ -11,40 +11,12 @@ const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
 const jwt = tokenService.getLocalAccessToken();
 let role = []
 if (jwt) {
-  role = getRolesFromJWT(jwt); /*Cuidado que .authorities devuelve un array*/
+  role = getRolesFromJWT(jwt); 
 }
 
 function getRolesFromJWT(jwt) {
   return jwt_decode(jwt).authorities;
 }
-
-
-/*const achievements = [
-  {
-    id: 1,
-    name: "Experiencia básica",
-    description: "Si juegas 10 partidas o más",
-    badgeImage: "https://cdn-icons-png.flaticon.com/512/5243/5243423.png",
-    threshold: "10",
-    metric: "GAMES_PLAYED"
-  },
-  {
-    id: 2,
-    name: "Explorador",
-    description: "Si juegas 25 partidas o más",
-    badgeImage: "https://cdn-icons-png.flaticon.com/512/603/603855.png",
-    threshold: "25",
-    metric: "GAMES_PLAYED"
-  },
-  {
-    id: 3,
-    name: "Experto",
-    description: "Si ganas 20 partidas o más",
-    badgeImage: "https://cdn-icons-png.flaticon.com/512/4737/4737471.png",
-    threshold: "20",
-    metric: "VICTORIES"
-  }
-];*/
 
 export default function AchievementList() {
   const [message, setMessage] = useState('');

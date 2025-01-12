@@ -20,7 +20,6 @@ public class Statistics extends NamedEntity {
     
     private Integer points = 0;
 
-   
     @OneToOne
     private User user;
 }
