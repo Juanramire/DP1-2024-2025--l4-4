@@ -283,7 +283,7 @@ Cuando todos los salmones estén en la zona de desove la partida acabará autom�
 
 ### R3- Puntuación 
 
-Al acabar la partida el sistema calculará los puntos de manera que por cada salmón que tenga en la zona de desove obtendrá un punto, y por cada ficha de salmón que tenga 1 punto por cada huevo que haya en la casilla de desove en la que se encuentra. 
+El sistema calculará los puntos de manera que por cada salmón que tenga en la zona de desove obtendrá un punto, y por cada ficha de salmón que tenga, 1 punto por cada huevo que haya en la casilla de desove en la que se encuentra. 
 
 ### R4- Edad mínima jugador 
 
