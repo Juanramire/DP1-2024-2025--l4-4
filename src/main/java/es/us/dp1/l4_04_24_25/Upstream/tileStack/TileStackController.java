@@ -20,6 +20,7 @@ import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -38,16 +39,19 @@ public class TileStackController {
     }
 
     @GetMapping
+    @Operation(summary = "Obtiene todos los TileStacks", description = "Recupera todos los TileStacks.")
     public List<TileStack> getAllTileStacks() {
         return tileStackService.getAllTileStacks();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Obtiene un TileStack por su id", description = "Recupera un TileStack basado en su id.")
     public TileStack getTileStackById(@PathVariable("id") Integer id) {
         return tileStackService.getTileStackById(id).orElseThrow(() -> new ResourceNotFoundException("TileStack", "id", id));
     }
 
     @PostMapping("/{id}")
+    @Operation(summary = "Crea los TileStacks de un Board", description = "Crea los TileStacks de un Board basado en su id.")
     public ResponseEntity<TileStack> createTileStack(@PathVariable("id") Integer id) {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
 
@@ -111,12 +115,14 @@ public class TileStackController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Elimina un TileStack por su id", description = "Elimina un TileStack basado en su id.")
     public ResponseEntity<Void> deleteTileStack(@PathVariable("id") Integer id) {
         tileStackService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping(value = "/{id}")
+    @Operation(summary = "Actualiza un TileStack", description = "Actualiza un TileStack.")
     public ResponseEntity<Void> updateTileStack(@Valid @RequestBody TileStack tileStack, @PathVariable("id") Integer id) {
         TileStack tsToUpdate = getTileStackById(id);
 
@@ -127,6 +133,7 @@ public class TileStackController {
     }
 
     @GetMapping("/{id}/board")
+    @Operation(summary = "Obtiene los TileStacks de un Board", description = "Recupera los TileStacks de un Board según su id.")
     public TileStack getTileStackByBoardId(@PathVariable("id") Integer id) {
         return tileStackService.getTileStackByBoardId(id);
     }
