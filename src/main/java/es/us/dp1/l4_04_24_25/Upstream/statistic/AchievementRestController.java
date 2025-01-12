@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.BadRequestException;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -38,11 +39,13 @@ public class AchievementRestController {
 	}
 
     @GetMapping
+	@Operation(summary = "Obtienes todos los logros", description = "Recupera todos los logros.")
 	public ResponseEntity<List<Achievement>> findAll() {
 		return new ResponseEntity<>((List<Achievement>) achievementService.getAchievements(), HttpStatus.OK);
 	}
 
 	@GetMapping("/{id}")
+	@Operation(summary = "Obtiene un logro por su id", description = "Recupera un logro basado en su id.")
 	public ResponseEntity<Achievement> findAchievement(@PathVariable("id") int id){
 		Achievement achievementToGet=achievementService.getById(id);
 		if(achievementToGet==null)
@@ -51,6 +54,7 @@ public class AchievementRestController {
 	}
 
 	@PostMapping
+	@Operation(summary = "Crea un logro", description = "Crea un logro.")
 	public ResponseEntity<Achievement> createAchievement(@RequestBody @Valid Achievement newAchievement, BindingResult br){ 
 		Achievement result=null;
 		if(!br.hasErrors())
@@ -61,6 +65,7 @@ public class AchievementRestController {
 	}
 
 	@PutMapping("/{id}")
+	@Operation(summary = "Modifica un logro", description = "Modifica un logro basado en su id.")
 	public ResponseEntity<Void> modifyAchievement(@RequestBody @Valid Achievement newAchievement, BindingResult br,@PathVariable("id") int id) {
 		Achievement achievementToUpdate=this.findAchievement(id).getBody();
 		if(br.hasErrors())
@@ -75,6 +80,7 @@ public class AchievementRestController {
 	}
 
 	@DeleteMapping("/{id}")
+	@Operation(summary = "Elimina un logro", description = "Elimina un logro basado en su id.")
 	public ResponseEntity<Void> deleteAchievement(@PathVariable("id") int id){
 		findAchievement(id);
 		achievementService.deleteAchievementById(id);
@@ -82,6 +88,7 @@ public class AchievementRestController {
 	}
 
 	@GetMapping("/progress")
+	@Operation(summary = "Obtiene el progreso de los logros", description = "Recupera el progreso de los logros.")
 	public ResponseEntity<List<AchievementStatus>> getAchievementsProgress(){
 		return new ResponseEntity<>(achievementService.achivementsProgress(), HttpStatus.OK);
 	}

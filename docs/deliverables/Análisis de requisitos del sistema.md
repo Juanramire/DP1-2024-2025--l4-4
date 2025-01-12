@@ -275,37 +275,33 @@ Como jugador o administrador quiero poder mirar las reglas del juego dentro de u
 
 ### R1- Inicio de partida
 
-Cuando todos los jugadores estén preparados para jugar el sistema iniciará la partida. 
+Cuando todos los jugadores estén preparados para jugar, se podrá iniciar la partida. 
 
 ### R2- Fin de partida 
 
-Cuando todos los salmones estén en la zona de desove la partida acabará automáticamente y cada jugador recibirá sus puntos. 
+Cuando todos los salmones estén en la zona de desove la partida acabará automáticamente. 
 
 ### R3- Puntuación 
 
-Al acabar la partida el sistema calculará los puntos de manera que por cada salmón que tenga en la zona de desove obtendrá un punto, y por cada ficha de salmón que tenga 1 punto por cada huevo que haya en la casilla de desove en la que se encuentra. 
+El sistema calculará los puntos de manera que por cada salmón que tenga en la zona de desove obtendrá un punto, y por cada ficha de salmón que tenga, 1 punto por cada huevo que haya en la casilla de desove en la que se encuentra. 
 
-### R4- Edad mínima jugador 
-
-Una persona menor de 8 años no podrá registrarse para jugar. 
-
-### R5- Número de jugadores 
+### R4- Número de jugadores 
 
 De 2-5 jugadores. Además, no se podrá participar en una partida donde ya estén jugando 5 jugadores.
 
-### R6- Reparto de las fichas iniciales 
+### R5- Reparto de las fichas iniciales 
 
 Una vez montado el tablero de juego se le otorga la ficha negra al jugador que le correspondería poner la siguiente loseta en el tablero, y cuando entre todos los jugadores se ponga las 12 primeras fichas del tablero, esta ficha indicará el orden de juego de los jugadores. Aparte de esta, se asocia otra ficha de turno de color blanco que se tendrá en cuenta una vez colocadas las 12 primeras fichas y que indicará los turnos de colocación de las 3 nuevas losetas una vez acabada la ronda. 
 
-### R7- Colocar loseta en lugar incorrecto 
+### R6- Colocar loseta en lugar incorrecto 
 
 Las losetas siempre se deberán colocar completando primero la columna correspondiente (teniendo en cuenta que jugamos en horizontal). 
 
-### R8- No gastar más puntos de movimientos de los disponibles 
+### R7- No gastar más puntos de movimientos de los disponibles 
 
 En cada turno cada jugador tendrá 5 puntos de movimiento para repartir entre sus salmones, una vez agotados comenzará el turno del siguiente jugador. 
 
-### R9- Losetas 
+### R8- Losetas 
 
 Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder salmones. Identificamos los siguientes tipos de losetas: 
 
@@ -317,16 +313,15 @@ Dependiendo los tipos de losetas adyacentes, el jugador podrá mantener o perder
 
   - Oso: Si una ficha de salmón salta hacia aquí, pierdes un salmón. Estas losetas contienen también salto de agua.
     
-  - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. 
+  - Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta, pasando a ser de tipo agua. 
 
-  - Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas, en cambio, si tienes 2 fichas de salmón en losetas de garza diferentes perderás 2 salmones en vez de 1. 
+  - Garza: Al final del turno, pierdes un salmón de una de las fichas que tengas en esta loseta. Si tienes 2 fichas de salmón en losetas de garza solo perderás un salmón de una de esas 2 fichas.
 
-  - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. 
+  - Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas. 
 
   - Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.
     
-    
-### R10- Fichas 
+### R9- Fichas 
 
 Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del juego: 
 
@@ -338,15 +333,15 @@ Vamos a encontrar distintos tipos de fichas con distintos de uso dentro del jueg
 
   - Fichas de Movimiento: Respecto a la ficha de turno negra, cada vez que un jugador gaste los puntos de movimiento o coloce una loseta de las 12 primeras se entrega esta ficha al siguiente jugador, y respecto a la ficha de turno blanco cada vez que un jugador coloque las 3 nuevas losetas se entregará al siguiente jugador para ser entonces aquel que ponga las 3 nuevas losetas al final de la siguiente ronda.
 
-### R11- Movimiento de fichas de salmón en turnos ajenos 
+### R10- Movimiento de fichas de salmón en turnos ajenos 
 
 Un jugador que no esté en su turno no puede mover ninguna de sus fichas de salmón, tendrá que esperar a tener la ficha de movimiento negra en posesión para moverla.  
 
-### R12- Movimiento de fichas de loseta en turnos ajenos
+### R11- Movimiento de fichas de loseta en turnos ajenos
 
-Un jugador que no esté en su turno no puede mover ninguna de las fichas de loseta del montón, tendrá que esperar a tener la ficha de movimiento blanca en posesión para moverla y que sea el final de la ronda. 
+Un jugador que no esté en su turno no puede mover ninguna de las fichas de loseta del montón, tendrá que esperar a tener la ficha de movimiento blanca o negra en posesión para moverla y que sea el final de la ronda. 
 
-### R13- Movimiento de fichas de salmón ajenas 
+### R12- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
 
@@ -363,16 +358,19 @@ Uno de los requerimientos de usabilidad identificados durante el desarrollo de l
 #### Alternativa 1.a: No mostrar ninguna opción de visibilidad de contraseña, dejando la entrada oculta por defecto.
 
 Ventajas: Se mantiene la entrada de la contraseña completamente privada y evita posibles exposiciones de la misma en situaciones públicas.
+
 Inconvenientes: Podría generar frustración en los usuarios debido a errores al escribir la contraseña sin poder visualizarla.
 
 #### Alternativa 1.b: Implementar un icono de “ojo” para permitir al usuario alternar entre ver y ocultar la contraseña.
 
 Ventajas: Mejora la experiencia del usuario al permitirle verificar visualmente la contraseña si lo desea. Esto ayuda a reducir errores de tecleo y posibles fricciones en el proceso de inicio de sesión.
+
 Inconvenientes: Existe un pequeño riesgo de que otros puedan ver la contraseña si el usuario elige mostrarla en un entorno inseguro.
 
 #### Alternativa 1.c: Activar la visibilidad de la contraseña de manera automática durante un periodo breve después de que el usuario la escribe, desactivándose automáticamente luego de unos segundos.
 
 Ventajas: Proporciona un equilibrio entre facilidad de uso y seguridad, al mostrar la contraseña solo brevemente.
+
 Inconvenientes: Puede confundir a los usuarios si no comprenden cuándo o por qué la contraseña se oculta automáticamente. Además, requiere implementar una lógica de temporización adicional, lo que añade complejidad.
 
 #### Justificación de la solución adoptada
@@ -388,16 +386,19 @@ Durante el desarrollo de creación de partidas en la aplicación, se planteó la
 #### Alternativa 2.a: Permitir que todos los participantes puedan editar la partida.
 
 Ventajas: Da flexibilidad a los usuarios, especialmente en partidas de equipo, permitiendo a cualquiera hacer ajustes rápidamente.
+
 Inconvenientes: Puede dar lugar a inconsistencias si varios jugadores realizan ediciones sin coordinación. También existe el riesgo de que un usuario no autorizado modifique detalles críticos de la partida.
 
 #### Alternativa 2.b: Solo el creador de la partida tiene acceso a la opción de edición, y los demás jugadores no pueden ver esta funcionalidad en su interfaz.
 
 Ventajas: Garantiza que los cambios sean realizados solo por la persona responsable de la partida, manteniendo la consistencia de los datos. Además, oculta la opción de edición para los demás usuarios, evitando confusiones y reduciendo la interfaz a las opciones necesarias para cada rol.
+
 Inconvenientes: Limita la capacidad de otros jugadores de realizar ajustes si el creador no está disponible, lo que podría afectar en partidas a largo plazo.
 
 #### Alternativa 2.c: Permitir la edición solo al creador, pero agregar una función de "solicitud de edición" para que los demás participantes puedan proponer cambios, que el creador podrá aprobar o rechazar.
 
 Ventajas: Proporciona una opción intermedia en la que solo el creador edita, pero los demás jugadores pueden sugerir modificaciones, lo que mejora la colaboración en la partida.
+
 Inconvenientes: Agrega complejidad al diseño de la aplicación y podría resultar confuso para los usuarios. Además, requeriría notificaciones y manejo adicional de solicitudes, aumentando la carga de trabajo para el creador.
 
 #### Justificación de la solución adoptada: 
@@ -412,16 +413,19 @@ Para gestionar el acceso a las partidas en la aplicación, surgió la necesidad 
 #### Alternativa 3.a: Hacer que todas las partidas sean privadas y siempre requieran una contraseña.
 
 Ventajas: Mayor control sobre quién puede unirse a las partidas, lo que aumenta la privacidad para todos los usuarios y elimina la posibilidad de que alguien acceda sin permiso.
+
 Inconvenientes: Obliga a los usuarios a establecer una contraseña cada vez, lo cual puede ser inconveniente y añadir pasos innecesarios en el caso de partidas que quieren ser públicas.
 
 #### Alternativa 3.b: Implementar una opción de "Privacidad" en el formulario de creación de partida, donde el usuario elige explícitamente entre "pública" o "privada", y solo en el caso de ser privada se solicita una contraseña.
 
 Ventajas: Da claridad al usuario al permitirle decidir directamente si la partida es pública o privada, y solo requiere una contraseña en el segundo caso.
+
 Inconvenientes: Añade un paso adicional en el formulario y se puede alargar el proceso de creación para los usuarios que solo quieren jugar rápidamente.
 
 #### Alternativa 3.c: Crear partidas públicas por defecto si no se introduce una contraseña en el campo correspondiente. Si el usuario introduce una contraseña, la partida se configura automáticamente como privada.
 
 Ventajas: Simplifica el flujo de creación de partidas al no requerir pasos adicionales. Al mismo tiempo, permite al usuario controlar la privacidad de la partida con solo añadir o no una contraseña, haciendo que el proceso sea más rápido e intuitivo.
+
 Inconvenientes: Podría generar confusión en usuarios que no estén seguros de si una partida es pública o privada hasta después de crearla, aunque este riesgo se minimiza con mensajes claros en la interfaz.
 
 #### Justificación de la solución adoptada: 
@@ -438,37 +442,39 @@ Para mejorar la experiencia de usuario al unirse a partidas, era necesario imple
 #### Alternativa 4.a: Crear pantallas diferenciadas para partidas públicas y privadas; la primera solo con un botón de "Join" y la segunda con el botón y un campo para ingresar la contraseña.
 
 Ventajas: Mejora la experiencia de usuario al hacer el flujo de acceso claro y adaptado a cada tipo de partida, reduciendo errores y confusión.
+
 Inconvenientes: Requiere el desarrollo de dos pantallas, lo que implica un esfuerzo adicional de diseño y programación.
 
 #### Alternativa 4.b: Crear una pantalla genérica de acceso a partidas, donde el usuario ingrese una contraseña opcionalmente (sin diferenciar entre pública o privada).
 
 Ventajas: Simplifica el desarrollo al usar una sola pantalla de acceso para todas las partidas.
+
 Inconvenientes: Podría generar confusión en el usuario al no dejar claro cuándo la contraseña es necesaria y cuándo no. 
 
 #### Justificación de la solución adoptada: 
 Se seleccionó la alternativa 4.a, creando pantallas diferenciadas para partidas públicas y privadas. Esta opción ofrece una experiencia de usuario más intuitiva al presentar un flujo específico para cada tipo de partida. Los usuarios de partidas públicas pueden unirse con un solo clic, mientras que los de partidas privadas deben ingresar la contraseña, lo que refuerza la seguridad y claridad del acceso.
 
 
-### Decisión 5: Control Exclusivo del Comienzo de la Partida por el Creador
+### Decisión 5: Control del Comienzo de la Partida Basado en el Número de Jugadores
 #### Descripción del problema:
 
-Para evitar problemas de sincronización y control en el inicio de la partida, era necesario establecer un mecanismo en el que solo el creador tuviera el permiso de comenzar la partida. Esto asegura que los jugadores tengan tiempo suficiente para unirse y prepararse antes de que la partida comience, y evita que cualquier otro jugador inicie el juego accidentalmente o sin coordinación.
+Para garantizar que las partidas comiencen únicamente cuando haya un número suficiente de jugadores preparados, se estableció un mecanismo que verifica este requisito antes de permitir que se inicie el juego. Además, se decidió dar la posibilidad a cualquier jugador de iniciar la partida una vez que se cumpla esta condición, reduciendo la dependencia de un único jugador (el creador).
 
 #### Alternativas de solución evaluadas:
+#### Alternativa 5.a: Restringir el botón de "Play" exclusivamente al creador de la partida, como se hacía previamente.
 
-#### Alternativa 5.a: Permitir que cualquier jugador pueda iniciar la partida cuando esté listo.
+Ventajas: Mejora la organización, ya que el creador tiene el control exclusivo para coordinar el inicio.
 
-Ventajas: Proporciona flexibilidad a los jugadores y permite que cualquier participante pueda comenzar si el creador no está disponible.
-Inconvenientes: Puede generar caos y problemas de coordinación, ya que la partida podría comenzar sin que todos los jugadores estén preparados.
+Inconvenientes: Depende únicamente de la disponibilidad del creador, lo que podría retrasar el inicio si este no está preparado.
 
-#### Alternativa 5.b: Restringir el botón de "Play" exclusivamente al creador de la partida, de modo que solo él tenga la capacidad de comenzar el juego.
+#### Alternativa 5.b: Permitir que cualquier jugador pueda presionar el botón de "Play" una vez que se cumpla el número mínimo de jugadores.
 
-Ventajas: Mejora la organización y la experiencia de juego al asegurar que todos los jugadores estén preparados y coordinados antes de iniciar.
-Inconvenientes: Depende exclusivamente de la disponibilidad del creador para iniciar la partida, lo que podría ocasionar retrasos si el creador no está listo. 
+Ventajas: Ofrece mayor flexibilidad, ya que no depende exclusivamente del creador para iniciar la partida. Promueve la colaboración y participación de todos los jugadores.
 
-#### Justificación de la solución adoptada: 
-Se optó por la alternativa 5.b, permitiendo que solo el creador tenga acceso al botón de "Play" para iniciar la partida. Esta decisión garantiza un mejor control y coordinación, ya que el creador tiene la autoridad para iniciar el juego cuando todos los jugadores estén listos. Además, mejora la experiencia general al evitar inicios no planificados.
+Inconvenientes: Podría haber algún desajuste si varios jugadores intentan iniciar la partida al mismo tiempo, aunque esto se puede mitigar con un control adecuado.
 
+#### Justificación de la solución adoptada:
+Se optó por la alternativa 5.b, en la que el botón de "Play" se habilita únicamente cuando el número de jugadores es el requerido y puede ser presionado por cualquier participante. Esta solución garantiza que la partida solo comience cuando las condiciones sean las adecuadas. Además, elimina la dependencia exclusiva del creador y reduce posibles retrasos, mejorando la experiencia de los jugadores.
 
 
 ### Decisión 6: Implementación del chat mediante una ventana emergente

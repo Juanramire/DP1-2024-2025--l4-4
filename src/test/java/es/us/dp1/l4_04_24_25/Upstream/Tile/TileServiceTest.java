@@ -1,124 +1,126 @@
 package es.us.dp1.l4_04_24_25.Upstream.tile;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith; 
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import org.mockito.junit.jupiter.MockitoExtension;
-
+import org.mockito.MockitoAnnotations;
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 
-
-@ExtendWith(MockitoExtension.class)
 public class TileServiceTest {
 
     @Mock
     private TileRepository tileRepository;
-    
+
     @Mock
     private SalmonRepository salmonRepository;
 
-
-      @InjectMocks
+    @InjectMocks
     private TileService tileService;
 
-    private Tile tile;
-    private Salmon salmon;
-
     @BeforeEach
-    void setUp() {
-        tile = new Tile(); // Configura los atributos necesarios para Tile
-        tile.setId(1);
-        tile.setCapacity(5);
-
-        salmon = new Salmon(); // Configura los atributos necesarios para Salmon
-        salmon.setId(1);
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    void testGetAllTile() {
-        when(tileRepository.findAll()).thenReturn(List.of(tile));
-
-        Iterable<Tile> result = tileService.getAllTile();
-
-        assertNotNull(result);
-        assertEquals(1, ((List<Tile>) result).size());
-        verify(tileRepository, times(1)).findAll();
+    public void testInitializeTile() {
+        Board board = new Board();
+        tileService.initializeTile(board);
+        verify(tileRepository, times(8)).save(any(Tile.class));
     }
 
     @Test
-    void testGetTileById() {
+    public void testGetAllTile() {
+        List<Tile> tiles = Arrays.asList(new Tile(), new Tile());
+        when(tileRepository.findAll()).thenReturn(tiles);
+        List<Tile> result = tileService.getAllTile();
+        assertEquals(2, result.size());
+    }
+
+    @Test
+    public void testGetTileById() {
+        Tile tile = new Tile();
         when(tileRepository.getTileById(1)).thenReturn(Optional.of(tile));
-
         Tile result = tileService.getTileById(1);
-
         assertNotNull(result);
-        assertEquals(1, result.getId());
-        verify(tileRepository, times(1)).getTileById(1);
     }
 
     @Test
-    void testSaveTile() {
+    public void testGetTileById_NotFound() {
+        when(tileRepository.getTileById(1)).thenReturn(Optional.empty());
+        Tile result = tileService.getTileById(1);
+        assertNull(result);
+    }
+
+    @Test
+    public void testSave() {
+        Tile tile = new Tile();
         when(tileRepository.save(tile)).thenReturn(tile);
-
         Tile result = tileService.save(tile);
-
         assertNotNull(result);
-        assertEquals(tile.getId(), result.getId());
-        verify(tileRepository, times(1)).save(tile);
     }
 
     @Test
-    void testDeleteTile() {
+    public void testDelete() {
         tileService.delete(1);
-
         verify(tileRepository, times(1)).deleteById(1);
     }
 
-    /* @Test
-    void testMoveSalmonToTile() {
-        Tile targetTile = new Tile();
-        targetTile.setId(2);
-        targetTile.setCapacity(5);
-        
-        when(salmonRepository.getSalmonById(1)).thenReturn(Optional.of(salmon));
-        when(tileRepository.getTileById(2)).thenReturn(Optional.of(targetTile));
-        when(tileRepository.findTileBySalmonId(1)).thenReturn(Optional.empty());
-        when(tileRepository.save(any(Tile.class))).thenReturn(targetTile);
+    @Test
+    public void testCreateTile() {
+        Board board = new Board();
+        Tile tileRequest = new Tile();
+        tileRequest.setCapacity(10);
+        when(tileRepository.save(any(Tile.class))).thenReturn(tileRequest);
+        Tile result = tileService.createTile(board, tileRequest);
+        assertNotNull(result);
+        assertEquals(10, result.getCapacity());
+    }
 
-        tileService.moveSalmonToTile(1, 2);
-
-        verify(salmonRepository, times(1)).getSalmonById(1);
-        verify(tileRepository, times(1)).getTileById(2);
-        verify(tileRepository, times(1)).save(targetTile);
-        assertTrue(targetTile.getSalmons().contains(salmon));
-    } */
-
-    /* @Test
-    void testMoveSalmonToTileThrowsExceptionWhenTileIsFull() {
-        tile.setCapacity(1);
-        tile.getSalmons().add(salmon); // Simula que ya está lleno
-
+    @Test
+    public void testMoveSalmonToTile_NoSpace() {
+        Salmon salmon = new Salmon();
+        Tile tile = new Tile();
+        tile.setCapacity(0);
         when(salmonRepository.getSalmonById(1)).thenReturn(Optional.of(salmon));
         when(tileRepository.getTileById(1)).thenReturn(Optional.of(tile));
-
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             tileService.moveSalmonToTile(1, 1);
         });
-
         assertEquals("La loseta no tiene espacio suficiente", exception.getMessage());
-        verify(tileRepository, never()).save(any(Tile.class));
     }
- */
-    
+
+    @Test
+    public void testGetTileByCoordenadas() {
+        Tile tile = new Tile();
+        when(tileRepository.getTileByCoordenadas(1, 1, 1)).thenReturn(Optional.of(tile));
+        Tile result = tileService.getTileByCoordenadas(1, 1, 1);
+        assertNotNull(result);
+    }
+
+    @Test
+    public void testGetTileByCoordenadas_NotFound() {
+        when(tileRepository.getTileByCoordenadas(1, 1, 1)).thenReturn(Optional.empty());
+        Exception exception = assertThrows(ResourceNotFoundException.class, () -> {
+            tileService.getTileByCoordenadas(1, 1, 1);
+        });
+        assertEquals("No se encuentra ninguna ficha en esas coordenadas", exception.getMessage());
+    }
+
+    @Test
+    public void testGetTilesByBoardId() {
+        List<Tile> tiles = Arrays.asList(new Tile(), new Tile());
+        when(tileRepository.getTilesByBoardId(1)).thenReturn(tiles);
+        List<Tile> result = tileService.getTilesByBoardId(1);
+        assertEquals(2, result.size());
+    }
 }

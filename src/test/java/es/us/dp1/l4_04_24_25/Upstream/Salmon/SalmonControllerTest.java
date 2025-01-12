@@ -1,26 +1,29 @@
 package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
-import java.util.Arrays;
-import java.util.List;
+import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.match.Match;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
-
-
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
 @ExtendWith(MockitoExtension.class)
 public class SalmonControllerTest {
@@ -31,113 +34,153 @@ public class SalmonControllerTest {
     @Mock
     private TileService tileService;
 
-    @Mock
-    private BoardService boardService;
-
-    @InjectMocks
     private SalmonController salmonController;
 
+    private Board board;
+    private Match match;
     private Salmon salmon;
-    private Tile tile;
-    private Coordenadas coordenadas;
+    private Tile originTile;
+    private Tile adjacentTile; // Una loseta adyacente para nadar
+    private Tile distantTile; // Una loseta a dos posiciones para saltar
+    private Player player;
+    private List<Salmon> salmons;
+    private Tile notValidTile;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
+        salmonController = new SalmonController(salmonService, tileService);        
+        board = new Board();
+        board.setId(1);
+        board.setTileCount(12); // Aseguramos que el board tiene al menos 12 losetas
+        board.setMatch(match);
+        board.setTurno(Colour.RED); // Inicializamos el turno con un valor de Colour
+
+        player = new Player();
+        player.setId(1);
+        player.setPoints(0);
+        player.setColour(Colour.RED);
+        player.setMatch(match);
+
         salmon = new Salmon();
-        tile = new Tile();
-        coordenadas = new Coordenadas();
-    }
+        salmon.setId(1);
+        salmon.setX(0);
+        salmon.setY(0);
+        salmon.setBoard(board);
+        salmon.setPlayer(player);
+        salmon.setPair(true);
 
-   /*  @Test
-    public void testMoveSwimSuccess() {
-        when(salmonService.getSalmonById(1)).thenReturn(salmon);
-        when(tileService.getTileByCoordenadas(1, 1)).thenReturn(tile);
-        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(true);
+        originTile = new Tile();
+        originTile.setX(0);
+        originTile.setY(0);
+        originTile.setCapacity(1);
+        originTile.setType(TileType.WATER);
+        originTile.setBoard(board);
 
-        ResponseEntity<String> response = salmonController.move(1, coordenadas);
+        adjacentTile = new Tile();
+        adjacentTile.setX(1);
+        adjacentTile.setY(0);
+        adjacentTile.setCapacity(1);
+        adjacentTile.setType(TileType.WATER);
+        adjacentTile.setBoard(board);
 
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals("El salmón se ha movido a una nueva loseta.", response.getBody());
-        verify(salmonService).swim(salmon, tile);
+        distantTile = new Tile();
+        distantTile.setX(2);
+        distantTile.setY(0);
+        distantTile.setCapacity(1);
+        distantTile.setType(TileType.WATER);
+        distantTile.setBoard(board);
+
+        notValidTile = new Tile();
+        notValidTile.setX(5);
+        notValidTile.setY(0);
+        notValidTile.setCapacity(1);
+        notValidTile.setType(TileType.WATER);
+        notValidTile.setBoard(board);
+        
+        salmons = new ArrayList<>();
+        salmons.add(salmon);
+
+
+
     }
 
     @Test
-    public void testMoveJumpSuccess() {
-        when(salmonService.getSalmonById(1)).thenReturn(salmon);
-        when(tileService.getTileByCoordenadas(1, 1)).thenReturn(tile);
-        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(false);
-        when(salmonService.canJumpToTile(salmon, tile)).thenReturn(true);
+void testMove_whenSwimIsSuccessful() {
+    // Configuración del mock
+    Integer salmonId = 1;
+    Coordenadas destinationTile = new Coordenadas(1, 0);
 
-        ResponseEntity<String> response = salmonController.move(1, coordenadas);
 
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals("El salmón se ha movido a una nueva loseta.", response.getBody());
-        verify(salmonService).jump(salmon, tile);
+    // Configurar el mock de salmonService
+    when(salmonService.getSalmonById(salmonId)).thenReturn(salmon);
+    when(tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY(), board.getId()))
+            .thenReturn(adjacentTile);
+    when(salmonService.canSwimToTile(salmon, adjacentTile)).thenReturn(true);
+    when(salmonService.swim(salmon, adjacentTile)).thenReturn(true);
+
+    // Llamada al método
+    ResponseEntity<String> response = salmonController.move(salmonId, destinationTile);
+
+    // Verificaciones
+    assertEquals(200, response.getStatusCodeValue());
+    assertTrue(response.getBody().contains("El salmón se ha movido a una nueva loseta."));
+    verify(salmonService).swim(salmon, adjacentTile);
+}
+
+    
+
+    @Test
+    void testMove_whenJumpIsSuccessful() {
+        int salmonId = 1;
+        Coordenadas destinationTile = new Coordenadas(2, 0);
+
+        when(salmonService.getSalmonById(salmonId)).thenReturn(salmon);
+        when(tileService.getTileByCoordenadas(distantTile.getX(), distantTile.getY(), salmon.getBoard().getId())).thenReturn(distantTile);
+        when(salmonService.canSwimToTile(salmon, distantTile)).thenReturn(false);
+        when(salmonService.canJumpToTile(salmon, distantTile)).thenReturn(true);
+        when(salmonService.jump(salmon, distantTile)).thenReturn(true);
+
+        // Llamada al método
+        ResponseEntity<String> response = salmonController.move(salmonId, destinationTile);
+
+        // Verificaciones
+        assertEquals(200, response.getStatusCodeValue());
+        assertTrue(response.getBody().contains("El salmón se ha movido a una nueva loseta."));
+        verify(salmonService).jump(salmon, distantTile);
     }
 
     @Test
-    public void testMoveFailure() {
-        when(salmonService.getSalmonById(1)).thenReturn(salmon);
-        when(tileService.getTileByCoordenadas(1, 1)).thenReturn(tile);
-        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(false);
-        when(salmonService.canJumpToTile(salmon, tile)).thenReturn(false);
+    void testMove_whenMoveIsNotAllowed() {
+        // Configuración del mock
+        Integer salmonId = 1;
+        Coordenadas destinationTile = new Coordenadas(5, 0);
 
-        ResponseEntity<String> response = salmonController.move(1, coordenadas);
+        when(salmonService.getSalmonById(salmonId)).thenReturn(salmon);
+        when(tileService.getTileByCoordenadas(destinationTile.getX(), destinationTile.getY(), salmon.getBoard().getId())).thenReturn(notValidTile);
+        when(salmonService.canSwimToTile(salmon, notValidTile)).thenReturn(false);
+        when(salmonService.canJumpToTile(salmon, notValidTile)).thenReturn(false);
 
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals("Movimiento no permitido.", response.getBody());
-    } */
+        // Llamada al método y verificación de excepción
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            salmonController.move(salmonId, destinationTile);
+        });
+
+        assertEquals("Movimiento no permitido.", exception.getMessage());
+    }
 
     @Test
-    public void testGetSalmonByBoard() {
-        List<Salmon> salmonList = Arrays.asList(new Salmon(), new Salmon());
-        when(salmonService.getSalmonByBoard(1)).thenReturn(salmonList);
+    void testGetSalmonByBoard() {
+        // Configuración del mock
+        Integer boardId = 1;
+        List<Salmon> salmonList = List.of(new Salmon(1, 1), new Salmon(2, 2));
 
-        ResponseEntity<List<Salmon>> response = salmonController.getSalmonByBoard(1);
+        when(salmonService.getSalmonByBoard(boardId)).thenReturn(salmonList);
 
-        assertEquals(HttpStatus.OK, response.getStatusCode());
+        // Llamada al método
+        ResponseEntity<List<Salmon>> response = salmonController.getSalmonByBoard(boardId);
+
+        // Verificaciones
+        assertEquals(200, response.getStatusCodeValue());
         assertEquals(salmonList, response.getBody());
     }
-
-    /* @Test
-    public void testMoveSwimSuccess() {
-        when(salmonService.getSalmonById(1)).thenReturn(salmon);
-        when(tileService.getTileByCoordenadas(coordenadas.getX(), coordenadas.getY(),)).thenReturn(tile);
-        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(true);
-        when(salmonService.updatePosition(1, tile)).thenReturn(true);
-
-        ResponseEntity<String> response = salmonController.move(1, coordenadas);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals("El salmón se ha movido a una nueva loseta.true", response.getBody());
-        verify(salmonService).swim(salmon, tile);
-    } */
-
-    /* @Test
-    public void testMoveJumpSuccess() {
-        when(salmonService.getSalmonById(1)).thenReturn(salmon);
-        when(tileService.getTileByCoordenadas(coordenadas.getX(), coordenadas.getY())).thenReturn(tile);
-        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(false);
-        when(salmonService.canJumpToTile(salmon, tile)).thenReturn(true);
-        when(salmonService.updatePosition(1, tile)).thenReturn(true);
-
-        ResponseEntity<String> response = salmonController.move(1, coordenadas);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals("El salmón se ha movido a una nueva loseta.true", response.getBody());
-        verify(salmonService).jump(salmon, tile);
-    } */
-
-    /* @Test
-    public void testMoveFailure() {
-        when(salmonService.getSalmonById(1)).thenReturn(salmon);
-        when(tileService.getTileByCoordenadas(coordenadas.getX(), coordenadas.getY())).thenReturn(tile);
-        when(salmonService.canSwimToTile(salmon, tile)).thenReturn(false);
-        when(salmonService.canJumpToTile(salmon, tile)).thenReturn(false);
-
-        ResponseEntity<String> response = salmonController.move(1, coordenadas);
-
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals("Movimiento no permitido.", response.getBody());
-    } */
 }

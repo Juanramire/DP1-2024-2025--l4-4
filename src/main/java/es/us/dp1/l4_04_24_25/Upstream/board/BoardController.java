@@ -36,6 +36,7 @@ import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -63,11 +64,13 @@ public class BoardController {
     }
 
     @GetMapping
+    @Operation(summary = "Obtiene todos los Boards", description = "Recupera todos los boards.")
     public List<Board> getAllBoards(){
         return boardService.getAllBoards();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Obtiene un Board por su id", description = "Recupera un board basado en su id.")
     public Board getBoardById(@PathVariable("id")Integer id){
         Optional<Board> b = boardService.getBoardById(id);
         if(!b.isPresent())
@@ -78,6 +81,7 @@ public class BoardController {
     private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.ORANGE};
     
     @PostMapping("/{id}")
+    @Operation(summary = "Crea un Board para un Match", description = "Crea un Board para un Match basado en su id.")
     public ResponseEntity<Board> createBoard(@PathVariable("id")Integer id){
         Match currentMatch = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("match", "id", id));
         currentMatch.setStatus(MatchStatus.PLAYING);
@@ -108,6 +112,7 @@ public class BoardController {
     }
 
     @PutMapping(value="/{id}")
+    @Operation(summary = "Actualiza un Board", description = "Actualiza un Board.")
     public ResponseEntity<Void> updateBoard(@Valid @RequestBody Board board,@PathVariable("id")Integer id){
         Board mToUpdate = getBoardById(id);
         
@@ -118,12 +123,14 @@ public class BoardController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Elimina un Board", description = "Elimina un Board.")
     public ResponseEntity<Void> deleteBoard(@PathVariable("id")Integer id){
         if(getBoardById(id)!=null) boardService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/match/{id}")
+    @Operation(summary = "Obtiene un Board por su Match id", description = "Recupera un board basado en su match id.")
     public Board getBoardByMatchId(@PathVariable("id")Integer id){
         Optional<Board> b = boardService.getBoardByMatchId(id);
         if(!b.isPresent())
@@ -132,12 +139,14 @@ public class BoardController {
     }
 
     @GetMapping("/{id}/turno")
+    @Operation(summary = "Obtiene el turno de un Board", description = "Recupera el turno de un board basado en su id.")
     public Colour getTurnoByBoardId(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTurno();
     }
 
     @PostMapping("/{boardId}/initializeSalmones")
+    @Operation(summary = "Inicializa los salmons de un Board", description = "Inicializa los salmons de un Board basado en su id.")
     public ResponseEntity<?> initializeSalmones(@PathVariable Integer boardId) {
     try {
         List<Salmon> salmons = boardService.initializeSalmones(boardId);
@@ -150,18 +159,21 @@ public class BoardController {
     }
 
     @GetMapping("/{id}/tileCount")
+    @Operation(summary = "Obtiene el número de losetas de un Board", description = "Recupera el número de losetas de un board basado en su id.")
     public int getTileCountByBoardId(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTileCount();
     }
 
     @PutMapping("/{id}/nextTurn")
+    @Operation(summary = "Pasa al siguiente turno de un Board", description = "Pasa al siguiente turno de un board basado en su id.")
     public ResponseEntity<BoardTurnos> nextTurn(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return new ResponseEntity<>(boardService.updateTurno(board), HttpStatus.OK);
     }
 
     @GetMapping("/{id}/turnoTile")
+    @Operation(summary = "Obtiene el turno de losetas de un Board", description = "Recupera el turno de losetas de un board basado en su id.")
     public Colour getTurnoTileByBoardId(@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return board.getTurnoTile();
@@ -169,12 +181,14 @@ public class BoardController {
 
 
     @GetMapping("/{id}/winner")
+    @Operation(summary = "Obtiene el ganador de un Board", description = "Recupera el ganador de un board basado en su id.")
     public ResponseEntity<User> getWinner (@PathVariable("id") Integer id) {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return new ResponseEntity<>(board.getWinner(), HttpStatus.OK);
     }
 
     @PostMapping("/{id}/sendChat")
+    @Operation(summary = "Envía un mensaje al chat de un Board", description = "Envía un mensaje al chat de un board basado en su id.")
     public ResponseEntity<?> sendMessageToChat(
             @PathVariable("id") Integer id,
             @RequestParam("message") String message) {
@@ -198,6 +212,7 @@ public class BoardController {
     }
 
     @GetMapping("/{id}/chat")
+    @Operation(summary = "Obtiene los mensajes del chat de un Board", description = "Recupera los mensajes del chat de un board basado en su id.")
     public ResponseEntity<List<Message>> getChatMessages(@PathVariable("id") Integer boardId) {
         try {
             // Obtener el Board
@@ -213,6 +228,7 @@ public class BoardController {
     }
 
     @GetMapping("/friendsBoard")
+    @Operation(summary = "Obtiene los Boards de los amigos", description = "Recupera los Boards de los amigos.")
     public ResponseEntity<List<Board>> getFriendsBoards() {
         return new ResponseEntity<>(boardService.getFriendsBoards(), HttpStatus.OK);
     }

@@ -254,12 +254,9 @@ Inconvenientes: La implementación es ligeramente más compleja debido a la nece
 
 #### Alternativa 4.c: Uso de una cola (Queue) para gestionar los turnos
 
-Ventajas: Permite una gestión ordenada y eficiente del turno de los jugadores, utilizando una estructura de tipo FIFO (First In, First Out).
-Facilita la implementación de reglas avanzadas, como saltos de turno o penalizaciones.
-Flexible y escalable, ideal si se agregan nuevos jugadores o modifican las reglas.
+Ventajas: Permite una gestión ordenada y eficiente del turno de los jugadores, utilizando una estructura de tipo FIFO (First In, First Out). Facilita la implementación de reglas avanzadas, como saltos de turno o penalizaciones. Flexible, por lo tanto es ideal si se agregan nuevos jugadores o modifican las reglas.
 
 Inconvenientes: Requiere un manejo adicional de la estructura de datos para gestionar correctamente el cambio de turnos.
-Puede ser innecesariamente compleja para juegos simples con un número fijo de jugadores y reglas básicas.
 
 #### Justificación de la solución adoptada
 
@@ -275,7 +272,7 @@ Se requería un sistema eficiente para manejar la colocación de 3 losetas al fi
 #### Alternativas de solución evaluadas
 #### Alternativa 5.a: Colocación automática por el sistema
 
-Ventajas: Totalmente automatizada, reduce el tiempo de juego y elimina la necesidad de que los jugadores intervengan. Ideal para simplificar la mecánica si el objetivo es la rapidez en el desarrollo del juego.
+Ventajas: Totalmente automatizada, reduce el tiempo de juego y elimina la necesidad de que los jugadores intervengan.
 
 Inconvenientes: Limita la estrategia, ya que los jugadores no tienen control sobre dónde se colocan las losetas. Puede ser percibida como menos interactiva y menos satisfactoria para los jugadores.
 
@@ -289,7 +286,7 @@ Inconvenientes: Puede ralentizar el cierre de la ronda si el jugador no está se
 
 Ventajas: Fomenta la interacción y el trabajo en equipo entre los jugadores. Puede generar dinámicas interesantes al negociar las posiciones de las losetas.
 
-Inconvenientes: Incrementa significativamente el tiempo de la fase de cierre de ronda, especialmente si hay desacuerdos. Menos adecuada para juegos competitivos, ya que puede crear conflictos entre los jugadores.
+Inconvenientes: Incrementa significativamente el tiempo de la fase de cierre de ronda, especialmente si hay desacuerdos.
 
 #### Justificación de la solución adoptada
 
@@ -313,13 +310,13 @@ Inconvenientes: Puede distraer a los jugadores si no se diseña de manera que se
 
 Ventajas: Implementación sencilla y rápida, con una lista fija de mensajes que los jugadores pueden seleccionar: por ejemplo, "¡Buen movimiento!", "Tu turno", "¿Qué opinas?"). Evita problemas relacionados con lenguaje inapropiado o moderación y facilita la comunicación rápida sin distraer a los jugadores.
 
-Inconvenientes: Limita la capacidad de expresión, ya que los jugadores no pueden escribir mensajes personalizados. Puede ser insuficiente en juegos que requieran estrategias complejas o discusiones detalladas.
+Inconvenientes: Limita la capacidad de expresión, ya que los jugadores no pueden escribir mensajes personalizados.
 
 #### Alternativa 6.c: Integración con plataformas externas de chat
 
 Ventajas: Evita la necesidad de desarrollar e integrar un sistema de chat desde cero, reduciendo la carga de desarrollo. Permite a los jugadores usar herramientas familiares, como Discord, Slack o WhatsApp, para comunicarse para juegos en los que los jugadores ya suelen usar plataformas externas para coordinarse.
 
-Inconvenientes: Puede romper la inmersión del juego al obligar a los jugadores a salir de la interfaz del mismo. No proporciona control directo sobre el sistema de chat, lo que puede dificultar la integración de características específicas del juego.
+Inconvenientes: Puede romper la inmersión del juego al obligar a los jugadores a salir de la interfaz del mismo y no proporciona control directo sobre el sistema de chat.
 
 #### Justificación de la solución adoptada
 Se ha optado por implementar la Alternativa 6.a: Chat de texto libre integrado en la interfaz del juego, ya que ofrece una solución equilibrada entre flexibilidad, personalización y experiencia de usuario. Esta decisión asegura que los jugadores puedan comunicarse de manera efectiva y sin limitaciones, manteniéndose dentro del entorno del juego para garantizar una experiencia inmersiva.

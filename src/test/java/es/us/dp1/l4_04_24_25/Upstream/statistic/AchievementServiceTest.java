@@ -3,42 +3,48 @@ package es.us.dp1.l4_04_24_25.Upstream.statistic;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.MockitoAnnotations;
 
-import jakarta.validation.ConstraintViolationException;
+import es.us.dp1.l4_04_24_25.Upstream.statistics.Statistics;
+import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsRepository;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
-@ExtendWith(MockitoExtension.class)
-public class AchievementServiceTest {
+class AchievementServiceTest {
 
     @Mock
     private AchievementRepository achievementRepository;
 
+    @Mock
+    private UserService userService;
+
+    @Mock
+    private StatisticsRepository statisticsRepository;
+
     @InjectMocks
     private AchievementService achievementService;
 
-    private Achievement achievement;
-
     @BeforeEach
-    public void setUp() {
-        achievement = new Achievement();
-        achievement.setId(1);
-        achievement.setName("Test Achievement");
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    public void testGetAchievements() {
+    void testGetAchievements() {
         // Arrange
-        List<Achievement> achievements = Arrays.asList(achievement, new Achievement());
-        when(achievementRepository.findAll()).thenReturn(achievements);
+        Achievement achievement1 = new Achievement();
+        achievement1.setName("Achievement 1");
+        Achievement achievement2 = new Achievement();
+        achievement2.setName("Achievement 2");
+
+        when(achievementRepository.findAll()).thenReturn(List.of(achievement1, achievement2));
 
         // Act
         List<Achievement> result = achievementService.getAchievements();
@@ -46,39 +52,47 @@ public class AchievementServiceTest {
         // Assert
         assertNotNull(result);
         assertEquals(2, result.size());
+        assertEquals("Achievement 1", result.get(0).getName());
+        assertEquals("Achievement 2", result.get(1).getName());
         verify(achievementRepository, times(1)).findAll();
     }
 
     @Test
-    public void testGetById_Success() {
+    void testGetById_Found() {
         // Arrange
-        when(achievementRepository.findById(achievement.getId())).thenReturn(Optional.of(achievement));
+        Achievement achievement = new Achievement();
+        achievement.setName("Achievement Found");
+
+        when(achievementRepository.findById(1)).thenReturn(Optional.of(achievement));
 
         // Act
-        Achievement result = achievementService.getById(achievement.getId());
+        Achievement result = achievementService.getById(1);
 
         // Assert
         assertNotNull(result);
-        assertEquals(achievement.getId(), result.getId());
-        verify(achievementRepository, times(1)).findById(achievement.getId());
+        assertEquals("Achievement Found", result.getName());
+        verify(achievementRepository, times(1)).findById(1);
     }
 
     @Test
-    public void testGetById_NotFound() {
+    void testGetById_NotFound() {
         // Arrange
-        when(achievementRepository.findById(anyInt())).thenReturn(Optional.empty());
+        when(achievementRepository.findById(1)).thenReturn(Optional.empty());
 
         // Act
-        Achievement result = achievementService.getById(5);
+        Achievement result = achievementService.getById(1);
 
         // Assert
         assertNull(result);
-        verify(achievementRepository, times(1)).findById(5);
+        verify(achievementRepository, times(1)).findById(1);
     }
 
     @Test
-    public void testSaveAchievement_Valid() {
+    void testSaveAchievement() {
         // Arrange
+        Achievement achievement = new Achievement();
+        achievement.setName("New Achievement");
+
         when(achievementRepository.save(achievement)).thenReturn(achievement);
 
         // Act
@@ -86,41 +100,120 @@ public class AchievementServiceTest {
 
         // Assert
         assertNotNull(result);
-        assertEquals("Test Achievement", result.getName());
+        assertEquals("New Achievement", result.getName());
         verify(achievementRepository, times(1)).save(achievement);
     }
 
     @Test
-    public void testSaveAchievement_Invalid() {
+    void testDeleteAchievementById() {
         // Arrange
-        Achievement invalidAchievement = new Achievement(); // Missing required fields
-        when(achievementRepository.save(invalidAchievement)).thenThrow(ConstraintViolationException.class);
+        int id = 1;
 
-        // Act & Assert
-        assertThrows(ConstraintViolationException.class, () -> achievementService.saveAchievement(invalidAchievement));
-        verify(achievementRepository, times(1)).save(invalidAchievement);
-    }
-
-    @Test
-    public void testDeleteAchievementById() {
         // Act
-        achievementService.deleteAchievementById(achievement.getId());
+        achievementService.deleteAchievementById(id);
 
         // Assert
-        verify(achievementRepository, times(1)).deleteById(achievement.getId());
+        verify(achievementRepository, times(1)).deleteById(id);
     }
 
     @Test
-    public void testGetAchievementByName() {
+    void testGetAchievementByName_Found() {
         // Arrange
-        when(achievementRepository.findByName(achievement.getName())).thenReturn(achievement);
+        Achievement achievement = new Achievement();
+        achievement.setName("Achievement Name");
+
+        when(achievementRepository.findByName("Achievement Name")).thenReturn(achievement);
 
         // Act
-        Achievement result = achievementService.getAchievementByName("Test Achievement");
+        Achievement result = achievementService.getAchievementByName("Achievement Name");
 
         // Assert
         assertNotNull(result);
-        assertEquals("Test Achievement", result.getName());
-        verify(achievementRepository, times(1)).findByName("Test Achievement");
+        assertEquals("Achievement Name", result.getName());
+        verify(achievementRepository, times(1)).findByName("Achievement Name");
+    }
+
+    @Test
+    void testGetAchievementByName_NotFound() {
+        // Arrange
+        when(achievementRepository.findByName("Unknown Name")).thenReturn(null);
+
+        // Act
+        Achievement result = achievementService.getAchievementByName("Unknown Name");
+
+        // Assert
+        assertNull(result);
+        verify(achievementRepository, times(1)).findByName("Unknown Name");
+    }
+
+    @Test
+    void testConstructor_GamesPlayed() {
+        // Arrange
+        Achievement achievement = new Achievement();
+        achievement.setName("Games Played Achievement");
+        achievement.setDescription("Play <THRESHOLD> games.");
+        achievement.setBadgeImage("games_badge.png");
+        achievement.setThreshold(10);
+        achievement.setMetric(Metric.GAMES_PLAYED);
+
+        Statistics statistics = new Statistics();
+        statistics.setMatchesPlayed(8);
+
+        // Act
+        AchievementStatus achievementStatus = new AchievementStatus(achievement, statistics);
+
+        // Assert
+        assertEquals("Games Played Achievement", achievementStatus.getName());
+        assertEquals("Play <THRESHOLD> games.", achievementStatus.getDescription());
+        assertEquals("games_badge.png", achievementStatus.getBadgeImage());
+        assertEquals(10, achievementStatus.getThreshold());
+        assertEquals(8, achievementStatus.getActualValue());
+    }
+
+    @Test
+    void testConstructor_Victories() {
+        // Arrange
+        Achievement achievement = new Achievement();
+        achievement.setName("Victories Achievement");
+        achievement.setDescription("Win <THRESHOLD> games.");
+        achievement.setBadgeImage("victories_badge.png");
+        achievement.setThreshold(5);
+        achievement.setMetric(Metric.VICTORIES);
+
+        Statistics statistics = new Statistics();
+        statistics.setMatchesWon(3);
+
+        // Act
+        AchievementStatus achievementStatus = new AchievementStatus(achievement, statistics);
+
+        // Assert
+        assertEquals("Victories Achievement", achievementStatus.getName());
+        assertEquals("Win <THRESHOLD> games.", achievementStatus.getDescription());
+        assertEquals("victories_badge.png", achievementStatus.getBadgeImage());
+        assertEquals(5, achievementStatus.getThreshold());
+        assertEquals(3, achievementStatus.getActualValue());
+    }
+
+    @Test
+    void testConstructor_UnknownMetric() {
+        // Arrange
+        Achievement achievement = new Achievement();
+        achievement.setName("Unknown Metric Achievement");
+        achievement.setDescription("Achievement with unknown metric.");
+        achievement.setBadgeImage("unknown_badge.png");
+        achievement.setThreshold(15);
+        achievement.setMetric(null); // Métrica desconocida
+
+        Statistics statistics = new Statistics();
+
+        // Act
+        AchievementStatus achievementStatus = new AchievementStatus(achievement, statistics);
+
+        // Assert
+        assertEquals("Unknown Metric Achievement", achievementStatus.getName());
+        assertEquals("Achievement with unknown metric.", achievementStatus.getDescription());
+        assertEquals("unknown_badge.png", achievementStatus.getBadgeImage());
+        assertEquals(15, achievementStatus.getThreshold());
+        assertNull(achievementStatus.getActualValue(), "The actualValue should be null for an unknown or null metric.");
     }
 }

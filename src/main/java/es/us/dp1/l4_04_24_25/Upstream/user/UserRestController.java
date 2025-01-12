@@ -36,6 +36,7 @@ import org.springframework.web.bind.annotation.RestController;
 import es.us.dp1.l4_04_24_25.Upstream.auth.payload.response.MessageResponse;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.AccessDeniedException;
 import es.us.dp1.l4_04_24_25.Upstream.util.RestPreconditions;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -55,6 +56,7 @@ class UserRestController {
 	}
 
 	@GetMapping
+	@Operation(summary = "Obtienes todos los usuarios", description = "Recupera todos los usuarios.")
 	public ResponseEntity<List<User>> findAll(@RequestParam(required = false) String auth) {
 		List<User> res;
 		if (auth != null) {
@@ -65,23 +67,27 @@ class UserRestController {
 	}
 
 	@GetMapping("authorities")
+	@Operation(summary = "Obtienes todos los roles", description = "Recupera todos los roles.")
 	public ResponseEntity<List<Authorities>> findAllAuths() {
 		List<Authorities> res = (List<Authorities>) authService.findAll();
 		return new ResponseEntity<>(res, HttpStatus.OK);
 	}
 
 	@GetMapping(value = "{id}")
+	@Operation(summary = "Obtiene un usuario por su id", description = "Recupera un usuario basado en su id.")
 	public ResponseEntity<User> findById(@PathVariable("id") Integer id) {
 		return new ResponseEntity<>(userService.findUser(id), HttpStatus.OK);
 	}
 
 	@GetMapping(value = "/username/{username}")
-	public ResponseEntity<User> findById(@PathVariable("username") String username) {
+	@Operation(summary = "Obtiene un usuario por su nombre de usuario", description = "Recupera un usuario basado en su nombre de usuario.")
+	public ResponseEntity<User> findByUsername(@PathVariable("username") String username) {
 		return new ResponseEntity<>(userService.findUser(username), HttpStatus.OK);
 	}
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
+	@Operation(summary = "Crea un usuario", description = "Crea un usuario.")
 	public ResponseEntity<User> create(@RequestBody @Valid User user) {
 		User savedUser = userService.saveUser(user);
 		return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
@@ -89,6 +95,7 @@ class UserRestController {
 
 	@PutMapping(value = "{userId}")
 	@ResponseStatus(HttpStatus.OK)
+	@Operation(summary = "Modifica un usuario", description = "Modifica un usuario basado en su id.")
 	public ResponseEntity<User> update(@PathVariable("userId") Integer id, @RequestBody @Valid User user) {
 		RestPreconditions.checkNotNull(userService.findUser(id), "User", "ID", id);
 		return new ResponseEntity<>(this.userService.updateUser(user, id), HttpStatus.OK);
@@ -96,6 +103,7 @@ class UserRestController {
 
 	@DeleteMapping(value = "{userId}")
 	@ResponseStatus(HttpStatus.OK)
+	@Operation(summary = "Elimina un usuario", description = "Elimina un usuario basado en su id.")
 	public ResponseEntity<MessageResponse> delete(@PathVariable("userId") int id) {
 		RestPreconditions.checkNotNull(userService.findUser(id), "User", "ID", id);
 		if (userService.findCurrentUser().getId() != id) {
