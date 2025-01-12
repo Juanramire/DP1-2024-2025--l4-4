@@ -25,6 +25,4 @@ public class StatisticsController {
     public List<Statistics> getAllGames(@ParameterObject() @RequestParam(value="name",required = false) String name){
         return statisticsService.getStatistics();
     }
-
-    
 }

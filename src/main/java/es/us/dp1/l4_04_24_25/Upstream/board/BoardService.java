@@ -21,8 +21,8 @@ import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService.Coordenadas;
-import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
+import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
@@ -235,6 +235,7 @@ public class BoardService {
         }
         return boardTurnos;
     }
+    
     @Transactional
     public BoardTurnos updateTurnoTile(Board board) {
         BoardTurnos boardTurnos = new BoardTurnos();
