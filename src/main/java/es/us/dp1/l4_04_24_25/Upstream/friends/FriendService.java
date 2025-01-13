@@ -143,4 +143,7 @@ public class FriendService {
         matchInvitationRepository.save(inv);
     }
 
+    public void delete(Integer id) {
+        invitationRepository.deleteById(id);
+    }
 }
