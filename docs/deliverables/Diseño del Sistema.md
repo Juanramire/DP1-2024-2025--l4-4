@@ -46,13 +46,21 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
 
-Código del diagrama de capas que se le pasa a PlantText UML.
-[Diagrama de capas.txt](https://github.com/user-attachments/files/18396027/Diagrama.de.capas.txt)
+Código que le pasamos a PlantText UML para obtenerl el diagrama de capas al completo.
+
+[DIGRAMA DE CAPAS.txt](https://github.com/user-attachments/files/18397808/DIGRAMA.DE.CAPAS.txt)
+
 
 Para poder apreciar mejor las asociaciones entre clases lo dividimos en diferentes subdiagramas.
 
-![Diagrama de capas](https://github.com/user-attachments/assets/65b9d0c2-0cf3-4401-924b-f2a30a4a28bb)
 
+![Diagrama de capas PT1](https://github.com/user-attachments/assets/723129ac-66df-412c-9aef-03f25896974c)
+
+
+![Diagrama de capas PT2](https://github.com/user-attachments/assets/ce5c8ba0-7a65-4102-b5e7-54bc5058f912)
+
+
+![Diagrama de capas PT3](https://github.com/user-attachments/assets/06614402-000c-40fa-9006-3cef104e0886)
 
 ## Descomposición del mockups del tablero de juego en componentes
 
