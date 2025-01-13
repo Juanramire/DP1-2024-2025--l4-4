@@ -218,4 +218,13 @@ public class FriendServiceTest {
 
         verify(matchInvitationRepository).save(any(MatchInvitation.class));
     }
+
+    @Test
+    public void testDelete() {
+        Integer id = 1;
+
+        friendService.delete(id);
+
+        verify(invitationRepository).deleteById(id);
+    }
 }

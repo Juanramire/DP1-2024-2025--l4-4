@@ -11,8 +11,8 @@ export default function BackButton() {
     };
 
     return (
-        <Button className ="back-button" onClick={handleClick}>
+        <button className ="back-button" onClick={handleClick}>
             Back to the lobby
-        </Button>
+        </button>
     );
 }
