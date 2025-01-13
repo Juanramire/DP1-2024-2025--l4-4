@@ -27,7 +27,5 @@ public class TileStack extends BaseEntity{
     @Enumerated(EnumType.STRING)
     private TileType type;
 
-    private Boolean used;
-
-   
+    private Boolean used;  
 }
