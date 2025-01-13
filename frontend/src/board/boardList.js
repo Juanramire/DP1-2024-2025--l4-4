@@ -431,28 +431,6 @@ export default function BoardList({ Spectator }) {
     e.dataTransfer.setData("salmon", JSON.stringify(salmon));
   }
 
-  const handleupdateTurn = (event) => {
-    event.preventDefault();
-    fetch(`/api/v1/board/${boardId}/nextTurn`, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        "Content-Type": "application/json",
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to update turn");
-        } return response.json();
-      }).then((response) => {
-        setCurrentTurn(response.turn);
-        setCurrentTurnTile(response.turnTile);
-      }).catch((error) => {
-        setMessage("Error updating turn." + error);
-        setVisible(true);
-      });
-  };
-
 
   return (
     !winner ? (
@@ -517,12 +495,6 @@ export default function BoardList({ Spectator }) {
         style={{ rotate: `${angulo}deg` }}
         />
         <button className="tile-stack-button" onClick={() => setAngulo((angulo + 60) % 360)}> ROTATE</button>
-
-        {currentTileCount >= 12 && (
-          <button className="Skip-button" onClick={handleupdateTurn}>
-            Skip
-          </button>
-        )}
 
           {/* Renderizamos los jugadores con los colores*/}
           <div className="player-list">

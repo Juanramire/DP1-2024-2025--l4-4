@@ -157,19 +157,6 @@ class BoardControllerTest {
     }
 
     @Test
-    void testNextTurn() {
-        Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
-        when(boardService.updateTurno(board)).thenReturn(new BoardTurnos());
-
-        ResponseEntity<BoardTurnos> response = boardController.nextTurn(1);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        verify(boardService, times(1)).getBoardById(1);
-        verify(boardService, times(1)).updateTurno(board);
-    }
-
-    @Test
     void testGetTurnoTileByBoardId() {
         Board board = new Board();
         board.setTurnoTile(Colour.RED);
