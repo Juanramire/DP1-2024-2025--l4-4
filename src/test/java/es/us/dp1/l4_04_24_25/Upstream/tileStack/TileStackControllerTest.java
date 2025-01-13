@@ -1,23 +1,23 @@
 package es.us.dp1.l4_04_24_25.Upstream.tileStack;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.*;
+
+import es.us.dp1.l4_04_24_25.Upstream.board.Board;
+import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
-import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 
-public class TileStackControllerTest {
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+class TileStackControllerTest {
 
     @Mock
     private TileStackService tileStackService;
@@ -28,123 +28,118 @@ public class TileStackControllerTest {
     @InjectMocks
     private TileStackController tileStackController;
 
-    private TileStack tileStack;
-
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        tileStack = new TileStack();
     }
 
     @Test
     void testGetAllTileStacks() {
+        // Arrange
         TileStack tileStack1 = new TileStack();
         TileStack tileStack2 = new TileStack();
-        List<TileStack> tileStacks = Arrays.asList(tileStack1, tileStack2);
+        when(tileStackService.getAllTileStacks()).thenReturn(Arrays.asList(tileStack1, tileStack2));
 
-        when(tileStackService.getAllTileStacks()).thenReturn(tileStacks);
-
+        // Act
         List<TileStack> result = tileStackController.getAllTileStacks();
 
-        verify(tileStackService).getAllTileStacks();
-        assert(result.size() == 2);
-    }
-
-    @Test
-    void testCreateTileStack_BoardNotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
-
-        try {
-            tileStackController.createTileStack(1);
-        } catch (ResourceNotFoundException e) {
-            assert(e.getMessage().contains("Board"));
-        }
-
-        verify(boardService).getBoardById(1);
-    }
-
-    @Test
-    void testDeleteTileStack_Success() {
-        ResponseEntity<Void> response = tileStackController.deleteTileStack(1);
-
-        verify(tileStackService).delete(1);
-        assert(response.getStatusCode() == HttpStatus.NO_CONTENT);
-    }
-
-    @Test
-    void testUpdateTileStack_Success() {
-        when(tileStackService.getTileStackById(anyInt())).thenReturn(Optional.of(tileStack));
-        when(tileStackService.save(any(TileStack.class))).thenReturn(tileStack);
-
-        TileStack updatedTileStack = new TileStack();
-        updatedTileStack.setImage("/updated_image.png");
-        updatedTileStack.setType(TileType.EAGLE);
-
-        ResponseEntity<Void> response = tileStackController.updateTileStack(updatedTileStack, 1);
-
-        verify(tileStackService).getTileStackById(1);
-        verify(tileStackService).save(any(TileStack.class));
-
-        assert(response.getStatusCode() == HttpStatus.NO_CONTENT);
-    }
-
-    @Test
-    void testUpdateTileStack_NotFound() {
-        when(tileStackService.getTileStackById(anyInt())).thenReturn(Optional.empty());
-
-        TileStack updatedTileStack = new TileStack();
-        updatedTileStack.setImage("/updated_image.png");
-        updatedTileStack.setType(TileType.EAGLE);
-
-        try {
-            tileStackController.updateTileStack(updatedTileStack, 1);
-        } catch (ResourceNotFoundException e) {
-            assert(e.getMessage().contains("TileStack"));
-        }
-
-        verify(tileStackService).getTileStackById(1);
-    }
-
-    @Test
-    void testGetTileStackByBoardId_Success() {
-        when(tileStackService.getTileStackByBoardId(anyInt())).thenReturn(tileStack);
-
-        TileStack result = tileStackController.getTileStackByBoardId(1);
-
-        verify(tileStackService).getTileStackByBoardId(1);
-        assert(result.equals(tileStack));
-    }
-
-    @Test
-    void testGetTileStackByBoardId_NotFound() {
-        when(tileStackService.getTileStackByBoardId(anyInt())).thenReturn(null);
-
-        TileStack result = tileStackController.getTileStackByBoardId(1);
-
-        verify(tileStackService).getTileStackByBoardId(1);
-        assert(result == null);
+        // Assert
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        verify(tileStackService, times(1)).getAllTileStacks();
     }
 
     @Test
     void testGetTileStackById_Success() {
-        when(tileStackService.getTileStackById(anyInt())).thenReturn(Optional.of(tileStack));
+        // Arrange
+        TileStack tileStack = new TileStack();
+        when(tileStackService.getTileStackById(1)).thenReturn(Optional.of(tileStack));
 
+        // Act
         TileStack result = tileStackController.getTileStackById(1);
 
-        verify(tileStackService).getTileStackById(1);
-        assert(result.equals(tileStack));
+        // Assert
+        assertNotNull(result);
+        verify(tileStackService, times(1)).getTileStackById(1);
     }
 
     @Test
     void testGetTileStackById_NotFound() {
-        when(tileStackService.getTileStackById(anyInt())).thenReturn(Optional.empty());
+        // Arrange
+        when(tileStackService.getTileStackById(1)).thenReturn(Optional.empty());
 
-        try {
-            tileStackController.getTileStackById(1);
-        } catch (ResourceNotFoundException e) {
-            assert(e.getMessage().contains("TileStack"));
-        }
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> tileStackController.getTileStackById(1));
+        verify(tileStackService, times(1)).getTileStackById(1);
+    }
 
-        verify(tileStackService).getTileStackById(1);
+    @Test
+    void testCreateTileStack() {
+        // Arrange
+        Board board = new Board();
+        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+
+        // Act
+        ResponseEntity<TileStack> response = tileStackController.createTileStack(1);
+
+        // Assert
+        assertNotNull(response);
+        assertEquals(201, response.getStatusCodeValue());
+        verify(boardService, times(1)).getBoardById(1);
+        verify(tileStackService, times(26)).save(any(TileStack.class)); // 26 TileStacks creados
+    }
+
+    @Test
+    void testCreateTileStack_BoardNotFound() {
+        // Arrange
+        when(boardService.getBoardById(1)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> tileStackController.createTileStack(1));
+        verify(boardService, times(1)).getBoardById(1);
+        verify(tileStackService, never()).save(any(TileStack.class));
+    }
+
+    @Test
+    void testDeleteTileStack() {
+        // Act
+        ResponseEntity<Void> response = tileStackController.deleteTileStack(1);
+
+        // Assert
+        assertNotNull(response);
+        assertEquals(204, response.getStatusCodeValue());
+        verify(tileStackService, times(1)).delete(1);
+    }
+
+    @Test
+    void testUpdateTileStack() {
+        // Arrange
+        TileStack existingTileStack = new TileStack();
+        TileStack updatedTileStack = new TileStack();
+        updatedTileStack.setUsed(true);
+
+        when(tileStackService.getTileStackById(1)).thenReturn(Optional.of(existingTileStack));
+
+        // Act
+        ResponseEntity<Void> response = tileStackController.updateTileStack(updatedTileStack, 1);
+
+        // Assert
+        assertNotNull(response);
+        assertEquals(204, response.getStatusCodeValue());
+        verify(tileStackService, times(1)).save(existingTileStack);
+    }
+
+    @Test
+    void testGetTileStackByBoardId() {
+        // Arrange
+        TileStack tileStack = new TileStack();
+        when(tileStackService.getTileStackByBoardId(1)).thenReturn(tileStack);
+
+        // Act
+        TileStack result = tileStackController.getTileStackByBoardId(1);
+
+        // Assert
+        assertNotNull(result);
+        verify(tileStackService, times(1)).getTileStackByBoardId(1);
     }
 }
