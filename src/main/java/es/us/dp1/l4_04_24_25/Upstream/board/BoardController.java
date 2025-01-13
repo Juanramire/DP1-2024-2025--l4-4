@@ -165,13 +165,6 @@ public class BoardController {
         return board.getTileCount();
     }
 
-    @PutMapping("/{id}/nextTurn")
-    @Operation(summary = "Pasa al siguiente turno de un Board", description = "Pasa al siguiente turno de un board basado en su id.")
-    public ResponseEntity<BoardTurnos> nextTurn(@PathVariable("id") Integer id) {
-        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
-        return new ResponseEntity<>(boardService.updateTurno(board), HttpStatus.OK);
-    }
-
     @GetMapping("/{id}/turnoTile")
     @Operation(summary = "Obtiene el turno de losetas de un Board", description = "Recupera el turno de losetas de un board basado en su id.")
     public Colour getTurnoTileByBoardId(@PathVariable("id") Integer id) {
