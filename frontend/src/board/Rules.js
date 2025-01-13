@@ -33,9 +33,9 @@ export default function Rules() {
                             <p>Agua: Es una loseta sin normas especiales. </p>
                             <p>Mar: Son las losetas de inicio de la partida, donde ponemos las fichas de salmón inicialmente. </p>
                             <p>Desove: Son las losetas finales del juego, estas losetas indicarán el ganador de la ronda.</p>
-                            <p>Oso: Si una ficha de salmón salta hacia o desde aquí, pierdes un salmón. Estas losetas contienen también salto de agua.</p>
+                            <p>Oso: Si una ficha de salmón salta hacia aquí, pierdes un salmón. Estas losetas contienen también salto de agua.</p>
                             <p>Águila: Si una ficha de salmón nada en esta loseta, pierdes un salmón y se voltea la loseta. </p>
-                            <p>Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas, en cambio, si tienes 2 fichas de salmón en losetas de garza diferentes perderás 2 salmones en vez de 1. </p>
+                            <p>Garza: Al final del turno, pierdes un salmón de una de las fichas que tenas en esta loseta. Si tienes 2 fichas de salmón en una loseta de garza solo perderás   un salmón de una de esas 2 fichas. </p>
                             <p>Roca: En esta loseta cabe una ficha de salmón menos que en el resto de losetas, estas losetas no se usan en partidas de 2 jugadores. </p>
                             <p>Salto de agua: Los salmones tienen que saltar estos obstáculos para superarlos.</p>
                     </div>
