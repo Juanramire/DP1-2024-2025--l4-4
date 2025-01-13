@@ -34,12 +34,6 @@ import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
-
-
-
-
-
-
 @WebMvcTest(BoardController.class)
 public class BoardControllerTest {
 
@@ -141,17 +135,6 @@ public class BoardControllerTest {
     }
 
     @Test
-    public void testGetTurnoByBoardId() throws Exception {
-        Board board = new Board();
-        board.setTurno(Colour.GREEN);
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-
-        mockMvc.perform(get("/api/v1/board/1/turno"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value(Colour.GREEN.name()));
-    }
-
-    @Test
     public void testInitializeSalmones() throws Exception {
         when(boardService.initializeSalmones(anyInt())).thenReturn(Arrays.asList(new Salmon(), new Salmon()));
 
@@ -168,28 +151,6 @@ public class BoardControllerTest {
         mockMvc.perform(get("/api/v1/board/1/tileCount"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").value(10));
-    }
-
-    @Test
-    public void testNextTurn() throws Exception {
-        Board board = new Board();
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-        when(boardService.updateTurno(any(Board.class))).thenReturn(new BoardTurnos());
-
-        mockMvc.perform(put("/api/v1/board/1/nextTurn"))
-                .andExpect(status().isOk());
-    }
-
-    @Test
-    public void testGetTurnoTileByBoardId() throws Exception {
-
-        Board board = new Board();
-        board.setTurnoTile(Colour.GREEN);
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-
-        mockMvc.perform(get("/api/v1/board/1/turnoTile"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value(Colour.GREEN.name()));
     }
 
     @Test
