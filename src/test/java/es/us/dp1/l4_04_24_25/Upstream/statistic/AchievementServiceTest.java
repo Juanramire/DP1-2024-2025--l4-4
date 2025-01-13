@@ -145,4 +145,52 @@ class AchievementServiceTest {
         assertNull(result);
         verify(achievementRepository, times(1)).findByName("Unknown Name");
     }
+
+    @Test
+    public void testAchievementStatusGamesPlayed() {
+        Achievement achievement = mock(Achievement.class);
+        Statistics statistics = mock(Statistics.class);
+
+        when(achievement.getName()).thenReturn("Test Achievement");
+        when(achievement.getMetric()).thenReturn(Metric.GAMES_PLAYED);
+        when(achievement.getId()).thenReturn(1);
+        when(achievement.getActualDescription()).thenReturn("Test Description");
+        when(achievement.getBadgeImage()).thenReturn("badge.png");
+        when(achievement.getThreshold()).thenReturn(10);
+        when(statistics.getMatchesPlayed()).thenReturn(5);
+
+        AchievementStatus achievementStatus = new AchievementStatus(achievement, statistics);
+
+        assertEquals("Test Achievement", achievementStatus.getName());
+        assertEquals(Metric.GAMES_PLAYED, achievementStatus.getMetric());
+        assertEquals(1, achievementStatus.getId());
+        assertEquals("Test Description", achievementStatus.getDescription());
+        assertEquals("badge.png", achievementStatus.getBadgeImage());
+        assertEquals(10, achievementStatus.getThreshold());
+        assertEquals(5, achievementStatus.getActualValue());
+    }
+
+    @Test
+    public void testAchievementStatusVictories() {
+        Achievement achievement = mock(Achievement.class);
+        Statistics statistics = mock(Statistics.class);
+
+        when(achievement.getName()).thenReturn("Test Achievement");
+        when(achievement.getMetric()).thenReturn(Metric.VICTORIES);
+        when(achievement.getId()).thenReturn(2);
+        when(achievement.getActualDescription()).thenReturn("Test Description");
+        when(achievement.getBadgeImage()).thenReturn("badge.png");
+        when(achievement.getThreshold()).thenReturn(20);
+        when(statistics.getMatchesWon()).thenReturn(15);
+
+        AchievementStatus achievementStatus = new AchievementStatus(achievement, statistics);
+
+        assertEquals("Test Achievement", achievementStatus.getName());
+        assertEquals(Metric.VICTORIES, achievementStatus.getMetric());
+        assertEquals(2, achievementStatus.getId());
+        assertEquals("Test Description", achievementStatus.getDescription());
+        assertEquals("badge.png", achievementStatus.getBadgeImage());
+        assertEquals(20, achievementStatus.getThreshold());
+        assertEquals(15, achievementStatus.getActualValue());
+    }
 }
