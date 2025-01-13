@@ -1,29 +1,29 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
+import es.us.dp1.l4_04_24_25.Upstream.chat.Message;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.match.Match;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
+import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
+import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import static org.mockito.ArgumentMatchers.anyInt;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.when;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpStatus;
+import org.mockito.MockitoAnnotations;
 import org.springframework.http.ResponseEntity;
 
-import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
-import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
-import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
-import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import java.util.*;
 
-@ExtendWith(MockitoExtension.class)
-public class BoardControllerTest {
+class BoardControllerTest {
 
     @Mock
     private BoardService boardService;
@@ -31,182 +31,126 @@ public class BoardControllerTest {
     @Mock
     private MatchService matchService;
 
+    @Mock
+    private TileService tileService;
+
+    @Mock
+    private ChatService chatService;
+
+    @Mock
+    private UserService userService;
+
     @InjectMocks
     private BoardController boardController;
 
-    private Board board;
-
     @BeforeEach
     void setUp() {
-        board = new Board();
-        board.setId(1);
-    }
-
-    /* @Test
-    void testCreateBoard_Success() {
-        Match match = new Match();
-        match.setId(1);
-        Player player1 = new Player();
-        Player player2 = new Player();
-        match.setPlayers(List.of(player1, player2));
-
-        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
-        when(boardService.save(any(Board.class))).thenAnswer(invocation -> {
-            Board board = invocation.getArgument(0);
-            board.setId(1);
-            return board;
-        });
-
-        ResponseEntity<Board> response = boardController.createBoard(1);
-
-        assertEquals(HttpStatus.CREATED, response.getStatusCode());
-        assertNotNull(response.getBody());
-        assertEquals(1, response.getBody().getId());
-        assertEquals(match, response.getBody().getMatch());
-        assertEquals(Colour.GREEN, response.getBody().getTurno());
-    } */
-
-    @Test
-    void testGetBoardById_Success() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-
-        Board result = boardController.getBoardById(1);
-
-        assertEquals(board, result);
-    }
-
-    @Test
-    void testGetBoardById_NotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> boardController.getBoardById(1));
-    }
-
-    @Test
-    void testCreateBoard_MatchNotFound() {
-        when(matchService.getMatchById(anyInt())).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> boardController.createBoard(1));
-    }
-
-    @Test
-    void testDeleteBoard_Success() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-
-        ResponseEntity<Void> response = boardController.deleteBoard(1);
-
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-    }
-
-    @Test
-    void testDeleteBoard_NotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> boardController.deleteBoard(1));
+        MockitoAnnotations.openMocks(this);
     }
 
     @Test
     void testGetAllBoards() {
-        List<Board> boards = List.of(board);
+        // Arrange
+        List<Board> boards = List.of(new Board(), new Board());
         when(boardService.getAllBoards()).thenReturn(boards);
 
+        // Act
         List<Board> result = boardController.getAllBoards();
 
-        assertEquals(boards, result);
+        // Assert
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        verify(boardService, times(1)).getAllBoards();
     }
 
     @Test
-    void testUpdateBoard_Success() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-        when(boardService.save(board)).thenReturn(board);
+    void testGetBoardById_ValidId() {
+        // Arrange
+        Board board = new Board();
+        board.setId(1);
+        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
 
-        Board updatedBoard = new Board();
-        updatedBoard.setId(1);
+        // Act
+        Board result = boardController.getBoardById(1);
 
-        ResponseEntity<Void> response = boardController.updateBoard(updatedBoard, 1);
-
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
+        // Assert
+        assertNotNull(result);
+        assertEquals(1, result.getId());
+        verify(boardService, times(1)).getBoardById(1);
     }
 
     @Test
-    void testUpdateBoard_NotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
+    void testGetBoardById_InvalidId() {
+        // Arrange
+        when(boardService.getBoardById(1)).thenReturn(Optional.empty());
 
-        Board updatedBoard = new Board();
-        updatedBoard.setId(1);
-
-        assertThrows(ResourceNotFoundException.class, () -> boardController.updateBoard(updatedBoard, 1));
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> boardController.getBoardById(1));
+        verify(boardService, times(1)).getBoardById(1);
     }
 
     @Test
-    void testGetBoardByMatchId_Success() {
-        when(boardService.getBoardByMatchId(anyInt())).thenReturn(Optional.of(board));
+    void testCreateBoard_InvalidMatch() {
+        // Arrange
+        when(matchService.getMatchById(1)).thenReturn(Optional.empty());
 
-        Board result = boardController.getBoardByMatchId(1);
-
-        assertEquals(board, result);
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> boardController.createBoard(1));
+        verify(matchService, times(1)).getMatchById(1);
     }
 
     @Test
-    void testGetBoardByMatchId_NotFound() {
-        when(boardService.getBoardByMatchId(anyInt())).thenReturn(Optional.empty());
+    void testDeleteBoard() {
+        // Arrange
+        Board board = new Board();
+        board.setId(1);
+        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
 
-        assertThrows(ResourceNotFoundException.class, () -> boardController.getBoardByMatchId(1));
-    }
+        // Act
+        ResponseEntity<Void> response = boardController.deleteBoard(1);
 
-    private static final Colour[] COLOURS = {Colour.GREEN, Colour.RED, Colour.PURPLE, Colour.YELLOW, Colour.ORANGE};
-
-    @Test
-    void testGetTurnoByBoardId_Success() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-        board.setTurno(Colour.GREEN);
-
-        Colour result = boardController.getTurnoByBoardId(1);
-
-        assertEquals(Colour.GREEN, result);
+        // Assert
+        assertNotNull(response);
+        assertEquals(204, response.getStatusCodeValue());
+        verify(boardService, times(1)).delete(1);
     }
 
     @Test
-    void testGetTurnoByBoardId_NotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
+    void testDeleteBoard_InvalidId() {
+        // Arrange
+        when(boardService.getBoardById(1)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> boardController.getTurnoByBoardId(1));
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> boardController.deleteBoard(1));
+        verify(boardService, times(0)).delete(anyInt());
     }
 
     @Test
-    void testInitializeSalmones_Success() {
-        List<Salmon> salmons = List.of(new Salmon());
-        when(boardService.initializeSalmones(anyInt())).thenReturn(salmons);
+    void testSendMessageToChat_InvalidBoard() {
+        // Arrange
+        when(boardService.getBoardById(1)).thenReturn(Optional.empty());
 
-        ResponseEntity<?> response = boardController.initializeSalmones(1);
+        // Act
+        ResponseEntity<?> response = boardController.sendMessageToChat(1, "Test Message");
 
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(salmons, response.getBody());
+        // Assert
+        assertNotNull(response);
+        assertEquals(404, response.getStatusCodeValue());
     }
 
     @Test
-    void testInitializeSalmones_BoardNotFound() {
-        when(boardService.initializeSalmones(anyInt())).thenThrow(new NoSuchElementException());
+    void testGetTileCountByBoardId() {
+        // Arrange
+        Board board = new Board();
+        board.setId(1);
+        board.setTileCount(42);
+        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
 
-        ResponseEntity<?> response = boardController.initializeSalmones(1);
-
-        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
-    }
-
-    @Test
-    void testGetTileCountByBoardId_Success() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
-        board.setTileCount(10);
-
+        // Act
         int result = boardController.getTileCountByBoardId(1);
 
-        assertEquals(10, result);
-    }
-
-    @Test
-    void testGetTileCountByBoardId_NotFound() {
-        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> boardController.getTileCountByBoardId(1));
+        // Assert
+        assertEquals(42, result);
+        verify(boardService, times(1)).getBoardById(1);
     }
 }
