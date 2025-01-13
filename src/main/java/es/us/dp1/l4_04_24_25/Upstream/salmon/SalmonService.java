@@ -554,7 +554,7 @@ public class SalmonService {
                 }
                 tileService.save(destinationTile);
             }
-            Colour turno = salmon.getBoard().getTurno();
+            
             Colour ronda = Arrays.stream(Colour.values())
                     .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst()
                     .get();
@@ -565,12 +565,11 @@ public class SalmonService {
                 Board board = salmon.getBoard();
                 board.setSalmonMoved(true);
                 boardService.save(board);
-                Integer i = ronda.ordinal() - salmon.getBoard().getTurno().ordinal();
-                if (salmon.getBoard().getTileCount() >= 15 && (turno.equals(board.getTurno())
-                        || salmon.getBoard().getTurno().equals(ronda) ||
-                        (salmon.getBoard().getTurno().ordinal() - turno.ordinal()) % salmon.getBoard().getMatch()
-                                .getNumberOfPlayers() > (i < 0 ? i + salmon.getBoard().getMatch().getNumberOfPlayers()
-                                        : i) % salmon.getBoard().getMatch().getNumberOfPlayers())) {
+                
+                if (salmon.getBoard().getTileCount() >= 15 && board.getRoundPass()) {
+                    if(board.getTileCount() >= 29){
+                        board.setRoundPass(false);
+                    }
                     List<Tile> lstile = tileService.getTilesByBoardId(salmon.getBoard().getId());
                     Integer minX = lstile.stream().map(Tile::getX).min(Integer::compare).get();
                     for (Tile t : lstile) {
@@ -661,10 +660,7 @@ public class SalmonService {
                     delete(salmon.getId());
                 }
             }
-            Colour turno = salmon.getBoard().getTurno();
-            Colour ronda = Arrays.stream(Colour.values())
-                    .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst()
-                    .get();
+            
             if (player.getMovement() % 5 == 0 || !salmonRepository.findSalmonByPlayer(player).stream()
                     .anyMatch(s -> s.getX() >= 0 && s.getY() >= 0 && Tile.getPuntos(s.getX(), s.getY()) < 1)
                     || !canMoveToAnyTile(player)) {
@@ -672,12 +668,11 @@ public class SalmonService {
                 Board board = salmon.getBoard();
                 board.setSalmonMoved(true);
                 boardService.save(board);
-                Integer i = ronda.ordinal() - salmon.getBoard().getTurno().ordinal();
-                if (salmon.getBoard().getTileCount() >= 15 && (turno.equals(board.getTurno())
-                        || salmon.getBoard().getTurno().equals(ronda) ||
-                        (salmon.getBoard().getTurno().ordinal() - turno.ordinal()) % salmon.getBoard().getMatch()
-                                .getNumberOfPlayers() > (i < 0 ? i + salmon.getBoard().getMatch().getNumberOfPlayers()
-                                        : i) % salmon.getBoard().getMatch().getNumberOfPlayers())) {
+                
+                if (salmon.getBoard().getTileCount() >= 15 && board.getRoundPass()) {
+                    if(board.getTileCount() >= 29){
+                        board.setRoundPass(false);
+                    }
                     List<Tile> lstile = tileService.getTilesByBoardId(salmon.getBoard().getId());
                     Integer minX = lstile.stream().map(Tile::getX).min(Integer::compare).get();
                     for (Tile t : lstile) {
