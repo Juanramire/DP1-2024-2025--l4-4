@@ -46,10 +46,10 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
 
-El diagrama de capas lo dividiremos en varios subdiagramas de capas, ya que en un solo diagrama no se logra apreciar bien las asociaciones.
-
-
+Código del diagrama de capas que se le pasa a PlantText UML.
 [Diagrama de capas.txt](https://github.com/user-attachments/files/18396027/Diagrama.de.capas.txt)
+
+Para poder apreciar mejor las asociaciones entre clases lo dividimos en diferentes subdiagramas.
 
 ![Diagrama de capas](https://github.com/user-attachments/assets/65b9d0c2-0cf3-4401-924b-f2a30a4a28bb)
 
