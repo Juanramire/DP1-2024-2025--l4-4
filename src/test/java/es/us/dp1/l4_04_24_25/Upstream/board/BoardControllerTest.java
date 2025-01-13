@@ -182,6 +182,7 @@ public class BoardControllerTest {
 
     @Test
     public void testGetTurnoTileByBoardId() throws Exception {
+
         Board board = new Board();
         board.setTurnoTile(Colour.GREEN);
         when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));

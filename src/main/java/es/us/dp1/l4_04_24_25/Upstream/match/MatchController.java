@@ -22,6 +22,7 @@ import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.friends.FriendService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
@@ -48,9 +49,10 @@ public class MatchController {
     private final TileStackService tileStackService;
     private final SalmonService salmonService;
     private final ChatService chatService;
+    private final FriendService friendService;
 
     public MatchController(MatchService matchService, UserService userService, BoardService boardService, PlayerService playerService, 
-    TileService tileService, TileStackService tileStackService, SalmonService salmonService, ChatService chatService) {
+    TileService tileService, TileStackService tileStackService, SalmonService salmonService, ChatService chatService, FriendService friendService) {
         this.matchService = matchService;
         this.userService = userService;
         this.boardService = boardService;
@@ -59,6 +61,7 @@ public class MatchController {
         this.tileStackService = tileStackService;
         this.salmonService = salmonService;
         this.chatService = chatService;
+        this.friendService = friendService;
     }
 
     @GetMapping
@@ -145,6 +148,12 @@ public class MatchController {
                 chatService.getMessagesByBoard(b).stream()
                     .forEach(m -> {
                         chatService.delete(m.getId());
+                    });
+
+                friendService.findMatchInvitations().stream()
+                    .filter(f -> f.getMatch().getId().equals(id))
+                    .forEach(f -> {
+                        friendService.delete(f.getId());
                     });
                     
                 boardService.delete(b.getId());
