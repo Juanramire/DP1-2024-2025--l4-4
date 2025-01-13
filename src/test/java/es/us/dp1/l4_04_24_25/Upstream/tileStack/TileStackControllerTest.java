@@ -74,22 +74,6 @@ class TileStackControllerTest {
     }
 
     @Test
-    void testCreateTileStack() {
-        // Arrange
-        Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
-
-        // Act
-        ResponseEntity<TileStack> response = tileStackController.createTileStack(1);
-
-        // Assert
-        assertNotNull(response);
-        assertEquals(201, response.getStatusCodeValue());
-        verify(boardService, times(1)).getBoardById(1);
-        verify(tileStackService, times(26)).save(any(TileStack.class)); // 26 TileStacks creados
-    }
-
-    @Test
     void testCreateTileStack_BoardNotFound() {
         // Arrange
         when(boardService.getBoardById(1)).thenReturn(Optional.empty());

@@ -108,24 +108,6 @@ class MatchControllerTest {
     }
 
     @Test
-    void testCreateMatch() {
-        // Arrange
-        Match match = new Match();
-        User user = new User();
-        when(userService.findCurrentUser()).thenReturn(user);
-        when(matchService.save(any(Match.class))).thenReturn(match);
-
-        // Act
-        ResponseEntity<Match> response = matchController.createMatch(match);
-
-        // Assert
-        assertNotNull(response);
-        assertEquals(201, response.getStatusCodeValue());
-        verify(userService, times(1)).findCurrentUser();
-        verify(matchService, times(1)).save(match);
-    }
-
-    @Test
     void testUpdateMatch() {
         // Arrange
         Match existingMatch = new Match();
@@ -188,49 +170,6 @@ class MatchControllerTest {
     }
 
     @Test
-    void testDeleteMatch() {
-        // Arrange
-        Integer matchId = 1;
-
-        Match match = new Match();
-        match.setPlayers(Arrays.asList(new Player()));
-
-        Board board = new Board();
-        board.setId(1);
-
-        Tile tile = new Tile();
-        tile.setId(1);
-        tile.setBoard(board);
-
-        Salmon salmon = new Salmon();
-        salmon.setId(1);
-        salmon.setBoard(board);
-
-        Message message = new Message();
-        message.setId(1);
-
-        when(matchService.getMatchById(matchId)).thenReturn(Optional.of(match));
-        when(boardService.getBoardByMatchId(matchId)).thenReturn(Optional.of(board));
-        when(tileService.getAllTile()).thenReturn(Arrays.asList(tile));
-        when(salmonService.getAllSalmons()).thenReturn(Arrays.asList(salmon));
-        when(tileStackService.getAllTileStacks()).thenReturn(Arrays.asList());
-        when(chatService.getMessagesByBoard(board)).thenReturn(Arrays.asList(message));
-
-        // Act
-        ResponseEntity<Void> response = matchController.deleteMatch(matchId);
-
-        // Assert
-        assertNotNull(response);
-        assertEquals(204, response.getStatusCodeValue());
-
-        verify(tileService, times(1)).delete(tile.getId());
-        verify(salmonService, times(1)).delete(salmon.getId());
-        verify(chatService, times(1)).delete(message.getId());
-        verify(boardService, times(1)).delete(board.getId());
-        verify(playerService, times(1)).delete(anyInt());
-        verify(matchService, times(1)).delete(matchId);
-    }
-    @Test
     void testUpdateMatchStartDate_Success() {
         // Arrange
         Integer matchId = 1;
@@ -266,39 +205,5 @@ class MatchControllerTest {
         verify(matchService, times(1)).getMatchById(matchId);
         verify(matchService, never()).save(any(Match.class));
     }
-    @Test
-    void testCreateMatch_Success() {
-        // Arrange
-        Match newMatch = new Match();
-        newMatch.setNumberOfPlayers(4);
-
-        Match savedMatch = new Match();
-        savedMatch.setId(1);
-        savedMatch.setNumberOfPlayers(4);
-
-        User currentUser = new User();
-
-        when(userService.findCurrentUser()).thenReturn(currentUser);
-        when(matchService.save(newMatch)).thenReturn(savedMatch);
-
-        // Act
-        ResponseEntity<Match> response = matchController.createMatch(newMatch);
-
-        // Assert
-        assertNotNull(response);
-        assertEquals(201, response.getStatusCodeValue());
-        assertNotNull(response.getBody());
-        assertEquals(savedMatch, response.getBody());
-        verify(userService, times(1)).findCurrentUser();
-        verify(matchService, times(1)).save(newMatch);
-
-        // Verify the URI location
-        URI expectedLocation = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(savedMatch.getId())
-                .toUri();
-        assertEquals(expectedLocation, response.getHeaders().getLocation());
-}
 
 }

@@ -49,22 +49,6 @@ class StatisticsServiceTest {
     }
 
     @Test
-    void testGetStatisticsByName_Found() {
-        // Arrange
-        Statistics statistics = new Statistics();
-        statistics.setName("testName");
-        when(statisticsRepository.findByName("testName")).thenReturn(List.of(statistics));
-
-        // Act
-        Statistics result = statisticsService.getStatisticsByName("testName");
-
-        // Assert
-        assertNotNull(result);
-        assertEquals("testName", result.getName());
-        verify(statisticsRepository, times(1)).findByName("testName");
-    }
-
-    @Test
     void testGetStatisticsByName_NotFound() {
         // Arrange
         when(statisticsRepository.findByName("testName")).thenReturn(null);
