@@ -16,12 +16,17 @@ import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
+import es.us.dp1.l4_04_24_25.Upstream.friends.FriendService;
+import es.us.dp1.l4_04_24_25.Upstream.friends.MatchInvitation;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -58,6 +63,9 @@ class MatchControllerTest {
 
     @Mock
     private ChatService chatService;
+
+    @Mock
+    private FriendService friendService;
 
     @InjectMocks
     private MatchController matchController;
@@ -204,6 +212,91 @@ class MatchControllerTest {
         assertThrows(ResourceNotFoundException.class, () -> matchController.updateMatchStartDate(updatedMatch, matchId));
         verify(matchService, times(1)).getMatchById(matchId);
         verify(matchService, never()).save(any(Match.class));
+    }
+
+    @Test
+    void testDeleteMatch_Success() {
+        // Arrange
+        Integer matchId = 1;
+
+        Match match = new Match();
+        match.setId(matchId);
+
+        Player player = new Player();
+        player.setId(1);
+        match.setPlayers(Arrays.asList(player));
+
+        Board board = new Board();
+        board.setId(1);
+
+        Tile tile = new Tile();
+        tile.setId(1);
+        tile.setBoard(board);
+
+        Salmon salmon = new Salmon();
+        salmon.setId(1);
+        salmon.setBoard(board);
+
+        TileStack tileStack = new TileStack();
+        tileStack.setId(1);
+        tileStack.setBoard(board);
+
+        Message message = new Message();
+        message.setId(1);
+        message.setBoard(board);
+
+        MatchInvitation matchInvitation = new MatchInvitation();
+        matchInvitation.setId(1);
+        matchInvitation.setMatch(match);
+
+        when(matchService.getMatchById(matchId)).thenReturn(Optional.of(match));
+        when(boardService.getBoardByMatchId(matchId)).thenReturn(Optional.of(board));
+        when(tileService.getAllTile()).thenReturn(Arrays.asList(tile));
+        when(salmonService.getAllSalmons()).thenReturn(Arrays.asList(salmon));
+        when(tileStackService.getAllTileStacks()).thenReturn(Arrays.asList(tileStack));
+        when(chatService.getMessagesByBoard(board)).thenReturn(Arrays.asList(message));
+        when(friendService.findMatchInvitations()).thenReturn(Arrays.asList(matchInvitation));
+
+        // Act
+        ResponseEntity<Void> response = matchController.deleteMatch(matchId);
+
+        // Assert
+        assertNotNull(response);
+        assertEquals(204, response.getStatusCodeValue());
+
+        // Verifications
+        verify(tileService, times(1)).delete(tile.getId());
+        verify(salmonService, times(1)).delete(salmon.getId());
+        verify(tileStackService, times(1)).delete(tileStack.getId());
+
+        // Capture and verify the ID passed to friendService.delete
+        ArgumentCaptor<Integer> matchInvitationCaptor = ArgumentCaptor.forClass(Integer.class);
+        verify(friendService, times(1)).delete(matchInvitationCaptor.capture());
+        assertEquals(matchInvitation.getId(), matchInvitationCaptor.getValue());
+
+        verify(chatService, times(1)).delete(message.getId());
+        verify(boardService, times(1)).delete(board.getId());
+        verify(playerService, times(1)).delete(player.getId());
+        verify(matchService, times(1)).delete(matchId);
+    }
+
+    @Test
+    void testDeleteMatch_NotFound() {
+        // Arrange
+        Integer matchId = 1;
+        when(matchService.getMatchById(matchId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(ResourceNotFoundException.class, () -> matchController.deleteMatch(matchId));
+        verify(matchService, times(1)).getMatchById(matchId);
+        verify(boardService, never()).getBoardByMatchId(anyInt());
+        verify(tileService, never()).getAllTile();
+        verify(salmonService, never()).getAllSalmons();
+        verify(chatService, never()).getMessagesByBoard(any(Board.class));
+        verify(friendService, never()).findMatchInvitations();
+        verify(boardService, never()).delete(anyInt());
+        verify(playerService, never()).delete(anyInt());
+        verify(matchService, never()).delete(anyInt());
     }
 
 }
