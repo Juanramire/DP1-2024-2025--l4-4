@@ -153,27 +153,27 @@ Si lo desea puede aplicar la aproximación descrita en https://vmaks.github.io/2
 ## Patrones de diseño y arquitectónicos aplicados
 El proyecto implementa múltiples patrones de diseño, tanto en el backend como en el frontend, que refuerzan su arquitectura modular, escalable y mantenible.
 
-## Patrón: Modelo-Vista-Controlador (MVC)
+### Patrón: Modelo-Vista-Controlador (MVC)
 
 Tipo: Arquitectónico
 
 Contexto de Aplicación:
 El patrón MVC se ha aplicado en toda la arquitectura del backend utilizando Spring Boot. Este patrón organiza la aplicación en tres componentes principales:
-	•	Modelo: Clases relacionadas con la lógica de negocio y las entidades JPA para la persistencia de datos.
-	•	Vista: Representada por el frontend en React, aunque este se maneja como una aplicación independiente.
-	•	Controlador: Clases en el backend anotadas con @RestController, encargadas de gestionar las solicitudes HTTP y actuar como intermediarias entre el modelo y la vista.
+-	Modelo: Clases relacionadas con la lógica de negocio y las entidades JPA para la persistencia de datos.
+-	Vista: Representada por el frontend en React, aunque este se maneja como una aplicación independiente.
+-	Controlador: Clases en el backend anotadas con @RestController, encargadas de gestionar las solicitudes HTTP y actuar como intermediarias entre el modelo y la vista.
 
 Clases o paquetes creados:
-	•	Controladores: BoardController, PlayerController, MatchController.
-	•	Servicios: BoardService, PlayerService.
-	•	Modelos: Clases en el paquete es.us.dp1.l4_04_24_25.Upstream.model.
+-	Controladores: BoardController, PlayerController, MatchController.
+-	Servicios: BoardService, PlayerService.
+-	Modelos: Clases en el paquete es.us.dp1.l4_04_24_25.Upstream.model.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Separación clara de responsabilidades entre la lógica de negocio, la interfaz de usuario y la interacción con la base de datos.
-	•	Facilita el mantenimiento y la escalabilidad del sistema.
-	•	Permite trabajar de forma independiente en el frontend y el backend.
+-	Separación clara de responsabilidades entre la lógica de negocio, la interfaz de usuario y la interacción con la base de datos.
+-	Facilita el mantenimiento y la escalabilidad del sistema.
+-	Permite trabajar de forma independiente en el frontend y el backend.
 
-## Patrón: Aplicación de Página Única (SPA)
+### Patrón: Aplicación de Página Única (SPA)
 
 Tipo: Arquitectónico
 
@@ -181,15 +181,15 @@ Contexto de Aplicación:
 El frontend utiliza React para implementar una aplicación SPA. Esto permite que las vistas dinámicas se carguen y actualicen sin recargar toda la página.
 
 Clases o paquetes creados:
-	•	Componentes React para vistas dinámicas.
-	•	Configuración del proxy en el archivo package.json para redirigir solicitudes al backend.
+-	Componentes React para vistas dinámicas.
+-	Configuración del proxy en el archivo package.json para redirigir solicitudes al backend.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Mejora la experiencia del usuario al reducir tiempos de carga.
-	•	Minimiza la carga en el servidor al evitar el renderizado completo de la página.
-	•	Facilita la implementación de interacciones complejas en el cliente.
+-	Mejora la experiencia del usuario al reducir tiempos de carga.
+-	Minimiza la carga en el servidor al evitar el renderizado completo de la página.
+-	Facilita la implementación de interacciones complejas en el cliente.
 
-## Patrón: Inyección de Dependencias
+### Patrón: Inyección de Dependencias
 
 Tipo: De Diseño
 
@@ -197,15 +197,15 @@ Contexto de Aplicación:
 Spring Boot aplica la inyección de dependencias para gestionar los objetos necesarios en diferentes partes de la aplicación. Esto permite desacoplar la creación de objetos de su uso.
 
 Clases o paquetes creados:
-	•	Anotaciones como @Service, @Repository, @Autowired en clases como BoardService y PlayerService.
-	•	Clases de configuración como SecurityConfiguration y JwtUtils.
+-	Anotaciones como @Service, @Repository, @Autowired en clases como BoardService y PlayerService.
+-	Clases de configuración como SecurityConfiguration y JwtUtils.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Mejora la modularidad y facilita las pruebas unitarias.
-	•	Promueve el principio de inversión de control, permitiendo la gestión centralizada de dependencias.
-	•	Facilita el mantenimiento al reducir la dependencia explícita entre componentes.
+-	Mejora la modularidad y facilita las pruebas unitarias.
+-	Promueve el principio de inversión de control, permitiendo la gestión centralizada de dependencias.
+-	Facilita el mantenimiento al reducir la dependencia explícita entre componentes.
 
-## Patrón: Hook (Frontend - React)
+### Patrón: Hook (Frontend - React)
 
 Tipo: De Diseño
 
@@ -213,14 +213,14 @@ Contexto de Aplicación:
 En el frontend, se utilizan hooks como useState y useEffect para manejar estados locales y efectos secundarios, respectivamente.
 
 Clases o paquetes creados:
-	•	Componentes funcionales en React que utilizan hooks para manejar interacciones del usuario y sincronización con el backend.
+-	Componentes funcionales en React que utilizan hooks para manejar interacciones del usuario y sincronización con el backend.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Simplifica la gestión del estado dentro de los componentes funcionales.
-	•	Reduce el uso de clases en React, haciendo el código más legible y fácil de mantener.
-	•	Facilita la integración de operaciones asincrónicas como llamadas API.
+-	Simplifica la gestión del estado dentro de los componentes funcionales.
+-	Reduce el uso de clases en React, haciendo el código más legible y fácil de mantener.
+-	Facilita la integración de operaciones asincrónicas como llamadas API.
 
-## Patrón: Repositorio (Repository)
+### Patrón: Repositorio (Repository)
 
 Tipo: De Diseño
 
@@ -228,14 +228,14 @@ Contexto de Aplicación:
 El patrón de repositorio se utiliza para encapsular el acceso a la base de datos mediante interfaces que gestionan operaciones CRUD.
 
 Clases o paquetes creados:
-	•	Repositorios como PlayerRepository, BoardRepository y MatchRepository, que extienden JpaRepository o CrudRepository.
+-	Repositorios como PlayerRepository, BoardRepository y MatchRepository, que extienden JpaRepository o CrudRepository.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Centraliza el acceso a los datos, facilitando el mantenimiento.
-	•	Reduce el código repetitivo gracias a los métodos predefinidos en JpaRepository.
-	•	Promueve el desacoplamiento entre la lógica de negocio y la capa de persistencia.
+-	Centraliza el acceso a los datos, facilitando el mantenimiento.
+-	Reduce el código repetitivo gracias a los métodos predefinidos en JpaRepository.
+-	Promueve el desacoplamiento entre la lógica de negocio y la capa de persistencia.
 
-## Patrón: Singleton
+### Patrón: Singleton
 
 Tipo: De Diseño
 
@@ -243,13 +243,13 @@ Contexto de Aplicación:
 El patrón Singleton se aplica en clases de configuración para garantizar que solo exista una instancia de estas en toda la aplicación.
 
 Clases o paquetes creados:
-	•	Clases como SecurityConfiguration y WebConfig en el paquete configuration.
+-	Clases como SecurityConfiguration y WebConfig en el paquete configuration.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Asegura que las configuraciones críticas sean consistentes en toda la aplicación.
-	•	Evita problemas de inicialización múltiple en configuraciones compartidas.
+-	Asegura que las configuraciones críticas sean consistentes en toda la aplicación.
+-	Evita problemas de inicialización múltiple en configuraciones compartidas.
 
-## Patrón: Proxy
+### Patrón: Proxy
 
 Tipo: De Diseño
 
@@ -257,13 +257,13 @@ Contexto de Aplicación:
 El proxy se configura en el archivo package.json del frontend para redirigir automáticamente las solicitudes al backend durante el desarrollo.
 
 Clases o paquetes creados:
-	•	Configuración en el archivo package.json del proyecto React.
+-	Configuración en el archivo package.json del proyecto React.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Simplifica la comunicación entre el frontend y el backend en entornos locales.
-	•	Reduce la complejidad de las URLs en el código del frontend.
+-	Simplifica la comunicación entre el frontend y el backend en entornos locales.
+-	Reduce la complejidad de las URLs en el código del frontend.
 
-## Patrón: Polling
+### Patrón: Polling
 
 Tipo: De Diseño
 
@@ -271,13 +271,13 @@ Contexto de Aplicación:
 El patrón de polling se puede aplicar en el frontend para realizar verificaciones periódicas de cambios en el backend, como actualizaciones en tiempo real o nuevos datos.
 
 Clases o paquetes creados:
-	•	Métodos en componentes React para realizar solicitudes HTTP periódicas usando bibliotecas como axios.
+-	Métodos en componentes React para realizar solicitudes HTTP periódicas usando bibliotecas como axios.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Permite mantener actualizada la información mostrada al usuario.
-	•	Es una solución sencilla cuando no se utiliza WebSockets.
+-	Permite mantener actualizada la información mostrada al usuario.
+-	Es una solución sencilla cuando no se utiliza WebSockets.
 
-## Patrón: Factory/Builder
+### Patrón: Factory/Builder
 
 Tipo: De Diseño
 
@@ -285,13 +285,13 @@ Contexto de Aplicación:
 El patrón Factory/Builder se utiliza implícitamente en métodos que gestionan la construcción de objetos complejos, como tokens JWT.
 
 Clases o paquetes creados:
-	•	Clases como JwtUtils que encapsulan la lógica de creación de tokens.
+-	Clases como JwtUtils que encapsulan la lógica de creación de tokens.
 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Facilita la creación de objetos complejos al encapsular su lógica.
-	•	Mejora la mantenibilidad al centralizar la construcción de objetos.
+-	Facilita la creación de objetos complejos al encapsular su lógica.
+-	Mejora la mantenibilidad al centralizar la construcción de objetos.
 
-## Patrón: Observer
+### Patrón: Observer
 
 Tipo: De Diseño
 
@@ -299,11 +299,11 @@ Contexto de Aplicación:
 El patrón Observer puede aplicarse para manejar notificaciones de eventos o cambios en el estado del sistema.
 
 Clases o paquetes creados:
-	•	Servicios que gestionan eventos del sistema en el backend, como notificaciones entre usuarios.
-
+-        Servicios que gestionan eventos del sistema en el backend, como notificaciones entre usuarios.
+ 
 Ventajas alcanzadas al aplicar el patrón:
-	•	Permite la notificación automática de cambios a múltiples partes interesadas.
-	•	Mejora la extensibilidad del sistema al soportar nuevas suscripciones.
+-	Permite la notificación automática de cambios a múltiples partes interesadas.
+-	Mejora la extensibilidad del sistema al soportar nuevas suscripciones.
 
 ## Decisiones de diseño
 _En esta sección describiremos las decisiones de diseño que se han tomado a lo largo del desarrollo de la aplicación que vayan más allá de la mera aplicación de patrones de diseño o arquitectónicos._
