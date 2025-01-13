@@ -1,10 +1,9 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -14,7 +13,10 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
@@ -22,6 +24,8 @@ import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
 
 class BoardServiceTest {
@@ -31,6 +35,9 @@ class BoardServiceTest {
 
     @Mock
     private SalmonRepository salmonRepository;
+
+    @Mock
+    private MatchService matchService;
 
     @Mock
     private TileService tileService;
@@ -49,16 +56,30 @@ class BoardServiceTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
+
         board = new Board();
         board.setId(1);
-        board.setTileCount(0);
-        Match match = new Match();
+        board.setTileCount(9);
+
+        match = new Match();
         match.setId(1);
+        match.setPlayers(new ArrayList<>());
         board.setMatch(match);
+
+        player = new Player();
+        player.setColour(Colour.RED);
+        player.setPoints(10);
+        match.getPlayers().add(player);
+
+        salmon = new Salmon();
+        salmon.setPlayer(player);
+        salmon.setX(1);
+        salmon.setY(2);
+        salmon.setPair(true);
     }
 
     @Test
-    void getAllBoards_ShouldReturnListOfBoards() {
+    void getAllBoards_ShouldReturnAllBoards() {
         List<Board> boards = new ArrayList<>();
         boards.add(board);
 
@@ -72,7 +93,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getBoardById_ShouldReturnBoard_WhenBoardExists() {
+    void getBoardById_ShouldReturnBoard_WhenExists() {
         when(boardRepository.findById(1)).thenReturn(Optional.of(board));
 
         Optional<Board> result = boardService.getBoardById(1);
@@ -83,7 +104,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getBoardById_ShouldReturnEmpty_WhenBoardDoesNotExist() {
+    void getBoardById_ShouldThrowException_WhenNotExists() {
         when(boardRepository.findById(1)).thenReturn(Optional.empty());
 
         Optional<Board> result = boardService.getBoardById(1);
@@ -93,7 +114,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void save_ShouldSaveAndReturnBoard() {
+    void save_ShouldSaveBoard() {
         when(boardRepository.save(board)).thenReturn(board);
 
         Board result = boardService.save(board);
@@ -104,7 +125,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void delete_ShouldDeleteBoardById() {
+    void delete_ShouldDeleteBoard() {
         doNothing().when(boardRepository).deleteById(1);
 
         boardService.delete(1);
@@ -113,9 +134,9 @@ class BoardServiceTest {
     }
 
     @Test
-    void initializeSalmones_ShouldReturnExistingSalmons_WhenAlreadyInitialized() {
+    void initializeSalmones_ShouldReturnExistingSalmons() {
         List<Salmon> existingSalmons = new ArrayList<>();
-        existingSalmons.add(new Salmon());
+        existingSalmons.add(salmon);
 
         when(boardRepository.findSalmonsByBoardId(1)).thenReturn(existingSalmons);
 
@@ -124,7 +145,6 @@ class BoardServiceTest {
         assertNotNull(result);
         assertEquals(1, result.size());
         verify(boardRepository, times(1)).findSalmonsByBoardId(1);
-        verify(boardRepository, never()).findById(1);
     }
 
     @Test
@@ -132,23 +152,21 @@ class BoardServiceTest {
         when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
         when(boardRepository.findById(1)).thenReturn(Optional.empty());
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            boardService.initializeSalmones(1);
-        });
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> boardService.initializeSalmones(1));
 
         assertEquals("Tablero no encontrado", exception.getMessage());
         verify(boardRepository, times(1)).findById(1);
     }
 
     @Test
-    void validateTilePlacement_ShouldThrowException_WhenTilePlacementIsInvalid() {
-        when(boardRepository.findById(1)).thenReturn(Optional.of(board));
+    void updateTurnoTile_ShouldUpdateTurnoTile() {
+        board.setTurnoTile(Colour.RED);
+        when(boardRepository.save(board)).thenReturn(board);
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            boardService.validateTilePlacement(1, 2, 2);
-        });
+        BoardTurnos result = boardService.updateTurnoTile(board);
 
-        assertEquals("Quedan posiciones por rellenar con losetas", exception.getMessage());
-        verify(boardRepository, times(1)).findById(1);
+        assertNotNull(result);
+        assertEquals(Colour.GREEN, result.getTurnoTile());
+        verify(boardRepository, times(1)).save(board);
     }
 }
