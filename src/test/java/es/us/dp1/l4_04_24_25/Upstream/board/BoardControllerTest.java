@@ -1,25 +1,32 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import org.mockito.InjectMocks;
-import org.mockito.Mock;
+import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
 import es.us.dp1.l4_04_24_25.Upstream.chat.Message;
-import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
+import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
@@ -27,176 +34,177 @@ import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
-class BoardControllerTest {
 
-    @Mock
+
+
+
+
+
+@WebMvcTest(BoardController.class)
+public class BoardControllerTest {
+
+    @MockBean
     private BoardService boardService;
 
-    @Mock
+    @MockBean
     private MatchService matchService;
 
-    @Mock
+    @MockBean
     private TileService tileService;
 
-    @Mock
+    @MockBean
     private ChatService chatService;
 
-    @Mock
+    @MockBean
     private UserService userService;
 
     @InjectMocks
     private BoardController boardController;
 
+    private MockMvc mockMvc;
+
     @BeforeEach
-    void setUp() {
+    public void setup() {
         MockitoAnnotations.openMocks(this);
+        this.mockMvc = MockMvcBuilders.standaloneSetup(boardController).build();
     }
 
     @Test
-    void testGetAllBoards() {
-        Board board1 = new Board();
-        Board board2 = new Board();
-        when(boardService.getAllBoards()).thenReturn(Arrays.asList(board1, board2));
+    public void testGetAllBoards() throws Exception {
+        List<Board> boards = Arrays.asList(new Board(), new Board());
+        when(boardService.getAllBoards()).thenReturn(boards);
 
-        List<Board> boards = boardController.getAllBoards();
-
-        assertEquals(2, boards.size());
-        verify(boardService, times(1)).getAllBoards();
+        mockMvc.perform(get("/api/v1/board"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(boards.size()));
     }
 
     @Test
-    void testGetBoardById() {
+    public void testGetBoardById() throws Exception {
         Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
 
-        Board foundBoard = boardController.getBoardById(1);
-
-        assertEquals(board, foundBoard);
-        verify(boardService, times(1)).getBoardById(1);
+        mockMvc.perform(get("/api/v1/board/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(board.getId()));
     }
 
     @Test
-    void testGetBoardById_NotFound() {
-        when(boardService.getBoardById(1)).thenReturn(Optional.empty());
+    public void testGetBoardByIdNotFound() throws Exception {
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> boardController.getBoardById(1));
-        verify(boardService, times(1)).getBoardById(1);
+        mockMvc.perform(get("/api/v1/board/1"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
-    void testUpdateBoard() {
+    public void testCreateBoard() throws Exception {
+        Match match = new Match();
+        match.setPlayers(Arrays.asList(new Player(), new Player()));
+        match.setStatus(MatchStatus.PLAYING);
+        when(matchService.getMatchById(anyInt())).thenReturn(Optional.of(match));
+        when(boardService.save(any(Board.class))).thenReturn(new Board());
+
+        mockMvc.perform(post("/api/v1/board/1"))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
+    public void testUpdateBoard() throws Exception {
         Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
         when(boardService.save(any(Board.class))).thenReturn(board);
 
-        ResponseEntity<Void> response = boardController.updateBoard(board, 1);
-
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        verify(boardService, times(1)).getBoardById(1);
-        verify(boardService, times(1)).save(any(Board.class));
+        mockMvc.perform(put("/api/v1/board/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"id\":1}"))
+                .andExpect(status().isNoContent());
     }
 
     @Test
-    void testDeleteBoard() {
+    public void testDeleteBoard() throws Exception {
         Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
-        doNothing().when(boardService).delete(1);
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
 
-        ResponseEntity<Void> response = boardController.deleteBoard(1);
-
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        verify(boardService, times(1)).getBoardById(1);
-        verify(boardService, times(1)).delete(1);
+        mockMvc.perform(delete("/api/v1/board/1"))
+                .andExpect(status().isNoContent());
     }
 
     @Test
-    void testGetBoardByMatchId() {
+    public void testGetBoardByMatchId() throws Exception {
         Board board = new Board();
-        when(boardService.getBoardByMatchId(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardByMatchId(anyInt())).thenReturn(Optional.of(board));
 
-        Board foundBoard = boardController.getBoardByMatchId(1);
-
-        assertEquals(board, foundBoard);
-        verify(boardService, times(1)).getBoardByMatchId(1);
+        mockMvc.perform(get("/api/v1/board/match/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(board.getId()));
     }
 
     @Test
-    void testGetTurnoByBoardId() {
+    public void testGetTurnoByBoardId() throws Exception {
         Board board = new Board();
         board.setTurno(Colour.GREEN);
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
 
-        Colour turno = boardController.getTurnoByBoardId(1);
-
-        assertEquals(Colour.GREEN, turno);
-        verify(boardService, times(1)).getBoardById(1);
+        mockMvc.perform(get("/api/v1/board/1/turno"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value(Colour.GREEN.name()));
     }
 
     @Test
-    void testInitializeSalmones() {
-        Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
-        when(boardService.initializeSalmones(1)).thenReturn(Arrays.asList(new Salmon(), new Salmon()));
+    public void testInitializeSalmones() throws Exception {
+        when(boardService.initializeSalmones(anyInt())).thenReturn(Arrays.asList(new Salmon(), new Salmon()));
 
-        ResponseEntity<?> response = boardController.initializeSalmones(1);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        verify(boardService, times(1)).initializeSalmones(1);
+        mockMvc.perform(post("/api/v1/board/1/initializeSalmones"))
+                .andExpect(status().isOk());
     }
 
     @Test
-    void testGetTileCountByBoardId() {
+    public void testGetTileCountByBoardId() throws Exception {
         Board board = new Board();
         board.setTileCount(10);
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
 
-        int tileCount = boardController.getTileCountByBoardId(1);
-
-        assertEquals(10, tileCount);
-        verify(boardService, times(1)).getBoardById(1);
+        mockMvc.perform(get("/api/v1/board/1/tileCount"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").value(10));
     }
 
     @Test
-    void testNextTurn() {
+    public void testNextTurn() throws Exception {
         Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
-        when(boardService.updateTurno(board)).thenReturn(new BoardTurnos());
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
+        when(boardService.updateTurno(any(Board.class))).thenReturn(new BoardTurnos());
 
-        ResponseEntity<BoardTurnos> response = boardController.nextTurn(1);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        verify(boardService, times(1)).getBoardById(1);
-        verify(boardService, times(1)).updateTurno(board);
+        mockMvc.perform(put("/api/v1/board/1/nextTurn"))
+                .andExpect(status().isOk());
     }
 
     @Test
-    void testGetTurnoTileByBoardId() {
+    public void testGetTurnoTileByBoardId() throws Exception {
         Board board = new Board();
-        board.setTurnoTile(Colour.RED);
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        board.setTurnoTile(Colour.GREEN);
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
 
-        Colour turnoTile = boardController.getTurnoTileByBoardId(1);
-
-        assertEquals(Colour.RED, turnoTile);
-        verify(boardService, times(1)).getBoardById(1);
+        mockMvc.perform(get("/api/v1/board/1/turnoTile"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value(Colour.GREEN.name()));
     }
 
     @Test
-    void testGetWinner() {
+    public void testGetWinner() throws Exception {
         Board board = new Board();
         User user = new User();
         board.setWinner(user);
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
 
-        ResponseEntity<User> response = boardController.getWinner(1);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(user, response.getBody());
-        verify(boardService, times(1)).getBoardById(1);
+        mockMvc.perform(get("/api/v1/board/1/winner"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(user.getId()));
     }
 
     @Test
-    void testSendMessageToChat() {
+    public void testSendMessageToChat() throws Exception {
         Board board = new Board();
         Player player = new Player();
         User user = new User();
@@ -204,37 +212,32 @@ class BoardControllerTest {
         player.setUser(user);
         board.setMatch(new Match());
         board.getMatch().setPlayers(Arrays.asList(player));
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
         when(userService.findCurrentUser()).thenReturn(user);
-        when(chatService.saveMessage(any(Board.class), any(Player.class), anyString())).thenReturn(new Message());
+        when(chatService.saveMessage(any(Board.class), any(Player.class), any(String.class))).thenReturn(new Message());
 
-        ResponseEntity<?> response = boardController.sendMessageToChat(1, "Hello");
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        verify(chatService, times(1)).saveMessage(any(Board.class), any(Player.class), anyString());
+        mockMvc.perform(post("/api/v1/board/1/sendChat")
+                .param("message", "Hello"))
+                .andExpect(status().isOk());
     }
 
     @Test
-    void testGetChatMessages() {
+    public void testGetChatMessages() throws Exception {
         Board board = new Board();
-        when(boardService.getBoardById(1)).thenReturn(Optional.of(board));
-        when(chatService.getMessagesByBoard(board)).thenReturn(Arrays.asList(new Message(), new Message()));
+        when(boardService.getBoardById(anyInt())).thenReturn(Optional.of(board));
+        when(chatService.getMessagesByBoard(any(Board.class))).thenReturn(Arrays.asList(new Message(), new Message()));
 
-        ResponseEntity<List<Message>> response = boardController.getChatMessages(1);
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(2, response.getBody().size());
-        verify(chatService, times(1)).getMessagesByBoard(board);
+        mockMvc.perform(get("/api/v1/board/1/chat"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
     }
 
     @Test
-    void testGetFriendsBoards() {
+    public void testGetFriendsBoards() throws Exception {
         when(boardService.getFriendsBoards()).thenReturn(Arrays.asList(new Board(), new Board()));
 
-        ResponseEntity<List<Board>> response = boardController.getFriendsBoards();
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(2, response.getBody().size());
-        verify(boardService, times(1)).getFriendsBoards();
+        mockMvc.perform(get("/api/v1/board/friendsBoard"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
     }
 }
