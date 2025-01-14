@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.Tile;
+package es.us.dp1.l4_04_24_25.Upstream.tile;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -24,9 +24,6 @@ import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileController;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStack;
 import es.us.dp1.l4_04_24_25.Upstream.tileStack.TileStackService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;

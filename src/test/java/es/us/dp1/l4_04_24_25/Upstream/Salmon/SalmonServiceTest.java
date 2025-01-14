@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.Salmon;
+package es.us.dp1.l4_04_24_25.Upstream.salmon;
 
 import java.util.ArrayList;
 import java.util.List;

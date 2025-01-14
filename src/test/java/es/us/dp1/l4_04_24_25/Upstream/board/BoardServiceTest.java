@@ -399,4 +399,88 @@ class BoardServiceTest {
         verify(tileService, times(1)).save(tile);
         verify(salmonRepository, times(1)).delete(salmon);
     }
+
+    @Test
+    void getFriendsBoards() {
+        // Arrange
+        User currentUser = new User();
+        currentUser.setId(1);
+        
+        List<Board> mockBoards = new ArrayList<>();
+        Board board1 = new Board();
+        board1.setId(101);
+        
+
+        Board board2 = new Board();
+        board2.setId(102);
+        
+
+        mockBoards.add(board1);
+        mockBoards.add(board2);
+
+        // Mocking dependencies
+        Mockito.when(userService.findCurrentUser()).thenReturn(currentUser);
+        Mockito.when(boardRepository.findBoardsByUserFriends(currentUser)).thenReturn(mockBoards);
+
+        // Act
+        List<Board> result = boardService.getFriendsBoards();
+
+        // Assert
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(2, result.size());
+      
+
+        Mockito.verify(userService).findCurrentUser();
+        Mockito.verify(boardRepository).findBoardsByUserFriends(currentUser);
+    }
+
+    @Test
+    void validateTilePlacement_WhenBoardDoesNotExist() {
+        // Arrange
+        Integer boardId = 1;
+        Mockito.when(boardRepository.findById(boardId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        ResourceNotFoundException exception = Assertions.assertThrows(
+            ResourceNotFoundException.class,
+            () -> boardService.validateTilePlacement(boardId, 3, 1)
+        );
+
+        Mockito.verify(boardRepository).findById(boardId);
+    }
+
+    @Test
+    void validateTilePlacement_WhenXDoesNotMatchSetIndex() {
+        // Arrange
+        Integer boardId = 1;
+        Board board = new Board();
+        board.setId(boardId);
+        board.setTileCount(6);
+
+        Mockito.when(boardRepository.findById(boardId)).thenReturn(Optional.of(board));
+
+        // Act & Assert
+        IllegalArgumentException exception = Assertions.assertThrows(
+            IllegalArgumentException.class,
+            () -> boardService.validateTilePlacement(boardId, 2, 1) // x != setIndex
+        );
+
+        Assertions.assertEquals("Quedan posiciones por rellenar con losetas", exception.getMessage());
+        Mockito.verify(boardRepository).findById(boardId);
+    }
+
+    @Test
+    void validateTilePlacement() {
+        // Arrange
+        Integer boardId = 1;
+        Board board = new Board();
+        board.setId(boardId);
+        board.setTileCount(6);
+
+        Mockito.when(boardRepository.findById(boardId)).thenReturn(Optional.of(board));
+
+        // Act & Assert
+        Assertions.assertDoesNotThrow(() -> boardService.validateTilePlacement(boardId, 4, 1)); // x == setIndex
+        Mockito.verify(boardRepository).findById(boardId);
+    }
 }

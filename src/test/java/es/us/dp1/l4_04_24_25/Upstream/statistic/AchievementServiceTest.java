@@ -227,4 +227,84 @@ class AchievementServiceTest {
         assertEquals(expected, actual, "The description should remain unchanged.");
     }
 
+    @Test
+    void testAchivementsProgress_WithAchievements() {
+        // Arrange
+        Achievement achievement1 = new Achievement();
+        achievement1.setName("Achievement 1");
+        achievement1.setDescription("");
+        achievement1.setMetric(Metric.GAMES_PLAYED);
+        Achievement achievement2 = new Achievement();
+        achievement2.setName("Achievement 2");
+        achievement2.setDescription("");
+        achievement2.setMetric(Metric.VICTORIES);
+
+        User currentUser = new User();
+        Statistics statistics = new Statistics();
+        statistics.setUser(currentUser);
+
+        when(achievementRepository.findAll()).thenReturn(List.of(achievement1, achievement2));
+        when(userService.findCurrentUser()).thenReturn(currentUser);
+        when(statisticsRepository.findByUser(currentUser)).thenReturn(statistics);
+
+        // Act
+        List<AchievementStatus> result = achievementService.achivementsProgress();
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        verify(achievementRepository, times(1)).findAll();
+        verify(userService, times(2)).findCurrentUser();
+    }
+
+    @Test
+    void testAchivementsProgress_NoAchievements() {
+        // Arrange
+        User currentUser = new User();
+        Statistics statistics = new Statistics();
+        statistics.setUser(currentUser);
+
+        when(achievementRepository.findAll()).thenReturn(List.of());
+        when(userService.findCurrentUser()).thenReturn(currentUser);
+        when(statisticsRepository.findByUser(currentUser)).thenReturn(statistics);
+
+        // Act
+        List<AchievementStatus> result = achievementService.achivementsProgress();
+
+        // Assert
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+        verify(achievementRepository, times(1)).findAll();
+        verify(userService, times(2)).findCurrentUser();
+    }
+
+    @Test
+    void testAchivementsProgress_NoStatistics() {
+        // Arrange
+        Achievement achievement1 = new Achievement();
+        achievement1.setName("Achievement 1");
+        achievement1.setDescription("");
+        achievement1.setMetric(Metric.GAMES_PLAYED);
+        Achievement achievement2 = new Achievement();
+        achievement2.setName("Achievement 2");
+        achievement2.setDescription("");
+        achievement2.setMetric(Metric.VICTORIES);
+
+        User currentUser = new User();
+
+        when(achievementRepository.findAll()).thenReturn(List.of(achievement1, achievement2));
+        when(userService.findCurrentUser()).thenReturn(currentUser);
+        when(statisticsRepository.findByUser(currentUser)).thenReturn(null);
+
+        // Act
+        List<AchievementStatus> result = achievementService.achivementsProgress();
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        verify(achievementRepository, times(1)).findAll();
+        verify(userService, times(1)).findCurrentUser();
+        verify(statisticsRepository, times(1)).findByUser(currentUser);
+    }
+
 }
