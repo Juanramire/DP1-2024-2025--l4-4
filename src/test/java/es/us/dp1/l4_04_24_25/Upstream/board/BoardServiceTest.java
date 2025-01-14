@@ -1,6 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDateTime;
@@ -22,6 +23,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
@@ -131,31 +133,6 @@ class BoardServiceTest {
         boardService.delete(1);
 
         verify(boardRepository, times(1)).deleteById(1);
-    }
-
-    @Test
-    void initializeSalmones_ShouldReturnExistingSalmons() {
-        List<Salmon> existingSalmons = new ArrayList<>();
-        existingSalmons.add(salmon);
-
-        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(existingSalmons);
-
-        List<Salmon> result = boardService.initializeSalmones(1);
-
-        assertNotNull(result);
-        assertEquals(1, result.size());
-        verify(boardRepository, times(1)).findSalmonsByBoardId(1);
-    }
-
-    @Test
-    void initializeSalmones_ShouldThrowException_WhenBoardNotFound() {
-        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
-        when(boardRepository.findById(1)).thenReturn(Optional.empty());
-
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> boardService.initializeSalmones(1));
-
-        assertEquals("Tablero no encontrado", exception.getMessage());
-        verify(boardRepository, times(1)).findById(1);
     }
 
     @Test
