@@ -99,17 +99,6 @@ public class AchievementControllerTest {
         verify(achievementService).saveAchievement(existingAchievement);
     }
 
-   /*  @Test
-    public void testModifyAchievementBadRequest() {
-        Achievement newAchievement = new Achievement();
-        BindingResult br = mock(BindingResult.class);
-        when(br.hasErrors()).thenReturn(true);
-
-        assertThrows(BadRequestException.class, () -> {
-            achievementController.modifyAchievement(newAchievement, br, 1);
-        });
-    } */
-
     @Test
     public void testDeleteAchievement() {
         Achievement achievement = new Achievement();
