@@ -20,6 +20,7 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -30,8 +31,11 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
 import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
@@ -145,7 +149,40 @@ class BoardServiceTest {
     }
 
     @Test
-    void initializeSalmones() {
+    void updateTurnoTile_ShouldUpdateTurnoTile() {
+        board.setTurnoTile(Colour.RED);
+        when(boardRepository.save(board)).thenReturn(board);
+
+        BoardTurnos result = boardService.updateTurnoTile(board);
+
+        assertNotNull(result);
+        assertEquals(Colour.GREEN, result.getTurnoTile());
+        verify(boardRepository, times(1)).save(board);
+    }
+
+    @Test
+    void getBoardByMatchId_ShouldReturnBoard_WhenExists() {
+        when(boardRepository.findBoardByMatchId(1)).thenReturn(Optional.of(board));
+
+        Optional<Board> result = boardService.getBoardByMatchId(1);
+
+        assertTrue(result.isPresent());
+        assertEquals(1, result.get().getId());
+        verify(boardRepository, times(1)).findBoardByMatchId(1);
+    }
+
+    @Test
+    void getBoardByMatchId_ShouldReturnEmpty_WhenNotExists() {
+        when(boardRepository.findBoardByMatchId(1)).thenReturn(Optional.empty());
+
+        Optional<Board> result = boardService.getBoardByMatchId(1);
+
+        assertFalse(result.isPresent());
+        verify(boardRepository, times(1)).findBoardByMatchId(1);
+    }
+
+    @Test
+    void initializeSalmones_ShouldReturnExistingSalmons_WhenSalmonsExist() {
         List<Salmon> existingSalmons = new ArrayList<>();
         existingSalmons.add(salmon);
 
@@ -159,7 +196,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void initializeSalmones_WhenBoardNotFound() {
+    void initializeSalmones_ShouldThrowException_WhenBoardNotFound() {
         when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
         when(boardRepository.findById(1)).thenReturn(Optional.empty());
 
@@ -170,14 +207,196 @@ class BoardServiceTest {
     }
 
     @Test
-    void updateTurnoTile_ShouldUpdateTurnoTile() {
-        board.setTurnoTile(Colour.RED);
-        when(boardRepository.save(board)).thenReturn(board);
+    void initializeSalmones_ShouldThrowException_WhenMatchNotAssociated() {
+        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
+        when(boardRepository.findById(1)).thenReturn(Optional.of(board));
 
-        BoardTurnos result = boardService.updateTurnoTile(board);
+        board.setMatch(null);
+
+        Exception exception = assertThrows(IllegalStateException.class, () -> boardService.initializeSalmones(1));
+
+        assertEquals("El tablero no tiene una partida asociada.", exception.getMessage());
+        verify(boardRepository, times(1)).findById(1);
+    }
+
+    @Test
+    void initializeSalmones_ShouldThrowException_WhenNoPlayersInMatch() {
+        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
+        when(boardRepository.findById(1)).thenReturn(Optional.of(board));
+        when(matchService.findPlayersByMatchId(1)).thenReturn(new ArrayList<>());
+
+        Exception exception = assertThrows(IllegalStateException.class, () -> boardService.initializeSalmones(1));
+
+        assertEquals("No hay jugadores en la partida.", exception.getMessage());
+        verify(boardRepository, times(1)).findById(1);
+        verify(matchService, times(1)).findPlayersByMatchId(1);
+    }
+
+    @Test
+    void initializeSalmones_ShouldCreateAndReturnSalmons_WhenNoExistingSalmons() {
+        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
+        when(boardRepository.findById(1)).thenReturn(Optional.of(board));
+        when(matchService.findPlayersByMatchId(1)).thenReturn(List.of(player));
+        when(salmonRepository.save(any(Salmon.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        List<Salmon> result = boardService.initializeSalmones(1);
 
         assertNotNull(result);
-        assertEquals(Colour.GREEN, result.getTurnoTile());
-        verify(boardRepository, times(1)).save(board);
+        assertFalse(result.isEmpty());
+        verify(boardRepository, times(1)).findSalmonsByBoardId(1);
+        verify(boardRepository, times(1)).findById(1);
+        verify(matchService, times(1)).findPlayersByMatchId(1);
+        verify(salmonRepository, times(result.size())).save(any(Salmon.class));
+    }
+
+    @Test
+    void createSalmon_ShouldCreateSalmonsForAllPlayers() {
+        List<Player> players = List.of(player);
+        when(salmonRepository.save(any(Salmon.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        List<Salmon> result = boardService.createSalmon(board, players);
+
+        assertNotNull(result);
+        assertEquals(4, result.size());
+        verify(salmonRepository, times(4)).save(any(Salmon.class));
+    }
+
+    @Test
+    void createSalmon_ShouldSetCorrectAttributesForSalmons() {
+        List<Player> players = List.of(player);
+        when(salmonRepository.save(any(Salmon.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        List<Salmon> result = boardService.createSalmon(board, players);
+
+        for (Salmon salmon : result) {
+            assertEquals(player, salmon.getPlayer());
+            assertTrue(salmon.isPair());
+            assertEquals(SalmonState.LIVE, salmon.getState());
+            assertEquals(board, salmon.getBoard());
+            assertEquals("/ficharoja.png", salmon.getImage());
+        }
+    }
+
+    @Test
+    void createSalmon_ShouldCreateSalmonsForMultiplePlayers() {
+        Player player2 = new Player();
+        player2.setColour(Colour.GREEN);
+        List<Player> players = List.of(player, player2);
+        when(salmonRepository.save(any(Salmon.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        List<Salmon> result = boardService.createSalmon(board, players);
+
+        assertNotNull(result);
+        assertEquals(8, result.size()); // 4 initial positions * 2 players
+        verify(salmonRepository, times(8)).save(any(Salmon.class));
+    }
+
+    @Test
+    void createSalmon_ShouldSetCorrectImagesBasedOnPlayerColour() {
+        Player player2 = new Player();
+        player2.setColour(Colour.GREEN);
+        List<Player> players = List.of(player, player2);
+        when(salmonRepository.save(any(Salmon.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        List<Salmon> result = boardService.createSalmon(board, players);
+
+        for (Salmon salmon : result) {
+            if (salmon.getPlayer().getColour() == Colour.RED) {
+                assertEquals("/ficharoja.png", salmon.getImage());
+            } else if (salmon.getPlayer().getColour() == Colour.GREEN) {
+                assertEquals("/fichaverde.png", salmon.getImage());
+            } else if (salmon.getPlayer().getColour() == Colour.PURPLE) {
+                assertEquals("/fichamorada.png", salmon.getImage());
+            } else if (salmon.getPlayer().getColour() == Colour.YELLOW) {
+                assertEquals("/fichaamarilla.png", salmon.getImage());
+            } else {
+                assertEquals("/fichaorange.png", salmon.getImage());
+            }
+        }
+    }
+
+    @Test
+    void heronRule_ShouldInvokeHeronRule1_WhenSalmonFound() {
+        board.setTurno(Colour.RED);
+
+        Tile tile = new Tile();
+        tile.setX(1);
+        tile.setY(2);
+        tile.setBoard(board);
+        tile.setType(TileType.HERON);
+
+        player.setMovement(5);
+        salmon.setPlayer(player);
+        salmon.setX(1);
+        salmon.setY(2);
+        List<Salmon> salmons = List.of(salmon);
+
+        when(salmonRepository.findSalmonByBoard(board)).thenReturn(salmons);
+        when(tileService.getTileByCoordenadas(1, 2, board.getId())).thenReturn(tile);
+
+        boardService.heronRule(board);
+
+        verify(salmonRepository, times(1)).findSalmonByBoard(board);
+        verify(tileService, times(1)).getTileByCoordenadas(1, 2, board.getId());
+    }
+
+    @Test
+    void heronRule_ShouldNotInvokeHeronRule1_WhenTileNotHeron() {
+        board.setTurno(Colour.RED);
+        player.setMovement(5);
+        salmon.setPlayer(player);
+        salmon.setX(1);
+        salmon.setY(2);
+
+        Tile tile = new Tile();
+        tile.setX(1);
+        tile.setY(2);
+        tile.setBoard(board);
+        tile.setType(TileType.WATER);
+
+        List<Salmon> salmons = List.of(salmon);
+
+        when(salmonRepository.findSalmonByBoard(board)).thenReturn(salmons);
+        when(tileService.getTileByCoordenadas(1, 2, board.getId())).thenReturn(tile);
+
+        boardService.heronRule(board);
+
+        verify(salmonRepository, times(1)).findSalmonByBoard(board);
+        verify(tileService, times(1)).getTileByCoordenadas(1, 2, board.getId());
+    }
+
+    @Test
+    void heronRule1_ShouldSetPairToFalseAndUpdateImage_WhenSalmonIsPair() {
+        salmon.setPair(true);
+        salmon.setPlayer(player);
+        player.setColour(Colour.RED);
+
+        boardService.heronRule1(salmon);
+
+        assertFalse(salmon.isPair());
+        assertEquals("/ficharoja_unico.png", salmon.getImage());
+        verify(salmonRepository, times(1)).save(salmon);
+    }
+
+
+    @Test
+    void heronRule1_ShouldIncreaseTileCapacityAndDeleteSalmon_WhenSalmonIsNotPair() {
+        salmon.setPair(false);
+        salmon.setBoard(board);
+        salmon.setPlayer(player);
+        
+        Tile tile = new Tile();
+        tile.setX(1);
+        tile.setY(2);
+        tile.setBoard(board);
+        tile.setCapacity(1);
+
+        when(tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId())).thenReturn(tile);
+
+        boardService.heronRule1(salmon);
+
+        assertEquals(2, tile.getCapacity());
+        verify(tileService, times(1)).save(tile);
+        verify(salmonRepository, times(1)).delete(salmon);
     }
 }
