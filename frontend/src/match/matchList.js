@@ -39,7 +39,7 @@ export default function MatchList() {
         <td className="text-center">{match.code ? "PRIVATE" : "PUBLIC"}</td>
         <td className="text-center">{match.start ? match.start : "WAITING"}</td>
         <td className="text-center">{match.finish ? match.finish : "---"}</td>
-        <td className="text-center">{`${currentPlayersCount}/${match.numberOfPlayers}`}</td> {/* Nueva columna */}
+        <td className="text-center">{`${currentPlayersCount}/${match.numberOfPlayers}`}</td> 
         <td className="text-center">
           <ButtonGroup>
             <>
@@ -131,7 +131,7 @@ export default function MatchList() {
                 <th width="15%" className="text-center">Type</th>
                 <th width="15%" className="text-center">Start</th>
                 <th width="15%" className="text-center">End</th>
-                <th width="15%" className="text-center">Players</th> {/* Nueva cabecera */}
+                <th width="15%" className="text-center">Players</th> 
                 <th width="30%" className="text-center">Actions</th>
               </tr>
             </thead>

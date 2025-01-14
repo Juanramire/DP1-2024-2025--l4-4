@@ -14,11 +14,9 @@
   outline: none;
 }
 
-/*Creo las propiedades del botón de la pantalla de inicio para que pueda poner uno al lado del otro*/
-
 .auth-button-intro {
   display: flex;
-  gap: 50px; /* Espacio entre botones */
+  gap: 50px; 
 }
 
 .auth-button:hover {

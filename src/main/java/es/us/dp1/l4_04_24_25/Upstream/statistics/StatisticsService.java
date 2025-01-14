@@ -29,7 +29,6 @@ public class StatisticsService {
 
     @Transactional(readOnly = true)
     public Statistics getStatisticsByName(String name){
-        //Porque tengo que castearlo con Statistics?
         return (Statistics) statisticsRepository.findByName(name);
     }
 
