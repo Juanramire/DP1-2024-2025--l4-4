@@ -66,6 +66,17 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | HU-09: Crear partida | [UTB-17:testGetMatchByName](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se puede buscar una partida creada por su nombre. | Implementada | Unitaria en backend |
 | HU-14: Visualización del botón play | [UTB-18:testGetMatchStatus](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se puede obtener el estado de la partida (activa o no). | Implementada | Unitaria en backend |
 | HU-14: Visualización del botón play | [UTB-19:testGetMatchStatus_NoBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que el estado de la partida es inactivo si no tiene un tablero asociado. | Implementada | Unitaria en backend |
+| HU-10: Ver la lista de tableros disponibles | [UTB-20:testGetAllBoards](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtienen todos los tableros disponibles. | Implementada | Unitaria en backend |
+| HU-26: Visualización de las fichas en el tablero | [UTB-21:testGetBoardById](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtiene correctamente un tablero por su ID. | Implementada | Unitaria en backend |
+| HU-26: Visualización de las fichas en el tablero | [UTB-22:testGetBoardByIdNotFound](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que no se encuentra un tablero si su ID no existe. | Implementada | Unitaria en backend |
+| HU-26: Crear tableros | [UTB-23:testCreateBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se puede crear un tablero asociado a una partida. | Implementada | Unitaria en backend |
+| HU-26: Actualizar tablero | [UTB-24:testUpdateBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se puede actualizar un tablero correctamente. | Implementada | Unitaria en backend |
+| HU-26: Borrar tableros | [UTB-25:testDeleteBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se puede borrar un tablero por su ID. | Implementada | Unitaria en backend |
+| HU-29: Colocar loseta | [UTB-26:testGetTileCountByBoardId](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtenga el conteo de losetas en un tablero. | Implementada | Unitaria en backend |
+| HU-11: Mover ficha | [UTB-27:testInitializeSalmones](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que los salmones se inicialicen correctamente en el tablero. | Implementada | Unitaria en backend |
+| HU-13: Invitar amigos a mi partida | [UTB-28:testGetFriendsBoards](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtengan los tableros de amigos. | Implementada | Unitaria en backend |
+| HU-32: Abrir chat | [UTB-29:testSendMessageToChat](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se pueda enviar un mensaje al chat del tablero. | Implementada | Unitaria en backend |
+| HU-32: Abrir chat | [UTB-30:testGetChatMessages](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtengan los mensajes del chat de un tablero. | Implementada | Unitaria en backend |
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
