@@ -77,6 +77,13 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | HU-13: Invitar amigos a mi partida | [UTB-28:testGetFriendsBoards](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtengan los tableros de amigos. | Implementada | Unitaria en backend |
 | HU-32: Abrir chat | [UTB-29:testSendMessageToChat](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se pueda enviar un mensaje al chat del tablero. | Implementada | Unitaria en backend |
 | HU-32: Abrir chat | [UTB-30:testGetChatMessages](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtengan los mensajes del chat de un tablero. | Implementada | Unitaria en backend |
+| HU-10: Ver la lista de tableros disponibles | [UTB-27:getAllBoards](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtienen todos los tableros disponibles. | Implementada | Unitaria en backend |
+| HU-26: Visualización de las fichas en el tablero | [UTB-28:getBoardById_WhenExists](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se obtiene un tablero existente por su ID. | Implementada | Unitaria en backend |
+| HU-26: Visualización de las fichas en el tablero | [UTB-29:getBoardById_WhenNotExists](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que no se encuentra un tablero si su ID no existe. | Implementada | Unitaria en backend |
+| HU-26: Crear tableros | [UTB-30:saveBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se puede guardar un nuevo tablero. | Implementada | Unitaria en backend |
+| HU-26: Borrar tableros | [UTB-31:deleteBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se puede eliminar un tablero por su ID. | Implementada | Unitaria en backend |
+| HU-26: Actualizar turno de loseta | [UTB-32:updateTurnoTile_ShouldUpdateTurnoTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se actualiza correctamente el turno de la loseta. | Implementada | Unitaria en backend |
+| HU-29: Validar colocación de loseta | [UTB-33:validateTilePlacement](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\board\BoardServiceTest.java) | Verifica que se valida correctamente la colocación de las losetas en el tablero. | Implementada | Unitaria en backend |
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
