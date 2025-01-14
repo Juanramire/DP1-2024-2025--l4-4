@@ -69,17 +69,23 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
-| Prueba                            | HU-17 | HU-18 | HU-19 | HU-07 | HU-11 | HU-23 | HU-26 |
-|-----------------------------------|-------|-------|-------|-------|-------|-------|-------|
-| UTB-1:testGetAchievement          |   X   |-------|-------|-------|-------|-------|-------|
-| UTB-2:testGetById_Success         |   X   |-------|-------|-------|-------|-------|-------|
-| UTB-3:testSaveAchievement_Valid   |-------|   X   |-------|-------|-------|-------|-------|
-| UTB-4:testDeleteAchievementById   |-------|-------|   X   |-------|-------|-------|-------|
-| UTB-5:serviceCreated              |-------|-------|-------|   X   |-------|-------|-------|
-| UTB-6:testSwimValidMove           |-------|-------|-------|-------|   X   |-------|-------|
-| UTB-7:testJumpValidMove           |-------|-------|-------|-------|   X   |-------|-------|
-| UTB-8:testMoveSalmonToTile        |-------|-------|-------|-------|-------|   X   |-------|  
-| UTB-9:testSaveTile                |-------|-------|-------|-------|-------|-------|   X   |
+| Prueba                                     | HU-01 | HU-02 | HU-03 | HU-04 | HU-05 | HU-06 | HU-07 | HU-08 | HU-09 | HU-10 | HU-11 | HU-12 | HU-13 | HU-14 | HU-15 | HU-16 | HU-17 | HU-18 | HU-19 | HU-20 | HU-21 | HU-22 | HU-23 | HU-24 | HU-25 | HU-26 | HU-27 | HU-28 | HU-29 | HU-30 |
+|--------------------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| UTB-:testGetAllBoard                       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |       |
+| UTB-:testGetBoardById                      |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |       |
+| UTB-:testGetBoardByIdNotFound              |       |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |
+| UTB-:testCreateBoard                       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |       |
+| UTB-:testUpdateBoard                       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |
+| UTB-:testDeleteBoard                       |       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |
+| UTB-:testGetBoardByMatchId                 |       |       |       |       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |
+| UTB-:testInitializeSalmones                |       |       |       |       |       |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |
+| UTB-:testGetWinner                         |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |
+| UTB-:testSendMessageToChat                 |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |
+| UTB-:testGetChatMessages                   |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |
+| UTB-:testGetFriendsBoards                  |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |       |       |       |       |       |       |       |   X   |       |       |       |
+| UTB-:validateTilePlacement_WhenBoardDoesNotExist |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |       |
+| UTB-:validateTilePlacement_WhenXDoesNotMatchSetIndex |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |       |
+| UTB-:validateTilePlacement                 |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |       |   X   |
 
 
 
