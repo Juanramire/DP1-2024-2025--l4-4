@@ -1,35 +1,41 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
-
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
-import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
-import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
-import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
+@ExtendWith(MockitoExtension.class)
 class BoardServiceTest {
 
     @Mock
@@ -47,6 +53,9 @@ class BoardServiceTest {
     @Mock
     private StatisticsService statisticsService;
 
+    @Mock
+    private UserService userService;
+    
     @InjectMocks
     private BoardService boardService;
 
@@ -81,7 +90,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getAllBoards_ShouldReturnAllBoards() {
+    void getAllBoards() {
         List<Board> boards = new ArrayList<>();
         boards.add(board);
 
@@ -95,7 +104,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getBoardById_ShouldReturnBoard_WhenExists() {
+    void getBoardById_WhenExists() {
         when(boardRepository.findById(1)).thenReturn(Optional.of(board));
 
         Optional<Board> result = boardService.getBoardById(1);
@@ -106,7 +115,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getBoardById_ShouldThrowException_WhenNotExists() {
+    void getBoardById_WhenNotExists() {
         when(boardRepository.findById(1)).thenReturn(Optional.empty());
 
         Optional<Board> result = boardService.getBoardById(1);
@@ -116,7 +125,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void save_ShouldSaveBoard() {
+    void saveBoard() {
         when(boardRepository.save(board)).thenReturn(board);
 
         Board result = boardService.save(board);
@@ -127,12 +136,37 @@ class BoardServiceTest {
     }
 
     @Test
-    void delete_ShouldDeleteBoard() {
+    void deleteBoard() {
         doNothing().when(boardRepository).deleteById(1);
 
         boardService.delete(1);
 
         verify(boardRepository, times(1)).deleteById(1);
+    }
+
+    @Test
+    void initializeSalmones() {
+        List<Salmon> existingSalmons = new ArrayList<>();
+        existingSalmons.add(salmon);
+
+        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(existingSalmons);
+
+        List<Salmon> result = boardService.initializeSalmones(1);
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        verify(boardRepository, times(1)).findSalmonsByBoardId(1);
+    }
+
+    @Test
+    void initializeSalmones_WhenBoardNotFound() {
+        when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
+        when(boardRepository.findById(1)).thenReturn(Optional.empty());
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> boardService.initializeSalmones(1));
+
+        assertEquals("Tablero no encontrado", exception.getMessage());
+        verify(boardRepository, times(1)).findById(1);
     }
 
     @Test
