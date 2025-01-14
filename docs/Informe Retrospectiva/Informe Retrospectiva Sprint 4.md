@@ -7,17 +7,15 @@ Fecha: 15 de Enero, 2025.
 Equipo: L4-4, (Juan Ramírez, Jesús Villalba, Mario Rivas, Ángel Ferrer, Álvaro Baladrón).
 
 El objetivo principal de este Sprint 4 ha sido poner a punto nuestro juego, solucionando todos los errores y bugs que teníamos, además de terminar 
-la implementación de la partida. Aparte de esto, hemos mejorado la interfaz del juego considerablemente, realizado las pruebas unitarias de cada clase
-
-
-
-ampliar los documentos requeridos hasta llegar a un porcentaje acorde con el sprint 3. Además se han añadidos pruebas unitarias para completar casi la totalidad del proyecto. Tmbién se ha hecho un gran avance con respecto a las historias de usuario implementadas en el repositorio, pudiéndose apreciar el groso del juego, a la espera de algunos detalles. 
+la implementación de la partida y añadir las estadísticas, logros y el módulo de amigos. Aparte de esto, hemos mejorado la interfaz del juego considerablemente, realizado las pruebas unitarias de cada clase y cambiado la documentación, añadiendo más decisiones de diseño, el diagrama de capas, los patrones de diseño y las matrices de trazabilidad, y también hemos modificado las historias de usuario, las reglas de negocio y el diagrama conceptual y de diseño. Para terminar la realización del trabajo, hemos llevado a cabo el vídeo de nuestro trabajo, mostrando cómo se juega una partida y los distintos módulos que hemos implementado.
 
 ## Participantes:
 
-En este tercer sprint se han mantenido tanto los participantes como su media de trabajo.
+En este cuarto sprint se han mantenido tanto los participantes como su media de trabajo.
 
 ## Aspectos positivos:
+
+Se han alcanzado todos los objetivos de este cuarto sprint, logrando con mucho esfuerzo y sacrificio que el juego funcione perfectamente
 
 Se alcanzaron los objetivos previstos asociados al tercer Sprint, además de logar un código sencillo y comprensible para futuros sprints. Por otro lado el buen realizamiento del sprint anterior nos ha facilitado la implementación de las clases backend (Diagrama de Diseño), dándonos una guía general de como proceder con su creación, contando con las historias de usuario que previamente habíamos descrito para implementarlas en este sprint.
 
