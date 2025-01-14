@@ -15,9 +15,7 @@ En este cuarto sprint ha habido diferencias en el trabajo realizado por los dist
 
 ## Aspectos positivos:
 
-Se han alcanzado todos los objetivos de este cuarto sprint, logrando con mucho esfuerzo y sacrificio que el juego funcione perfectamente
-
-Se alcanzaron los objetivos previstos asociados al tercer Sprint, además de logar un código sencillo y comprensible para futuros sprints. Por otro lado el buen realizamiento del sprint anterior nos ha facilitado la implementación de las clases backend (Diagrama de Diseño), dándonos una guía general de como proceder con su creación, contando con las historias de usuario que previamente habíamos descrito para implementarlas en este sprint.
+Se han alcanzado todos los objetivos de este cuarto sprint, logrando con mucho esfuerzo y sacrificio que el juego funcione perfectamente. El equipo ha mostrado una comunicación clara y organizada, facilitando el intercambio de ideas y la resolución de problemas. Además, la integración de tecnologías como Git para el control de versiones y herramientas de testing, y Live Share, una extensión de Visual Studio que nos ha permitido jugar desde distintos ordenadores en una misma partida a distintos integrantes del grupo usada en la grabación del vídeo, nos han servido de gran ayuda para garantizar la calidad de nuestro proyecto. También hemos llevado a cabo una documentación muy detallada de nuestro proyecto y hemos demostrado una gran adaptabilidad y aprendizaje en los distintos ámbitos del trabajo concluyendo así que el resultado final es un gran proyecto que ofrece una solución eficiente y bien diseñada a los requerimientos iniciales.
 
 ## Aspectos negativos:
 
