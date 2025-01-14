@@ -10,7 +10,9 @@ import { useNavigate } from "react-router-dom";
 const jwt = tokenService.getLocalAccessToken();
 
 export default function AchievementEdit() {
+  
   const id = getIdFromUrl(2);
+
   const emptyAchievement = {
     id: id === "new" ? null : id,
     name: "",

@@ -50,9 +50,9 @@ public class FriendService {
             User user = userOpt.get();
             User friend = friendOpt.get();
 
-            user.addFriend(friend); // Relación recíproca
+            user.addFriend(friend); 
             userRepository.save(user);
-            userRepository.save(friend); // Guarda ambos en la base de datos
+            userRepository.save(friend); 
         } else {
             throw new IllegalArgumentException("Usuario o amigo no encontrado");
         }
@@ -64,9 +64,9 @@ public class FriendService {
 
         if (friendOpt.isPresent()) {
             User friend = friendOpt.get();
-            user.removeFriend(friend); // Relación recíproca
+            user.removeFriend(friend); 
             userRepository.save(user);
-            userRepository.save(friend); // Guarda ambos en la base de datos
+            userRepository.save(friend); 
         } else {
             throw new IllegalArgumentException("Usuario o amigo no encontrado");
         }

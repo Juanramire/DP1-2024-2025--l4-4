@@ -6,7 +6,7 @@ import getErrorModal from "./../util/getErrorModal";
 import getIdFromUrl from "./../util/getIdFromUrl";
 import useFetchStateNo from "./../util/useFetchStateNo";
 import { useNavigate } from "react-router-dom";
-import { FaEye, FaEyeSlash } from "react-icons/fa"; // Iconos de ojo
+import { FaEye, FaEyeSlash } from "react-icons/fa"; 
 
 const jwt = tokenService.getLocalAccessToken();
 
@@ -124,7 +124,6 @@ export default function MatchEdit() {
             </div>
           </div>
           
-          {/* New field for number of players */}
           <div className="custom-form-input">
             <Label for="numberOfPlayers" className="custom-form-input-label">Number of Players</Label>
             <Input

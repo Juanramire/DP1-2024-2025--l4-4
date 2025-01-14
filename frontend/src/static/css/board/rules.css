@@ -1,8 +1,8 @@
 .rules-button{
   position: fixed;
-  bottom: 20px; /* Espaciado desde el borde inferior */
-  left: 5%; /* Centrado horizontalmente */
-  transform: translateX(-50%); /* Ajusta la posición para un centrado perfecto */
+  bottom: 20px; 
+  left: 5%; 
+  transform: translateX(-50%); 
   padding: 10px 15px;
   font-size: 14px;
   background-color: #007bff;
@@ -11,7 +11,7 @@
   border-radius: 8px;
   cursor: pointer;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-  z-index: 10000; /* Muy alto para asegurarse de que esté encima */
+  z-index: 10000; 
 }
 
 .rules-tab {
@@ -26,7 +26,7 @@
     width: 100%;
     max-width: 600px;
     border-radius: 8px;
-    max-height: 80vh; /* Altura máxima para permitir el desplazamiento */
+    max-height: 80vh; 
   }
   
   .rules-tab h2 {
@@ -34,8 +34,8 @@
   }
   
   .rules-content {
-    max-height: 60vh; /* Altura máxima del contenido para permitir el desplazamiento */
-    overflow-y: auto; /* Habilita la barra de desplazamiento vertical */
+    max-height: 60vh; 
+    overflow-y: auto; 
   }
   
   .rules-tab p {
