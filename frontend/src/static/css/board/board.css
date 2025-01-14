@@ -176,18 +176,6 @@
   font-weight: bold; /* Hace el texto más llamativo */
 }
 
-.Skip-button {
-  width: 150px;
-  height: 50px;
-  background-color: #28a745; /* Color verde */
-  color: white; /* Color del texto */
-  border: none; /* Sin bordes */
-  border-radius: 5px; /* Bordes redondeados */
-  text-align: center; /* Centra el texto */
-  line-height: 50px; /* Alinea verticalmente el texto */
-  font-weight: bold; /* Hace el texto más llamativo */
-}
-
 .tile-stack {
   position: absolute; /* Posición absoluta para ubicar en la pantalla */
   top: 0;

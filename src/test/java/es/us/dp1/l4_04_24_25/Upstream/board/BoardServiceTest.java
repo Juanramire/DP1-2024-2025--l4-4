@@ -1,33 +1,41 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.match.MatchService;
-import es.us.dp1.l4_04_24_25.Upstream.match.MatchStatus;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
-import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
-import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
-import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.statistics.StatisticsService;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
+import es.us.dp1.l4_04_24_25.Upstream.user.User;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
+@ExtendWith(MockitoExtension.class)
 class BoardServiceTest {
 
     @Mock
@@ -45,6 +53,9 @@ class BoardServiceTest {
     @Mock
     private StatisticsService statisticsService;
 
+    @Mock
+    private UserService userService;
+    
     @InjectMocks
     private BoardService boardService;
 
@@ -79,7 +90,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getAllBoards_ShouldReturnAllBoards() {
+    void getAllBoards() {
         List<Board> boards = new ArrayList<>();
         boards.add(board);
 
@@ -93,7 +104,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getBoardById_ShouldReturnBoard_WhenExists() {
+    void getBoardById_WhenExists() {
         when(boardRepository.findById(1)).thenReturn(Optional.of(board));
 
         Optional<Board> result = boardService.getBoardById(1);
@@ -104,7 +115,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void getBoardById_ShouldThrowException_WhenNotExists() {
+    void getBoardById_WhenNotExists() {
         when(boardRepository.findById(1)).thenReturn(Optional.empty());
 
         Optional<Board> result = boardService.getBoardById(1);
@@ -114,7 +125,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void save_ShouldSaveBoard() {
+    void saveBoard() {
         when(boardRepository.save(board)).thenReturn(board);
 
         Board result = boardService.save(board);
@@ -125,7 +136,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void delete_ShouldDeleteBoard() {
+    void deleteBoard() {
         doNothing().when(boardRepository).deleteById(1);
 
         boardService.delete(1);
@@ -134,7 +145,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void initializeSalmones_ShouldReturnExistingSalmons() {
+    void initializeSalmones() {
         List<Salmon> existingSalmons = new ArrayList<>();
         existingSalmons.add(salmon);
 
@@ -148,7 +159,7 @@ class BoardServiceTest {
     }
 
     @Test
-    void initializeSalmones_ShouldThrowException_WhenBoardNotFound() {
+    void initializeSalmones_WhenBoardNotFound() {
         when(boardRepository.findSalmonsByBoardId(1)).thenReturn(new ArrayList<>());
         when(boardRepository.findById(1)).thenReturn(Optional.empty());
 
@@ -168,5 +179,89 @@ class BoardServiceTest {
         assertNotNull(result);
         assertEquals(Colour.GREEN, result.getTurnoTile());
         verify(boardRepository, times(1)).save(board);
+    }
+
+    @Test
+    void getFriendsBoards() {
+        // Arrange
+        User currentUser = new User();
+        currentUser.setId(1);
+        
+        List<Board> mockBoards = new ArrayList<>();
+        Board board1 = new Board();
+        board1.setId(101);
+        
+
+        Board board2 = new Board();
+        board2.setId(102);
+        
+
+        mockBoards.add(board1);
+        mockBoards.add(board2);
+
+        // Mocking dependencies
+        Mockito.when(userService.findCurrentUser()).thenReturn(currentUser);
+        Mockito.when(boardRepository.findBoardsByUserFriends(currentUser)).thenReturn(mockBoards);
+
+        // Act
+        List<Board> result = boardService.getFriendsBoards();
+
+        // Assert
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(2, result.size());
+      
+
+        Mockito.verify(userService).findCurrentUser();
+        Mockito.verify(boardRepository).findBoardsByUserFriends(currentUser);
+    }
+
+     @Test
+    void validateTilePlacement_WhenBoardDoesNotExist() {
+        // Arrange
+        Integer boardId = 1;
+        Mockito.when(boardRepository.findById(boardId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        ResourceNotFoundException exception = Assertions.assertThrows(
+            ResourceNotFoundException.class,
+            () -> boardService.validateTilePlacement(boardId, 3, 1)
+        );
+
+        Mockito.verify(boardRepository).findById(boardId);
+    }
+
+    @Test
+    void validateTilePlacement_WhenXDoesNotMatchSetIndex() {
+        // Arrange
+        Integer boardId = 1;
+        Board board = new Board();
+        board.setId(boardId);
+        board.setTileCount(6);
+
+        Mockito.when(boardRepository.findById(boardId)).thenReturn(Optional.of(board));
+
+        // Act & Assert
+        IllegalArgumentException exception = Assertions.assertThrows(
+            IllegalArgumentException.class,
+            () -> boardService.validateTilePlacement(boardId, 2, 1) // x != setIndex
+        );
+
+        Assertions.assertEquals("Quedan posiciones por rellenar con losetas", exception.getMessage());
+        Mockito.verify(boardRepository).findById(boardId);
+    }
+
+    @Test
+    void validateTilePlacement() {
+        // Arrange
+        Integer boardId = 1;
+        Board board = new Board();
+        board.setId(boardId);
+        board.setTileCount(6);
+
+        Mockito.when(boardRepository.findById(boardId)).thenReturn(Optional.of(board));
+
+        // Act & Assert
+        Assertions.assertDoesNotThrow(() -> boardService.validateTilePlacement(boardId, 4, 1)); // x == setIndex
+        Mockito.verify(boardRepository).findById(boardId);
     }
 }
