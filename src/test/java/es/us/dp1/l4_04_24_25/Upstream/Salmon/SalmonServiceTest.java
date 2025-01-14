@@ -774,8 +774,6 @@ public class SalmonServiceTest {
     }
 
 
-    // TEST CAN MOVE TO ANY TILE
-
     @Test
     void testCanMoveToAnyTile() {
         // Configurar mocks para el test
@@ -786,11 +784,11 @@ public class SalmonServiceTest {
         lenient().when(tileRepository.getTileByCoordenadas(1, -1, board.getId())).thenReturn(Optional.empty());
 
 
-        boolean result = salmonService.canMoveToAnyTile(player);
+        boolean result = salmonService.canMoveToAnyTile(player, false);
         assertTrue(result);
 
         salmon.setX(7);
-        result = salmonService.canMoveToAnyTile(player);
+        result = salmonService.canMoveToAnyTile(player, false);
         assertFalse(result);
     }
 }

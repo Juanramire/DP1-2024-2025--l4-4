@@ -194,7 +194,7 @@ public class SalmonService {
 
     @Transactional
     public boolean isBlockedByBear(Tile bearTile, int xSal, int ySal) { // Comprueba si la loseta a la que me desplazo
-                                                                         // es un
+                                                                        // es un
         // oso y sus troncos me impiden el paso
         int bearX = bearTile.getX();
         int bearY = bearTile.getY();
@@ -228,8 +228,8 @@ public class SalmonService {
 
     @Transactional
     public boolean isBlockedInsedeBear(Tile bearTile, Tile destinationTile) { // Comprueba si la loseta desde la que me
-                                                                               // desplazo es un oso y sus troncos me
-                                                                               // impiden el paso
+                                                                              // desplazo es un oso y sus troncos me
+                                                                              // impiden el paso
         int bearY = bearTile.getY();
         int rotation = bearTile.getRotation();
         boolean isBlocked = false;
@@ -396,7 +396,7 @@ public class SalmonService {
         losetasSinColocar(salmon);// Compruebo si se han colocado las losetas
         conteoMasQueDoce(count);// Compruebo si hay más de 12 losetas
         isAdjacent = adyacente(salmon, destinationTile);
-        if(!isAdjacent){
+        if (!isAdjacent) {
             intermediateTile = getIntermediateTile(originTile, destinationTile);
         }
         if (movement % 5 == 4) {
@@ -427,7 +427,7 @@ public class SalmonService {
                 isBlockedDestination = isBlockedByTrunk(destinationTile, salmon.getX(), salmon.getY());
             }
             if (originTile != null) { // Si el movimiento ya no es válido no compruebo si
-                                                    // está bloqueado
+                                      // está bloqueado
                 if (originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL) {
                     isBlockedOrigin = isBlockedInsedeTrunk(originTile, destinationTile);
                 }
@@ -444,16 +444,16 @@ public class SalmonService {
                     canJump = false;
                 }
                 if (originTile != null && !canJump) { // Si el movimiento ya no es válido no compruebo si
-                                                        // está bloqueado
+                                                      // está bloqueado
                     if (originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL) {
                         if (isBlockedInsedeTrunk(originTile, intermediateTile)) {
                             canJump = false;
                         }
                     }
                 }
-            }else {
-                if(originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL){
-                    if(isBlockedInsedeTrunk(originTile, destinationTile)){
+            } else {
+                if (originTile.getType() == TileType.BEAR || originTile.getType() == TileType.WATERFALL) {
+                    if (isBlockedInsedeTrunk(originTile, destinationTile)) {
                         distanciaValida = false;
                     }
                 }
@@ -476,9 +476,13 @@ public class SalmonService {
     }
 
     @Transactional
-    public boolean canMoveToAnyTile(Player player) {
+    public boolean canMoveToAnyTile(Player player, boolean dead) {
         List<Salmon> salmons = salmonRepository.findSalmonByPlayer(player);
+        int nSalmon = 0;
+        boolean salmonNuevo = false;
+        boolean canMove = false;
         for (Salmon s : salmons) {
+            salmonNuevo = true;
             for (Integer x = s.getX(); x <= s.getX() + 2; x++) {
                 for (Integer y = s.getY() - 2; y <= s.getY() + 2; y++) {
                     Tile destinationTile = tileRepository.getTileByCoordenadas(x, y, s.getBoard().getId()).orElse(null);
@@ -487,14 +491,22 @@ public class SalmonService {
                     }
                     try {
                         if (canSwimToTile(s, destinationTile)) {
-                            return true;
+                            if (salmonNuevo) {
+                                salmonNuevo = false;
+                                nSalmon++;
+                            }
+                            canMove = true;
                         }
                     } catch (IllegalStateException | ResourceNotFoundException e) {
                     }
                     if (player.getMovement() > 1) {
                         try {
                             if (canJumpToTile(s, destinationTile)) {
-                                return true;
+                                if (salmonNuevo) {
+                                    salmonNuevo = false;
+                                    nSalmon++;
+                                }
+                                canMove = true;
                             }
                         } catch (IllegalStateException | ResourceNotFoundException e) {
                         }
@@ -502,13 +514,16 @@ public class SalmonService {
                 }
             }
         }
-        return false;
+        if(nSalmon==1 && dead) {
+            canMove = false;
+        }
+        return canMove;
     }
 
     public boolean swim(Salmon salmon, Tile destinationTile) {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
-
+        boolean dead = false;
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
@@ -550,24 +565,24 @@ public class SalmonService {
                     salmonRepository.save(salmon);
                 } else {
                     destino.setCapacity(destino.getCapacity() + 1);
-                    delete(salmon.getId());
+                    dead = true;
                 }
                 tileService.save(destinationTile);
             }
-            
+
             Colour ronda = Arrays.stream(Colour.values())
                     .filter(c -> c.ordinal() == 12 % salmon.getBoard().getMatch().getNumberOfPlayers()).findFirst()
                     .get();
             if (player.getMovement() % 5 == 0 || !salmonRepository.findSalmonByPlayer(player).stream()
                     .anyMatch(s -> s.getX() >= 0 && s.getY() >= 0 && Tile.getPuntos(s.getX(), s.getY()) < 1)
-                    || !canMoveToAnyTile(player)) {
+                    || !canMoveToAnyTile(player, dead)) {
                 boardService.updateTurno(salmon.getBoard());
                 Board board = salmon.getBoard();
                 board.setSalmonMoved(true);
                 boardService.save(board);
-                
+
                 if (salmon.getBoard().getTileCount() >= 15 && board.getRoundPass()) {
-                    if(board.getTileCount() >= 29){
+                    if (board.getTileCount() >= 29) {
                         board.setRoundPass(false);
                     }
                     List<Tile> lstile = tileService.getTilesByBoardId(salmon.getBoard().getId());
@@ -593,8 +608,9 @@ public class SalmonService {
                                     desoveCoordenadas.get(index).y(), s.getBoard().getId());
                             Tile desove2 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index + 1).x(),
                                     desoveCoordenadas.get(index + 1).y(), s.getBoard().getId());
-                            s.getPlayer().setPoints(s.getPlayer().getPoints() + Tile.getPuntos(desove2.getX(), desove2.getY())
-                            - Tile.getPuntos(desove1.getX(), desove1.getY()));
+                            s.getPlayer().setPoints(
+                                    s.getPlayer().getPoints() + Tile.getPuntos(desove2.getX(), desove2.getY())
+                                            - Tile.getPuntos(desove1.getX(), desove1.getY()));
                             desove1.getSalmons().remove(s);
                             desove2.getSalmons().add(s);
                             playerService.save(s.getPlayer());
@@ -607,7 +623,9 @@ public class SalmonService {
                     }
                 }
             }
-
+            if (dead) {
+                delete(salmon.getId());
+            }
             return true;
         }
         return false;
@@ -616,7 +634,7 @@ public class SalmonService {
     public boolean jump(Salmon salmon, Tile destinationTile) {
         int targetX = destinationTile.getX();
         int targetY = destinationTile.getY();
-
+        boolean dead = false;
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
 
@@ -657,20 +675,20 @@ public class SalmonService {
                     salmonRepository.save(salmon);
                 } else {
                     destino.setCapacity(destino.getCapacity() + 1);
-                    delete(salmon.getId());
+                    dead = true;
                 }
             }
-            
+
             if (player.getMovement() % 5 == 0 || !salmonRepository.findSalmonByPlayer(player).stream()
                     .anyMatch(s -> s.getX() >= 0 && s.getY() >= 0 && Tile.getPuntos(s.getX(), s.getY()) < 1)
-                    || !canMoveToAnyTile(player)) {
+                    || !canMoveToAnyTile(player,dead)) {
                 boardService.updateTurno(salmon.getBoard());
                 Board board = salmon.getBoard();
                 board.setSalmonMoved(true);
                 boardService.save(board);
-                
+
                 if (salmon.getBoard().getTileCount() >= 15 && board.getRoundPass()) {
-                    if(board.getTileCount() >= 29){
+                    if (board.getTileCount() >= 29) {
                         board.setRoundPass(false);
                     }
                     List<Tile> lstile = tileService.getTilesByBoardId(salmon.getBoard().getId());
@@ -696,9 +714,10 @@ public class SalmonService {
                                     desoveCoordenadas.get(index).y(), s.getBoard().getId());
                             Tile desove2 = tileService.getTileByCoordenadas(desoveCoordenadas.get(index + 1).x(),
                                     desoveCoordenadas.get(index + 1).y(), s.getBoard().getId());
-                            
-                            s.getPlayer().setPoints(s.getPlayer().getPoints() + Tile.getPuntos(desove2.getX(), desove2.getY())
-                            - Tile.getPuntos(desove1.getX(), desove1.getY()));
+
+                            s.getPlayer().setPoints(
+                                    s.getPlayer().getPoints() + Tile.getPuntos(desove2.getX(), desove2.getY())
+                                            - Tile.getPuntos(desove1.getX(), desove1.getY()));
                             desove1.getSalmons().remove(s);
                             desove2.getSalmons().add(s);
                             playerService.save(s.getPlayer());
@@ -711,7 +730,9 @@ public class SalmonService {
                     }
                 }
             }
-
+            if (dead) {
+                delete(salmon.getId());
+            }
             return true;
         }
 
