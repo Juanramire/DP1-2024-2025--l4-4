@@ -165,11 +165,56 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | HU-10: Ver la lista de partidas disponibles | [UTB-111:testGetStatisticsByName_NotFound](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\statistics\StatisticsServiceTest.java) | Verifica que se maneja correctamente el caso en que no se encuentra estadística por nombre. | Implementada | Unitaria en backend |
 | HU-03: Editar una cuenta | [UTB-112:testUpdateStatistics_NewStatistics](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\statistics\StatisticsServiceTest.java) | Verifica que se crean nuevas estadísticas para jugadores sin registros previos. | Implementada | Unitaria en backend |
 | HU-03: Editar una cuenta | [UTB-113:testUpdateStatistics_ExistingStatistics](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\statistics\StatisticsServiceTest.java) | Verifica que las estadísticas existentes de los jugadores se actualizan correctamente. | Implementada | Unitaria en backend |
-
-
-
-
-
+| H6: Unirse a una partida | UTB-114:testGetAllPlayers | Verifica que se obtengan todos los jugadores registrados. | Implementada | Unitaria en backend |
+| H3: Editar una cuenta | UTB-115:testSavePlayer | Verifica que un jugador se guarde correctamente después de modificar sus datos. | Implementada | Unitaria en backend |
+| H1: Registrar una cuenta | UTB-116:testGetPlayerById_Success | Verifica que se pueda obtener un jugador por su ID correctamente. | Implementada | Unitaria en backend |
+| H1: Registrar una cuenta | UTB-117:testGetPlayerById_NotFound | Verifica que se lance una excepción si el jugador no se encuentra por su ID. | Implementada | Unitaria en backend |
+| H2: Eliminar una cuenta | UTB-118:testDeletePlayer | Verifica que un jugador se elimine correctamente por su ID. | Implementada | Unitaria en backend |
+| H11: Ver número de jugadores en la partida | UTB-119:testGetMovementByPlayerId_Success | Verifica que se obtenga correctamente el movimiento asociado a un jugador por su ID. | Implementada | Unitaria en backend |
+| H11: Ver número de jugadores en la partida | UTB-120:testGetMovementByPlayerId_NotFound | Verifica que se lance una excepción si no se encuentra un movimiento asociado a un jugador por su ID. | Implementada | Unitaria en backend |
+| H2: Eliminar una cuenta | UTB-121:testDeletePlayer_NotFound | Verifica que se lance una excepción al intentar eliminar un jugador que no existe. | Implementada | Unitaria en backend |
+| H6: Unirse a una partida | UTB-122:testGetAllPlayers | Verifica que se obtengan todos los jugadores registrados a través de la API REST. | Implementada | Integración en backend |
+| H1: Registrar una cuenta | UTB-123:testGetPlayerById | Verifica que se pueda obtener un jugador por su ID correctamente a través de la API REST. | Implementada | Integración en backend |
+| H1: Registrar una cuenta | UTB-124:testGetPlayerById_NotFound | Verifica que se lance una excepción si el jugador no se encuentra por su ID a través de la API REST. | Implementada | Integración en backend |
+| H11: Ver número de jugadores en la partida | UTB-125:testGetMovementByPlayerId | Verifica que se obtenga correctamente el movimiento asociado a un jugador por su ID a través de la API REST. | Implementada | Integración en backend |
+| H11: Ver número de jugadores en la partida | UTB-126:testGetMovementByPlayerId_NotFound | Verifica que se lance una excepción si no se encuentra un movimiento asociado a un jugador por su ID a través de la API REST. | Implementada | Integración en backend |
+| H10: Ver la lista de partidas disponibles | UTB-127:testGetAllTileStacks | Verifica que se obtengan todas las pilas de losetas disponibles. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-128:testGetTileStackById | Verifica que se pueda obtener una pila de losetas por su ID correctamente. | Implementada | Unitaria en backend |
+| H30: Rotar loseta | UTB-129:testSaveTileStack | Verifica que una pila de losetas se guarde correctamente después de una actualización. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-130:testDeleteTileStack | Verifica que una pila de losetas se elimine correctamente por su ID. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-131:testActualizeTile | Verifica que se actualice correctamente el estado de las pilas de losetas asociadas a un tablero. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-132:testGetTileStackByBoardId | Verifica que se obtenga la pila de losetas asociada a un tablero por su ID. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-133:testActualizeTileWithNoTileStacks | Verifica que se lance una excepción si no existen pilas de losetas para un tablero especificado. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-134:testActualizeTileWithAllUsedTileStacks | Verifica que no se actualicen las pilas de losetas si todas están marcadas como usadas. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-135:testGetTileStackByBoardIdWithNonExistentBoard | Verifica que se lance una excepción si no existe un tablero asociado al ID especificado. | Implementada | Unitaria en backend |
+| H10: Colocar loseta | UTB-136:getAllTileStacks_ShouldReturnListOfTileStacks | Verifica que se obtengan todas las pilas de losetas disponibles mediante la API REST. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-137:getTileStackById_ShouldReturnTileStack_WhenExists | Verifica que se pueda obtener una pila de losetas por su ID correctamente mediante la API REST. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-138:getTileStackById_ShouldThrowException_WhenNotExists | Verifica que se lance una excepción si no se encuentra una pila de losetas por su ID mediante la API REST. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-139:createTileStack_ShouldCreateTileStacksForBoard | Verifica que se creen pilas de losetas asociadas a un tablero correctamente. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-140:createTileStack_ShouldThrowException_WhenBoardNotExists | Verifica que se lance una excepción si no existe un tablero asociado al ID especificado al intentar crear pilas de losetas. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-141:deleteTileStack_ShouldDeleteTileStackById | Verifica que se elimine una pila de losetas correctamente por su ID mediante la API REST. | Implementada | Integración en backend |
+| H30: Rotar loseta | UTB-142:updateTileStack_ShouldUpdateTileStack | Verifica que se actualice correctamente el estado de una pila de losetas mediante la API REST. | Implementada | Integración en backend |
+| H30: Rotar loseta | UTB-143:updateTileStack_ShouldThrowException_WhenTileStackNotExists | Verifica que se lance una excepción si no se encuentra una pila de losetas al intentar actualizarla mediante la API REST. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-144:testInitializeTile | Verifica que se inicialicen correctamente las losetas asociadas a un tablero. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB-145:testGetAllTile | Verifica que se obtengan todas las losetas disponibles. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-146:testGetTileById | Verifica que se pueda obtener una loseta por su ID correctamente. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-147:testGetTileById_NotFound | Verifica que devuelva nulo si no se encuentra una loseta por su ID. | Implementada | Unitaria en backend |
+| H30: Rotar loseta | UTB-148:testSave | Verifica que una loseta se guarde correctamente. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-149:testDelete | Verifica que una loseta se elimine correctamente por su ID. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-150:testCreateTile | Verifica que se cree una loseta correctamente con las propiedades especificadas. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB-151:testMoveSalmonToTile_NoSpace | Verifica que se lance una excepción si no hay espacio suficiente en la loseta para mover un salmón. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-152:testGetTileByCoordenadas | Verifica que se obtenga correctamente una loseta según sus coordenadas. | Implementada | Unitaria en backend |
+| H29: Colocar loseta | UTB-153:testGetTileByCoordenadas_NotFound | Verifica que se lance una excepción si no se encuentra una loseta en las coordenadas especificadas. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB-154:testGetTilesByBoardId | Verifica que se obtengan todas las losetas asociadas a un tablero por su ID. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB-155:testAddSalmon | Verifica que se agregue un salmón correctamente a una loseta. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB-156:testRemoveSalmon | Verifica que se elimine un salmón correctamente de una loseta. | Implementada | Unitaria en backend |
+| H32: Ver movimientos | UTB-157:testGetPuntos | Verifica que se calculen correctamente los puntos según las condiciones dadas. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB-158:testGetAllTiles | Verifica que se obtengan todas las losetas disponibles mediante la API REST. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-159:testGetTileById_NotFound | Verifica que se devuelva un error 404 si no se encuentra una loseta por su ID. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-160:testCreateTile_BoardNotFound | Verifica que se devuelva un error 404 si el tablero asociado a una loseta no existe. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-161:testDeleteTile | Verifica que se elimine una loseta correctamente por su ID mediante la API REST. | Implementada | Integración en backend |
+| H26: Visualización de las fichas en el tablero | UTB-162:testGetTilesByBoardId | Verifica que se obtengan todas las losetas asociadas a un tablero mediante la API REST. | Implementada | Integración en backend |
+| H29: Colocar loseta | UTB-163:testCreateTile_Success | Verifica que se cree una loseta correctamente en un tablero y que se valide su colocación. | Implementada | Integración en backend |
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
