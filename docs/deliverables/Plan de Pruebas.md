@@ -56,6 +56,16 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | HU-11: Mover ficha | [UTB-7:testJumpValidMove](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Salmon\SalmonServiceTest.java) | Verifica el jugador realiza un movimiento de salto válido. | Implementada |Unitaria en backend |
 | HU-23: Visualización de fichas en el tablero | [UTB-8:testMoveSalmonToTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Tile\TileServiceTest.java) | Verifica las fichas que se encuentran en la loseta se guarden correctamente. | Implementada | Unitaria en backend |
 | HU-26: Colocar loseta | [UTB-9:testSaveTile](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\Tile\TileServiceTest.java) | Verifica que seguarde la loseta colocada correctamente. | Implementada |Unitaria en backend |
+| HU-10: Ver la lista de partidas disponibles | [UTB-10:testGetAllMatches](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se obtiene correctamente la lista de partidas disponibles. | Implementada | Unitaria en backend |
+| HU-09: Crear partida | [UTB-11:testSaveMatch](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se guarda una partida correctamente al crearla. | Implementada | Unitaria en backend |
+| HU-08: Borrar partida | [UTB-12:testDeleteMatch](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que una partida puede eliminarse correctamente. | Implementada | Unitaria en backend |
+| HU-07: Editar partida | [UTB-13:testGetMatchById](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se puede obtener una partida específica para su edición. | Implementada | Unitaria en backend |
+| HU-06: Unirse a una partida | [UTB-14:testAddPlayerToMatch_ThrowsExceptionWhenMatchFull](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que no se puede añadir jugadores a una partida llena. | Implementada | Unitaria en backend |
+| HU-11: Ver número de jugadores en la partida | [UTB-15:testFindPlayersByMatchId](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se pueden listar los jugadores de una partida por su ID. | Implementada | Unitaria en backend |
+| HU-11: Ver número de jugadores en la partida | [UTB-16:testAddPlayer](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se puede añadir un jugador a la lista de una partida. | Implementada | Unitaria en backend |
+| HU-09: Crear partida | [UTB-17:testGetMatchByName](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se puede buscar una partida creada por su nombre. | Implementada | Unitaria en backend |
+| HU-14: Visualización del botón play | [UTB-18:testGetMatchStatus](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que se puede obtener el estado de la partida (activa o no). | Implementada | Unitaria en backend |
+| HU-14: Visualización del botón play | [UTB-19:testGetMatchStatus_NoBoard](\src\test\java\es\us\dp1\l4_04_24_25\Upstream\match\MatchServiceTest.java) | Verifica que el estado de la partida es inactivo si no tiene un tablero asociado. | Implementada | Unitaria en backend |
 
 ### 5.3 Matriz de Trazabilidad entre Pruebas e Historias de Usuario
 
@@ -70,6 +80,7 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | UTB-7:testJumpValidMove           |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | UTB-8:testMoveSalmonToTile        |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|  
 | UTB-9:testSaveTile                |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
 
 ## 6. Criterios de Aceptación
 
