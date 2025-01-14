@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.tile;
+package es.us.dp1.l4_04_24_25.Upstream.Tile;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -15,6 +15,9 @@ import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
+import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
+import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 
 public class TileServiceTest {
 

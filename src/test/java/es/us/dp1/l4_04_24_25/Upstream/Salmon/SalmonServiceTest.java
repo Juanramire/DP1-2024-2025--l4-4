@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.salmon;
+package es.us.dp1.l4_04_24_25.Upstream.Salmon;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +30,9 @@ import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;

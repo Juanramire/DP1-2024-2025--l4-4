@@ -1,4 +1,4 @@
-package es.us.dp1.l4_04_24_25.Upstream.salmon;
+package es.us.dp1.l4_04_24_25.Upstream.Salmon;
 
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,6 +20,9 @@ import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonController;
+import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;

@@ -1,6 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.statistic;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import java.util.List;
@@ -193,4 +194,37 @@ class AchievementServiceTest {
         assertEquals(20, achievementStatus.getThreshold());
         assertEquals(15, achievementStatus.getActualValue());
     }
+    @Test
+    void testGetActualDescription() {
+        // Configuración inicial
+        Achievement instance = new Achievement();
+        
+        // Establecer el valor de description y threshold
+        instance.setDescription("The value must not exceed <THRESHOLD>.");
+        instance.setThreshold(100);
+
+        // Resultado esperado
+        String expected = "The value must not exceed 100.";
+
+        // Llamar a la función y verificar el resultado
+        String actual = instance.getActualDescription();
+        assertEquals(expected, actual, "The description was not formatted correctly.");
+    }
+    @Test
+    void testGetActualDescriptionWithoutThresholdPlaceholder() {
+        // Crear instancia de Achievement
+        Achievement achievement = new Achievement();
+
+        // Configurar propiedades de la instancia
+        achievement.setDescription("This is a static description.");
+        achievement.setThreshold(50);
+
+        // Resultado esperado
+        String expected = "This is a static description.";
+
+        // Llamar al método y verificar el resultado
+        String actual = achievement.getActualDescription();
+        assertEquals(expected, actual, "The description should remain unchanged.");
+    }
+
 }
