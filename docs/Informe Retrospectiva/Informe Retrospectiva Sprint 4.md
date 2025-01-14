@@ -11,7 +11,7 @@ la implementación de la partida y añadir las estadísticas, logros y el módul
 
 ## Participantes:
 
-En este cuarto sprint se han mantenido tanto los participantes como su media de trabajo.
+En este cuarto sprint ha habido diferencias en el trabajo realizado por los distintos participantes de nuestro grupo como podemos ver en los commits de cada integrante.
 
 ## Aspectos positivos:
 
@@ -41,6 +41,7 @@ En general, el Sprint 3 fue exitoso y se alcanzaron los objetivos establecidos. 
 
 ## Clockify:
 
-![image](https://github.com/user-attachments/assets/53f047f5-c396-4eae-9d65-f13b13cd5f07)
+![image](https://github.com/user-attachments/assets/4602f583-d1d1-403f-a478-5ba150527e23)
+
 
 
