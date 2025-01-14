@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import tokenService from "../services/token.service";
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate} from 'react-router-dom';
 
 
 const jwt = tokenService.getLocalAccessToken();
@@ -13,7 +13,7 @@ export default function FriendList() {
     const [matchInvitations, setMatchInvitations] = useState([]);
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
-    const { matchId } = useParams();
+
 
     // Cargar lista de amigos al montar el componente
     useEffect(() => {
@@ -87,7 +87,7 @@ export default function FriendList() {
             fetchFriends();
             fetchInvitations();
             fetchMatchInvitations();
-        }, 1000); // Ejecuta cada 1 segundo
+        }, 1000); 
 
         return () => clearInterval(interval); // Limpia el intervalo al desmontar
     }, []);
@@ -191,7 +191,6 @@ export default function FriendList() {
     const handleAcceptMatchInvitation = async (invitation) => {
         try {
             // Realiza la solicitud al endpoint para unirse a la partida
-           
             const response = await fetch(`/api/v1/users/matchInvitation/${invitation.id}`, {
                 method: 'POST',
                 headers: {

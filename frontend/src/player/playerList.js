@@ -17,6 +17,7 @@ export default function PlayerList() {
   const [visible, setVisible] = useState(false);
   const modal = getErrorModal(setVisible, visible, message);
   const [userName, setUserName] = useState('');
+
   const [players, setPlayers] = useFetchState(
     [],
     `/api/v1/matches/${matchId}/players`,
@@ -24,6 +25,7 @@ export default function PlayerList() {
     setMessage,
     setVisible
   );
+  
   const [matches, setMatches] = useFetchStateNo(
     [],
     `/api/v1/matches/${matchId}`,
@@ -33,7 +35,6 @@ export default function PlayerList() {
   );
 
   const currentUser = tokenService.getUser();
-  const currentUserId = currentUser ? currentUser.id : null; // Verifica si currentUser no es null
 
   useEffect(() => {
     fetch(`/api/v1/matches/${matchId}`, {
@@ -48,7 +49,7 @@ export default function PlayerList() {
         return response.json();
       })
       .then((data) => setMatchName(data.name))
-      .catch((error) => {
+      .catch(() => {
         setMessage("Error fetching match details.");
         setVisible(true);
       });
@@ -172,11 +173,11 @@ export default function PlayerList() {
           setMessage("Error checking match status.");
           setVisible(true);
         });
-    }, 1000); // Poll cada 1 segundos
+    }, 1000); 
 
     // Limpia el intervalo cuando el componente se desmonte
     return () => clearInterval(interval);
-  }, [matchId, navigate]); // Dependencias del useEffect: se ejecuta cuando matchId o navigate cambian
+  }, [matchId, navigate]); 
 
   const handleAddInvitation = async () => {
     if (!userName.trim()) {
@@ -195,7 +196,7 @@ export default function PlayerList() {
 
         if (response.ok) {
             setMessage(`Amigo ${userName} agregado exitosamente.`);
-            setUserName(''); // Limpia el input
+            setUserName(''); 
 
         } else {
             const errorData = await response.text();

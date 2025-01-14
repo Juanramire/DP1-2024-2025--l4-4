@@ -134,12 +134,6 @@ public class TileService {
         return save(tile);
     }
 
-    /*
-     * Método que mueve un salmón a una loseta se complementara con el swim y jump
-     * que devuelve un booleano que indicara si puedo hacer este movimiento, a
-     * implementar
-     * los puntos encada ronda que dispone el player
-     */
     @Transactional
     public void moveSalmonToTile(Integer salmonId, Integer tileId) {
         Optional<Salmon> so = salmonRepository.getSalmonById(salmonId);

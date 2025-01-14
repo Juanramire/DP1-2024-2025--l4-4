@@ -12,7 +12,7 @@ export default function Chat() {
     const { boardId } = useParams(); 
     const { playerId } = useParams(); 
 
-    // Polling para obtener los mensajes del chat
+    
     useEffect(() => {
         if (!chatVisible) return; // Solo realiza el polling si el chat está visible
 
@@ -36,7 +36,7 @@ export default function Chat() {
                 });
         }, 1000); // Poll cada 3 segundos
 
-        return () => clearInterval(interval); // Limpia el intervalo al desmontar o ocultar el chat
+        return () => clearInterval(interval); 
     }, [boardId, chatVisible]);
 
     // Función para enviar un mensaje al chat

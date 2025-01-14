@@ -14,15 +14,15 @@ const jwt = tokenService.getLocalAccessToken();
 const getPlayerColor = (colour) => {
   switch (colour) {
     case "GREEN":
-      return "#90ee90"; // Light green
+      return "#90ee90"; // green
     case "RED":
-      return "#ffcccb"; // Light red
+      return "#ffcccb"; // red
     case "PURPLE":
-      return "#d8bfd8"; // Light blue
+      return "#d8bfd8"; // blue
     case "YELLOW":
-      return "#ffffe0"; // Light yellow
+      return "#ffffe0"; // yellow
     case "ORANGE":
-      return "#ffdab9"; // Light orange
+      return "#ffdab9"; // orange
     default:
       return "black";
   }
@@ -41,6 +41,7 @@ export default function BoardList({ Spectator }) {
   const ref = useRef(null);
 
   const [searchParams] = useSearchParams();
+
   const spectator = searchParams.get("spectator") === "true"
 
   const [currentTurn, setCurrentTurn] = useFetchState(
@@ -50,7 +51,9 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
+
   const player = players.find(player => player.user.username === tokenService.getUser().username);
+
   const [movimientos, setMovimientos] = useFetchState(
     [],
     player ? `/api/v1/players/${player.id}/movement` : null,
@@ -66,10 +69,12 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
+
   const [winner, setWinner] = useState(false);
   const [salmons, setSalmons] = useState([]);
   const [tileStack, setTileStack] = useState([]);
   const [rotatedSrc, setRotatedSrc] = useState(tileStack?.image);
+
   const [currentTileCount, setCurrentTileCount] = useFetchState(
     [],
     `/api/v1/board/${boardId}/tileCount`,
@@ -77,6 +82,7 @@ export default function BoardList({ Spectator }) {
     setMessage,
     setVisible
   );
+
   // Obtiene el tablero
   useEffect(() => {
     const initialBoard = [
@@ -98,16 +104,15 @@ export default function BoardList({ Spectator }) {
         if (!response.ok) {
           throw new Error("Failed to search tileStack");
         }
-        return response.text(); // Obtén la respuesta como texto
+        return response.text(); 
       })
       .then((text) => {
         if (text) {
-          // Parsear solo si el texto no está vacío
           const data = JSON.parse(text);
           setTileStack(data);
         } else {
           console.warn("Respuesta vacía al buscar tileStack");
-          setTileStack([]); // Establecer un valor predeterminado
+          setTileStack([]); 
         }
       })
       .catch((error) => {
@@ -148,12 +153,12 @@ export default function BoardList({ Spectator }) {
       const tileCount = currentTileCount;
       let setIndex;
       if (rowIndex !== 1) {
-        setIndex = Math.floor(tileCount / 3) + 1; // Calcula el índice del conjunto permitido
+        setIndex = Math.floor(tileCount / 3) + 1; 
 
         // Verifica si la posición x es válida
 
       } else {
-        setIndex = Math.floor(tileCount / 3) + 2; //Si nos fijamos los de en medio estan echado uno a la derecha
+        setIndex = Math.floor(tileCount / 3) + 2; 
 
       }
 
@@ -161,8 +166,8 @@ export default function BoardList({ Spectator }) {
         setMessage("Quedan zonas por rellenar con losetas");
         setVisible(true);
         setTimeout(() => {
-          window.location.reload(); // Recargar la página después de un retraso
-        }, 2000); // 2000 milisegundos = 2 segundos
+          window.location.reload(); 
+        }, 2000); 
         return;
       }
 
@@ -206,8 +211,8 @@ export default function BoardList({ Spectator }) {
           setMessage(error.message);
           setVisible(true);
           setTimeout(() => {
-            window.location.reload(); // Recargar la página después de un retraso
-          }, 3000); // 3000 milisegundos = 3 segundos
+            window.location.reload(); 
+          }, 3000); 
         });
 
       // Actualiza la tileStack como usada
@@ -269,14 +274,14 @@ export default function BoardList({ Spectator }) {
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return; // Asegúrate de que el canvas exista
+    if (!canvas) return; 
     const context = canvas.getContext("2d");
     const image = new Image();
 
     image.onload = () => {
       const radians = Math.PI / 3; // Rotación de 180 grados
 
-      // Ajustar dimensiones del canvas para rotación
+      
       const sin = Math.abs(Math.sin(radians));
       const cos = Math.abs(Math.cos(radians));
       const newWidth = image.width * cos + image.height * sin;
@@ -293,7 +298,6 @@ export default function BoardList({ Spectator }) {
       // Dibujar imagen rotada
       context.drawImage(image, -image.width / 2, -image.height / 2);
 
-      // Convertir canvas a URL y actualizar el estado
       setRotatedSrc(canvas.toDataURL());
     };
     image.src = tileStack.image;
@@ -316,13 +320,11 @@ export default function BoardList({ Spectator }) {
         })
         .then((tiles) => {
           const newBoard = [...board];
-          // Limpiar el tablero antes de actualizarlo
           newBoard.forEach((row, y) => {
             row.forEach((_, x) => {
               newBoard[y][x] = null;
             });
           });
-          // Actualizar el tablero con las nuevas tiles
           tiles.forEach((tile) => {
             newBoard[tile.y][tile.x] = tile;
           });
@@ -331,9 +333,9 @@ export default function BoardList({ Spectator }) {
         .catch((error) => {
           console.error("Error fetching tiles:", error);
         });
-    }, 1000); // Poll cada 1 segundo
+    }, 1000); 
 
-    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+    return () => clearInterval(interval); 
   }, [boardId, board]);
 
 
@@ -356,9 +358,9 @@ export default function BoardList({ Spectator }) {
         .catch((error) => {
           console.error("Error fetching winner:", error);
         });
-    }, 1000); // Poll cada 1 segundo
+    }, 1000); 
 
-    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+    return () => clearInterval(interval); 
   }, [boardId, board]);
 
   // Polling para obtener los salmones del board
@@ -381,9 +383,9 @@ export default function BoardList({ Spectator }) {
         .catch((error) => {
           console.error("Error fetching tiles:", error);
         });
-    }, 1000); // Poll cada 1 segundo
+    }, 1000); 
 
-    return () => clearInterval(interval); // Limpiar el intervalo cuando el componente se desmonte
+    return () => clearInterval(interval); 
   }, [boardId, board]);
 
   // Función para permitir el drag de la tile (desde la tileStack)
@@ -419,14 +421,12 @@ export default function BoardList({ Spectator }) {
       setVisible(true);
       return;
     }
-
     // Verifica si el salmón pertenece al jugador actual (por color)
     if (salmon.player.colour !== player?.colour) {
       setMessage("No puedes mover un salmón que no te pertenece");
       setVisible(true);
       return;
     }
-
     // Si pasa las validaciones, permite arrastrar
     e.dataTransfer.setData("salmon", JSON.stringify(salmon));
   }
@@ -437,11 +437,9 @@ export default function BoardList({ Spectator }) {
     <div className="board-page-container">
       {modal}
 
-      
         <Rules />
         <Chat />
       
-
       <div className="movimientos-window">
         <ul className="movimientos-list">Movements: {movimientos}</ul>
       </div>
@@ -520,5 +518,4 @@ export default function BoardList({ Spectator }) {
     </div>
   ): <EndGame winner={winner} />
     );
-  
 }

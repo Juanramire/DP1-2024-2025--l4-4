@@ -152,7 +152,6 @@ public class BoardService {
         
         List<Colour> ls = new ArrayList<>(Arrays.asList(Colour.values())
                 .subList(0, board.getMatch().getPlayers().size()));
-        /* board.setTurno(ls.get((ls.indexOf(board.getTurno()) + 1) % ls.size())); */
         Integer turnoActual = ls.indexOf(board.getTurno());
         Integer turno = turnoActual;
         List<Salmon> salmonList = salmonRepository.findSalmonByBoard(board);
