@@ -196,7 +196,7 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | H30: Rotar loseta | UTB:updateTileStack_ShouldUpdateTileStack | Verifica que se actualice correctamente el estado de una pila de losetas mediante la API REST. | Implementada | Integración en backend |
 | H30: Rotar loseta | UTB:updateTileStack_ShouldThrowException_WhenTileStackNotExists | Verifica que se lance una excepción si no se encuentra una pila de losetas al intentar actualizarla mediante la API REST. | Implementada | Integración en backend |
 | H29: Colocar loseta | UTB:testInitializeTile | Verifica que se inicialicen correctamente las losetas asociadas a un tablero. | Implementada | Unitaria en backend |
-| H26: Visualización de las fichas en el tablero | UTB-145:testGetAllTile | Verifica que se obtengan todas las losetas disponibles. | Implementada | Unitaria en backend |
+| H26: Visualización de las fichas en el tablero | UTB:testGetAllTile | Verifica que se obtengan todas las losetas disponibles. | Implementada | Unitaria en backend |
 | H29: Colocar loseta | UTB:testGetTileById | Verifica que se pueda obtener una loseta por su ID correctamente. | Implementada | Unitaria en backend |
 | H29: Colocar loseta | UTB:testGetTileById_NotFound | Verifica que devuelva nulo si no se encuentra una loseta por su ID. | Implementada | Unitaria en backend |
 | H30: Rotar loseta | UTB:testSave | Verifica que una loseta se guarde correctamente. | Implementada | Unitaria en backend |
@@ -209,7 +209,7 @@ https://html-preview.github.io/?url=https://raw.githubusercontent.com/gii-is-DP1
 | H26: Visualización de las fichas en el tablero | UTB:testAddSalmon | Verifica que se agregue un salmón correctamente a una loseta. | Implementada | Unitaria en backend |
 | H26: Visualización de las fichas en el tablero | UTB:testRemoveSalmon | Verifica que se elimine un salmón correctamente de una loseta. | Implementada | Unitaria en backend |
 | H32: Ver movimientos | UTB:testGetPuntos | Verifica que se calculen correctamente los puntos según las condiciones dadas. | Implementada | Unitaria en backend |
-| H26: Visualización de las fichas en el tablero | UTB-158:testGetAllTiles | Verifica que se obtengan todas las losetas disponibles mediante la API REST. | Implementada | Integración en backend |
+| H26: Visualización de las fichas en el tablero | UTB:testGetAllTiles | Verifica que se obtengan todas las losetas disponibles mediante la API REST. | Implementada | Integración en backend |
 | H29: Colocar loseta | UTB:testGetTileById_NotFound | Verifica que se devuelva un error 404 si no se encuentra una loseta por su ID. | Implementada | Integración en backend |
 | H29: Colocar loseta | UTB:testCreateTile_BoardNotFound | Verifica que se devuelva un error 404 si el tablero asociado a una loseta no existe. | Implementada | Integración en backend |
 | H29: Colocar loseta | UTB:testDeleteTile | Verifica que se elimine una loseta correctamente por su ID mediante la API REST. | Implementada | Integración en backend |
