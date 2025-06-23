@@ -1,5 +1,6 @@
 package es.us.dp1.l4_04_24_25.Upstream.match;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,6 +52,12 @@ public class MatchService {
     @Transactional
     public void delete(Integer id) {
         matchRepository.deleteById(id);
+    }
+    @Transactional(readOnly=true)
+    public Integer findCountMatchYesterday(User user){
+        LocalDateTime now=LocalDateTime.now();
+        LocalDateTime yesterday=now.minusDays(1);
+        return matchRepository.findCountMatchYesterday(user,yesterday);
     }
 
 

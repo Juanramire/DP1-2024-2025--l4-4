@@ -13,6 +13,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,6 +28,7 @@ public class Match extends NamedEntity {
     private LocalDateTime start;
     private LocalDateTime finish;
     private Integer numberOfPlayers;
+    
 
     @Enumerated(EnumType.STRING)
     private MatchStatus status;

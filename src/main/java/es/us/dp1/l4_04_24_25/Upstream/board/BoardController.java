@@ -179,6 +179,12 @@ public class BoardController {
         Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
         return new ResponseEntity<>(board.getWinner(), HttpStatus.OK);
     }
+     @GetMapping("/{id}/userTimeExceeded")
+    @Operation(summary = "Obtiene el usuario con el tiempo excedido de un Board", description = "Recupera el ganador de un board basado en su id.")
+    public ResponseEntity<User> getUserTimeExceeded (@PathVariable("id") Integer id) {
+        Board board = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
+        return new ResponseEntity<>(board.getUserTimeExceeded(), HttpStatus.OK);
+    }
 
     @PostMapping("/{id}/sendChat")
     @Operation(summary = "Envía un mensaje al chat de un Board", description = "Envía un mensaje al chat de un board basado en su id.")

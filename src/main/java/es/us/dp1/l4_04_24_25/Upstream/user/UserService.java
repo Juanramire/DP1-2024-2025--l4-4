@@ -48,6 +48,7 @@ public class UserService {
 		return userRepository.findByUsername(username)
 				.orElseThrow(() -> new ResourceNotFoundException("User", "username", username));
 	}
+	
 
 	@Transactional(readOnly = true)
 	public User findUser(Integer id) {

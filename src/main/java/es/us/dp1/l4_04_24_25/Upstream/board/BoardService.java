@@ -1,6 +1,7 @@
 package es.us.dp1.l4_04_24_25.Upstream.board;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,6 +20,7 @@ import es.us.dp1.l4_04_24_25.Upstream.player.Colour;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
 import es.us.dp1.l4_04_24_25.Upstream.player.PlayerService;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.Salmon;
+import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonRepository;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService.Coordenadas;
 import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonState;
@@ -75,6 +77,17 @@ public class BoardService {
     @Transactional(readOnly = true)
     public Optional<Board> getBoardByMatchId(Integer id) {
         return boardRepository.findBoardByMatchId(id);
+    }
+    @Transactional
+    public void checkTime(User user,Board b){
+        LocalDateTime now=LocalDateTime.now();
+        if(user.getProfile().isOccasionalPlayer() && ChronoUnit.SECONDS.between(b.getMatch().getStart(),now)>=6000){
+            b.setUserTimeExceeded(user);
+            b.getMatch().setFinish(now);
+            b.getMatch().setStatus(MatchStatus.FINISHED);
+            matchService.save(b.getMatch());
+            boardRepository.save(b);
+        }
     }
 
     // inicializa los salmones en el tablero y devuelve la lista de salmones creados

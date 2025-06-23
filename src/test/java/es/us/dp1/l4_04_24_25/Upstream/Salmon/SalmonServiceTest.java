@@ -36,6 +36,7 @@ import es.us.dp1.l4_04_24_25.Upstream.salmon.SalmonService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
 @ExtendWith(MockitoExtension.class)
 public class SalmonServiceTest {
@@ -54,6 +55,8 @@ public class SalmonServiceTest {
 
     @Mock
     private TileRepository tileRepository;
+    @Mock
+    private UserService userService;
 
     @InjectMocks
     private SalmonService salmonService;

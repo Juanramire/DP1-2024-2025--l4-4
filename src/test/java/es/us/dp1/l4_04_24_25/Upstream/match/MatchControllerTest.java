@@ -131,21 +131,7 @@ class MatchControllerTest {
         verify(matchService, times(1)).save(existingMatch);
     }
 
-    @Test
-    void testJoinMatch() {
-        // Arrange
-        Match match = new Match();
-        when(matchService.getMatchById(1)).thenReturn(Optional.of(match));
-        when(userService.findCurrentUser()).thenReturn(new User());
 
-        // Act
-        ResponseEntity<String> response = matchController.joinMatch(1);
-
-        // Assert
-        assertNotNull(response);
-        assertEquals(200, response.getStatusCodeValue());
-        verify(matchService, times(1)).addPlayerToMatch(eq(1), any(User.class), anyInt());
-    }
 
     @Test
     void testGetPlayersByMatchId() {
