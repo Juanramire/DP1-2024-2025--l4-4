@@ -8,13 +8,14 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import es.us.dp1.l4_04_24_25.Upstream.profile.Profile;
 
 import es.us.dp1.l4_04_24_25.Upstream.auth.payload.request.SignupRequest;
 import es.us.dp1.l4_04_24_25.Upstream.user.Authorities;
 import es.us.dp1.l4_04_24_25.Upstream.user.AuthoritiesService;
 import es.us.dp1.l4_04_24_25.Upstream.user.User;
 import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
-
+import es.us.dp1.l4_04_24_25.Upstream.profile.ProfileService;
 @Service
 public class AuthService {
 
@@ -22,15 +23,17 @@ public class AuthService {
 	private final AuthoritiesService authoritiesService;
 	private final UserService userService;
 	//private final PlayerService playerService;
+	private final ProfileService profileService;
 	
 
 	@Autowired
-	public AuthService(PasswordEncoder encoder, AuthoritiesService authoritiesService, UserService userService
+	public AuthService(PasswordEncoder encoder, AuthoritiesService authoritiesService, UserService userService, ProfileService profileService
 			// PlayerService playerService
 			) {
 		this.encoder = encoder;
 		this.authoritiesService = authoritiesService;
 		this.userService = userService;
+		this.profileService=profileService;
 		//this.playerService = ownerService;		
 	}
 
@@ -52,6 +55,10 @@ public class AuthService {
 			role = authoritiesService.findByAuthority("PLAYER");
 			user.setAuthority(role);
 			userService.saveUser(user);
+			Profile np = new Profile();
+			np.setLocation(request.getLocation());
+			np=profileService.save(np);
+			user.setProfile(np);
 			/*Player player = new Player();
 			player.setFirstName(request.getFirstName());
 			player.setLastName(request.getLastName());

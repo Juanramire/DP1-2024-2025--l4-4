@@ -65,12 +65,13 @@ public class TileController {
     @Operation(summary = "Crea una loseta en un Board", description = "Crea una loseta en un Board basado en su id.")
     public ResponseEntity<Tile> createTile(@PathVariable("id")Integer id, @RequestBody Tile tileRequest) throws ErrorTile {
         Board currentBoard = boardService.getBoardById(id).orElseThrow(() -> new ResourceNotFoundException("Board", "id", id));
-
+        boardService.checkTime(userService.findCurrentUser(),currentBoard);
         boardService.validateTilePlacement(id, tileRequest.getX(), tileRequest.getY());
         
         Player currentPlayer = currentBoard.getMatch().getPlayers().stream().filter(p -> 
                 p.getUser().getId().equals(userService.findCurrentUser().getId())).findFirst().orElseThrow(()-> new AccessDeniedException("No puedes jugar en este tablero"));
         currentBoard.setTileCount(currentBoard.getTileCount() + 1);
+        
         
         if(currentBoard.getTileCount()>= 13 && currentBoard.getTileCount() <30 && currentBoard.isSalmonMoved() && (currentBoard.getTurno().equals(Arrays.stream(Colour.values()).filter(c -> 
                 c.ordinal() == 12 % currentBoard.getMatch().getNumberOfPlayers()).findFirst().get()) || currentBoard.getRoundPass()) 

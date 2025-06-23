@@ -48,6 +48,8 @@ public class Board extends BaseEntity {
 
     @ManyToOne
     private User winner;
+    @ManyToOne
+    private User userTimeExceeded;
 
     Boolean roundPass = false;
 

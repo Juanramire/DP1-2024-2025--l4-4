@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import es.us.dp1.l4_04_24_25.Upstream.match.Match;
 import es.us.dp1.l4_04_24_25.Upstream.model.BaseEntity;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
+import es.us.dp1.l4_04_24_25.Upstream.profile.Profile;
 import es.us.dp1.l4_04_24_25.Upstream.statistic.Achievement;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -18,6 +19,7 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -99,5 +101,9 @@ public class User extends BaseEntity {
             friend.getFriends().remove(this); // Relación recíproca
         }
     }
+
+    @OneToOne
+    private Profile profile;
+
 
 }

@@ -18,6 +18,7 @@ import es.us.dp1.l4_04_24_25.Upstream.tile.Tile;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileRepository;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileService;
 import es.us.dp1.l4_04_24_25.Upstream.tile.TileType;
+import es.us.dp1.l4_04_24_25.Upstream.user.UserService;
 
 @Service
 public class SalmonService {
@@ -27,15 +28,17 @@ public class SalmonService {
     private final TileService tileService;
     private final PlayerService playerService;
     private final TileRepository tileRepository;
+    private final UserService userService;
 
     @Autowired
     public SalmonService(SalmonRepository salmonRepository, BoardService boardService, TileService tileService,
-            PlayerService playerService, TileRepository tileRepository) {
+            PlayerService playerService, TileRepository tileRepository,UserService userService){
         this.salmonRepository = salmonRepository;
         this.boardService = boardService;
         this.tileService = tileService;
         this.playerService = playerService;
         this.tileRepository = tileRepository;
+        this.userService=userService;
     }
 
     @Transactional(readOnly = true)
@@ -526,7 +529,7 @@ public class SalmonService {
         boolean dead = false;
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
-
+        boardService.checkTime(userService.findCurrentUser(),destinationTile.getBoard());
         // Verificar si el salmón puede nadar a la loseta de destino.
         if (canSwimToTile(salmon, destinationTile)) {
             Player player = salmon.getPlayer();
@@ -637,7 +640,7 @@ public class SalmonService {
         boolean dead = false;
         Tile destino = tileService.getTileByCoordenadas(targetX, targetY, salmon.getBoard().getId());
         Tile origen = tileService.getTileByCoordenadas(salmon.getX(), salmon.getY(), salmon.getBoard().getId());
-
+        boardService.checkTime(userService.findCurrentUser(),destinationTile.getBoard());
         // Verificar si el salmón puede saltar a la loseta de destino.
         if (canJumpToTile(salmon, destinationTile)) {
             Player player = salmon.getPlayer();

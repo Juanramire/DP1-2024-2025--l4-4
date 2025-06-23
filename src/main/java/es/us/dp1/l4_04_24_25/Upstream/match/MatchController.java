@@ -21,6 +21,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import es.us.dp1.l4_04_24_25.Upstream.board.Board;
 import es.us.dp1.l4_04_24_25.Upstream.board.BoardService;
 import es.us.dp1.l4_04_24_25.Upstream.chat.ChatService;
+import es.us.dp1.l4_04_24_25.Upstream.exceptions.GameLimitException;
 import es.us.dp1.l4_04_24_25.Upstream.exceptions.ResourceNotFoundException;
 import es.us.dp1.l4_04_24_25.Upstream.friends.FriendService;
 import es.us.dp1.l4_04_24_25.Upstream.player.Player;
@@ -78,10 +79,15 @@ public class MatchController {
             throw new ResourceNotFoundException("Match", "id", id);
         return m.get();
     }
+    private void validateGameLimit(User user) throws GameLimitException{
+      if(!(!user.getProfile().isOccasionalPlayer() || matchService.findCountMatchYesterday(user)<2)){
+            throw new GameLimitException("Game limit of 2 reached");
+      }
+    }
 
     @PostMapping()
     @Operation(summary = "Crear un nuevo partido", description = "Crea un nuevo partido.")
-    public ResponseEntity<Match> createMatch(@Valid @RequestBody Match m){
+    public ResponseEntity<Match> createMatch(@Valid @RequestBody Match m) throws GameLimitException{ 
         User currentUser = userService.findCurrentUser();
         m.setUser(currentUser);
 
@@ -92,6 +98,8 @@ public class MatchController {
                     .path("/{id}")
                     .buildAndExpand(savedMatch.getId())
                 .toUri();
+        validateGameLimit(currentUser);
+        
         return ResponseEntity.created(location).body(savedMatch);
     }
 
@@ -169,7 +177,9 @@ public class MatchController {
     //Para unirse a un juego:
     @PostMapping("/{matchId}/join")
     @Operation(summary = "Unirse a un partido", description = "Unirse a un partido.")
-    public ResponseEntity<String> joinMatch(@PathVariable("matchId") Integer id) {
+    public ResponseEntity<String> joinMatch(@PathVariable("matchId") Integer id)  throws GameLimitException{
+        User user=userService.findCurrentUser();
+        validateGameLimit(user);
         Match match = matchService.getMatchById(id).orElseThrow(() -> new ResourceNotFoundException("Match", "id", id));
 
         if(match.getFinish() != null) {

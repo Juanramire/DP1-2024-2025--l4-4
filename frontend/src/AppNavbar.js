@@ -34,6 +34,15 @@ function AppNavbar() {
                         <NavLink style={{ color: "black" }} tag={Link} to="/users">Users</NavLink>
                     </NavItem>
                     <NavItem>
+                        <NavLink style={{ color: "black" }} tag={Link} to="/saga">Sagas</NavLink>
+                    </NavItem>
+                    <NavItem>
+                        <NavLink style={{ color: "black" }} tag={Link} to="/platform">Platforms</NavLink>
+                    </NavItem>
+                    <NavItem>
+                        <NavLink style={{ color: "black" }} tag={Link} to="/gender">Genders</NavLink>
+                    </NavItem>
+                    <NavItem>
                         <NavLink style={{ color: "black" }} tag={Link} to="/achievements">Achievements</NavLink>
                     </NavItem>
                     <NavItem>

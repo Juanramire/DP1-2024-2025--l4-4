@@ -8,7 +8,7 @@ import useFetchState from "../util/useFetchState";
 import Chat from "./Chat";
 import Rules from "./Rules";
 import EndGame from "./endGame";
-
+import {useNavigate} from "react-router-dom"
 const jwt = tokenService.getLocalAccessToken();
 
 const getPlayerColor = (colour) => {
@@ -29,6 +29,7 @@ const getPlayerColor = (colour) => {
 }
 
 export default function BoardList({ Spectator }) {
+  const navigate=useNavigate()
   const { boardId } = useParams();
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
@@ -354,6 +355,32 @@ export default function BoardList({ Spectator }) {
         })
         .then((winner2) => {
           setWinner(winner2);
+        })
+        .catch((error) => {
+          console.error("Error fetching winner:", error);
+        });
+    }, 1000); 
+
+    return () => clearInterval(interval); 
+  }, [boardId, board]);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetch(`/api/v1/board/${boardId}/userTimeExceeded`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch user time exceeded");
+          }
+          return response.json();
+        })
+        .then((userTimeExceeded) => {
+            if(userTimeExceeded){
+              window.alert(`The game finishes because player ${userTimeExceeded.username} has reached his time limit`)
+              navigate("/")
+            }
         })
         .catch((error) => {
           console.error("Error fetching winner:", error);

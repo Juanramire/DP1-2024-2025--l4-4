@@ -23,7 +23,13 @@ import FriendsList from "./friends/FriendList";
 import PlayerList from "./player/playerList";
 import BoardList from "./board/boardList";
 import StatisticsList from "./statistics/StatisticList";
-
+import ProfilePage from './profile/profile'
+import SagaEditAdmin from "./admin/sagas/SagaEditAdmin";
+import SagasListAdmin from "./admin/sagas/SagasListAdmin";
+import PlatformEditAdmin from "./admin/platforms/PlatformEditAdmin";
+import PlatformsListAdmin from "./admin/platforms/PlatformsListAdmin";
+import GenderEditAdmin from "./admin/genders/GenderEditAdmin";
+import GendersListAdmin from "./admin/genders/GendersListAdmin";
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
     <div role="alert">
@@ -57,6 +63,14 @@ function App() {
         <>
           <Route path="/users" exact={true} element={<PrivateRoute><UserListAdmin /></PrivateRoute>} />
           <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
+          <Route path="/saga" exact={true} element={<PrivateRoute><SagasListAdmin /></PrivateRoute>} />
+          <Route path="/saga/:id" exact={true} element={<PrivateRoute><SagaEditAdmin /></PrivateRoute>} />
+          <Route path="/platform" exact={true} element={<PrivateRoute><PlatformsListAdmin /></PrivateRoute>} />
+          <Route path="/platform/:id" exact={true} element={<PrivateRoute><PlatformEditAdmin /></PrivateRoute>} />
+          <Route path="/gender" exact={true} element={<PrivateRoute><GendersListAdmin /></PrivateRoute>} />
+          <Route path="/gender/:id" exact={true} element={<PrivateRoute><GenderEditAdmin /></PrivateRoute>} />
+          <Route path="/gender" exact={true} element={<PrivateRoute><GendersListAdmin /></PrivateRoute>} />
+          <Route path="/gender/:id" exact={true} element={<PrivateRoute><GenderEditAdmin /></PrivateRoute>} />
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
           <Route path="/achievements/:achievementId" exact={true} element={<PrivateRoute><AchievementEdit /></PrivateRoute>} />
           <Route path="/statistics" element={<StatisticsList/>} />
@@ -67,6 +81,7 @@ function App() {
     if (role === "PLAYER") {
       ownerRoutes = (
         <>
+          <Route path="/users/:username" exact={true} element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
           <Route path="/achievements/" exact={true} element={<PrivateRoute><AchievementList /></PrivateRoute>} />
         </>
       );
@@ -92,7 +107,6 @@ function App() {
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/friends" element={<FriendsList/>} />
-        <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
         <Route path="/statistics" element={<StatisticsList/>} />
       </>
     );
