@@ -17,11 +17,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.util.matcher.RegexRequestMatcher;
 
 import es.us.dp1.l4_04_24_25.Upstream.configuration.jwt.AuthEntryPointJwt;
 import es.us.dp1.l4_04_24_25.Upstream.configuration.jwt.AuthTokenFilter;
 import es.us.dp1.l4_04_24_25.Upstream.configuration.services.UserDetailsServiceImpl;
-
+import org.springframework.http.HttpMethod;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
@@ -71,8 +72,11 @@ public class SecurityConfiguration {
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/matches/**")).authenticated()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).permitAll()
 			.requestMatchers(AntPathRequestMatcher.antMatcher("/api/profiles")).authenticated()
+			.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.GET,"/api/v1/saga")).authenticated()
+			.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.POST,"/api/v1/saga")).hasAnyAuthority(ADMIN)
+			.requestMatchers( (new RegexRequestMatcher("/api/v1/saga/\\d+", "GET"))).authenticated()
+			.requestMatchers( (new RegexRequestMatcher("/api/v1/saga/\\d+", null))).hasAnyAuthority(ADMIN)
 			.anyRequest().authenticated())					
-			
 			.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);		
 		return http.build();
 	}

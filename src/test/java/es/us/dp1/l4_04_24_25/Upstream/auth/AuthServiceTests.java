@@ -53,6 +53,7 @@ public class AuthServiceTests {
 	private SignupRequest createRequest(String auth, String username) {
 		SignupRequest request = new SignupRequest();
 		request.setAddress("prueba");
+		request.setLocation("Location");
 		request.setAuthority(auth);
 		request.setCity("prueba");
 		request.setFirstName("prueba");
