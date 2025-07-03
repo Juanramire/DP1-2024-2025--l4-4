@@ -149,16 +149,16 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 ![image](https://github.com/user-attachments/assets/53fa566f-0280-42c5-bd76-bb4eb958536d)
 ![image](https://github.com/user-attachments/assets/a0f932dc-b12a-47b7-889d-0de14572cc69)
 
-– $\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
-– $\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
-– $\color{green}{\textsf{Textarea – Campo Bio}}$
-– $\color{green}{\textsf{Input – Campo Location}}$
-– $\color{green}{\textsf{Input – Campo Birth date}}$
-– $\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
-– $\color{purple}{\textsf{Input – Campo Avatar URL}}$
-– $\color{purple}{\textsf{Desplegable – Generos}}$
-– $\color{red}{\textsf{Desplegable – Plataformas}}$
-– $\color{cyan}{\textsf{Desplegable – Sagas}}$
+- $\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
+- $\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
+- $\color{green}{\textsf{Textarea – Campo Bio}}$
+- $\color{green}{\textsf{Input – Campo Location}}$
+- $\color{green}{\textsf{Input – Campo Birth date}}$
+- $\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
+- $\color{purple}{\textsf{Input – Campo Avatar URL}}$
+- $\color{purple}{\textsf{Desplegable – Generos}}$
+- $\color{red}{\textsf{Desplegable – Plataformas}}$
+- $\color{cyan}{\textsf{Desplegable – Sagas}}$
 - $\color{green}{\textsf{Div – Tiempo medio en partida}}$
 - $\color{orange}{\textsf{Div – Tiempo total en partoda}}$
 
