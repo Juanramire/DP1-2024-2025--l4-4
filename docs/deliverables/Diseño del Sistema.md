@@ -152,19 +152,12 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 – $\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
 – $\color{red}{\textsf{Div – Contenedor del perfil del jugador}}$
 – $\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
-– Muestra el escudo del Real Betis
 – $\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
 – $\color{green}{\textsf{Textarea – Campo Bio}}$
-– Contenido: mario
 – $\color{green}{\textsf{Input – Campo Location}}$
-– Contenido: Madrid, España
 – $\color{green}{\textsf{Input – Campo Birth date}}$
-– Contenido: 05/06/2025
 – $\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
-– Estado: activado
-– Etiqueta: Casual player
 – $\color{purple}{\textsf{Input – Campo Avatar URL}}$
-– Contenido: https://t.resfu.com/img_data/shields_basket/55.png?v=6
       
 
 ## Documentación de las APIs
