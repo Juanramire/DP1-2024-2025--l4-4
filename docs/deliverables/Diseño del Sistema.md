@@ -151,7 +151,6 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 
 - $\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
 - $\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
-- $\color{green}{\textsf{Textarea – Campo Bio}}$
 - $\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
 - $\color{purple}{\textsf{Input – Campo Avatar URL}}$
 - $\color{purple}{\textsf{Desplegable – Generos}}$
