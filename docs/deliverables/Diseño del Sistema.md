@@ -149,22 +149,18 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
 ![image](https://github.com/user-attachments/assets/53fa566f-0280-42c5-bd76-bb4eb958536d)
 ![image](https://github.com/user-attachments/assets/a0f932dc-b12a-47b7-889d-0de14572cc69)
 
-	•	$\color{yellow}{\textsf{NavBar – Barra de navegación lateral}}$
-	•	$\color{red}{\textsf{Div – Contenedor del perfil del jugador}}$
-	•	$\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
-	•	Muestra el escudo del Real Betis.
-	•	$\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
-	•	$\color{green}{\textsf{Textarea – Campo Bio}}$
-	•	Contenido: mario
-	•	$\color{green}{\textsf{Input – Campo Location}}$
-	•	Contenido: Madrid, España
-	•	$\color{green}{\textsf{Input – Campo Birth date}}$
-	•	Contenido: 05/06/2025
-	•	$\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
-	•	Estado: activado
-	•	Etiqueta: Casual player
-	•	$\color{purple}{\textsf{Input – Campo Avatar URL}}$
-	•	Contenido: https://t.resfu.com/img_data/shields_basket/55.png?v=6
+– $\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
+– $\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
+– $\color{green}{\textsf{Textarea – Campo Bio}}$
+– $\color{green}{\textsf{Input – Campo Location}}$
+– $\color{green}{\textsf{Input – Campo Birth date}}$
+– $\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
+– $\color{purple}{\textsf{Input – Campo Avatar URL}}$
+– $\color{purple}{\textsf{Desplegable – Generos}}$
+– $\color{red}{\textsf{Desplegable – Plataformas}}$
+– $\color{cyan}{\textsf{Desplegable – Sagas}}$
+- $\color{green}{\textsf{Div – Tiempo medio en partida}}$
+- $\color{orange}{\textsf{Div – Tiempo total en partoda}}$
 
 ## Documentación de las APIs
 Se considerará parte del documento de diseño del sistema la documentación generada para las APIs, que debe incluir como mínimo, una descripción general de las distintas APIs/tags  proporcionadas. Una descripción de los distintos endpoints y operaciones soportadas. Y la especificación de las políticas de seguridad especificadas para cada endpoint y operación. Por ejemplo: “la operación POST sobre el endpoint /api/v1/game, debe realizarse por parte de un usuario autenticado como Player”.
