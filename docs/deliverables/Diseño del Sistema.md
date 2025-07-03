@@ -62,6 +62,9 @@ Para poder apreciar mejor las asociaciones entre clases lo dividimos en diferent
 
 ![Diagrama de capas PT3](https://github.com/user-attachments/assets/06614402-000c-40fa-9006-3cef104e0886)
 
+![MiDiagramaDecapas](https://github.com/user-attachments/assets/b6c066fa-443d-4ece-88a8-2d78536641c8)
+
+
 ## Descomposición del mockups del tablero de juego en componentes
 
 En esta sección procesaremos el mockup del tablero de juego (o los mockups si el tablero cambia en las distintas fases del juego). Etiquetaremos las zonas de cada una de las pantallas para identificar componentes a implementar. Para cada mockup se especificará el árbol de jerarquía de componentes, así como, para cada componente el estado que necesita mantener, las llamadas a la API que debe realizar y los parámetros de configuración global que consideramos que necesita usar cada componente concreto. 
