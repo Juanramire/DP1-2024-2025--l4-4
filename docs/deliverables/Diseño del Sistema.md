@@ -41,7 +41,7 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 ### Diagrama de Dominio/Diseño
 
-![image](https://github.com/user-attachments/assets/2227817a-666d-4207-bfdb-109e6f89445a)
+![Diagrama de diseño](https://github.com/user-attachments/assets/f9f99e70-6e01-4524-b528-75ecd640954e)
 
 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
@@ -61,6 +61,9 @@ Para poder apreciar mejor las asociaciones entre clases lo dividimos en diferent
 
 
 ![Diagrama de capas PT3](https://github.com/user-attachments/assets/06614402-000c-40fa-9006-3cef104e0886)
+
+![MiDiagramaDecapas](https://github.com/user-attachments/assets/b6c066fa-443d-4ece-88a8-2d78536641c8)
+
 
 ## Descomposición del mockups del tablero de juego en componentes
 
@@ -142,8 +145,19 @@ En esta sección procesaremos el mockup del tablero de juego (o los mockups si e
     - $\color{green}{\textsf{Div – Nombre del ganador}}$
   - $\color{purple}{\textsf{Button – Botón de volver a la lista de partidas}}$   
 
+### PROFILE
+![image](https://github.com/user-attachments/assets/53fa566f-0280-42c5-bd76-bb4eb958536d)
+![image](https://github.com/user-attachments/assets/a0f932dc-b12a-47b7-889d-0de14572cc69)
 
-      
+- $\color{orange}{\textsf{Img – Imagen del avatar del jugador}}$
+- $\color{green}{\textsf{Form – Formulario con los datos del perfil}}$
+- $\color{cyan}{\textsf{Toggle – Switch de tipo de jugador}}$
+- $\color{purple}{\textsf{Input – Campo Avatar URL}}$
+- $\color{purple}{\textsf{Desplegable – Generos}}$
+- $\color{red}{\textsf{Desplegable – Plataformas}}$
+- $\color{cyan}{\textsf{Desplegable – Sagas}}$
+- $\color{green}{\textsf{Div – Tiempo medio en partida}}$
+- $\color{orange}{\textsf{Div – Tiempo total en partoda}}$
 
 ## Documentación de las APIs
 Se considerará parte del documento de diseño del sistema la documentación generada para las APIs, que debe incluir como mínimo, una descripción general de las distintas APIs/tags  proporcionadas. Una descripción de los distintos endpoints y operaciones soportadas. Y la especificación de las políticas de seguridad especificadas para cada endpoint y operación. Por ejemplo: “la operación POST sobre el endpoint /api/v1/game, debe realizarse por parte de un usuario autenticado como Player”.
