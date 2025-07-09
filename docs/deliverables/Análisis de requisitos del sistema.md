@@ -41,7 +41,9 @@ El jugador con mayor puntuación será el ganador. En caso de empate ganará el 
 
 ## Tipos de Usuarios / Roles
 
-Jugador: Usuario del juego con capacidad de crear partidas, crear y eliminar su cuenta, iniciar y cerrar sesión, editar su perfil, añadir, invitar y eliminar amigos. Además de jugar el propio juego. 
+Jugador: Usuario del juego con capacidad de crear partidas, crear y eliminar su cuenta, iniciar y cerrar sesión, editar su perfil, añadir, invitar y eliminar amigos. Además de jugar el propio juego.
+
+Además, puede configurar un perfil público con información editable y estadísticas personales, así como elegir entre modos de juego avanzados (Hard Core o Casual Gamer).
 
 Administrador:  Usuario encargado de supervisar y controlar el funcionamiento de la aplicación, asegurando su eficiencia y seguridad. Este usuario tiene privilegios respecto a los jugadores, pudiendo hacer lo mismo que ellos sin tener que ser el propio jugador para modificar sus datos y todo lo referido al funcionamento del juego y el sitio web. 
 
@@ -265,6 +267,13 @@ Como jugador o administrador quiero poder mirar las reglas del juego dentro de u
 ![image](https://github.com/user-attachments/assets/6c362a89-a83a-4bc6-947d-12baeea58e72)
 
 
+### H34 Gestión de perfil avanzado  
+Como jugador quiero tener un perfil público donde pueda mostrar información personal como biografía, ubicación, fecha de nacimiento, géneros, plataformas y sagas favoritas, además de estadísticas personales y una imagen de perfil personalizable, para que otros jugadores me conozcan mejor.
+
+### H35 Tipos de perfil: Hard Core Gamer vs Casual Gamer  
+Como jugador quiero poder escoger entre un perfil “Hard Core Gamer” (sin restricciones) y “Casual Gamer” (con límite de 2 partidas diarias y tiempo máximo de turno), para que el sistema se adapte a mis hábitos de juego.
+
+
 ## Diagrama conceptual del sistema
 
 ![image](https://github.com/user-attachments/assets/c43f9ed4-c95a-4ee1-a240-b12d7cb061c4)
@@ -344,6 +353,10 @@ Un jugador que no esté en su turno no puede mover ninguna de las fichas de lose
 ### R12- Movimiento de fichas de salmón ajenas 
 
 Un jugador no podrá mover las fichas de salmón de otros jugadores, solo podrá mover las fichas de salmón correspondientes al color de su ficha de color. 
+
+
+### R13 - Tipos de perfil y límites  
+El sistema distinguirá entre perfiles “Hard Core Gamer” y “Casual Gamer”. Este último tendrá un límite de 2 partidas diarias y un tiempo máximo por partida. Si excede el tiempo, será expulsado de la partida con una notificación indicando el motivo.
 
 
 ## Decisiones de diseño de la interfaz

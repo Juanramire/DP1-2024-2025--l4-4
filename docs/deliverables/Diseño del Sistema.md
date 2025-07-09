@@ -501,6 +501,29 @@ Inconvenientes: Puede distraer a los jugadores durante la partida y el proceso d
 Se eligió la Alternativa 7.a: Ubicación en la pantalla de espera de los jugadores, con un recuadro para el nombre del usuario, ya que los jugadores pueden invitar a amigos de manera clara y dirigida, aprovechando el tiempo de espera antes de comenzar la partida. Esta solución asegura una experiencia fluida y mejora la interacción social.
 
 
+### Decisión 8: Implementación del perfil avanzado de jugador
+
+#### Descripción del problema:
+Era necesario implementar una página pública de perfil para cada jugador que incluyera información personal, preferencias y estadísticas. Además, se debía permitir a los usuarios elegir un tipo de perfil que limite o no su actividad, y gestionar una imagen de perfil.
+
+#### Solución implementada:
+Se desarrollaron diferentes funcionalidades para cumplir con los requisitos de las historias de usuario del módulo "Perfil Avanzado":
+
+- Se creó un modelo `PlayerProfile` asociado a `Player` para almacenar información editable: biografía, ubicación (obligatoria), fecha de nacimiento, géneros favoritos, plataformas y sagas favoritas.
+- Se añadió una relación entre jugadores y sus preferencias (`genres`, `platforms`, `sagas`) mediante entidades relacionadas y sus respectivos repositorios y servicios.
+- Se desarrollaron endpoints REST para actualizar y consultar estos datos desde el frontend, incluyendo validaciones de campos obligatorios y tipos de dato.
+- Se implementó lógica en el backend para calcular y mostrar estadísticas (tiempo total y medio de juego por jugador) reutilizando datos de `Match` y movimientos de juego.
+- Se añadió un campo `profileImageUrl` para que el jugador pueda asignar una imagen mediante una URL, la cual se renderiza en la vista pública del perfil.
+- Se añadió la propiedad `profileType` que puede tomar los valores `HARDCORE` o `CASUAL`. Para jugadores `CASUAL`, se implementó una restricción que:
+  - Limita a 2 partidas diarias mediante comprobación en el backend al crear una partida.
+  - Impone un tiempo máximo de partida y movimiento, arrojando una excepción si se supera, finalizando la partida con mensaje de causa.
+- Se modificaron los controladores y servicios de `Player`, `Match` y `Board` para incluir esta lógica de validación.
+- Se realizaron pruebas unitarias y de integración para garantizar el correcto funcionamiento de cada funcionalidad descrita, incluyendo control de flujo y restricciones.
+
+#### Ventajas alcanzadas:
+- Perfil personalizable que mejora la experiencia social y competitiva.
+- Control de uso del sistema para fomentar un juego equilibrado entre perfiles.
+- Carga eficiente de datos y restricciones integradas en la lógica del backend.
 
 ## Refactorizaciones
 
